@@ -2,6 +2,10 @@ variables:
   GIT_DEPTH: 0
   MKDOCS_IMAGE: ghcr.io/eda-labs/mkdocs-material:v9.7.1-2
 
+default:
+  tags:
+    - esisogr87
+
 htmltest:
   stage: test
   image:
@@ -23,6 +27,8 @@ build:
     key: mkdocs-cache
     paths:
       - .cache
+    when: always
+    unprotect: true
   script:
     - mkdocs build --site-dir site
   artifacts:
