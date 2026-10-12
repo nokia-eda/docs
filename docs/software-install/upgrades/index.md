@@ -50,7 +50,7 @@ spec:
 
 <h4 id="version-26.4.x-and-below">Version 26.4.x and below and Kubernetes version compatibility</h4>
 
-EDA releases **v26.4.x and below** can only be installed on Kubernetes clusters up to and including v1.35. See the [version matrix](../index.md#version-information) for the mapping of supported Kubernetes versions and the corresponding `edaadm` versions.
+EDA releases **v26.4.x and below** can only be installed on Kubernetes clusters up to and including v1.35. See [Supported Kubernetes versions](../kubernetes-compatibility.md) for the Kubernetes versions supported by each EDA release and the corresponding `edaadm` versions.
 
 Upgrading EDA releases v26.4.x and below to a newer version of EDA while running on Kubernetes clusters up to and including v1.35 is supported and does not require any additional steps. Follow the existing in-place upgrade procedure.
 
