@@ -84,7 +84,7 @@ create the secret:
 /// tab | INI fragment
 
 ```ini
---8<-- "docs/apps/connect/resources/openstack-rhoso-eda-ml2.ini"
+--8<-- "docs/user-guide/connect/resources/openstack-rhoso-eda-ml2.ini"
 ```
 
 ///
@@ -93,7 +93,7 @@ create the secret:
 
 ```bash
 cat > /tmp/eda-ml2.conf <<'EOF'
---8<-- "docs/apps/connect/resources/openstack-rhoso-eda-ml2.ini"
+--8<-- "docs/user-guide/connect/resources/openstack-rhoso-eda-ml2.ini"
 EOF
 
 oc create secret generic nokia-eda-ml2-config \
@@ -315,7 +315,7 @@ EDA Connect requires **LLDP** on data plane interfaces of compute nodes. On RHOS
 /// tab | YAML Resource
 
 ```yaml
---8<-- "docs/apps/connect/resources/openstack-rhoso-edpm-lldp-service.yaml"
+--8<-- "docs/user-guide/connect/resources/openstack-rhoso-edpm-lldp-service.yaml"
 ```
 
 ///
@@ -324,7 +324,7 @@ EDA Connect requires **LLDP** on data plane interfaces of compute nodes. On RHOS
 
 ```bash
 oc apply -f - <<'EOF'
---8<-- "docs/apps/connect/resources/openstack-rhoso-edpm-lldp-service.yaml"
+--8<-- "docs/user-guide/connect/resources/openstack-rhoso-edpm-lldp-service.yaml"
 EOF
 ```
 
@@ -361,7 +361,7 @@ them to your hardware and RHOSO network design.
 ///
 
 ```yaml
---8<-- "docs/apps/connect/resources/openstack-rhoso-dataplanenodeset.yaml"
+--8<-- "docs/user-guide/connect/resources/openstack-rhoso-dataplanenodeset.yaml"
 ```
 
 ///

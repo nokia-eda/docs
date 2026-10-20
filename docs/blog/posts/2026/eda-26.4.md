@@ -87,7 +87,7 @@ The first foray into MPLS support - you're now able to use LDP in the underlay a
 
 ## Nutanix
 
-In the cloud connect domain, we added the [Nutanix Prism Central](../../../apps/connect/nutanix/index.md) plugin. This extends the range of connected platforms to include the most popular virtualization and orchestration platforms.
+In the cloud connect domain, we added the [Nutanix Prism Central](../../../user-guide/connect/nutanix/index.md) plugin. This extends the range of connected platforms to include the most popular virtualization and orchestration platforms.
 
 ## Micro segmentation
 

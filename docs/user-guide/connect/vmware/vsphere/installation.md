@@ -34,7 +34,7 @@ If you prefer installing the plugin using the Kubernetes API, you can do so by c
 /// tab | YAML Resource
 
 ```yaml
---8<-- "docs/apps/connect/resources/vmware-appinstall.yaml"
+--8<-- "docs/user-guide/connect/resources/vmware-appinstall.yaml"
 ```
 
 ///
@@ -42,7 +42,7 @@ If you prefer installing the plugin using the Kubernetes API, you can do so by c
 
 ```bash
 kubectl apply -f - <<EOF
---8<-- "docs/apps/connect/resources/vmware-appinstall.yaml"
+--8<-- "docs/user-guide/connect/resources/vmware-appinstall.yaml"
 EOF
 ```
 
@@ -59,7 +59,7 @@ necessary resources.
 /// tab | YAML Resource
 
 ```yaml
---8<-- "docs/apps/connect/resources/vmware-secret.yaml"
+--8<-- "docs/user-guide/connect/resources/vmware-secret.yaml"
 ```
 
 ///
@@ -67,7 +67,7 @@ necessary resources.
 
 ```bash
 kubectl apply -f - <<EOF
---8<-- "docs/apps/connect/resources/vmware-secret.yaml"
+--8<-- "docs/user-guide/connect/resources/vmware-secret.yaml"
 EOF
 ```
 
@@ -98,7 +98,7 @@ values with their relevant content.
 /// tab | YAML Resource
 
 ```yaml
---8<-- "docs/apps/connect/resources/vmware-plugin-instance.yaml"
+--8<-- "docs/user-guide/connect/resources/vmware-plugin-instance.yaml"
 ```
 
 ///
@@ -106,7 +106,7 @@ values with their relevant content.
 
 ```bash
 kubectl apply -f - <<EOF
---8<-- "docs/apps/connect/resources/vmware-plugin-instance.yaml"
+--8<-- "docs/user-guide/connect/resources/vmware-plugin-instance.yaml"
 EOF
 ```
 

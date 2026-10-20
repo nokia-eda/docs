@@ -28,8 +28,8 @@ environment from the inline ``# /// script`` metadata if needed::
 file operations).
 
 Staging ``docs/index.md`` (the app catalog) is ignored. App sections from
-staging are merged as **siblings** under ``Apps`` (same level as NetBox, Cloud
-Connect, etc.); there is no separate ``Applications`` nav wrapper.
+staging are merged as **siblings** under ``Apps`` (same level as NetBox,
+GitHub, etc.); there is no separate ``Applications`` nav wrapper.
 
 Imported app pages land directly under ``docs/apps/<domain>/`` (``index.md``,
 ``resources/``, etc.), not in a nested ``docs/`` subdirectory.

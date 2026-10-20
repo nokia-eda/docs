@@ -50,7 +50,7 @@ Create a `openshift-eda-connect-k8s-controller-env-secret.yaml` file with the fo
 /// tab | YAML Resource
 
 ```yaml
---8<-- "docs/apps/connect/resources/openshift-eda-connect-k8s-controller-env-secret.yaml"
+--8<-- "docs/user-guide/connect/resources/openshift-eda-connect-k8s-controller-env-secret.yaml"
 ```
 
 ///
@@ -58,7 +58,7 @@ Create a `openshift-eda-connect-k8s-controller-env-secret.yaml` file with the fo
 
 ```bash
 kubectl apply -f - <<EOF
---8<-- "docs/apps/connect/resources/openshift-eda-connect-k8s-controller-env-secret.yaml"
+--8<-- "docs/user-guide/connect/resources/openshift-eda-connect-k8s-controller-env-secret.yaml"
 EOF
 ```
 
@@ -84,7 +84,7 @@ Create a `eda-connect-k8s-controller-config-cr.yaml` file with the following con
 /// tab | YAML Resource
 
 ```yaml
---8<-- "docs/apps/connect/resources/eda-connect-k8s-controller-config-cr.yaml"
+--8<-- "docs/user-guide/connect/resources/eda-connect-k8s-controller-config-cr.yaml"
 ```
 
 ///
@@ -92,7 +92,7 @@ Create a `eda-connect-k8s-controller-config-cr.yaml` file with the following con
 
 ```bash
 kubectl apply -f - <<EOF
---8<-- "docs/apps/connect/resources/eda-connect-k8s-controller-config-cr.yaml"
+--8<-- "docs/user-guide/connect/resources/eda-connect-k8s-controller-config-cr.yaml"
 EOF
 ```
 

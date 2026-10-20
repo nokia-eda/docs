@@ -37,7 +37,7 @@ If you prefer installing the plugin using the Kubernetes API, you can do so by c
 /// tab | YAML Resource
 
 ```yaml
---8<-- "docs/apps/connect/resources/nutanix-appinstall.yaml"
+--8<-- "docs/user-guide/connect/resources/nutanix-appinstall.yaml"
 ```
 
 ///
@@ -45,7 +45,7 @@ If you prefer installing the plugin using the Kubernetes API, you can do so by c
 
 ```bash
 kubectl apply -f - <<EOF
---8<-- "docs/apps/connect/resources/nutanix-appinstall.yaml"
+--8<-- "docs/user-guide/connect/resources/nutanix-appinstall.yaml"
 EOF
 ```
 
@@ -60,7 +60,7 @@ Before creating a `NutanixPluginInstance`, create a Kubernetes `Secret` with the
 /// tab | YAML Resource
 
 ```yaml
---8<-- "docs/apps/connect/resources/nutanix-secret.yaml"
+--8<-- "docs/user-guide/connect/resources/nutanix-secret.yaml"
 ```
 
 ///
@@ -69,7 +69,7 @@ Before creating a `NutanixPluginInstance`, create a Kubernetes `Secret` with the
 ```bash
 echo -n myUsernameOrPassword | base64
 kubectl apply -f - <<EOF
---8<-- "docs/apps/connect/resources/nutanix-secret.yaml"
+--8<-- "docs/user-guide/connect/resources/nutanix-secret.yaml"
 EOF
 ```
 
@@ -99,7 +99,7 @@ As an alternative, you can also create the same `NutanixPluginInstance` using th
 /// tab | YAML Resource
 
 ```yaml
---8<-- "docs/apps/connect/resources/nutanix-plugin-instance.yaml"
+--8<-- "docs/user-guide/connect/resources/nutanix-plugin-instance.yaml"
 ```
 
 ///
@@ -107,7 +107,7 @@ As an alternative, you can also create the same `NutanixPluginInstance` using th
 
 ```bash
 kubectl apply -f - <<EOF
---8<-- "docs/apps/connect/resources/nutanix-plugin-instance.yaml"
+--8<-- "docs/user-guide/connect/resources/nutanix-plugin-instance.yaml"
 EOF
 ```
 

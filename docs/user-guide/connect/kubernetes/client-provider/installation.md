@@ -38,7 +38,7 @@ If you prefer installing the app using the Kubernetes API, you can do so by crea
 /// tab | YAML Resource
 
 ```yaml
---8<-- "docs/apps/connect/resources/k8s-client-provider-appinstall.yaml"
+--8<-- "docs/user-guide/connect/resources/k8s-client-provider-appinstall.yaml"
 ```
 
 ///
@@ -46,7 +46,7 @@ If you prefer installing the app using the Kubernetes API, you can do so by crea
 
 ```bash
 kubectl apply -f - <<EOF
---8<-- "docs/apps/connect/resources/k8s-client-provider-appinstall.yaml"
+--8<-- "docs/user-guide/connect/resources/k8s-client-provider-appinstall.yaml"
 EOF
 ```
 
@@ -59,7 +59,7 @@ Create a Kubernetes `Secret` in the `eda-system` namespace.
 /// tab | YAML Resource
 
 ```yaml
---8<-- "docs/apps/connect/resources/k8s-client-provider-secret.yaml"
+--8<-- "docs/user-guide/connect/resources/k8s-client-provider-secret.yaml"
 ```
 
 ///
@@ -67,7 +67,7 @@ Create a Kubernetes `Secret` in the `eda-system` namespace.
 
 ```bash
 kubectl apply -f - <<EOF
---8<-- "docs/apps/connect/resources/k8s-client-provider-secret.yaml"
+--8<-- "docs/user-guide/connect/resources/k8s-client-provider-secret.yaml"
 EOF
 ```
 
@@ -88,7 +88,7 @@ deployment.
 /// tab | YAML Resource
 
 ```yaml
---8<-- "docs/apps/connect/resources/k8s-client-provider-instance.yaml"
+--8<-- "docs/user-guide/connect/resources/k8s-client-provider-instance.yaml"
 ```
 
 ///
@@ -96,7 +96,7 @@ deployment.
 
 ```bash
 kubectl apply -f - <<EOF
---8<-- "docs/apps/connect/resources/k8s-client-provider-instance.yaml"
+--8<-- "docs/user-guide/connect/resources/k8s-client-provider-instance.yaml"
 EOF
 ```
 
