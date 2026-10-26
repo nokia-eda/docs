@@ -82,20 +82,17 @@ nav:
           - Nutanix:
               - user-guide/connect/nutanix/index.md
               - Installation: user-guide/connect/nutanix/installation.md
+              - Client Provider: user-guide/connect/nutanix/client-provider/index.md
           - Kubernetes:
               - user-guide/connect/kubernetes/index.md
-              - Client Provider:
-                  - user-guide/connect/kubernetes/client-provider/index.md
-                  - Installation: user-guide/connect/kubernetes/client-provider/installation.md
+              - Client Provider: user-guide/connect/kubernetes/client-provider/index.md
               - Installation:
                   - user-guide/connect/kubernetes/installation/index.md
                   - Helm Installation: user-guide/connect/kubernetes/installation/helm-installation.md
                   - OLM Installation: user-guide/connect/kubernetes/installation/olm-installation.md
           - OpenStack:
               - user-guide/connect/openstack/index.md
-              - Client Provider:
-                  - user-guide/connect/openstack/client-provider/index.md
-                  - Installation: user-guide/connect/openstack/client-provider/installation.md
+              - Client Provider: user-guide/connect/openstack/client-provider/index.md
               - Installation:
                   - Overview: user-guide/connect/openstack/installation/index.md
                   - RHOSP 17.1 Installation: user-guide/connect/openstack/installation/rhosp-installation.md
@@ -580,13 +577,15 @@ plugins:
         apps/connect/nutanix/installation.md: user-guide/connect/nutanix/installation.md
         apps/connect/kubernetes/index.md: user-guide/connect/kubernetes/index.md
         apps/connect/kubernetes/client-provider/index.md: user-guide/connect/kubernetes/client-provider/index.md
-        apps/connect/kubernetes/client-provider/installation.md: user-guide/connect/kubernetes/client-provider/installation.md
+        apps/connect/kubernetes/client-provider/installation.md: user-guide/connect/kubernetes/client-provider/index.md
+        user-guide/connect/kubernetes/client-provider/installation.md: user-guide/connect/kubernetes/client-provider/index.md
         apps/connect/kubernetes/installation/index.md: user-guide/connect/kubernetes/installation/index.md
         apps/connect/kubernetes/installation/helm-installation.md: user-guide/connect/kubernetes/installation/helm-installation.md
         apps/connect/kubernetes/installation/olm-installation.md: user-guide/connect/kubernetes/installation/olm-installation.md
         apps/connect/openstack/index.md: user-guide/connect/openstack/index.md
         apps/connect/openstack/client-provider/index.md: user-guide/connect/openstack/client-provider/index.md
-        apps/connect/openstack/client-provider/installation.md: user-guide/connect/openstack/client-provider/installation.md
+        apps/connect/openstack/client-provider/installation.md: user-guide/connect/openstack/client-provider/index.md
+        user-guide/connect/openstack/client-provider/installation.md: user-guide/connect/openstack/client-provider/index.md
         apps/connect/openstack/installation/index.md: user-guide/connect/openstack/installation/index.md
         apps/connect/openstack/installation/rhosp-installation.md: user-guide/connect/openstack/installation/rhosp-installation.md
         apps/connect/openstack/installation/rhoso-installation.md: user-guide/connect/openstack/installation/rhoso-installation.md
