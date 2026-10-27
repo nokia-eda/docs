@@ -70,7 +70,7 @@ This service account must be created in the `eda-system` namespace. Make sure to
 /// tab | YAML Resource
 
 ```yaml
---8<-- "docs/apps/connect/resources/openshift-controller-sa-crb.yaml"
+--8<-- "docs/user-guide/connect/resources/openshift-controller-sa-crb.yaml"
 ```
 
 ///
@@ -78,7 +78,7 @@ This service account must be created in the `eda-system` namespace. Make sure to
 
 ```bash
 kubectl apply -f - <<EOF
---8<-- "docs/apps/connect/resources/openshift-controller-sa-crb.yaml"
+--8<-- "docs/user-guide/connect/resources/openshift-controller-sa-crb.yaml"
 EOF
 ```
 
@@ -92,7 +92,7 @@ This can be done with the below manifest, which should be applied on the EDA Kub
 /// tab | YAML Resource
 
 ```yaml
---8<-- "docs/apps/connect/resources/openshift-service-account-token.yaml"
+--8<-- "docs/user-guide/connect/resources/openshift-service-account-token.yaml"
 ```
 
 ///
@@ -101,7 +101,7 @@ This can be done with the below manifest, which should be applied on the EDA Kub
 
 ```bash
 kubectl apply -f - <<EOF
---8<-- "docs/apps/connect/resources/openshift-service-account-token.yaml"
+--8<-- "docs/user-guide/connect/resources/openshift-service-account-token.yaml"
 EOF
 ```
 

@@ -88,7 +88,7 @@ to update the saved bundle with the latest image reference in the eda adm deploy
 Create a `helm-values.yaml` file with the following content and update the fields as appropriate:
 
 ```yaml
---8<-- "docs/apps/connect/resources/openshift-helm-values.yaml"
+--8<-- "docs/user-guide/connect/resources/openshift-helm-values.yaml"
 ```
 
 #### Helm Values Reference

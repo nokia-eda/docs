@@ -188,7 +188,7 @@ when they belong to different master interface. This is an example of Kubernetes
 /// tab | YAML Resource
 
 ```yaml
---8<-- "docs/apps/connect/resources/cnd-example1.yaml"
+--8<-- "docs/user-guide/connect/resources/cnd-example1.yaml"
 ```
 
 ///
@@ -196,7 +196,7 @@ when they belong to different master interface. This is an example of Kubernetes
 
 ```bash
 kubectl apply -f - <<EOF
---8<-- "docs/apps/connect/resources/cnd-example1.yaml"
+--8<-- "docs/user-guide/connect/resources/cnd-example1.yaml"
 EOF
 ```
 
@@ -213,7 +213,7 @@ and have them use trunk VLAN's:
 /// tab | YAML Resource
 
 ```yaml
---8<-- "docs/apps/connect/resources/cnd-example2.yaml"
+--8<-- "docs/user-guide/connect/resources/cnd-example2.yaml"
 ```
 
 ///
@@ -221,7 +221,7 @@ and have them use trunk VLAN's:
 
 ```bash
 kubectl apply -f - <<EOF
---8<-- "docs/apps/connect/resources/cnd-example2.yaml"
+--8<-- "docs/user-guide/connect/resources/cnd-example2.yaml"
 EOF
 ```
 
@@ -238,7 +238,7 @@ that was pre-created in EDA:
 /// tab | YAML Resource
 
 ```yaml
---8<-- "docs/apps/connect/resources/cnd-example3.yaml"
+--8<-- "docs/user-guide/connect/resources/cnd-example3.yaml"
 ```
 
 ///
@@ -246,7 +246,7 @@ that was pre-created in EDA:
 
 ```bash
 kubectl apply -f - <<EOF
---8<-- "docs/apps/connect/resources/cnd-example3.yaml"
+--8<-- "docs/user-guide/connect/resources/cnd-example3.yaml"
 EOF
 ```
 
@@ -272,7 +272,7 @@ The following is a sample configuration of the CND usage to be able to pre-confi
 /// tab | YAML Resource
 
 ```yaml
---8<-- "docs/apps/connect/resources/cnd-example4.yaml"
+--8<-- "docs/user-guide/connect/resources/cnd-example4.yaml"
 ```
 
 ///
@@ -280,7 +280,7 @@ The following is a sample configuration of the CND usage to be able to pre-confi
 
 ```bash
 kubectl apply -f - <<EOF
---8<-- "docs/apps/connect/resources/cnd-example4.yaml"
+--8<-- "docs/user-guide/connect/resources/cnd-example4.yaml"
 EOF
 ```
 
@@ -297,7 +297,7 @@ associated with a router:
 /// tab | YAML Resource
 
 ```yaml
---8<-- "docs/apps/connect/resources/cnd-example5.yaml"
+--8<-- "docs/user-guide/connect/resources/cnd-example5.yaml"
 ```
 
 ///
@@ -305,7 +305,7 @@ associated with a router:
 
 ```bash
 kubectl apply -f - <<EOF
---8<-- "docs/apps/connect/resources/cnd-example5.yaml"
+--8<-- "docs/user-guide/connect/resources/cnd-example5.yaml"
 EOF
 ```
 

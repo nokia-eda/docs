@@ -74,6 +74,39 @@ nav:
       - Digital twin:
           - digital-twin/index.md
           - user-guide/containerlab-integration.md
+      - Cloud Connect:
+          - user-guide/connect/index.md
+          - Installation: user-guide/connect/cloud-connect-installation.md
+          - Troubleshooting: user-guide/connect/troubleshooting.md
+          - Audit: user-guide/connect/audit.md
+          - Nutanix:
+              - user-guide/connect/nutanix/index.md
+              - Installation: user-guide/connect/nutanix/installation.md
+          - Kubernetes:
+              - user-guide/connect/kubernetes/index.md
+              - Client Provider:
+                  - user-guide/connect/kubernetes/client-provider/index.md
+                  - Installation: user-guide/connect/kubernetes/client-provider/installation.md
+              - Installation:
+                  - user-guide/connect/kubernetes/installation/index.md
+                  - Helm Installation: user-guide/connect/kubernetes/installation/helm-installation.md
+                  - OLM Installation: user-guide/connect/kubernetes/installation/olm-installation.md
+          - OpenStack:
+              - user-guide/connect/openstack/index.md
+              - Client Provider:
+                  - user-guide/connect/openstack/client-provider/index.md
+                  - Installation: user-guide/connect/openstack/client-provider/installation.md
+              - Installation:
+                  - Overview: user-guide/connect/openstack/installation/index.md
+                  - RHOSP 17.1 Installation: user-guide/connect/openstack/installation/rhosp-installation.md
+                  - RHOSO 18 Installation: user-guide/connect/openstack/installation/rhoso-installation.md
+          - VMware:
+              - vSphere:
+                  - user-guide/connect/vmware/vsphere/index.md
+                  - Installation: user-guide/connect/vmware/vsphere/installation.md
+              - NSX:
+                  - user-guide/connect/vmware/nsx/index.md
+                  - Installation: user-guide/connect/vmware/nsx/installation.md
       - Administration:
           - Image management: user-guide/administration/image-management.md
           - Technical support: user-guide/administration/technical-support-script.md
@@ -108,39 +141,6 @@ nav:
           - apps/certchecker.eda.nokia.com/index.md
           - Audit Node Certificates: apps/certchecker.eda.nokia.com/resources/nodecertificateaudit.md
           - Audit Platform Certificates: apps/certchecker.eda.nokia.com/resources/platformcertificateaudit.md
-      - Cloud Connect:
-          - apps/connect/index.md
-          - Installation: apps/connect/cloud-connect-installation.md
-          - Troubleshooting: apps/connect/troubleshooting.md
-          - Audit: apps/connect/audit.md
-          - Nutanix:
-              - apps/connect/nutanix/index.md
-              - Installation: apps/connect/nutanix/installation.md
-          - Kubernetes:
-              - apps/connect/kubernetes/index.md
-              - Client Provider:
-                  - apps/connect/kubernetes/client-provider/index.md
-                  - Installation: apps/connect/kubernetes/client-provider/installation.md
-              - Installation:
-                  - apps/connect/kubernetes/installation/index.md
-                  - Helm Installation: apps/connect/kubernetes/installation/helm-installation.md
-                  - OLM Installation: apps/connect/kubernetes/installation/olm-installation.md
-          - OpenStack:
-              - apps/connect/openstack/index.md
-              - Client Provider:
-                  - apps/connect/openstack/client-provider/index.md
-                  - Installation: apps/connect/openstack/client-provider/installation.md
-              - Installation:
-                  - Overview: apps/connect/openstack/installation/index.md
-                  - RHOSP 17.1 Installation: apps/connect/openstack/installation/rhosp-installation.md
-                  - RHOSO 18 Installation: apps/connect/openstack/installation/rhoso-installation.md
-          - VMware:
-              - vSphere:
-                  - apps/connect/vmware/vsphere/index.md
-                  - Installation: apps/connect/vmware/vsphere/installation.md
-              - NSX:
-                  - apps/connect/vmware/nsx/index.md
-                  - Installation: apps/connect/vmware/nsx/installation.md
       - Components:
           - apps/components.eda.nokia.com/index.md
           - Resources:
@@ -572,6 +572,28 @@ plugins:
         software-install/eda-installation-overview.md: software-install/index.md
         software-install/air-gapped/deploying-the-assets-vm.md: software-install/air-gapped/assets-vm.md
         user-guide/topologies.md: user-guide/network-topology.md
+        apps/connect/index.md: user-guide/connect/index.md
+        apps/connect/cloud-connect-installation.md: user-guide/connect/cloud-connect-installation.md
+        apps/connect/troubleshooting.md: user-guide/connect/troubleshooting.md
+        apps/connect/audit.md: user-guide/connect/audit.md
+        apps/connect/nutanix/index.md: user-guide/connect/nutanix/index.md
+        apps/connect/nutanix/installation.md: user-guide/connect/nutanix/installation.md
+        apps/connect/kubernetes/index.md: user-guide/connect/kubernetes/index.md
+        apps/connect/kubernetes/client-provider/index.md: user-guide/connect/kubernetes/client-provider/index.md
+        apps/connect/kubernetes/client-provider/installation.md: user-guide/connect/kubernetes/client-provider/installation.md
+        apps/connect/kubernetes/installation/index.md: user-guide/connect/kubernetes/installation/index.md
+        apps/connect/kubernetes/installation/helm-installation.md: user-guide/connect/kubernetes/installation/helm-installation.md
+        apps/connect/kubernetes/installation/olm-installation.md: user-guide/connect/kubernetes/installation/olm-installation.md
+        apps/connect/openstack/index.md: user-guide/connect/openstack/index.md
+        apps/connect/openstack/client-provider/index.md: user-guide/connect/openstack/client-provider/index.md
+        apps/connect/openstack/client-provider/installation.md: user-guide/connect/openstack/client-provider/installation.md
+        apps/connect/openstack/installation/index.md: user-guide/connect/openstack/installation/index.md
+        apps/connect/openstack/installation/rhosp-installation.md: user-guide/connect/openstack/installation/rhosp-installation.md
+        apps/connect/openstack/installation/rhoso-installation.md: user-guide/connect/openstack/installation/rhoso-installation.md
+        apps/connect/vmware/vsphere/index.md: user-guide/connect/vmware/vsphere/index.md
+        apps/connect/vmware/vsphere/installation.md: user-guide/connect/vmware/vsphere/installation.md
+        apps/connect/vmware/nsx/index.md: user-guide/connect/vmware/nsx/index.md
+        apps/connect/vmware/nsx/installation.md: user-guide/connect/vmware/nsx/installation.md
   - privacy:
       assets_exclude:
         - "giscus.app/*"

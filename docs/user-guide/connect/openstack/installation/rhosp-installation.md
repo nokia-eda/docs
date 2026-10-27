@@ -55,7 +55,7 @@ Create a container preparation parameters file to use the Nokia-published images
 /// tab | YAML Resource
 
 ```yaml
---8<-- "docs/apps/connect/resources/openstack-container-prepare-params.yaml"
+--8<-- "docs/user-guide/connect/resources/openstack-container-prepare-params.yaml"
 ```
 
 ///
@@ -66,7 +66,7 @@ Create the file at `/home/stack/templates/container-prepare-parameters.yaml` and
 
 ```bash
 cat > /home/stack/templates/container-prepare-parameters.yaml <<'EOF'
---8<-- "docs/apps/connect/resources/openstack-container-prepare-params.yaml"
+--8<-- "docs/user-guide/connect/resources/openstack-container-prepare-params.yaml"
 EOF
 ```
 
@@ -102,7 +102,7 @@ Create a file at `/home/stack/templates/inject-trust-anchor.yaml`:
 /// tab | YAML Resource
 
 ```yaml
---8<-- "docs/apps/connect/resources/openstack-inject-trust-anchor.yaml"
+--8<-- "docs/user-guide/connect/resources/openstack-inject-trust-anchor.yaml"
 ```
 
 ///
@@ -111,7 +111,7 @@ Create a file at `/home/stack/templates/inject-trust-anchor.yaml`:
 
 ```bash
 cat > /home/stack/templates/inject-trust-anchor.yaml <<EOF
---8<-- "docs/apps/connect/resources/openstack-inject-trust-anchor.yaml"
+--8<-- "docs/user-guide/connect/resources/openstack-inject-trust-anchor.yaml"
 EOF
 ```
 
@@ -137,7 +137,7 @@ Create an environment file at `/home/stack/templates/neutron-eda-connect-config.
 /// tab | YAML Resource
 
 ```yaml
---8<-- "docs/apps/connect/resources/openstack-neutron-eda-config.yaml"
+--8<-- "docs/user-guide/connect/resources/openstack-neutron-eda-config.yaml"
 ```
 
 ///
@@ -146,7 +146,7 @@ Create an environment file at `/home/stack/templates/neutron-eda-connect-config.
 
 ```bash
 cat > /home/stack/templates/neutron-eda-connect-config.yaml <<'EOF'
---8<-- "docs/apps/connect/resources/openstack-neutron-eda-config.yaml"
+--8<-- "docs/user-guide/connect/resources/openstack-neutron-eda-config.yaml"
 EOF
 ```
 
@@ -201,7 +201,7 @@ templates.
 For active-backup mode Linux bonds an example configuration is as follows:
 
 ```yaml
---8<-- "docs/apps/connect/resources/openstack-linux-bond-example.yaml"
+--8<-- "docs/user-guide/connect/resources/openstack-linux-bond-example.yaml"
 ```
 
 Supported bonding modes:
@@ -218,7 +218,7 @@ For active-backup mode, no LAG configuration is required in EDA. For 802.3ad mod
 For balance-tcp mode with LACP an example is as follows:
 
 ```yaml
---8<-- "docs/apps/connect/resources/openstack-ovs-dpdk-bond-example.yaml"
+--8<-- "docs/user-guide/connect/resources/openstack-ovs-dpdk-bond-example.yaml"
 ```
 
 Supported bonding modes:
@@ -280,7 +280,7 @@ Create an Ansible playbook file at `/home/stack/post-overcloud-lldp.yaml`:
 /// tab | YAML Resource
 
 ```yaml
---8<-- "docs/apps/connect/resources/openstack-lldp-playbook.yaml"
+--8<-- "docs/user-guide/connect/resources/openstack-lldp-playbook.yaml"
 ```
 
 ///
@@ -289,7 +289,7 @@ Create an Ansible playbook file at `/home/stack/post-overcloud-lldp.yaml`:
 
 ```bash
 cat > /home/stack/post-overcloud-lldp.yaml <<'EOF'
---8<-- "docs/apps/connect/resources/openstack-lldp-playbook.yaml"
+--8<-- "docs/user-guide/connect/resources/openstack-lldp-playbook.yaml"
 EOF
 ```
 

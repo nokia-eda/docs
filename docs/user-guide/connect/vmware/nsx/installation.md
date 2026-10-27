@@ -35,7 +35,7 @@ If you prefer installing the plugin using the Kubernetes API, you can do so by c
 /// tab | YAML Resource
 
 ```yaml
---8<-- "docs/apps/connect/resources/nsx-appinstall.yaml"
+--8<-- "docs/user-guide/connect/resources/nsx-appinstall.yaml"
 ```
 
 ///
@@ -43,7 +43,7 @@ If you prefer installing the plugin using the Kubernetes API, you can do so by c
 
 ```bash
 kubectl apply -f - <<EOF
---8<-- "docs/apps/connect/resources/nsx-appinstall.yaml"
+--8<-- "docs/user-guide/connect/resources/nsx-appinstall.yaml"
 EOF
 ```
 
@@ -60,7 +60,7 @@ resources.
 /// tab | YAML Resource
 
 ```yaml
---8<-- "docs/apps/connect/resources/vmware-secret.yaml"
+--8<-- "docs/user-guide/connect/resources/vmware-secret.yaml"
 ```
 
 ///
@@ -68,7 +68,7 @@ resources.
 
 ```bash
 kubectl apply -f - <<EOF
---8<-- "docs/apps/connect/resources/vmware-secret.yaml"
+--8<-- "docs/user-guide/connect/resources/vmware-secret.yaml"
 EOF
 ```
 
@@ -112,7 +112,7 @@ vCenter plugins in the `NsxPluginInstance`.
 /// tab | YAML Resource
 
 ```yaml
---8<-- "docs/apps/connect/resources/nsx-plugin-instance.yaml"
+--8<-- "docs/user-guide/connect/resources/nsx-plugin-instance.yaml"
 ```
 
 ///
@@ -120,7 +120,7 @@ vCenter plugins in the `NsxPluginInstance`.
 
 ```bash
 kubectl apply -f - <<EOF
---8<-- "docs/apps/connect/resources/nsx-plugin-instance.yaml"
+--8<-- "docs/user-guide/connect/resources/nsx-plugin-instance.yaml"
 EOF
 ```
 
