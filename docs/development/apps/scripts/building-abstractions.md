@@ -23,8 +23,8 @@ In this in-depth tutorial, we will learn how to build applications that leverage
 /// warning
 This tutorial assumes you are running
 
-* EDA 25.12 or later
-* Fabrics app 5.0.0 or later.
+* EDA 26.8 or later
+* Fabrics app 7.0.x.
 ///
 
 To keep things real, we are going to build an application that provisions a fully functional EVPN VXLAN fabric, but with a very minimal set of options exposed to the user. We are going to call this application **Simple Fabrics**.
@@ -51,25 +51,25 @@ With these requirements in mind, we can derive all inputs for the original Fabri
 /// tab | Original Fabric Resource Input
 
 ```yaml
-apiVersion: fabrics.eda.nokia.com/v1alpha1
+apiVersion: fabrics.eda.nokia.com/v1
 kind: Fabric
 metadata:
   name: original-fabric
   namespace: eda
 spec:
   leafs:
-    leafNodeSelector:
+    leafNodeSelectors:
       - eda.nokia.com/role=leaf
   spines:
-    spineNodeSelector:
+    spineNodeSelectors:
       - eda.nokia.com/role=spine
   interSwitchLinks:
-    linkSelector:
+    linkSelectors:
       - eda.nokia.com/role=interSwitch
-    unnumbered: IPV6
-  systemPoolIPV4: systemipv4-pool
+    unnumbered: IPv6
+  systemPoolIPv4: systemipv4-pool
   underlayProtocol:
-    protocol:
+    protocols:
       - EBGP
     bgp:
       asnPool: asn-pool
@@ -126,21 +126,17 @@ This will create a virtual environment and install all required dependencies for
 
 > The project also contains an `.envrc` file that can be used with [direnv](https://direnv.net/) to automatically load the virtual environment when navigating to the project directory.
 
-Initialize a git repository in the project directory to track the changes as we progress with the development:
-
-```bash
-git init
-```
+`edabuilder init` also initialized a git repository in the project directory, so you can track the changes as we progress with the development.
 
 ## Creating the Application
 
 After initializing the project, we can proceed with the Simple Fabrics application creation. To do so, run the following command from the project root directory:
 
 ```bash
-edabuilder create app simple-fabrics 
+edabuilder create app --name simple-fabrics
 ```
 
-This command will create a new application named `simple-fabrics` in the `simple_fabrics` sub-directory of the project. The application directory will contain the initial structure and files needed for the application development.
+This command will create a new application named `simple-fabrics` in the `simple_fabrics` sub-directory of the project (dashes in the app name become underscores in the directory name). The `--app` flag of the next commands accepts the app name, and `edabuilder` finds the matching directory. The application directory will contain the initial structure and files needed for the application development.
 
 /// details | Application Directory Structure
 
@@ -153,27 +149,28 @@ simple_fabrics
 │   └── v1alpha1
 │       ├── groupversion_info.go
 │       └── pysrc
-│           ├── __init__.py
-│           └── constants.py
+│           └── __init__.py
 ├── build
 ├── crds
 ├── docs
 │   ├── CHANGELOG.md
+│   ├── index.md
 │   ├── LICENSE.md
-│   ├── README.md
-│   ├── SUPPORT.md
 │   ├── media
+│   ├── README.md
 │   ├── resources
-│   └── snippets
+│   ├── snippets
+│   ├── SUPPORT.md
+│   └── vars.yaml
 ├── examples
 ├── go.mod
+├── i18n
 ├── intents
 ├── manifest.yaml
 ├── openapiv3
 ├── rbac
 ├── test
-├── ui
-└── workflows
+└── ui
 ```
 
 ///
@@ -184,10 +181,10 @@ The files and folders you get with the initial application creation are explaine
 
 On its own, the application we just created has no functionality; it merely serves as a container for the resources, workflows, and other components that developers build next. In our case, we need to create a new resource - Simple Fabric - that will implement the desired abstraction and logic on top of the existing Fabric resource.
 
-To create the resource, provide the resource kind name[^1] and the application name via the `--app` argument and run the command from the project root directory:
+To create the resource, provide the resource kind name[^1] with `--name` and the application directory with `--app`, and run the command from the project root directory:
 
 ```bash
-edabuilder create resource SimpleFabric --app simple-fabrics
+edabuilder create resource --name SimpleFabric --app simple-fabrics
 ```
 
 This operation will create a set of files defining the API of the SimpleFabric resource, but since `edabuilder` can't quite read our minds yet, it will just lay down a skeleton structure of the API without any fields defined in the spec or status sections. We need to fill in the details ourselves.
@@ -222,7 +219,7 @@ type SimpleFabricSpec struct {
 type SimpleFabricStatus struct {
 	// INSERT ADDITIONAL STATUS FIELDS - define observed state of cluster
 	// Important: Run "edabuilder generate" to regenerate code after modifying this file
-	Baz string `json:"baz,omitempty"`
+	Result string `json:"result,omitempty"`
 }
 ```
 
@@ -277,9 +274,9 @@ Now that our app is installed, where do we find it in the UI? If you search for 
 
 -{{image(url="graphics/CleanShot_2025-12-08_at_21.35.43.webp", title="Simple Fabrics App in EDA UI")}}-
 
-As evident from the screenshot above, the app is categorized under the "SIMPLE FABRICS" category and the resource is titled "simplefabrics" - both values come from the `simple_fabrics/manifest.yaml` file created by `edabuilder`. We will see how to customize these values later in the tutorial.
+As evident from the screenshot above, the app is categorized under the "SIMPLE FABRICS" category and the resource is titled "Simple Fabrics" - both values come from the `simple_fabrics/manifest.yaml` file created by `edabuilder`. We will see how to customize these values later in the tutorial.
 
-If you select the "simplefabrics" resource from the sidebar and click on "Create" button, you will see the schema form for this resource, which should look like this:
+If you select the "Simple Fabrics" resource from the sidebar and click on "Create" button, you will see the schema form for this resource, which should look like this:
 
 -{{image(url="graphics/CleanShot_2025-12-09_at_13.52.43.webp", title="Simple Fabric Resource Schema Form")}}-
 
@@ -406,10 +403,10 @@ The application logic that results in configuration being applied to the target 
 To create the scaffolded python file for the SimpleFabrics resource that will hold our application logic, run the following command from the project root directory:
 
 ```bash
-edabuilder --app simple-fabrics create intent SimpleFabric config 
+edabuilder create intent --resource SimpleFabric --type config --app simple-fabrics
 ```
 
-where `SimpleFabric` should match the resource kind we added at the [Creating the Resource](#creating-the-resource) step and `config` is the intent type.
+where `--resource` should match the resource kind we added at the [Creating the Resource](#creating-the-resource) step and `--type` is the intent type.
 
 You'll have a bunch of new files added as a result of this command. Edabuilder will scaffold the python files in the `simple_fabrics/intents/simplefabric` directory:
 
@@ -578,7 +575,7 @@ def process_cr(cr):
 
 1. The `validate` and `init_globals_defaults` functions are utility functions that can be used to validate the resource and initialize any global defaults needed by the application. We will leave these functions unimplemented.
 
-The `get_config_handler(PLATFORM_EDA)` function call retrieves the EDA config handler for our application. We pass the `PLATFORM_EDA` constant to indicate that we want the EDA config handler. The returned handler object is an empty object of a `EdaBaseConfigHandler` class that is defined in the `simple_fabrics/intents/simplefabric/eda.py` file.
+The `get_config_handler(PLATFORM_EDA)` function call retrieves the EDA config handler for our application. We pass the `PLATFORM_EDA` constant to indicate that we want the EDA config handler. The returned handler object is an empty object of the `EdaBaseConfigHandler` class that is defined in the `simple_fabrics/intents/simplefabric/eda.py` file.
 
 ```python title="simple_fabrics/intents/simplefabric/eda.py"
 #!/usr/bin/env python3
@@ -606,13 +603,13 @@ To declare this dependency, and furthermore get access to the Fabric resource AP
 
 ```bash
 edabuilder import pyapi --app simple-fabrics \
-  --app-image ghcr.io/nokia-eda/apps/fabrics:v5.0.0
+  --app-image ghcr.io/nokia-eda/apps/fabrics:v7.0.1
 ```
 
 The `edabuilder import pyapi` command takes two arguments:
 
-* `--app` - specifies the application where the dependency should be added. In our case, it is the `simple-fabrics` app we are building that needs to add a dependency on the Fabrics app.
-* `--app-image` - specifies the application image to use to extract the Python API from. Here we provide the OCI image URL of the Fabrics app version 5.0.0[^2] from the public GitHub Container Registry.
+* `--app` - specifies the application where the dependency should be added. In our case, it is the `simple-fabrics` app (in the `simple_fabrics` directory) we are building that needs to add a dependency on the Fabrics app.
+* `--app-image` - specifies the application image to use to extract the Python API from. Here we provide the OCI image URL of the Fabrics app version 7.0.1[^2] from the public GitHub Container Registry.
 
 Running this command will download the Python files representing the API of the Fabrics app (all of its resources) and add it as a dependency in the `simple_fabrics/manifest.yaml` file. The downloaded API files will be placed in the `deps` subdirectory of the application:
 
@@ -620,24 +617,31 @@ Running this command will download the Python files representing the API of the 
 tree ./simple_fabrics/deps
 ./simple_fabrics/deps
 └── fabrics_eda_nokia_com
-    └── v5_0_0
+    └── v7_0_1
         └── api
-            └── v1alpha1
+            └── v1
                 └── pysrc
                     ├── __init__.py
                     ├── constants.py
+                    ├── ext_eda_nokia_com_oam_api_v1.py
+                    ├── ext_eda_nokia_com_topologies_api_v1.py
+                    ├── ext_k8s_io_apimachinery_pkg_apis_meta_v1.py
+                    ├── ext_time.py
                     ├── fabric.py
+                    ├── fabric_topology.py
                     ├── fabricstate.py
                     ├── isl.py
                     ├── islping.py
                     └── islstate.py
 ```
 
+The `ext_*.py` files hold the types that the Fabrics API reuses from other API groups, such as the standard Kubernetes object metadata.
+
 The dependency directory - `deps` is also added to the `manifest.yaml` file to instruct edabuilder to include it when building the application image:
 
 ```diff title="simple_fabrics/manifest.yaml"
-@@ -17,6 +17,8 @@ spec:
-         path: simple_fabrics/api/v1alpha1/pysrc
+@@ -19,6 +19,8 @@ spec:
+         path: simple_fabrics/api
      - file:
          path: simple_fabrics/intents
 +    - file:
@@ -647,18 +651,18 @@ The dependency directory - `deps` is also added to the `manifest.yaml` file to i
 Since the Simple Fabrics app now requires the Fabrics app to be installed, `edabuilder` also adds the Fabrics app as a requirement for the Simple Fabrics app in the `manifest.yaml` file:
 
 ```diff title="simple_fabrics/manifest.yaml"
-@@ -40,3 +40,6 @@ spec:
+@@ -40,3 +42,6 @@ spec:
          trigger:
            kind: SimpleFabric
          type: config
 +  requirements:
 +    - appId: fabrics.eda.nokia.com
-+      version: v5.0.*
++      version: v7.0.*
 ```
 
 The App ID is the fully qualified name of the Fabrics app as registered in the EDA App Catalog. It matches the `group` value in the apps' manifest.yaml file and can be seen in the URL when viewing the app details in the EDA Store UI.
 
-The version field sets the required version of an app we depend on. A loose version constraint like `v5.0.*` is set to allow any minor or patch version of the Fabrics app in the 5.0 version to satisfy the dependency.
+The version field sets the required version of an app we depend on. A loose version constraint like `v7.0.*` is set to allow any patch version of the Fabrics app in the 7.0 version to satisfy the dependency.
 
 If you now deploy the Simple Fabrics app again and open the EDA Store UI, you will see how the Fabrics app (and all the apps that Fabrics app requires) are automatically listed as requirements.
 
@@ -676,13 +680,13 @@ import json
 
 import eda_common as eda
 
-import simple_fabrics.deps.fabrics_eda_nokia_com.v5_0_0.api.v1alpha1.pysrc.fabric as fabric
+import simple_fabrics.deps.fabrics_eda_nokia_com.v7_0_1.api.v1.pysrc.fabric as fabric
 import utils.schema as s
 from common.metadata import Y_METADATA, Y_NAME
 from simple_fabrics.api.v1alpha1.pysrc.simplefabric import SimpleFabric
 ```
 
-Now, lets instantiate a Fabric object in the `handle_cr` method and set its spec fields based on the SimpleFabric input:
+Now, let's build the Fabric spec in the `handle_cr` method, setting its fields based on the SimpleFabric input:
 
 ```python title="Adding Fabric creation logic to simple_fabrics/intents/simplefabric/eda.py" linenums="1"
 class EdaBaseConfigHandler:
@@ -690,61 +694,60 @@ class EdaBaseConfigHandler:
         assert sf.metadata is not None
         assert sf.spec is not None
 
-        fabricName = f"sf-{sf.metadata.name}"
+        fabric_name = f"sf-{sf.metadata.name}"
 
-        _fabric = fabric.Fabric(
-            metadata=fabric.Metadata(
-                name=fabricName,
-                namespace=sf.metadata.namespace,
+        fabric_spec = fabric.FabricSpec(
+            leafs=fabric.Leafs(
+                leaf_node_selectors=["eda.nokia.com/role=leaf"],
             ),
-            spec=fabric.FabricSpec(
-                leafs=fabric.Leafs(
-                    leafNodeSelector=["eda.nokia.com/role=leaf"],
-                ),
-                spines=fabric.Spines(
-                    spineNodeSelector=["eda.nokia.com/role=spine"],
-                ),
-                interSwitchLinks=fabric.InterSwitchLinks(
-                    linkSelector=["eda.nokia.com/role=interSwitch"],
-                    unnumbered="IPV6",
-                ),
-                systemPoolIPV4="systemipv4-pool",
-                underlayProtocol=fabric.UnderlayProtocol(
-                    bgp=fabric.UnderlayBGP(asnPool=sf.spec.underlayASNPool),
-                    protocol=["EBGP"],
-                ),
-                overlayProtocol=fabric.OverlayProtocol(
-                    protocol="EBGP",
-                ),
+            spines=fabric.Spines(
+                spine_node_selectors=["eda.nokia.com/role=spine"],
+            ),
+            inter_switch_links=fabric.InterSwitchLinks(
+                link_selectors=["eda.nokia.com/role=interSwitch"],
+                unnumbered="IPv6",
+            ),
+            system_pool_ipv4="systemipv4-pool",
+            underlay_protocol=fabric.UnderlayProtocol(
+                protocols=["EBGP"],
+                bgp=fabric.UnderlayBGP(asn_pool=sf.spec.underlay_asn_pool),
+            ),
+            overlay_protocol=fabric.OverlayProtocol(
+                protocol="EBGP",
             ),
         )
 ```
 
-> Note how importing the Fabric API allows us to instantiate a fully typed and API-driven Fabric object. No more brittle Jinja2 templates or string manipulations - just pure Python code working with strongly typed objects.
+> Note how importing the Fabric API allows us to instantiate a fully typed and API-driven Fabric spec. No more brittle Jinja2 templates or string manipulations - just pure Python code working with strongly typed objects.
 
-The code above creates a Fabric object with the name `sf-<simple-fabric-name>` in the same namespace as the SimpleFabric resource. We add the `sf` prefix to the underlying Fabric resource to additionally distinguish it from other Fabrics that may exist in the cluster. This technique is often used in abstractions.
+The generated classes use Python naming for their attributes and arguments: the `leafNodeSelectors` field of the Fabric API becomes `leaf_node_selectors`, and the `underlayASNPool` field of our own SimpleFabric API becomes `sf.spec.underlay_asn_pool`.
 
-The spec of the Fabric resource is populated with the desired defaults as per the Simple Fabrics app design. The only field that is set based on the SimpleFabric input is `underlayASNPool`, which is taken from the `sf.spec.underlayASNPool` field.  
+The spec of the Fabric resource is populated with the desired defaults as per the Simple Fabrics app design. The only field that is set based on the SimpleFabric input is the ASN pool, which is taken from `sf.spec.underlay_asn_pool`.  
 If you remember, we default this field to `asn-pool` in the SimpleFabric spec, so unless the user overrides it, the underlying Fabric will always be created with this default ASN pool.
 
 As per our design, the Fabric resource uses the predefined labels to select the leaf, spine, and inter-switch link nodes. The underlay protocol is configured to use BGP with EBGP as the protocol type, and the overlay protocol is also set to EBGP.
 
-Now that we constructed the Fabric object stored in the `_fabric` variable, the last step is to create it in the cluster using the EDA Intent API. For this we use the `update_cr` method from the already imported `eda_common` package:
+Now that we constructed the Fabric spec stored in the `fabric_spec` variable, the last step is to create the Fabric in the cluster using the EDA Intent API. For this we use the `update_cr` method from the already imported `eda_common` package:
 
-```python title="Finalizing Fabric creation logic in simple_fabrics/intents/simplefabric/eda.py" linenums="1" hl_lines="22"
+```python title="Finalizing Fabric creation logic in simple_fabrics/intents/simplefabric/eda.py" linenums="1" hl_lines="9-13"
 import eda_common as eda
 
 class EdaBaseConfigHandler:
     def handle_cr(self, sf: SimpleFabric):
         # code omitted for brevity
-        _fabric = fabric.Fabric(
+        fabric_spec = fabric.FabricSpec(
             # code omitted for brevity
         )
-
-        eda.update_cr(**_fabric.to_input())
+        eda.update_cr(
+            schema=fabric.FABRIC_SCHEMA,
+            name=fabric_name,
+            spec=fabric_spec.to_input(),
+        )
 ```
 
-The `eda.update_cr(**_fabric.to_input())` line takes care of converting the Fabric object into the input dictionary format expected by the EDA Intent API and calls the `update_cr` method to create or update the Fabric resource in the cluster. The effect of this line is the same as if we were to create the Fabric resource using the UI or `kubectl` by passing the Fabric manifest.
+The `update_cr` call creates or updates the Fabric resource named `sf-<simple-fabric-name>` in the same namespace as the SimpleFabric resource. We add the `sf` prefix to the underlying Fabric resource to additionally distinguish it from other Fabrics that may exist in the cluster. This technique is often used in abstractions.
+
+`fabric.FABRIC_SCHEMA` identifies the resource type (the `fabrics.eda.nokia.com` group, version `v1`, kind `Fabric`), and `fabric_spec.to_input()` converts the spec object into the dictionary format expected by the EDA Intent API. The effect is the same as if we were to create the Fabric resource using the UI or `kubectl` by passing the Fabric manifest.
 
 /// details | Full code listing of simple_fabrics/intents/simplefabric/eda.py
 
@@ -754,7 +757,7 @@ Removing the unused imports and putting everything together, the final code of t
 #!/usr/bin/env python3
 import eda_common as eda
 
-import simple_fabrics.deps.fabrics_eda_nokia_com.v5_0_0.api.v1alpha1.pysrc.fabric as fabric
+import simple_fabrics.deps.fabrics_eda_nokia_com.v7_0_1.api.v1.pysrc.fabric as fabric
 from simple_fabrics.api.v1alpha1.pysrc.simplefabric import SimpleFabric
 
 
@@ -763,67 +766,60 @@ class EdaBaseConfigHandler:
         assert sf.metadata is not None
         assert sf.spec is not None
 
-        fabricName = f"sf-{sf.metadata.name}"
+        fabric_name = f"sf-{sf.metadata.name}"
 
-        _fabric = fabric.Fabric(
-            metadata=fabric.Metadata(
-                name=fabricName,
-                namespace=sf.metadata.namespace,
+        fabric_spec = fabric.FabricSpec(
+            leafs=fabric.Leafs(
+                leaf_node_selectors=["eda.nokia.com/role=leaf"],
             ),
-            spec=fabric.FabricSpec(
-                leafs=fabric.Leafs(
-                    leafNodeSelector=["eda.nokia.com/role=leaf"],
-                ),
-                spines=fabric.Spines(
-                    spineNodeSelector=["eda.nokia.com/role=spine"],
-                ),
-                interSwitchLinks=fabric.InterSwitchLinks(
-                    linkSelector=["eda.nokia.com/role=interSwitch"],
-                    unnumbered="IPV6",
-                ),
-                systemPoolIPV4="systemipv4-pool",
-                underlayProtocol=fabric.UnderlayProtocol(
-                    bgp=fabric.UnderlayBGP(asnPool=sf.spec.underlayASNPool),
-                    protocol=["EBGP"],
-                ),
-                overlayProtocol=fabric.OverlayProtocol(
-                    protocol="EBGP",
-                ),
+            spines=fabric.Spines(
+                spine_node_selectors=["eda.nokia.com/role=spine"],
+            ),
+            inter_switch_links=fabric.InterSwitchLinks(
+                link_selectors=["eda.nokia.com/role=interSwitch"],
+                unnumbered="IPv6",
+            ),
+            system_pool_ipv4="systemipv4-pool",
+            underlay_protocol=fabric.UnderlayProtocol(
+                protocols=["EBGP"],
+                bgp=fabric.UnderlayBGP(asn_pool=sf.spec.underlay_asn_pool),
+            ),
+            overlay_protocol=fabric.OverlayProtocol(
+                protocol="EBGP",
             ),
         )
 
-        eda.update_cr(**_fabric.to_input())
-
+        eda.update_cr(
+            schema=fabric.FABRIC_SCHEMA,
+            name=fabric_name,
+            spec=fabric_spec.to_input(),
+        )
 ```
 
 ///
 
 ## UI Category and Resource Naming
 
-Right now, our app shows up in the EDA UI under the "SIMPLE FABRICS" category with the resource named "simplefabrics". These values are derived from the default settings in the `simple_fabrics/manifest.yaml` file created by `edabuilder`.
+Right now, our app shows up in the EDA UI under the "SIMPLE FABRICS" category with the resource named "Simple Fabrics". These values are derived from the default settings in the `simple_fabrics/manifest.yaml` file created by `edabuilder`: the category is the app title, and the name is the plural of the resource kind.
 
-To demonstrate how to customize these values, let's achieve the following:
+The resource name already reads well, but the resource would be easier to find next to the original Fabric resource. Let's change the category from "SIMPLE FABRICS" to "Fabrics", where the Fabrics app lists its resources.
 
-* Change the simplefabrics resource name to "Simple Fabrics"
-* Change the app category from "SIMPLE FABRICS" to "Fabrics", where the original Fabrics resource is located.
-
-Open the `simple_fabrics/manifest.yaml` file and change the fields under the `ui` category of the SimpleFabrics CRD entry:
+Open the `simple_fabrics/manifest.yaml` file and change the `category` field under the `ui` section of the SimpleFabric CRD entry:
 
 ```diff title="simple_fabrics/manifest.yaml"
-@@ -33,8 +33,8 @@ spec:
+@@ -35,6 +35,6 @@ spec:
          path: simple_fabrics/crds/simple-fabrics.eda.local_simplefabrics.yaml
          schema: simple_fabrics/openapiv3/eda_oas_simple-fabrics.eda.local_simplefabrics.json
          ui:
 -          category: Simple Fabrics
--          name: simplefabrics
 +          category: Fabrics
-+          name: Simple Fabrics
+           name: Simple Fabrics
      - script:
          path: simple_fabrics/intents/simplefabric/config_intent.py
          trigger:
 ```
 
-Redeploying the app and reloading the UI will now show the Simple Fabrics resource under the Fabrics category with the desired name:
+Redeploying the app and reloading the UI will now show the Simple Fabrics resource under the Fabrics category:
 
 -{{image(url="graphics/CleanShot_2025-12-11_at_11.51.27.webp", title="Customized Resource Name and Category")}}-
 
@@ -894,15 +890,16 @@ In other words, the State resource acts as a helper resource that fetches the st
 
 ### State Resource
 
-Now that we understand the role of a State resource, we need to create one that will represent the state intent for our SimpleFabric resource. Similar to the config intent, we use `edabuilder` to scaffold the state resource for us, but this time we add additional flags to indicate that we want to scaffold a state resource and it should not be visible in the UI[^3].
+Now that we understand the role of a State resource, we need to create one that will represent the state intent for our SimpleFabric resource. Just like with the SimpleFabric resource, we use `edabuilder` to create the resource and then its intent. This time the resource gets the `--suppress-ui` flag, so that it is not visible in the UI[^3], and the intent is of the `state` type:
 
 ```bash
- edabuilder create --app simple-fabrics resource SimpleFabricState --scaffold-state --suppress-ui
+edabuilder create resource --name SimpleFabricState --suppress-ui --app simple-fabrics
+edabuilder create intent --resource SimpleFabricState --type state --app simple-fabrics
 ```
 
 Note how the state resource kind is named `SimpleFabricState`. Appending the `State` suffix to the resource kind when creating a state intent is a convention in EDA.
 
-This command will scaffold a new resource and its API definition in the `simple_fabrics/api/v1alpha1/simplefabricstate_api_types.go` file. Here is how we model the state resource API:
+The first command will scaffold a new resource and its API definition in the `simple_fabrics/api/v1alpha1/simplefabricstate_api_types.go` file. Here is how we model the state resource API:
 
 ```go
 package v1alpha1
@@ -919,7 +916,7 @@ type SimpleFabricStateStatus struct {
 }
 ```
 
-And the manifest of our app will be automatically updated by `edabuilder` to register the new resource CRD and its associated state intent script:
+And the manifest of our app will be automatically updated by `edabuilder` to register the new resource CRD and, with the second command, its associated state intent script:
 
 ```yaml
     - crd:
@@ -938,57 +935,55 @@ Our config intent needs to create an instance of the SimpleFabricState resource 
 
 All we need to do is go back to our config handler implementation in the `simple_fabrics/intents/simplefabric/eda.py` file and add the logic to create the state resource after creating the underlying Fabric resource:
 
-```python title="Adding State Resource creation logic to simple_fabrics/intents/simplefabric/eda.py" linenums="1" hl_lines="25-30"
+```python title="Adding State Resource creation logic to simple_fabrics/intents/simplefabric/eda.py" linenums="1" hl_lines="1 8-12"
 import simple_fabrics.api.v1alpha1.pysrc.simplefabricstate as simplefabricstate
 
 class EdaBaseConfigHandler:
     def handle_cr(self, sf: SimpleFabric):
         # code omitted for brevity
+        eda.update_cr(schema=fabric.FABRIC_SCHEMA, name=fabric_name, spec=fabric_spec.to_input())
 
-        sf_state = simplefabricstate.SimpleFabricState(
-            metadata=simplefabricstate.Metadata(
-                name=sf.metadata.name,
-                namespace=sf.metadata.namespace,
-            ),
-            spec=simplefabricstate.SimpleFabricStateSpec(fabricName=fabricName),
+        eda.update_cr(
+            schema=simplefabricstate.SIMPLEFABRICSTATE_SCHEMA,
+            name=sf.metadata.name,
+            spec=simplefabricstate.SimpleFabricStateSpec(fabric_name=fabric_name).to_input(),
         )
-
-        eda.update_cr(**sf_state.to_input())
 ```
 
-We import the `simplefabricstate` package that was generated by `edabuilder` for the SimpleFabricState resource API. Then, after creating the Fabric resource, we instantiate a SimpleFabricState object with the same name and namespace as the SimpleFabric resource and set its `fabricName` spec field to the name of the underlying Fabric resource we created earlier.
+We import the `simplefabricstate` package that was generated by `edabuilder` for the SimpleFabricState resource API. Then, after creating the Fabric resource, we build a SimpleFabricState spec with its `fabricName` field (`fabric_name` in Python) set to the name of the underlying Fabric resource we created earlier.
 
-Finally, we call the `eda.update_cr` method to create the SimpleFabricState resource in the cluster. This will trigger the state intent to run and fetch the state for our SimpleFabric resource.
+Finally, we call the `eda.update_cr` method to create the SimpleFabricState resource with the same name as the SimpleFabric resource. This will trigger the state intent to run and fetch the state for our SimpleFabric resource.
 
 ### State Handler
 
 Next, we need to implement the state intent script that will fetch the state from the underlying Fabric resource and update the SimpleFabric status accordingly. As with the config script, the state script follows the same structure, with the main entrypoint being the `process_state_cr` function in the `simple_fabrics/intents/simplefabricstate/state_intent.py` file and a state handler class that implements the logic.
 
-Here is the entrypoint of the state intent:
+Here is the entrypoint of the state intent, as scaffolded by `edabuilder`. We don't need to change it:
 
 ```python title="simple_fabrics/intents/simplefabricstate/state_intent.py"
 #!/usr/bin/env python3
+import eda_common as eda
 from common.constants import PLATFORM_EDA
+from utils.log import log_msg
 from simple_fabrics.api.v1alpha1.pysrc.simplefabricstate import SimpleFabricState
+from simple_fabrics.intents.simplefabricstate.handlers import get_state_handler
 from simple_fabrics.intents.simplefabricstate.init import init_globals_defaults, validate
-from simple_fabrics.intents.simplefabricstate.state_handlers import get_state_handler
 
 
 def process_state_cr(cr):
-    sf_state = SimpleFabricState.from_input(cr)
-    if sf_state is None:
-        return
-
-    validate(sf_state)
-    init_globals_defaults(sf_state)
-
+    log_msg('SimpleFabricState CR:', dict=cr)
+    cr_obj = SimpleFabricState.from_input(cr)
+    validate(cr_obj)
+    init_globals_defaults(cr_obj)
     handler = get_state_handler(PLATFORM_EDA)
-    handler.handle_cr(sf_state)
+    handler.handle_cr(cr_obj)
 ```
 
-The handler logic goes into the `handle_cr` method of the state handler class defined in the `simple_fabrics/intents/simplefabricstate/eda_state.py` file:
+The layout mirrors the config intent: `get_state_handler` in `handlers.py` picks the handler, and `PLATFORM_EDA` selects the EDA state handler. The `srl.py` and `sros.py` files next to it are placeholders for apps that compute state per operating system.
 
-```python title="simple_fabrics/intents/simplefabricstate/eda_state.py"
+The handler logic goes into the `handle_cr` method of the `EdaBaseStateHandler` class defined in the `simple_fabrics/intents/simplefabricstate/eda.py` file:
+
+```python title="simple_fabrics/intents/simplefabricstate/eda.py"
 #!/usr/bin/env python3
 import eda_common as eda
 
@@ -997,10 +992,10 @@ from simple_fabrics.api.v1alpha1.pysrc.simplefabricstate import SimpleFabricStat
 from utils.state import get_state_params
 
 
-class EdaStateHandler:
+class EdaBaseStateHandler:
     def handle_cr(self, sf_state: SimpleFabricState):
-        _oper_state = "UNKNOWN"
-        fabric_path = f'.resources.cr.fabrics_eda_nokia_com.v1alpha1.fabric{{.name=="{sf_state.spec.fabricName}"}}'
+        _oper_state = "Unknown"
+        fabric_path = f'.resources.cr.fabrics_eda_nokia_com.v1.fabric{{.name=="{sf_state.spec.fabric_name}"}}'
 
         fields = [
             "status.operationalState",
@@ -1012,28 +1007,28 @@ class EdaStateHandler:
         # Safely access nested dictionary with proper type checks
         status = fabric_cr_fields.get("status")
         if isinstance(status, dict):
-            _oper_state = status.get("operationalState", "UNKNOWN")
+            _oper_state = status.get("operationalState", "Unknown")
 
-        sf = simplefabric.SimpleFabric(
-            metadata=simplefabric.Metadata(
-                name=sf_state.metadata.name,
-                namespace=sf_state.metadata.namespace,
-            ),
-            status=simplefabric.SimpleFabricStatus(fabricName=sf_state.spec.fabricName, operationalState=_oper_state),
+        eda.update_cr(
+            schema=simplefabric.SIMPLEFABRIC_SCHEMA,
+            name=sf_state.metadata.name,
+            status=simplefabric.SimpleFabricStatus(
+                fabric_name=sf_state.spec.fabric_name,
+                operational_state=_oper_state,
+            ).to_input(),
         )
-        eda.update_cr(**sf.to_input())
 ```
 
 Here is a breakdown of the code:
 
-1. The `EdaStateHandler` class that has been scaffolded by `edabuilder` contains the `handle_cr` method that we populate with the state fetching logic.
+1. The `EdaBaseStateHandler` class that has been scaffolded by `edabuilder` contains the `handle_cr` method that we populate with the state fetching logic.
 2. Fetching the state. We want to fetch the `operationalState` field from the status of the underlying Fabric resource. We can do this by querying the EDA DB (EDB) using the Intent API utility function `get_state_params`. The steps are as follows:
-    2. Define the `fabric_path` variable that holds the EDA DB path to the underlying Fabric resource based on the `fabricName` spec field from the state resource.
+    2. Define the `fabric_path` variable that holds the EDA DB path to the underlying Fabric resource based on the `fabricName` spec field from the state resource. The path contains the API version of the Fabric resource, `v1`.
     3. Define the `fields` list that contains the status fields we want to fetch from the Fabric resource.
     4. Call the `get_state_params` utility function (available by default) to fetch the specified fields from the Fabric resource using the EDA DB path.
     5. Safely access the nested dictionary to extract the `operationalState` field from the Fabric status.
-3. Instantiate a SimpleFabric object with the same name and namespace as the SimpleFabricState resource and set **only its status fields** based on the fetched information.
-4. Finally, call the `eda.update_cr` method to update the SimpleFabric resource with the computed status fields.
+3. Build a SimpleFabric status object from the fetched information.
+4. Finally, call the `eda.update_cr` method with only the `status` argument, to update the status of the SimpleFabric resource with the same name as the SimpleFabricState resource.
 
 Now, this state intent will run each time the **SimpleFabricState** resource is created or updated, fetch the state from the underlying Fabric resource, and update the SimpleFabric resource status accordingly. This is a perpetual process, so whenever the underlying Fabric resource state changes, the SimpleFabric resource status will be updated to reflect the latest state.
 
@@ -1058,7 +1053,7 @@ spec:
   underlayASNPool: asn-pool
 status:
   fabricName: sf-my-simple-fabric
-  operationalState: up
+  operationalState: Up
 ```
 </div>
 
@@ -1070,11 +1065,9 @@ It was a long journey, but app development on EDA is quite rewarding and powerfu
 
 With the Simple Fabrics app, we demonstrated how to build an abstraction on top of an existing EDA app by creating a new resource that simplifies the user experience while leveraging the power of the underlying app. This technique can be used to build opinionated variations of existing apps tailored to the design requirements of your organization.
 
-> You can find the resulting code of our application in the [eda-labs/simple-fabrics repository](https://github.com/eda-labs/simple-fabrics).
-
-While we left out many cool features so as not to make this tutorial a novel, you can further explore the development documentation to learn about other EDA capabilities. For example, while we were deploying the app dozens of times today, but we pushed it to the internal development catalog. You probably want to learn how to publish your app to EDA Store, for this - refer to the [Build and Publish](../build-publish.md) guide.
+While we left out many cool features so as not to make this tutorial a novel, you can further explore the development documentation to learn about other EDA capabilities. For example, we deployed the app dozens of times today, but each time `edabuilder` pushed it to the internal development catalog. You probably want to learn how to publish your app to EDA Store, for this - refer to the [Build and Publish](../build-publish.md) guide.
 
 [^1]: Resource kind should be in PascalCase format, starting with an uppercase letter.
-[^2]: You can choose any version of the Fabrics app that is compatible with your EDA installation. v5.0.0 is the latest version available for EDA 25.12.1 at the time of writing this tutorial. You can derive the OCI image URL of any Nokia app by appending its name and version to the base URL `ghcr.io/nokia-eda/apps/`.
+[^2]: You can choose any version of the Fabrics app that is compatible with your EDA installation. This tutorial imports Fabrics v7.0.1, which is compatible with EDA 26.8. You can derive the OCI image URL of any Nokia app by appending its name and version to the base URL `ghcr.io/nokia-eda/apps/`.
 [^3]: State resources are not meant to be created or managed by users directly, they are merely helpers to trigger the state intent scripts.
 [^4]: Assuming you did not delete the SimpleFabric resource created earlier in the tutorial.

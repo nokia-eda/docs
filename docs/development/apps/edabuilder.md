@@ -4,10 +4,10 @@
 
 `edabuilder` has the following capabilities:
 
-* `init`: initialise a directory as a project that will hold multiple apps.
+* `init`: initialize a directory as a project that will hold multiple apps.
 * `create app`: scaffold the boilerplate for a new application.
 * `create resource`: create a new API resource. These resources are the inputs and outputs of your app, i.e. the main way to interact with your app.
-* `create intent`: scaffold boilerplate code for a new config/state intent for one of your API resources, if you hadn't done so already at the time of creating the resource.
+* `create intent`: scaffold boilerplate code for a new config/state intent for one of your API resources.
 * `create version`: create a new API version.
 * `build-push`: package an app and host it in a registry[^1].
 * `publish`: publish your app to a catalog[^1].
@@ -21,22 +21,25 @@
 
 /// admonition | Working directories
     type: note
-`edabuilder` will run using the current working directory as context. You should run project related commands from the root of your project (`edabuilder init` for example), and application related commands from the root of your applications (`edabuilder create` for example).
+`edabuilder` runs using the current working directory as context. You should run project-related commands from the root of your project (`edabuilder init` for example), and application-related commands from the root of your applications (`edabuilder create resource` for example). Application-related commands can also run from the project root if you point them to the application directory with `--app <app-directory>`.
 ///
 
-## Initialising a project
+## Initializing a project
 
-When you run `edabuilder init [<project-name>]`, either the current directory or a new one, named `project-name`, will be initialised for app development. This entails populating a couple of directories (`common/`, `test/`, `utils/`) with common libraries to be imported in the app scripts you will be writing, as well as creating a PROJECT file that keeps track of some project-wide parameters, such as the publishing authority of your apps, your production registry and catalog, etc. These parameters can all be passed via arguments to the command. To see the available options, run `edabuilder init -h`.
+When you run `edabuilder init [<project-name>]`, edabuilder initializes either the current directory or a new directory named `project-name` for app development. It populates several directories (`common/`, `core/`, `test/`, `utils/`) with shared libraries and the Python API for EDA core resources that you import in your app scripts, initializes a Git repository, and creates a `PROJECT` file that keeps track of some `project-wide` configuration such your app's publishing authority, production registry and catalog. You can set all of these values with command-line flags. To see the available options, run `edabuilder init -h`.
 
 ## Creating an app
 
-Running `edabuilder create app <app-name>` from the root of your project will net you a new directory containing a scaffolded structure for an app with a couple of subdirectories created in it. They all have self-explanatory, categorised, names that suggest where to put app files. Additionally, a `manifest.yaml` file is created. The `edabuilder` tool will maintain parts of this manifest along the way. More on that in the other sections.
+From the root directory, run `edabuilder create app --name <app-name>` to create a new directory containing a scaffolded structure for an app. The subdirectories have self-explanatory, categorized names that suggest where to put app files. Additionally, a `manifest.yaml` file is created. The `edabuilder` tool maintains parts of this manifest along the way; see other sections for details.
 
 ## Creating a resource
 
-As stated earlier, resources are the main way to interact with your app. Run `edabuilder create resource MyCoolKind` to scaffold a barebones resource: the "API definition" is the Go file located at `api/<apiversion>/mycoolkind_types.go`.
+As stated earlier, resources are the main way to interact with your app. Run `edabuilder create resource --name MyCoolKind` to scaffold a barebones resource. The "API definition" is split over two Go files:
 
-From this file, the equivalent python models are generated at `api/<apiversion>/pysrc/mycoolkind.py`, as well as a CRD under `crds/` and the OpenAPI spec under `openapiv3/`. Your manifest is automatically kept up-to-date with this change, meaning this new `pysrc` and the CRD are ready to be packaged in your app already.
+* `api/<apiversion>/mycoolkind_api_types.go` holds the spec and status of the resource. This is the file you edit.
+* `api/<apiversion>/mycoolkind_base_types.go` holds the resource type itself, its list type and a `KMyCoolKindGVK` variable with the resource's group, version and kind.
+
+From these files, the equivalent Python models are generated at `api/<apiversion>/pysrc/mycoolkind.py`, as well as a CRD under `crds/`, and the OpenAPI spec under `openapiv3/`. Your manifest is automatically kept up-to-date with this change, meaning this new `pysrc` and the CRD are ready to be packaged in your app already.
 
 ## Creating an intent
 
@@ -44,22 +47,23 @@ In and of itself, a resource consisting of only a CRD is not very useful. You li
 
 Two types of intents exist: _config intents_ and _state intents_. The config intent is really meant for direct interaction: A user creates a resource with some desired parameters, and the intent code is subsequently triggered, performing some action in the cluster. A resource bundled with a config intent is called a "config resource".
 
-The state intent will in most cases be more of a watcher: Based on some observed state of the cluster, the code e.g. performs some translations or exports some metrics. A resource bundled with a state intent is called a "state resource".
+In most cases, the state intent is more of a watcher. For example, intents can perform translations or export metrics based on some observed state of the cluster. A resource bundled with a state intent is called a "state resource".
 
-Since intents and resources are such tightly coupled concepts, intent code of either type can be scaffolded at the time of creating a resource, with the `--scaffold-config` or `--scaffold-state` options. If you forgot to scaffold the intent boilerplate at resource creation time, you can add it after the fact by using the `edabuilder create intent` subcommand.
+To scaffold the intent code for a resource, run `edabuilder create intent --resource MyCoolKind --type config` (or `--type state`). `edabuilder` creates either a config or a state intent for a resource, not both. The intent files are created under `intents/<kind>/`, with the kind in lowercase (`intents/mycoolkind/`). They include the entrypoint in `config_intent.py` or `state_intent.py`, a `handlers.py` that selects a handler, and the handlers themselves: `eda.py` for logic that works on EDA resources, and `srl.py` and `sros.py` for SR Linux and SR OS node configuration.
 
-After creating an intent (or creating a resource with one of the intent scaffolding options for that matter), your manifest is kept up-to-date with the appropriate scripts and trigger events.
+After creating an intent, your manifest is kept up-to-date with the appropriate scripts and trigger events.
 
-## Creating a Version
+## Creating a version
 
-Through `edabuilder create version` you can create a new API version, e.g. when you are introducing backwards compatibility breaking changes over the lifetime of your app. Here you have the option to carry over API resources from a previous version. If you choose to do so, a boilerplate migration script will be scaffolded per resource that is present in your old API version. The API version in the manifest specification is automatically updated to the new version, and conversion scripts are tracked in the manifest as well.
+During the lifetime of your app, you may need to add versions to your API, for example, when you plan to introduce backward-incompatible changes. To create a new API version, run `edabuilder create version --name <version>`. To copy API resources from a previous version, use `--from-version <old-version>`. With this option, edabuilder scaffolds a boilerplate migration script for each resource in the old API version. The API version in the manifest specification is automatically updated to the new version, and conversion scripts are tracked in the manifest.
 
 ## Generating your app
 
 `edabuilder generate` is an idempotent command designed to keep any generated code in your app up-to-date. It uses your API resources as input to generate a python SDK under `api/<apiversion>/pysrc`, CRDs and OpenAPI. It also ensures your manifest is up-to-date.
 
 Many of the other subcommands use `generate` under the hood, so it's likely you won't have to run it explicitly very often.
-## Adding App Settings
+
+## Adding app settings
 
 There are two `edabuilder` commands which allow you to provide install-time settings for your application. For instance, if your app includes a resource, (e.g. a k8s deployment) for which you want the user to be able to specify configurable parameters like CPU limit, etc.
 
@@ -102,7 +106,7 @@ If you have already scaffolded the settings and made updates to the `AppSettings
 
 ///
 
-Once you're done documenting your app settings, you can finalise your app settings for the EDA Store with the second command, `edabuilder generate appsettings-openapi`. It will generate an OpenAPI spec under `<app-root>/appsettings-openapi/`. Your Manifest will be updated automatically to include this file.
+Once you're done documenting your app settings, you can finalize your app settings for the EDA Store with the second command, `edabuilder generate appsettings-openapi`. It will generate an OpenAPI spec under `<app-root>/appsettings-openapi/`. Your Manifest will be updated automatically to include this file.
 
 Your app is now ready to be installed by the EDA Store with install-time settings.
 
