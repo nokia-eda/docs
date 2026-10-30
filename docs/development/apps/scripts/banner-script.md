@@ -16,11 +16,11 @@ New resources are added to an existing app with `edabuilder`. Run these commands
 ```shell title="executed from the root of the banners app"
 edabuilder create resource --name Banner
 edabuilder create intent --resource Banner --type config
-edabuilder create resource --name BannerState
+edabuilder create resource --name BannerState --suppress-ui
 edabuilder create intent --resource BannerState --type state
 ```
 
-This gives us two resources, each with its own intent: `Banner` with a config intent that provisions the banner, and `BannerState` with a state intent that reports where it was provisioned. We'll see why it takes two resources in a moment.
+This defines two resource types in the app, each with its own intent: `Banner`, with a config intent that provisions the banner, and `BannerState`, with a state intent that reports where the banner is provisioned. The `edabuilder create resource` command only defines the type (its API, CRD, and Python class). Users or your scripts create the instances later. The following sections explain why the app needs two resources. The config script creates the `BannerState` resource, as described in [Creating state resource](#creating-state-resource), and the `--suppress-ui` option keeps it out of the EDA UI so that users cannot create one by hand.
 
 The rest of this page walks through the files these commands created and the code we put in them.
 
@@ -75,12 +75,15 @@ These two resources are the two sides of the same coin. One is responsible for c
 ```{.go .code-scroll-lg title="banners/api/v1alpha1/banner_api_types.go"}
 // BannerSpec defines the desired state of Banner
 type BannerSpec struct {
+    // +eda:ui:title="Nodes"
     // List of nodes on which to configure the banners.
     Nodes []string `json:"nodes,omitempty"`
 
+    // +eda:ui:title="Node selector"
     // Label selector to select nodes on which to configure the banners.
     NodeSelector []string `json:"nodeSelector,omitempty"`
 
+    // +eda:ui:title="Login banner"
     // This is the login banner displayed before a user has logged into the Node.
     LoginBanner string `json:"loginBanner,omitempty"`
 }
@@ -116,7 +119,7 @@ type Banner struct {
 
 /// details | What about annotations?
     type: subtle-question
-Special comments on types and fields, called annotations, add validation rules and UI behavior to the API. Our listing only uses one, `+eda:ui:title` on the status field. The Banner in the Site Information app uses many more, for example:
+Annotations are special comments on types and fields that add validation rules and UI behavior to the API. This listing uses only one, `+eda:ui:title`, which sets the label of a field in the UI. Every field of a resource that the UI shows needs a title; otherwise, `edabuilder generate` fails, as explained in [Creating a resource](../edabuilder.md#creating-a-resource). The Banner in the Site Information app uses many more annotations, for example:
 
 ```go
 type BannerSpec struct {
@@ -143,6 +146,7 @@ The `BannerStatus` is rather simple, both in implementation and the desired beha
 ```go
 // BannerStatus defines the observed state of Banner
 type BannerStatus struct {
+    // +eda:ui:title="Nodes"
     // List of nodes this banner has been applied to
     Nodes []string `json:"nodes,omitempty"`
 }

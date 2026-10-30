@@ -231,6 +231,7 @@ Following the design requirements we [outlined earlier](#simple-fabrics-applicat
 
 ```go
 type SimpleFabricSpec struct {
+	// +eda:ui:title="Underlay ASN Pool"
 	UnderlayASNPool string `json:"underlayASNPool"`
 }
 ```
@@ -239,13 +240,16 @@ type SimpleFabricSpec struct {
 
 To add a new field to the `spec`, we have to come up with a field name in PascalCase format (`UnderlayASNPool`), define its type (`string`), and provide the JSON tag that defines how the field will be represented in the YAML/JSON manifest of the resource (e.g., `json:"underlayASNPool"`). For those familiar with Kubernetes CRD development, this should look very familiar.
 
-With these changes, our API definition kept in the `simplefabric_api_types.go` file now looks like this:
+The comment above the field is an annotation: `+eda:ui:title` sets the label of the field in the UI. Every field of a resource that the UI shows needs a title; otherwise, `edabuilder` refuses to generate the app. The [API Annotations](#api-annotations) section covers titles and other annotations in detail.
+
+With these changes, the API definition in the `simplefabric_api_types.go` file now looks like this:
 
 ```go
 package v1alpha1
 
 // SimpleFabricSpec defines the desired state of SimpleFabric
 type SimpleFabricSpec struct {
+	// +eda:ui:title="Underlay ASN Pool"
 	UnderlayASNPool string `json:"underlayASNPool"`
 }
 
@@ -290,10 +294,10 @@ Through comments and annotations in the API definition, developers can provide a
 
 ### Descriptions
 
-The most basic form of metadata that can be provided in the API definition Go file is comments. Comments can be added to the structs as well as to the individual fields. For example, our default descriptions are meaningless, so let's improve them by updating the comments in the `simplefabric_api_types.go` file as follows:
+The most basic form of metadata that you can add in the API definition Go file is comments. You can add comments to the structs and to individual fields. The default descriptions in the example are not useful, so update the comments in the `simplefabric_api_types.go` file as follows:
 
 ```diff
-@@ -16,8 +16,16 @@ limitations under the License.
+@@ -16,9 +16,17 @@ limitations under the License.
  
  package v1alpha1
  
@@ -308,11 +312,14 @@ The most basic form of metadata that can be provided in the API definition Go fi
 +       // The ASN pool used for the underlay network.
 +       // The `asn-pool` default value is the default ASN pool
 +       // that comes with "Try EDA" installation.
+        // +eda:ui:title="Underlay ASN Pool"
         UnderlayASNPool string `json:"underlayASNPool"`
 }
 ```
 
-By adding comments above the SimpleFabricSpec struct and the UnderlayASNPool field, we have enriched the API definition with meaningful descriptions that will show up in the UI schema form, making it easier for users to understand the purpose of the resource and its fields.
+The comments above the `SimpleFabricSpec` struct and the `UnderlayASNPool` field add clear descriptions to the API definition. The descriptions appear in the UI schema form and help users understand the purpose of the resource and its fields.
+
+The same comments also become docstrings in the generated Python classes, so your editor shows them when you hover over `SimpleFabricSpec` or its `underlay_asn_pool` argument in your intent code.
 
 If you were to call `edabuilder deploy --app simple-fabrics` again after saving these changes and reload the UI, you would see the updated descriptions in the schema form.
 
@@ -320,19 +327,9 @@ If you were to call `edabuilder deploy --app simple-fabrics` again after saving 
 
 ### Title
 
-By default, the field names in the schema form are generated from the JSON tags defined in the API struct fields. That is why you see `underlayASNPool` as the field name in the form, which is not pretty.
+You gave the `underlayASNPool` field its "Underlay ASN Pool" title when you created it, with the `+eda:ui:title="Your title goes here"` annotation. The title is the label of the field in the schema form, so users see "Underlay ASN Pool" instead of the JSON name `underlayASNPool`.
 
-To change the title of any given field, add `+eda:ui:title="Your title goes here"` annotation above it. For example, to change the title of the `underlayASNPool` field to "Underlay ASN Pool", we can update the API definition as follows:
-
-```diff
-@@ -26,6 +26,7 @@ type SimpleFabricSpec struct {
-        // The ASN pool used for the underlay network.
-        // The `asn-pool` default value is the default ASN pool
-        // that comes with "Try EDA" installation.
-+       // +eda:ui:title="Underlay ASN Pool"
-        UnderlayASNPool string `json:"underlayASNPool"`
-}
-```
+Every UI-visible field requires a title; `edabuilder` enforces this requirement (see [Creating a resource](../edabuilder.md#creating-a-resource)). You will add titles to the status fields later in this tutorial.
 
 ### Default Value
 
