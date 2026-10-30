@@ -41,6 +41,24 @@ As stated earlier, resources are the main way to interact with your app. Run `ed
 
 From these files, the equivalent Python models are generated at `api/<apiversion>/pysrc/mycoolkind.py`, as well as a CRD under `crds/`, and the OpenAPI spec under `openapiv3/`. Your manifest is automatically kept up-to-date with this change, meaning this new `pysrc` and the CRD are ready to be packaged in your app already.
 
+Every field of a resource that is shown in the UI needs a title, the label of the field in the UI form. Add it with the `+eda:ui:title` annotation in the comment above the field:
+
+```go
+type MyCoolKindSpec struct {
+	// +eda:ui:title="Login banner"
+	// The banner displayed before a user logs in.
+	LoginBanner string `json:"loginBanner,omitempty"`
+}
+```
+
+This applies to the fields in the spec and the status, including the fields of nested structs. If a field has no title, `edabuilder generate` (and every command that runs it, such as `deploy`) fails and lists each field without one:
+
+```text
+my-app.eda.local/v1alpha1 MyCoolKind: spec.loginBanner must have a title specified
+```
+
+A resource is shown in the UI when its CRD entry in the manifest has a `ui` section with a name and a category, which is the default. Resources created with `--suppress-ui`, typically state resources, don't need titles.
+
 ## Creating an intent
 
 In and of itself, a resource consisting of only a CRD is not very useful. You likely intend to trigger some code when an instance of your resource is created, updated, or deleted. We call the scripts containing the code for these trigger events "intents".
@@ -57,9 +75,17 @@ After creating an intent, your manifest is kept up-to-date with the appropriate 
 
 During the lifetime of your app, you may need to add versions to your API, for example, when you plan to introduce backward-incompatible changes. To create a new API version, run `edabuilder create version --name <version>`. To copy API resources from a previous version, use `--from-version <old-version>`. With this option, edabuilder scaffolds a boilerplate migration script for each resource in the old API version. The API version in the manifest specification is automatically updated to the new version, and conversion scripts are tracked in the manifest.
 
+Always use `edabuilder create version` to move your app to a new API version, and don't edit `spec.version` in the manifest by hand. The manifest version must match an existing `api/<version>` directory, otherwise `edabuilder generate`, and every command that runs it such as `deploy`, fails:
+
+```text
+manifest version "v1alpha2" is invalid for API directory "<app-directory>/api/v1alpha2": version v1alpha2 doesn't exist
+```
+
 ## Generating your app
 
 `edabuilder generate` is an idempotent command designed to keep any generated code in your app up-to-date. It uses your API resources as input to generate a python SDK under `api/<apiversion>/pysrc`, CRDs and OpenAPI. It also ensures your manifest is up-to-date.
+
+The comments on your API types and fields become docstrings in the generated Python classes, so your editor shows the field descriptions while you write intent code.
 
 Many of the other subcommands use `generate` under the hood, so it's likely you won't have to run it explicitly very often.
 
