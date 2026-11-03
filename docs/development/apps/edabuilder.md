@@ -9,11 +9,14 @@
 * `create resource`: create a new API resource. These resources are the inputs and outputs of your app, i.e. the main way to interact with your app.
 * `create intent`: scaffold boilerplate code for a new config/state intent for one of your API resources.
 * `create version`: create a new API version.
+* `create dbschema`: define the schema of an EDB table that your state scripts write to.
+* `create clienttable`: define a client table and the keys that identify its entries.
+* `create clientprovider`: define the fields your app contributes to a client table.
 * `build-push`: package an app and host it in a registry[^1].
 * `publish`: publish your app to a catalog[^1].
 * `release`: build, push and publish your app in one go[^1].
 * `sign generate-key-pair`: generate a key pair to sign your app images with[^1].
-* `generate`: based on your API resources, defined in the Go files under `api/`, generate equivalent python models to be used as an SDK in your intents, CRDs, OpenAPI specs, and keep your manifest up-to-date.
+* `generate`: based on your API resources, defined in the Go files under `api/`, generate equivalent python models to be used as an SDK in your intents, CRDs, OpenAPI specs, and keep your manifest up-to-date. It also generates your [table schemas](#defining-table-schemas) from the Go files under `tableschemas/`.
 * `generate appsettings`: Scaffold a new `settings` directory, which you can further customise to provide documentation for your app's settings.
 * `generate appsettings-openapi`: Generate an OpenAPI spec based on the settings struct in your `settings` directory.
 * `deploy`: build, publish and install your application in your EDA cluster, allowing you to test it immediately and iteratively, during development[^1].
@@ -79,6 +82,12 @@ Always use `edabuilder create version` to move your app to a new API version, an
 
 ```text
 manifest version "v1alpha2" is invalid for API directory "<app-directory>/api/v1alpha2": version v1alpha2 doesn't exist
+```
+
+`create version` also copies the [table schemas](#defining-table-schemas) of the source version (the current version, or the one you pass with `--from-version`) to `tableschemas/<version>/`. Once your app has table schemas, the manifest version must exist there as well:
+
+```text
+manifest version "v1alpha2" does not exist in table schemas directory "<app-directory>/tableschemas/v1alpha2"
 ```
 
 ## Generating your app
@@ -166,6 +175,215 @@ spec:
 ///
 
 ///
+
+## Defining table schemas
+
+Besides resources, your app can describe the tables it writes to in EDB. There are two kinds:
+
+* an EDB table schema, for a table that your state scripts write their own data to
+* client tables and client providers, which feed the [client tables](../../user-guide/client-engine.md) where EDA correlates endpoint information from several sources
+
+Like resources, you define them as Go structs, and `edabuilder generate` turns them into what EDA installs with your app. The structs live per API version in `tableschemas/`:
+
+```text
+tableschemas/
+└── v1alpha1/
+    ├── clientproviders/
+    ├── clienttables/
+    └── dbschemas/
+```
+
+### EDB tables
+
+A [state script](scripts/state.md) can store its own data in EDB with `update_db`. An EDB table schema tells EDA which fields the entries of that table have, so that you can inspect the table with `edactl schema` and through the API, like the tables of EDA itself.
+
+Scaffold the schema with the path of the table in EDB, without keys:
+
+```shell
+edabuilder create dbschema --table .namespace.node.normal.my_app_eda_local.v1alpha1.history
+```
+
+This table holds one entry per node. Include your app's group and API version in the path, as EDA's own apps do, so it doesn't clash with tables of other apps.
+
+The command creates `tableschemas/v1alpha1/dbschemas/namespace_node_normal_my_app_eda_local_v1alpha1_history_api.go` with a struct named after the table. Replace the placeholder field with the fields of your entries:
+
+```go
+// namespacenodenormalmy_app_eda_localv1alpha1history is the Schema for the .namespace.node.normal.my_app_eda_local.v1alpha1.history API
+type namespacenodenormalmy_app_eda_localv1alpha1history struct {
+	metav1.TypeMeta   `json:",inline,omitempty"`
+	metav1.ObjectMeta `json:"metadata,omitempty"`
+
+	// Banner is the login banner that was configured on the node.
+	Banner string `json:"banner"`
+	// ChangedAt is when the banner was last changed.
+	ChangedAt string `json:"changedAt,omitempty"`
+}
+```
+
+Keep the name of the struct: the schema file that `edabuilder generate` creates under `openapiv3/` is named after it, and the manifest refers to that file:
+
+```yaml
+spec:
+  components:
+    - dbSchema:
+        schema: my_app/openapiv3/eda_oas_my-app.eda.local_namespacenodenormalmy_app_eda_localv1alpha1histories.json
+        table: .namespace.node.normal.my_app_eda_local.v1alpha1.history
+```
+
+When you install your app, EDA registers the schema for the table. You can check it with `edactl schema <table>`.
+
+/// note | Apps created with an earlier `edabuilder`
+Earlier versions of `edabuilder` created these files in `api/<version>/dbschemas/`. Move them to `tableschemas/<version>/dbschemas/`. If you leave them in the old directory, `edabuilder generate` ignores them and removes their schema file from `openapiv3/`. The manifest still refers to that file, so the next build of your app fails with `failed building component` for the `dbSchema` component and `no such file or directory` for the schema file.
+///
+
+### Client tables and providers
+
+A client table collects information about the endpoints on the network from one or more client providers. Each provider contributes its own fields to the entries it reports. The [client tables](../../user-guide/client-engine.md) page explains the concepts. Your app can define a new client table, act as a provider for an existing one, or both.
+
+The examples in this section come from the Network Client Provider app, which defines the `networks` client table and an LLDP provider for it. Its API version is `v1`. To contribute fields to the `networks` table from your own app, you only need the provider part. If your app defines a table of its own, give it a different name.
+
+To define a client table, run:
+
+```shell
+edabuilder create clienttable --name networks
+```
+
+In the new `tableschemas/v1/clienttables/networks_client_table_api.go`, define the keys that identify an entry. Providers use them to match their data to existing entries:
+
+```go
+// NetworksClientTableSpec defines the correlation keys for the `Networks` ClientTable.
+// +eda:clienttable:tableName=Networks
+type NetworksClientTableSpec struct {
+	metav1.TypeMeta   `json:",inline"`
+	metav1.ObjectMeta `json:"metadata,omitzero"`
+
+	// The MAC address of the discovered client.
+	// +kubebuilder:validation:Required
+	// +eda:ui:title="MAC"
+	Mac string `json:"mac"`
+
+	// The IP address of the discovered client.
+	// +kubebuilder:validation:Required
+	// +eda:ui:title="IP"
+	IP string `json:"ip"`
+
+	// The EDA BridgeDomain on which this endpoint is learned.
+	// +kubebuilder:validation:Optional
+	// +eda:ui:title="BridgeDomain"
+	BridgeDomain string `json:"bridgeDomain"`
+
+	// The IP Router (VRF) associated with this endpoint through an IRB interface.
+	// +kubebuilder:validation:Optional
+	// +eda:ui:title="Router"
+	Router string `json:"router,omitempty"`
+}
+```
+
+To contribute fields to a client table, create a client provider for it:
+
+```shell
+edabuilder create clientprovider --table networks --name lldp
+```
+
+Add your fields to the struct in `tableschemas/v1/clientproviders/lldp_client_provider_api.go`:
+
+```go
+// LldpClientProviderSpec defines the fields written by the `Lldp`
+// ClientProvider into each entry under its provider sub-key.
+// +eda:clientprovider:providerName=Lldp
+// +eda:clientprovider:tableName=networks
+type LldpClientProviderSpec struct {
+	metav1.TypeMeta   `json:",inline"`
+	metav1.ObjectMeta `json:"metadata,omitzero"`
+
+	// The hostname of the client.
+	// +kubebuilder:validation:Optional
+	// +eda:clientprovider:normalized
+	// +eda:ui:title="Hostname"
+	Hostname string `json:"hostname,omitempty"`
+
+	// The interface name of the client.
+	// +kubebuilder:validation:Optional
+	// +eda:ui:title="Client interface name"
+	ClientInterface string `json:"clientInterface,omitempty"`
+
+	// The LLDP system description of the client.
+	// +kubebuilder:validation:Optional
+	// +eda:ui:title="System description"
+	SystemDescription string `json:"systemDescription,omitempty"`
+
+	// ConfidenceLevels holds the per-field confidence percentages for this entry.
+	// The LldpProviderConfidenceLevels type is generated by
+	// `edabuilder generate` from the fields on this spec.
+	// +eda:clientprovider:confidenceLevels
+	// +eda:ui:title="Confidence Levels"
+	// +eda:ui:visibleif=false
+	ConfidenceLevels LldpProviderConfidenceLevels `json:"confidenceLevels,omitzero"`
+}
+```
+
+The annotations on the fields:
+
+* `+eda:clientprovider:normalized` makes EDA merge the field with the same field of other providers into the [normalized client table](../../user-guide/client-engine.md#normalized-fields). Here, EDA merges the hostname that LLDP reports with the hostname from other providers.
+* `+eda:clientprovider:normalizedFieldName` sets the name of the field in the normalized table if it differs from the name of your field.
+* `+eda:ui:title` sets the label of the field in the UI. Unlike resource fields, provider fields don't need one.
+
+For example, a DHCP provider for the `networks` table can report the host name that a client sends in its DHCP request as `dhcpHostname`. To merge it with the `hostname` of the other providers, set `normalizedFieldName`:
+
+```go
+	// The host name that the client sent in its DHCP request.
+	// +kubebuilder:validation:Optional
+	// +eda:clientprovider:normalized
+	// +eda:clientprovider:normalizedFieldName="hostname"
+	// +eda:ui:title="DHCP hostname"
+	DhcpHostname string `json:"dhcpHostname,omitempty"`
+```
+
+The entries of the DHCP provider keep the field as `dhcpHostname`. In the normalized table, EDA merges the value into `hostname`, together with the hostname that the LLDP provider reports.
+
+`edabuilder` scaffolds the `+eda:clientprovider:tableName` marker on the struct with the resource name of the table.
+
+Don't edit the `ConfidenceLevels` field or its type. `edabuilder generate` keeps the type in `zz_generated.lldp_client_provider_confidence_levels.go` in sync with your fields, with a confidence level for each of them. It also adds a chip to each field that shows the confidence level of the field in the UI.
+
+From these structs, `edabuilder generate` creates a `ClientTable` and a `ClientProvider` resource in `resources/generated/`, and the manifest installs them with your app. For the table above:
+
+```yaml title="resources/generated/clienttables/networks_client_table.yaml"
+apiVersion: core.eda.nokia.com/v1
+kind: ClientTable
+metadata:
+  name: networks
+spec:
+  keys:
+    description: NetworksClientTableSpec defines the correlation keys for the `Networks`
+      ClientTable.
+    properties:
+      bridgeDomain:
+        description: The EDA BridgeDomain on which this endpoint is learned.
+        title: BridgeDomain
+        type: string
+      ip:
+        description: The IP address of the discovered client.
+        title: IP
+        type: string
+      mac:
+        description: The MAC address of the discovered client.
+        title: MAC
+        type: string
+      router:
+        description: The IP Router (VRF) associated with this endpoint through an
+          IRB interface.
+        title: Router
+        type: string
+    required:
+    - ip
+    - mac
+    type: object
+  version: v1
+```
+
+`edabuilder generate` overwrites the files in `resources/generated/`, so make your changes in the Go structs. `edabuilder` derives the resource name from `--name`: `--name myEndpoints` creates a table named `my-endpoints`.
+
+These schemas describe the entries of a client table; they don't create them. Your provider writes its entries at runtime, under `.namespace.clienttables.v1.<table>.<table-version>{<keys>}.provider-<provider>`, where `<table-version>` is the `version` of the `ClientTable` resource. The LLDP provider, for example, writes under `.namespace.clienttables.v1.networks.v1{<keys>}.provider-lldp`. To see the resulting schema of the table, run `edactl schema .namespace.clienttables.v1.networks.v1`.
 
 ## Configuring deploy targets
 

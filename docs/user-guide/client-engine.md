@@ -29,11 +29,11 @@ The `networks` client table will for example be accessible through the following
 
 /// tab | EDB path
 
-```.namespace.clienttables.networks```
+```.namespace.clienttables.v1.networks.v1```
 ///
 
 /// tab | edactl command
-```edactl query .namespace.clienttables.networks -o yaml```
+```edactl query .namespace.clienttables.v1.networks.v1 -o yaml```
 ///
 
 ## Client providers
