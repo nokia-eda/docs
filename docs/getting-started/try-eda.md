@@ -129,6 +129,13 @@ If you prefer a video walkthrough that starts from the very beginning, we have y
     * No [integration](../user-guide/connect/index.md) with the cloud systems such as OpenShift, VMware, etc.
     ///
 
+    /// details | Customize the external domain
+        type: info
+    EDA configuration includes the external domain name or IP address used for accessing the API and UI. If misconfigured, authentication may fail due to an invalid OAuth redirection URL or an invalid access token issuer. The external domain or IP may be set using environment variable `EXT_DOMAIN_NAME`.
+    
+    **Example:** run `EXT_DOMAIN_NAME=example.com make try-eda` to install EDA with `example.com` as the user-reachable address.
+    ///
+
 6. **Access the UI**
 
     EDA is an API-first framework, with its UI being a client of the very same API. After the `make try-eda` finishes, you will be able to access the EDA UI using the address printed in the terminal:
