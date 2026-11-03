@@ -42,6 +42,6 @@ def process_state_cr(cr):
 The state script then can:
 
 * query the EDA in-memory database (EDB) for more state information using `eda_state.list_db` method
-* update the EDB using `eda_state.update_db` method
+* update the EDB using `eda_state.update_db` method. For a table of your own, add a [table schema](../edabuilder.md#edb-tables) so EDA knows its fields
 * generate alarms using `eda_state.update_alarm` method when thresholds are crossed
 * normalize paths and present the state data in a vendor-agnostic way

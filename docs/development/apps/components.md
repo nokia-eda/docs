@@ -58,6 +58,10 @@ The **`manifest.yaml`** file defines every aspect of the application packaging, 
 
 Whenever a user adds a new application component with the `edabuilder` CLI, the manifest file is automatically updated to include the new components, therefore users typically should not need to edit this file too often manually.
 
+## Table schemas
+
+Apps that write their own tables to EDB, or contribute to client tables, define the schemas of those tables as Go structs in the **`tableschemas`** directory. `edabuilder generate` turns EDB table schemas into OpenAPI files in **`openapiv3`**, and client table and client provider schemas into `ClientTable` and `ClientProvider` resources in **`resources/generated`**. See [Defining table schemas](edabuilder.md#defining-table-schemas).
+
 ## Other resources
 
 Some applications may include more specialized components, but these are less common and the majority of applications will consist of the components described above.
