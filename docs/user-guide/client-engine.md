@@ -80,8 +80,26 @@ table, the confidence level is used to determine the value that is kept:
 
 Fields that are not present in the normalized client table remain available under their originating client provider.
 
-## EDA networks client provider
+## Borrowed values
 
-The `Services` app contains the Networks Client Provider, which populates the client table with the information that can
-be discovered from within the network itself (from the SR Linux and SR OS systems managed by EDA). For details,
-including how to view discovered endpoints, see the [app documentation](../apps/services.eda.nokia.com/index.md).
+A client provider can only publish a record when it can fill the client table keys. When the source system does not
+supply a key part, such as the IP address or the `BridgeDomain`, a provider can borrow that value from a matching
+Network Client Provider record in the same client table. A borrow needs exactly one matching record.
+
+Borrowed records use a base confidence level of 80. Each provider instance has a `confidenceLevelOffset` property that
+is added to this base value. The result is clamped to the range 0 to 100.
+
+## Available client providers
+
+Each client provider is a separate EDA application. Each provider instance writes to the client table of one EDA
+namespace, and you can use the **Discovered Networks Endpoints** dashboard in the EDA UI to browse the result.
+
+| Client provider            | Source                                    | Documentation                                                                            |
+|----------------------------|-------------------------------------------|------------------------------------------------------------------------------------------|
+| Network Client Provider    | SR Linux and SR OS nodes managed by EDA   | [Network Client Provider app](../apps/networksclientprovider.eda.nokia.com/index.md)     |
+| Kubernetes Client Provider | Kubernetes and Red Hat OpenShift clusters | [K8s Client Provider app](../apps/k8sclientprovider.eda.nokia.com/index.md)              |
+| OpenStack Client Provider  | OpenStack clouds                          | [OpenStack Client Provider app](../apps/openstackclientprovider.eda.nokia.com/index.md)  |
+| Nutanix Client Provider    | Nutanix Prism Central                     | [Nutanix Client Provider app](../apps/nutanixclientprovider.eda.nokia.com/index.md)      |
+
+The Network Client Provider populates the client table with the information that can be discovered from within the
+network itself. For a complete view, enable it in each namespace where you use another client provider.
