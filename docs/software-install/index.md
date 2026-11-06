@@ -160,7 +160,7 @@ EDA software consists of the EDA core and the pluggable applications. The core i
 
 EDA applications declare the supported EDA core versions in their manifest file using the `.spec.supportedCoreVersions` field.
 
-The applications themselves are versioned individually using the semantic versioning scheme and do not have a direct relationship to the EDA core version. Individual application versions can be viewed in the EDA Store UI or as git tags in the application's catalog.
+The applications themselves are versioned individually using the semantic versioning scheme and do not have a direct relationship to the EDA core version. Individual application versions can be viewed in the EDA Store UI or in the version index files of the application's catalog.
 
 ### Talos Kubernetes
 
