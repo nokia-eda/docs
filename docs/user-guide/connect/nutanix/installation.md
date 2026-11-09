@@ -55,7 +55,13 @@ EOF
 
 #### Create a Secret for Prism Central Credentials
 
-Before creating a `NutanixPluginInstance`, create a Kubernetes `Secret` with the Prism Central credentials:
+Before creating a `NutanixPluginInstance`, create a Kubernetes `Secret` with the Prism Central credentials.
+The `Secret` must contain one of these credential sets:
+
+* `username` and `password` of a Prism Central user.
+* `apiKey` of a Prism Central IAM service account.
+
+The following example uses a username and password:
 
 /// tab | YAML Resource
 
@@ -75,9 +81,15 @@ EOF
 
 ///
 
+To authenticate with an API key, replace the `username` and `password` keys with the `apiKey` key:
+
+```yaml
+--8<-- "docs/user-guide/connect/resources/nutanix-secret-apikey.yaml"
+```
+
 /// details | Base64 encoding
 
-Use the following command to base64 encode your username and password:
+Use the following command to base64 encode your username, password, or API key:
 
 ```bash
 echo -n myUsernameOrPassword | base64
@@ -123,7 +135,7 @@ The `NutanixPluginInstance` resource supports the following fields:
 | `name`                            | Name of the plugin instance in EDA.                                                                        | Yes          |
 | `pluginNamespace`                 | The namespace in the EDA deployment holding the fabric associated with this plugin.                        | Yes          |
 | `prismCentralHost`                | URL of the Prism Central instance (e.g `https://prismcentral.mydomain.com:9440`).                          | Yes          |
-| `authSecretRef`                   | Name of the Kubernetes Secret containing Prism Central credentials                                         | Yes          |
+| `authSecretRef`                   | Name of the Kubernetes Secret containing Prism Central credentials (`username` and `password`, or `apiKey`). | Yes          |
 | `prismCentralPollIntervalSeconds` | Interval in seconds for EDA to poll Prism Central changes (default: 2s).                                   | Yes          |
 | `heartbeatIntervalSeconds`        | Interval in seconds for plugin heartbeat to EDA (default: 30s).                                            | No           |
 | `prismCentralTlsVerify`           | Whether to verify the TLS certificate of Prism Central (default: true).                                    | No           |
