@@ -139,8 +139,19 @@ The `NutanixPluginInstance` resource supports the following fields:
 | `prismCentralPollIntervalSeconds` | Interval in seconds for EDA to poll Prism Central changes (default: 2s).                                   | Yes          |
 | `heartbeatIntervalSeconds`        | Interval in seconds for plugin heartbeat to EDA (default: 30s).                                            | No           |
 | `prismCentralTlsVerify`           | Whether to verify the TLS certificate of Prism Central (default: true).                                    | No           |
-| `prismCentralCertificate`         | PEM encoded certificate for Prism Central if self-signed (default: empty).                                 | No           |
+| `prismCentralCertificate`         | Deprecated. PEM encoded certificate for Prism Central (default: empty). See [TLS verification](#tls-verification). | No           |
 | `operationalMode`                 | Restricts the plugin to `Unrestricted`, `ConnectManagedOnly`, or `EDAManagedOnly` (default: Unrestricted). | No           |
+
+### TLS verification
+
+When `prismCentralTlsVerify` is `true`, the plugin verifies the Prism Central certificate against the Nokia EDA external trust bundle.
+The bundle contains the default public root CAs.
+If a private or self-signed CA signs the Prism Central certificate, add that CA to the bundle.
+See [Adding certificates to the bundle](../../security/certificate-management.md#adding-certificates-to-the-bundle).
+
+/// warning | prismCentralCertificate deprecated
+The `prismCentralCertificate` field is deprecated. When this field is set, the plugin trusts it in addition to the external trust bundle.
+///
 
 ## Post-installation verification
 

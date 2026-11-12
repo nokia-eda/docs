@@ -836,6 +836,7 @@ External communication encompasses traffic initiated by EDA pods towards an exte
 - EDA Store & App Installer workflow: Used for connections to app catalogs and registries
 - Artifact Server: Used for fetching artifacts from remote servers
 - Config Engine: Used for connecting to remote Git servers
+- Cloud Connect plugins & Client Providers: Used for connections to the external system.
 
 External trust bundles are distributed using `eda-external-trust-bundle` [**TrustManager Bundle**](https://cert-manager.io/docs/trust/trust-manager/#usage).
 
