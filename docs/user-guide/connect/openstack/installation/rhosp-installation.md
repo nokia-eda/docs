@@ -1,4 +1,4 @@
-# OpenStack Plugin RHOSP 17.1 Installation
+# OpenStack plugin RHOSP 17.1 installation
 
 This guide provides step-by-step instructions for installing the EDA Connect OpenStack plugin on Red Hat OpenStack Platform (RHOSP) 17.1 using the
 OpenStack Director (TripleO).
@@ -26,9 +26,9 @@ The installation process involves the following main steps:
 3. Deploy or update the overcloud with the EDA Connect integration
 4. Configure LLDP on all compute and controller nodes for topology discovery
 
-## Installation Steps
+## Installation steps
 
-### Step 1: Get Container Registry Credentials
+### Step 1: Get container registry credentials
 
 The EDA Connect OpenStack Plugin images are hosted on `registry.connect.redhat.com/nokia-ni` requiring authentication. You will need credentials to
 pull the Nokia-published container images for:
@@ -45,7 +45,7 @@ The credentials will be in the format of a username (or service key) and passwor
 `ContainerImageRegistryCredentials` section during OpenStack deployment.
 ///
 
-### Step 2: Prepare Container Images
+### Step 2: Prepare container images
 
 The Nokia EDA Connect OpenStack plugin provides customized container images for `neutron-server` and `neutron-openvswitch-agent` that include the ML2
 mechanism driver.
@@ -93,7 +93,7 @@ openstack tripleo container image prepare \
     --output-env-file /home/stack/templates/overcloud-images.yaml
 ```
 
-### Step 3: Configure EDA CA Certificate (If required)
+### Step 3: Configure EDA CA certificate (if required)
 
 If your EDA Kubernetes cluster uses a self-signed certificate, you must inject the certificate authority into the overcloud image.
 
@@ -191,12 +191,12 @@ adjust the values accordingly.
 ///
 
 
-### Step 5: Configure NIC Bonding (Optional)
+### Step 5: Configure NIC bonding (optional)
 
 If your deployment uses bonded interfaces for high availability or increased bandwidth, configure the appropriate bond type in your NIC configuration
 templates.
 
-#### Linux Bonds (for VIRTIO and SR-IOV)
+#### Linux bonds (for VIRTIO and SR-IOV)
 
 For active-backup mode Linux bonds an example configuration is as follows:
 
@@ -213,7 +213,7 @@ Supported bonding modes:
 For active-backup mode, no LAG configuration is required in EDA. For 802.3ad mode, configure a LAG with LACP settings in the EDA `Interfaces`.
 ///
 
-#### OVS DPDK Bonds
+#### OVS DPDK bonds
 
 For balance-tcp mode with LACP an example is as follows:
 
@@ -235,7 +235,7 @@ For balance-tcp mode with LACP, configure a LAG with LACP settings in the EDA `I
 Make sure to adapt the above examples to your specific deployment and bonding requirements.
 ///
 
-### Step 6: Deploy or Update the Overcloud
+### Step 6: Deploy or update the overcloud
 
 Add the environment files created above to your `openstack overcloud deploy` command:
 
@@ -271,7 +271,7 @@ If updating an existing overcloud deployment, you can use the `openstack overclo
 files from the original deployment plus the new EDA Connect configuration files.
 ///
 
-### Step 7: Configure LLDP on Overcloud Nodes
+### Step 7: Configure LLDP on overcloud nodes
 
 After the overcloud deployment completes, LLDP must be enabled on all data plane interfaces of the controllers and computes for topology discovery.
 
@@ -322,9 +322,9 @@ ansible-playbook -v -i <inventory> post-overcloud-lldp.yaml -e "nic_pattern='ens
 
 ///
 
-## Post-Installation Configuration
+## Post-installation configuration
 
-### Verify LLDP is Functioning
+### Verify LLDP is functioning
 
 On one of the overcloud compute or controller nodes, verify LLDP is transmitting and receiving:
 
@@ -334,7 +334,7 @@ sudo lldpcli show neighbors
 
 You should see the connected fabric switches listed as neighbors.
 
-### Verify Topology Discovery
+### Verify topology discovery
 
 From the undercloud or a system with OpenStack client access, verify the NIC mapping has been discovered:
 
@@ -347,7 +347,7 @@ This should display the discovered mappings between physical networks and comput
 
 ## Troubleshooting
 
-### Neutron Server Fails to Start
+### Neutron server fails to start
 
 If the Neutron server container fails to start, check the logs:
 
@@ -361,7 +361,7 @@ Common issues:
 - Cannot reach EDA API: Check network connectivity and the API host URL
 - Certificate validation errors: Ensure the CA certificate is correctly injected
 
-### LLDP Not Discovering Topology
+### LLDP not discovering topology
 
 If topology discovery is not working:
 
@@ -377,7 +377,7 @@ If topology discovery is not working:
 
 3. Verify the fabric switches have LLDP enabled on the interfaces connected to OpenStack nodes
 
-### Networks Not Creating BridgeDomains in EDA
+### Networks not creating BridgeDomains in EDA
 
 If OpenStack networks are not creating corresponding BridgeDomains in EDA:
 
@@ -390,7 +390,7 @@ If OpenStack networks are not creating corresponding BridgeDomains in EDA:
 
 3. Ensure the network is created with `provider-network-type vlan` (the plugin only manages VLAN networks)
 
-### Updating the Bearer Token After Installation
+### Updating the bearer token after installation
 
 If you need to update the bearer token after installation:
 

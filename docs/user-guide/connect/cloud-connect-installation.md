@@ -1,4 +1,4 @@
-# Cloud Connect Core Installation
+# Cloud Connect core installation
 
 This guide provides detailed instructions for installing the EDA Cloud Connect Core application.
 
@@ -8,7 +8,7 @@ This guide provides detailed instructions for installing the EDA Cloud Connect C
 * Access to the EDA Store UI or Kubernetes API
 * All Connect Core dependencies are satisfied (automatically resolved when installing through the UI)
 
-## Installation Using EDA Store UI
+## Installation using EDA Store UI
 
 Cloud Connect is an application in the EDA app ecosystem. The easiest way to install it is through the EDA Store UI:
 
@@ -20,7 +20,7 @@ Cloud Connect is an application in the EDA app ecosystem. The easiest way to ins
 
 Dependencies are automatically resolved when installing through the UI.
 
-## Installation Using Kubernetes API
+## Installation using Kubernetes API
 
 If you prefer installing the Connect Core using the Kubernetes API, you can do so by creating the following Workflow resource:
 
@@ -52,7 +52,7 @@ EOF
 
 ///
 
-## Plugin Configuration Options
+## Plugin configuration options
 
 When installing Cloud Connect via the EDA UI, users are prompted to configure the application using the following options. These settings control
 resource limits and behavior of the Connect controllers:
@@ -74,6 +74,6 @@ These settings are intended for advanced users. Misconfiguration can lead to sys
 are validated in a test environment before applying them to production.
 ///
 
-## Next Steps
+## Next steps
 
 After installing the Cloud Connect Core, you can proceed to install and configure one or more of the cloud platform plugins.

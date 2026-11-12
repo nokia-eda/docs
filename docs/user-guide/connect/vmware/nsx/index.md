@@ -1,4 +1,4 @@
-# VMware NSX Plugin
+# VMware NSX plugin
 
 ## Overview
 
@@ -18,7 +18,7 @@ This plugin focuses on automating fabric configuration for overlay and VLAN segm
 * Automatic provisioning of the fabric based on NSX Edge Node Transport VLANs.
 * CMS-managed and EDA-managed integration modes (See also [Operational Modes](#operational-modes)).
 
-### Supported Versions
+### Supported versions
 
 * VMware NSX 4.2
 * VMware NSX 9.0
@@ -41,13 +41,13 @@ For detailed deployment instructions, see the [VMware NSX Plugin Installation Gu
 
 ## Features
 
-### vCenter Support
+### vCenter support
 
 While NSX is used for defining overlay networking, vCenter is still used to configure the compute hosts and VMs. The NSX plugin has a dependency on one or more VMware vCenter plugins for the creation of the ConnectInterface objects in EDA.
 
 ### Supported network scenarios
 
-#### Host Transport Nodes and Overlay Segments
+#### Host transport nodes and overlay segments
 
 Overlay segments in NSX are L2 networks encapsulated in L3 using VXLAN or Geneve. The encapsulated traffic is VLAN-tagged and transported via uplinks defined in NSX configurations.
 
@@ -59,7 +59,7 @@ The NSX plugin will create a `BridgeDomain` and a `VLAN` resource based on the *
 Due to restrictions in the NSX API, the default uplink profile cannot be used, rather the operator should create their own uplink profile.
 ///
 
-#### VLAN Segments
+#### VLAN segments
 
 In NSX, it is also still possible to create VLAN segments. When a VLAN segment is linked in a Host Transport Node, the NSX plugin will create the appropriate `BridgeDomain` and `VLAN` resources in EDA.
 
@@ -70,7 +70,7 @@ When linked to Edge nodes, VLAN segments are not configured by the NSX plugin. V
 
 ///
 
-#### Edge Node
+#### Edge node
 
 In NSX Edge Nodes provide services at the edge of the network, such as routing between NSX logical networks and external physical networks. The plugin automatically provisions the transport network for the Edge Nodes when it is defined in NSX.
 
@@ -95,7 +95,7 @@ The following constraints are imposed on Edge Node transport networks:
 Most scenarios require connectivity between Host Transport Nodes and Edge Nodes. The easiest way to achieve this is by using [EDA-managed `BridgeDomains`](#operational-modes). Either with a single `BridgeDomain` for both Host Transport Nodes and Edge Nodes or by using multiple `BridgeDomains` interconnected through a `VirtualNetwork`. When using a single `BridgeDomain` make sure the IPAM configuration places both Host Transport Nodes and Edge Nodes in the same subnet.
 ///
 
-### Operational Modes
+### Operational modes
 
 The plugin supports the following operational modes:
 
@@ -108,7 +108,7 @@ The plugin supports the following operational modes:
 
 A VLAN is uniquely defined by its hostSwitchID, vlanTag, and edaBridgeDomain. Two segments with the same VLAN tag but different BridgeDomain values will result in two Connect VLANs.
 
-#### Using EDA-Managed Mode
+#### Using EDA-managed mode
 
 EDA-Managed mode can be configured through two different methods:
 
@@ -198,7 +198,7 @@ human-readable values as well.
 
 When both an NSX tag and an `NSXEDAManagedBridgeDomain` are defined for the same resource, the custom resource takes precedence.
 
-#### Restricting Operational Modes
+#### Restricting operational modes
 
 The plugin configuration allows you to restrict the operational modes that are allowed. By default, both modes are allowed (`Unrestricted`). You can restrict the modes to only allow NSX-managed mode by setting the `OperationalMode` to `ConnectManagedOnly`. You can restrict the modes to only allow EDA-managed mode by setting the `OperationalMode` to `EDAManagedOnly`.
 
@@ -214,7 +214,7 @@ If you change the `OperationalMode`, the plugin restarts. An audit then removes 
 
 The plugin implements a heartbeat mechanism, polling Connect at a regular interval (configured by `heartbeatIntervalSeconds`). This ensures the plugin's health and timely processing of actionable events from Connect.
 
-### Operator Initiated Audit
+### Operator initiated audit
 
 In addition to the startup audit, users can initiate an [audit](../../audit.md) manually. The audit object contains the status and results, including any discrepancies found between NSX and Connect.
 

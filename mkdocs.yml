@@ -82,21 +82,21 @@ nav:
           - Nutanix:
               - user-guide/connect/nutanix/index.md
               - Installation: user-guide/connect/nutanix/installation.md
-              - Client Provider: user-guide/connect/nutanix/client-provider/index.md
+              - Client provider: user-guide/connect/nutanix/client-provider/index.md
           - Kubernetes:
               - user-guide/connect/kubernetes/index.md
-              - Client Provider: user-guide/connect/kubernetes/client-provider/index.md
+              - Client provider: user-guide/connect/kubernetes/client-provider/index.md
               - Installation:
                   - user-guide/connect/kubernetes/installation/index.md
-                  - Helm Installation: user-guide/connect/kubernetes/installation/helm-installation.md
-                  - OLM Installation: user-guide/connect/kubernetes/installation/olm-installation.md
+                  - Helm installation: user-guide/connect/kubernetes/installation/helm-installation.md
+                  - OLM installation: user-guide/connect/kubernetes/installation/olm-installation.md
           - OpenStack:
               - user-guide/connect/openstack/index.md
-              - Client Provider: user-guide/connect/openstack/client-provider/index.md
+              - Client provider: user-guide/connect/openstack/client-provider/index.md
               - Installation:
                   - Overview: user-guide/connect/openstack/installation/index.md
-                  - RHOSP 17.1 Installation: user-guide/connect/openstack/installation/rhosp-installation.md
-                  - RHOSO 18 Installation: user-guide/connect/openstack/installation/rhoso-installation.md
+                  - RHOSP 17.1 installation: user-guide/connect/openstack/installation/rhosp-installation.md
+                  - RHOSO 18 installation: user-guide/connect/openstack/installation/rhoso-installation.md
           - VMware:
               - vSphere:
                   - user-guide/connect/vmware/vsphere/index.md

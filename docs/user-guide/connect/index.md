@@ -30,7 +30,7 @@ networks and virtual machines or containers, the plugins will inform Connect Cor
 Plugins will also create or manage EDA `BridgeDomains` and
 `VLANs` to make sure the correct sub-interfaces are created for the application connectivity.
 
-## Plugins Overview
+## Plugins overview
 
 Connect plugins are the pluggable components that connect the Connect Core service to a specific cloud environment.
 Connect comes with four Nokia supported plugins:
@@ -40,7 +40,7 @@ Connect comes with four Nokia supported plugins:
 * Connect OpenStack plugin
 * Connect VMware & NSX plugin
 
-## Feature Overview
+## Feature overview
 
 Connect supports the following features:
 
@@ -118,7 +118,7 @@ supports heartbeats, the plugin is expected to send a heartbeat to the Connect c
 configured value (or more frequently). If the Connect core does not receive a heartbeat from the plugin after two
 intervals, it raises an alarm in EDA to indicate that there could be an issue with the plugin.
 
-### Connect Interfaces
+### Connect interfaces
 
 `ConnectInterfaces` are managed by the plugins and represent the network interfaces of a compute node. When a plugin
 notices a new compute or new network interface on a compute node, it will create a `ConnectInterface` in EDA for Connect
@@ -134,7 +134,7 @@ interfaces have a subinterface created in the corresponding overlay service or `
 This way, only those subinterfaces that are truly necessary are configured in the fabric. This limits configuration
 bloat and possible security risks.
 
-## Namespace Support
+## Namespace support
 
 The EDA Connect service supports multiple namespaces. Each plugin is namespaced and can only access resources within its
 namespace.
@@ -157,7 +157,7 @@ managed by Connect.
 
 ///
 
-## Connect Integration Modes
+## Connect integration modes
 
 Integration modes define how plugins create resources in EDA for use by the applications in the compute environments.
 
@@ -174,13 +174,13 @@ Each of these modes can be used by the plugins. For the plugins provided by Noki
 combine them and switch between them as needed. For instance, you can use one integration mode for one application,
 while using the other for another application.
 
-### CMS-Managed Integration Mode
+### CMS-managed integration mode
 
 In the Cloud Management mode, Connect creates a `BridgeDomain` resource for each subnet that is created in the Cloud
 Management System (CMS). In this mode, the changes in the CMS are transparently reflected into EDA. The administrator of
 the CMS does not require any knowledge about how to use EDA.
 
-### EDA-Managed Integration Mode
+### EDA-managed integration mode
 
 For more advanced use cases, a more complex EVPN service (or set of services) may be needed. This can include features
 of these services that are supported by EDA, but not natively by the CMS. Examples are configuring complex routing or
@@ -232,7 +232,7 @@ allowing time for LLDP data to recover. The grace period is not applicable when 
 level. The gracetimer can be configured when installing Connect using the `interfaceControllerGraceTimer` setting; the
 default is 10 seconds.
 
-# Support Matrix
+# Support matrix
 
 In the table below you can find the qualified matrix for the Cloud Connect service.
 
