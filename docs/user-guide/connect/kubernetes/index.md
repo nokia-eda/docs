@@ -1,4 +1,4 @@
-# Kubernetes Plugin
+# Kubernetes plugin
 
 ## Overview
 
@@ -38,7 +38,7 @@ The traffic of the primary CNI such as flannel or calico is typically vxlan or g
 The underlay network used to transport this traffic is typically managed outside of EDA Connect.
 ///
 
-### Supported Versions
+### Supported versions
 
 * Red Hat OpenShift 4.18
 * Red Hat OpenShift 4.20
@@ -100,7 +100,7 @@ The Kubernetes plugin supports two operational modes for the `NADs`: CMS-managed
 associating `NetworkAttachmentDefinitions` to EDA `BridgeDomains`: Transparent association, Annotation based association, and
 `ConnectNetworkDefinition` association.
 
-### Operational Modes
+### Operational modes
 
 *Kubernetes-Managed Mode*
 : Also referred to as *Connect Managed*. When using this mode, the plugin will create resources in EDA purely based on the configuration in Kubernetes.
@@ -110,7 +110,7 @@ Depending on the association mode used, this can be pure layer 2 or involve rout
 : In EDA-managed mode, resources are first created in EDA and later on linked in Kubernetes. This allows for more advanced configuration of the
 application networks.
 
-### Association Modes
+### Association modes
 
 The Kubernetes plugin supports the following association modes between `NetworkAttachmentDefinitions` in Kubernetes and `BridgeDomains` in EDA:
 
@@ -128,7 +128,7 @@ between the different services and `NetworkAttachmentDefinitions`, and how the s
 Kubernetes-managed and EDA-managed modes. By using this association mode, operators can define more complicated relationships between NADs without
 having to configure them on EDA, although EDA-managed mode is also supported. This mode is the most advanced and flexible.
 
-#### Using the Transparent Association Mode
+#### Using the transparent association mode
 
 To use the Transparent association mode, create network attachment definitions (NADs) in Kubernetes without any EDA Connect annotations or any
 reference to the NAD in a Connect Network Definition (CND).
@@ -138,7 +138,7 @@ the same master interface and VLAN already exists, it is associated with the exi
 
 When you remove the NAD, the EDA bridge domain is also removed.
 
-#### Using the NAD Annotation Association Mode
+#### Using the NAD annotation association mode
 
 The NAD Annotation operational mode only works for the EDA-managed operational mode because it relies on an annotation on the NAD that identifies the
 pre-existing EDA BridgeDomain resource to which the NAD needs to be associated with.
@@ -155,7 +155,7 @@ In case of VLAN trunking, a more complex annotation needs to be used for each vl
 connect.eda.nokia.com/bridgedomain: <eda-bridge-domain-name>:<vlan-id>, <eda-bridge-domain-name-2>:<vlan-id> 
 ```
 
-#### Using the Connect Network Definition Operational Mode
+#### Using the Connect Network Definition operational mode
 
 Connect Network Definition (CND) is a custom resource definition (CRD) that is added to the Kubernetes cluster on deployment of the plugin.
 
@@ -313,7 +313,7 @@ EOF
 
 ///
 
-### Client Provider
+### Client provider
 
 The [Kubernetes Client Provider](client-provider/index.md) is a technical preview. It publishes Kubernetes pod and node
 metadata into the EDA `networks` client table so that the Client Engine can correlate those endpoints with fabric

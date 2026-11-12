@@ -1,4 +1,4 @@
-# VMware NSX Plugin Installation
+# VMware NSX plugin installation
 
 This guide provides detailed instructions for installing the EDA Connect VMware NSX plugin.
 
@@ -10,25 +10,25 @@ Before installing or deploying the VMware NSX plugin components, ensure that:
 * VMware vSphere Plugin is deployed for each vCenter managed by NSX (see [VMware vSphere Plugin Installation](../vsphere/installation.md))
 * You have read-only access credentials to the VMware NSX environment
 
-## Installation Steps
+## Installation steps
 
 To deploy the VMware NSX plugin, complete the following tasks:
 
 1. Deploy the plugin app
 2. Deploy the plugin instance
 
-### Step 1: Connect VMware NSX Plugin App Deployment
+### Step 1: Connect VMware NSX plugin app deployment
 
 The VMware NSX plugin app is an application in the EDA app ecosystem. It can be easily installed using the EDA Store UI.
 
-#### Installation Using EDA Store UI
+#### Installation using EDA Store UI
 
 1. Navigate to the EDA Store in the EDA UI
 2. Locate the VMware NSX Plugin App
 3. Click Install
 4. Complete the installation
 
-#### Installation Using Kubernetes API
+#### Installation using Kubernetes API
 
 If you prefer installing the plugin using the Kubernetes API, you can do so by creating the following Workflow resource:
 
@@ -49,9 +49,9 @@ EOF
 
 ///
 
-### Step 2: Connect VMware NSX Plugin Deployment
+### Step 2: Connect VMware NSX plugin deployment
 
-#### Create a Secret for NSX Credentials
+#### Create a secret for NSX credentials
 
 A prerequisite for creating a `NsxPluginInstance` resource is a `Secret` resource with username and password fields that contain the account
 information for an account that can connect to the VMware NSX environment and has read-only access to the cluster so that it can monitor the necessary
@@ -88,7 +88,7 @@ echo -n myUsernameOrPassword | base64
 The secrets used by the EDA plugins must have the `eda.nokia.com/backup: "true"` label.
 ///
 
-#### Create the NSX Plugin Instance
+#### Create the NSX plugin instance
 
 As the VMware NSX plugins are managed through the operator, you can use the EDA UI to create a new `NsxPluginInstance` resource under the **System
 Administration > Connect > NSX Plugins** menu item.
@@ -131,7 +131,7 @@ The plugin name and external ID must comply with the regex check of `'([A-Za-z0-
 characters and `.`, `_` and `-`. It must start with an alphanumerical character, and have a length of 63 characters or fewer.
 ///
 
-## Post-Installation Verification
+## Post-installation verification
 
 After deploying the plugin instance, verify that it is running:
 
@@ -147,7 +147,7 @@ kubectl get connectplugins -n <plugin-namespace>
 
 You should see your NSX plugin listed with status information.
 
-## Configuration Parameters
+## Configuration parameters
 
 The `NsxPluginInstance` resource supports the following key parameters:
 
@@ -165,7 +165,7 @@ The `NsxPluginInstance` resource supports the following key parameters:
 | `vCenters`                 | List of vCenter references with FQDN and plugin names                                                      | Yes              |
 | `operationalMode`          | Restricts the plugin to `Unrestricted`, `ConnectManagedOnly`, or `EDAManagedOnly` (default: Unrestricted). | No               |
 
-## Next Steps
+## Next steps
 
 After installation, proceed to:
 

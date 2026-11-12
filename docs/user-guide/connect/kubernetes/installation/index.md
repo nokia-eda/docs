@@ -1,8 +1,8 @@
-# Kubernetes Plugin Installation
+# Kubernetes plugin installation
 
 This guide provides an overview and prerequisites for installing the EDA Connect Kubernetes plugin on OpenShift clusters.
 
-## Installation Methods
+## Installation methods
 
 The EDA Connect Kubernetes plugin can be installed using two different methods:
 
@@ -51,11 +51,11 @@ spec:
           enabled: true
 ```
 
-## EDA Kubernetes Preparation
+## EDA Kubernetes preparation
 
 Both installation methods require the same preparation steps on the EDA Kubernetes cluster.
 
-### Create a Service Account
+### Create a service account
 
 The EDA Connect OpenShift plugin uses a `ServiceAccount` in the EDA Kubernetes cluster to create the necessary resources in the EDA cluster for the
 integration to work properly.
@@ -84,7 +84,7 @@ EOF
 
 ///
 
-### Create a Service Account Token
+### Create a service account token
 
 From the above Service Account, you need to create a Service Account Token that can be used by the plugin to connect to the EDA Kubernetes cluster.
 This can be done with the below manifest, which should be applied on the EDA Kubernetes cluster.
@@ -116,7 +116,7 @@ TOKEN=$(kubectl get secrets/k8s-controller-plugin -n eda-system --template={{.da
 This token will be needed during plugin deployment.
 
 
-## Configuration Parameters
+## Configuration parameters
 
 Both installation methods require similar configuration parameters. The exact parameter names may vary slightly between methods, but the following
 information is needed:
@@ -151,11 +151,11 @@ certificate is not signed by a trusted authority)
 - **Connect Username**: The service account name created in the [Create a Service Account](#create-a-service-account) section
 - **Connect Password**: The long-lived token created in the [Create a Service Account Token](#create-a-service-account-token) section
 
-## Post-Installation Verification
+## Post-installation verification
 
 After completing either installation method, verify the deployment was successful.
 
-### Verify the Controller is Running in OpenShift
+### Verify the controller is running in OpenShift
 
 Check if the controller pod is running in the OpenShift cluster:
 
@@ -175,7 +175,7 @@ NAME                                            READY   STATUS    RESTARTS   AGE
 connect-k8s-controller-manager-c8d4875bc-bpzrx  2/2     Running   0          66m
 ```
 
-### Verify Plugin Registration in EDA
+### Verify plugin registration in EDA
 
 On the EDA Kubernetes environment, verify the plugin has been registered:
 
@@ -190,7 +190,7 @@ NAME                                   PROVIDED NAME           PLUGIN TYPE   AGE
 470e9af1-b85b-439b-b81a-ab71a7166bb0   k8s-controller-plugin   KUBERNETES    2h
 ```
 
-## Next Steps
+## Next steps
 
 After successful installation and verification, proceed to:
 

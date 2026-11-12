@@ -1,4 +1,4 @@
-# OpenStack Plugin RHOSO 18 Installation
+# OpenStack plugin RHOSO 18 installation
 
 This guide provides step-by-step instructions for installing the Nokia EDA Connect OpenStack plugin on **Red Hat
 OpenStack Services on OpenShift (RHOSO)
@@ -50,11 +50,11 @@ can pull the Neutron and `openstackclient` images after you reference them in `O
 
 ///
 
-## Installation Steps
+## Installation steps
 
 ### Step 1: Prepare EDA specific artifacts
 
-#### EDA CA Certificate Secret (If Required)
+#### EDA CA certificate secret (if required)
 
 If the EDA K8S API uses a self-signed certificate, store the CA in a `Secret` in the `openstack` namespace. The file
 should contain the PEM CA Certificate
@@ -76,7 +76,7 @@ oc create secret generic eda-ca-secret \
 
 Replace `/path/to/eda.crt` with the path to the saved CA certificate.
 
-#### Neutron ML2 EDA Connect Secret
+#### Neutron ML2 EDA Connect secret
 
 Create a `Secret` that holds the `[ml2_eda_connect]` configuration consumed by Neutron. Use a temporary file, then
 create the secret:
@@ -132,7 +132,7 @@ CA
 **`heartbeat_interval`**
 : Optional; shown as `10` seconds in the example
 
-### Step 2: OpenStack Operator and Namespaces
+### Step 2: OpenStack operator and namespaces
 
 On the **OpenShift** cluster, create the operator and workload namespaces and install the OpenStack Operator following
 Red Hat's guide:
@@ -143,7 +143,7 @@ Use the YAML from the
 current RHOSO documentation for your release rather than copying abbreviated examples here.
 Follow chapters 1, 2 and 3 in the guide, continue here once you get to Chapter 4: "Creating the control plane".
 
-### Step 3: OpenStack Control Plane — Neutron and EDA Mounts
+### Step 3: OpenStack control plane — Neutron and EDA mounts
 
 During chapter 4 of the Red Hat guide, you will have to adjust some steps as detailed below.
 
@@ -241,7 +241,7 @@ in Step 4 via
 
 Apply your control plane manifest with the configuration for all other services as normal and continue with step 4.
 
-### Step 4: Nokia Container Images Override
+### Step 4: Nokia container images override
 
 To adapt the deployment with the correct images for the EDA Connect OpenStack driver, adapt the `OpenStackVersion` CR.
 The `OpenStackVersion` object is created when the OpenStack Operator reconciles the control plane. Wait until it exists,
@@ -303,7 +303,7 @@ oc logs ${NEUTRON_POD} -n openstack | grep -i "eda_connect"
 
 Expected output should include lines indicating the plugin initialized and registered with EDA.
 
-### Step 5: Data Plane
+### Step 5: Data plane
 
 Continue with chapter
 5 [Creating the data plane](https://docs.redhat.com/en/documentation/red_hat_openstack_services_on_openshift/18.0/html/deploying_red_hat_openstack_services_on_openshift/assembly_creating-the-data-plane)
@@ -368,13 +368,13 @@ them to your hardware and RHOSO network design.
 
 Apply the nodeset as normal and wait for it to complete.
 
-### Step 7: Deploy the Data Plane
+### Step 7: Deploy the data plane
 
 After the nodeset is deployed, continue deploying the data plane following the steps
 in [Deploying the data plane](https://docs.redhat.com/en/documentation/red_hat_openstack_services_on_openshift/18.0/html/deploying_red_hat_openstack_services_on_openshift/assembly_creating-the-data-plane#proc_deploying-the-data-plane_dataplane)
 in the Red Hat guide.
 
-### Step 8: Create the Interface Mappings
+### Step 8: Create the interface mappings
 
 The EDA Connect OpenStack plugin must know which compute node interfaces connect to each physical network (physnet). The
 plugin uses these
@@ -593,7 +593,7 @@ To add compute nodes, update the `OpenStackDataPlaneNodeSet` and deploy the data
 for the new compute nodes
 only.
 
-## Post-Installation Configuration
+## Post-installation configuration
 
 ### Verify the EDA mechanism driver in Neutron
 

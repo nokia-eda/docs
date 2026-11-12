@@ -1,4 +1,4 @@
-# Nutanix Prism Central Plugin
+# Nutanix Prism Central plugin
 
 ## Overview
 
@@ -21,7 +21,7 @@ Currently not supported:
 * SR-IOV
 * NIC Offloading
 
-### Supported Versions
+### Supported versions
 
 * Nutanix Prism Central 7.3
 * Nutanix Prism Central 7.5
@@ -53,7 +53,7 @@ For detailed deployment instructions, see the [Nutanix Prism Central Plugin Inst
 * VM NICs in Trunked mode are not supported
 * SR-IOV and NIC offloading are not supported
 
-### Operational Modes
+### Operational modes
 
 The plugin supports two operational modes for managing VLAN subnets, selectable on a per-subnet basis:
 
@@ -71,7 +71,7 @@ In EDA, create a `NutanixEDAManagedBridgeDomain` custom resource.
 Alternatively, subnets can be excluded from EDA management by attaching the `connect.eda.nokia.com` category with key `EDA Ignored`. An example use
 case for this is the initial infrastructure network hosting the CVM and Prism Central VMs.
 
-#### Using EDA-Managed Mode
+#### Using EDA-managed mode
 
 EDA-Managed mode can be configured through two different methods:
 
@@ -158,7 +158,7 @@ in mapping Subnet ID to human-readable values as well.
 
 When both a Prism Central category and a `NutanixEDAManagedBridgeDomain` are defined for the same subnet, the `NutanixEDAManagedBridgeDomain` takes precedence.
 
-#### Restricting Operational Modes
+#### Restricting operational modes
 
 The plugin configuration allows you to restrict the operational modes that are allowed. By default, both modes are allowed (`Unrestricted`). You can restrict the modes to only allow Prism Central-managed mode by setting the `OperationalMode` to `ConnectManagedOnly`. You can restrict the modes to only allow EDA-managed mode by setting the `OperationalMode` to `EDAManagedOnly`.
 
@@ -168,13 +168,13 @@ The plugin configuration allows you to restrict the operational modes that are a
 If you restrict the operational modes, an audit runs. The audit removes resources that the new mode does not allow, and it adds resources that the new mode allows.
 ///
 
-#### VPC Overlay Subnets
+#### VPC overlay subnets
 
 Subnets created in a VPC are overlay (Geneve-based) and are not visible to the EDA fabric. Only breakout subnets (VLAN-based) can be managed by EDA.
 EDA will correctly manage the connectivity for the transport subnets, used to carry the overlay subnet traffic between the hypervisors.
 
 
-### Virtual Switch Modes
+### Virtual switch modes
 
 A Nutanix virtual switch can operate in several modes:
 
@@ -185,7 +185,7 @@ A Nutanix virtual switch can operate in several modes:
 The plugin provisions the correct `ConnectInterface` objects based on the virtual switch mode. The corresponding Interface objects in EDA must be
 created before installing the plugin.
 
-### Event Monitoring
+### Event monitoring
 
 The plugin subscribes to events in Prism Central and configures EDA resources accordingly:
 
@@ -199,7 +199,7 @@ The plugin subscribes to events in Prism Central and configures EDA resources ac
 
 The plugin performs an audit on startup and when requested by the operator to ensure synchronization between Prism Central and EDA. Any discrepancies are resolved automatically. See also the [audit documentation](../audit.md).
 
-#### Operator Initiated Audit
+#### Operator initiated audit
 
 In addition to the startup audit, users can initiate an [audit](../audit.md) manually. The audit object contains the status and results, including any discrepancies found between Nutanix and Connect.
 

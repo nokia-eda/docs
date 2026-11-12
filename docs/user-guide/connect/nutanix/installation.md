@@ -1,4 +1,4 @@
-# Nutanix Prism Central Plugin Installation
+# Nutanix Prism Central plugin installation
 
 This guide provides detailed instructions for installing the EDA Connect Nutanix Prism Central plugin.
 
@@ -12,25 +12,25 @@ Before installing or deploying the Nutanix plugin components, ensure that:
 * LLDP is enabled on all Nutanix AHV hypervisors
 * Downlink Interfaces in EDA are created
 
-## Installation Steps
+## Installation steps
 
 To deploy the Nutanix Prism Central plugin, complete the following tasks:
 
 1. Deploy the plugin EDA app
 2. Deploy the plugin instance
 
-### Step 1: Nutanix Prism Central Plugin App Deployment
+### Step 1: Nutanix Prism Central plugin app deployment
 
 The Nutanix plugin app is an application in the EDA app ecosystem. It can be easily installed using the EDA Store UI.
 
-#### Installation Using EDA Store UI
+#### Installation using EDA Store UI
 
 1. Navigate to the EDA Store in the EDA UI
 2. Locate the Nutanix Prism Central Plugin App
 3. Click Install
 4. Complete the installation
 
-#### Installation Using Kubernetes API
+#### Installation using Kubernetes API
 
 If you prefer installing the plugin using the Kubernetes API, you can do so by creating the following Workflow resource:
 
@@ -51,9 +51,9 @@ EOF
 
 ///
 
-### Step 2: Nutanix Prism Central Plugin Deployment
+### Step 2: Nutanix Prism Central plugin deployment
 
-#### Create a Secret for Prism Central Credentials
+#### Create a secret for Prism Central credentials
 
 Before creating a `NutanixPluginInstance`, create a Kubernetes `Secret` with the Prism Central credentials.
 The `Secret` must contain one of these credential sets:
@@ -102,7 +102,7 @@ The secrets used by the EDA plugins must have the `eda.nokia.com/backup: "true"`
 ///
 
 
-#### Create the Nutanix Plugin Instance
+#### Create the Nutanix plugin instance
 
 As the Nutanix plugins are managed through the operator, you can use the EDA UI to create a new `NutanixPluginInstance` resource under the **System Administration > Connect > Nutanix Plugins** menu item.
 
@@ -126,7 +126,7 @@ EOF
 
 ///
 
-## Configuration Parameters
+## Configuration parameters
 
 The `NutanixPluginInstance` resource supports the following fields:
 
@@ -142,7 +142,7 @@ The `NutanixPluginInstance` resource supports the following fields:
 | `prismCentralCertificate`         | PEM encoded certificate for Prism Central if self-signed (default: empty).                                 | No           |
 | `operationalMode`                 | Restricts the plugin to `Unrestricted`, `ConnectManagedOnly`, or `EDAManagedOnly` (default: Unrestricted). | No           |
 
-## Post-Installation Verification
+## Post-installation verification
 
 After deploying the plugin instance, verify that it is running:
 
@@ -160,7 +160,7 @@ You should see your Nutanix plugin listed with status information.
 
 Verify that the `connect.eda.nokia.com` category has been created in Prism Central with the standard values (`EDA Managed` and `EDA Ignored`).
 
-## Next Steps
+## Next steps
 
 After installation, proceed to:
 

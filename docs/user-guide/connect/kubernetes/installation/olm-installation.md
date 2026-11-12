@@ -1,4 +1,4 @@
-# Kubernetes Plugin OLM Installation
+# Kubernetes plugin OLM installation
 
 This guide provides step-by-step instructions for installing the EDA Connect Kubernetes plugin using Red Hat Operator Lifecycle Manager (OLM).
 
@@ -14,9 +14,9 @@ the [Kubernetes Plugin Installation](index.md) guide.
 * OLM enabled on your OpenShift cluster
 * Access to the OpenShift cluster console
 
-## Installation Steps
+## Installation steps
 
-### Step 1: Install the EDA OpenShift Operator through OLM
+### Step 1: Install the EDA OpenShift operator through OLM
 
 Install the operator using the OpenShift console:
 
@@ -43,7 +43,7 @@ Install the operator using the OpenShift console:
 7. Scroll down and click **Install**.
 
 
-### Step 2: Create Controller Container Environment Secret
+### Step 2: Create controller container environment secret
 
 Create a `openshift-eda-connect-k8s-controller-env-secret.yaml` file with the following content and update the fields as appropriate:
 
@@ -64,7 +64,7 @@ EOF
 
 ///
 
-#### Configuration Parameters
+#### Configuration parameters
 
 The environment secret requires the following configuration values:
 
@@ -77,7 +77,7 @@ The environment secret requires the following configuration values:
 **`CONNECT_PASSWORD`**
 : The long-lived token created in the [Create a Service Account Token](index.md#create-a-service-account-token) section. Do not base64 decode this token in an OLM-based setup.
 
-### Step 3: Create EDA Connect K8s Controller Config
+### Step 3: Create EDA Connect K8s controller config
 
 Create a `eda-connect-k8s-controller-config-cr.yaml` file with the following content and update the fields as appropriate:
 
@@ -98,7 +98,7 @@ EOF
 
 ///
 
-#### Configuration Parameters
+#### Configuration parameters
 
 The controller config requires the following values:
 
@@ -131,7 +131,7 @@ certificate validation is enabled and if the EDA Kubernetes certificate has not 
 **`tlsEnabled`**
 : Should always be true to ensure TLS is used to secure the communication with the EDA Kubernetes cluster.
 
-## Post-Installation Verification
+## Post-installation verification
 
 After deployment, verify the installation was successful using the steps described in
 the [Post-Installation Verification](index.md#post-installation-verification) section of the main installation guide.

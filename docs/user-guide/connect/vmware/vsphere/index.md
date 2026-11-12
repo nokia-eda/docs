@@ -1,4 +1,4 @@
-# VMware vSphere Plugin
+# VMware vSphere plugin
 
 ## Overview
 
@@ -16,7 +16,7 @@ It provides the following capabilities:
 * LAG/LACP interfaces.
 * Audits.
 
-### Supported Versions
+### Supported versions
 
 * VMware vSphere 8
 * VMware vSphere 9.0
@@ -51,7 +51,7 @@ For detailed deployment instructions, see the [VMware vSphere Plugin Installatio
 * VM Nics in Trunked mode are not supported
 
 
-### Operational Modes
+### Operational modes
 
 The plugin supports the following operational modes; these modes can be used simultaneously:
 
@@ -66,14 +66,14 @@ this custom attribute, and it refers to an existing `BridgeDomain` resource in E
 associate the dvPG with the
 existing one. This allows for more advanced configuration of the application networks.
 
-#### Using EDA-Managed Mode
+#### Using EDA-managed mode
 
 EDA-Managed mode can be configured through two different methods:
 
 1. Using a Custom Attribute
 2. Using the `VmwareEDAManagedBridgeDomain` custom resource
 
-#### Using a Custom Attribute
+#### Using a custom attribute
 
 To use the EDA-managed mode follow these steps:
 
@@ -120,7 +120,7 @@ To use the EDA-managed mode through the `VmwareEDAManagedBridgeDomain` custom re
     title="In the Nokia EDA UI, autocomplete functionality allows you to select the VMware resources automatically with a dropdown menu."
 )}}-
 
-#### Restricting Operational Modes
+#### Restricting operational modes
 
 The plugin configuration allows you to restrict the operational modes that are allowed. By default, both modes are allowed (`Unrestricted`). You can restrict the modes to only allow VMware-managed mode by setting the `OperationalMode` to `ConnectManagedOnly`. You can restrict the modes to only allow EDA-managed mode by setting the `OperationalMode` to `EDAManagedOnly`.
 
@@ -130,7 +130,7 @@ The plugin configuration allows you to restrict the operational modes that are a
 If you restrict the operational modes, existing resources that do not adhere to the new restrictions will be deleted..
 ///
 
-### Event Monitoring
+### Event monitoring
 
 A plugin will connect to a VMware vCenter environment and subscribe to VMware events. The plugin will configure Connect and EDA based on the events it
 receives:
@@ -165,7 +165,7 @@ When the plugin is started, the following actions are taken by the plugin:
 
 The plugin implements a heartbeat mechanism, polling Connect at a regular interval (configured by `heartbeatIntervalSeconds`). This ensures the plugin's health and timely processing of actionable events from Connect.
 
-### Operator Initiated Audit
+### Operator initiated audit
 
 In addition to the startup audit, users can initiate an [audit](../../audit.md) manually. The audit object contains the status and results, including any discrepancies found between NSX and Connect.
 

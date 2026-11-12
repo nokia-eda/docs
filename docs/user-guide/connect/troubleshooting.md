@@ -1,6 +1,6 @@
 # Troubleshooting Cloud Connect
 
-## Cloud Connect Custom Resources
+## Cloud Connect custom resources
 
 Connect will introduce and expose four new CRDs in EDA and the EDA Kubernetes environment:
 

@@ -1,9 +1,9 @@
-# OpenStack Plugin Installation
+# OpenStack plugin installation
 
 This guide provides an overview and prerequisites for installing the EDA Connect OpenStack plugin on supported Red Hat OpenStack deployments:
 **Red Hat OpenStack Platform (RHOSP) 17.1** and **Red Hat OpenStack Services on OpenShift (RHOSO) 18.0**.
 
-## Installation Methods
+## Installation methods
 
 The EDA Connect OpenStack plugin can be installed using one of the following methods:
 
@@ -31,11 +31,11 @@ Before installing or deploying the OpenStack plugin components, ensure that:
 * The fabric is provisioned and operational in EDA
 * You have access to the Nokia EDA Connect OpenStack plugin container images from `registry.connect.redhat.com/nokia-ni`
 
-## EDA Kubernetes Preparation
+## EDA Kubernetes preparation
 
 All installation methods require the same preparation steps on the EDA Kubernetes cluster.
 
-### Create a Service Account
+### Create a service account
 
 The EDA Connect OpenStack plugin uses a `ServiceAccount` in the EDA Kubernetes cluster to create the necessary resources in the EDA cluster for the
 integration to work properly.
@@ -64,7 +64,7 @@ EOF
 
 ///
 
-### Create a Service Account Token
+### Create a service account token
 
 From the above Service Account, you need to create a Service Account Token that can be used by the plugin to connect to the EDA Kubernetes cluster.
 This can be done with the below manifest, which should be applied on the EDA Kubernetes cluster.
@@ -110,11 +110,11 @@ per-plugin basis. If deploying multiple OpenStack clouds, create separate servic
 ///
 
 
-## Post-Installation Verification
+## Post-installation verification
 
 After completing either installation method, verify the deployment was successful.
 
-### Verify Plugin Registration in EDA
+### Verify plugin registration in EDA
 
 On the EDA Kubernetes cluster, verify the plugin has been registered:
 
@@ -129,7 +129,7 @@ NAME               STATUS   AGE
 openstack-plugin   Ready    5m
 ```
 
-### Verify the OpenStack Plugin is Active in OpenStack
+### Verify the OpenStack plugin is active in OpenStack
 
 /// tab | RHOSP 17.1
 
@@ -156,7 +156,7 @@ You should see log lines indicating the mechanism driver initialized and registe
 see [Post-Installation Configuration](rhoso-installation.md#post-installation-configuration) in the RHOSO installation guide.
 ///
 
-### Verify Topology Discovery
+### Verify topology discovery
 
 Ensure LLDP is functioning properly and the OpenStack plugin can discover the network topology:
 

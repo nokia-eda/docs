@@ -1,4 +1,4 @@
-# OpenStack Plugin
+# OpenStack plugin
 
 -{{ js_script("/javascripts/viewer-static.min.js") }}-
 
@@ -17,7 +17,7 @@ It provides the following advantages and capabilities:
   * EDA-managed: Support advanced use cases directly through EDA, including for VNF use cases with features like QoS, ACLs, and BGP PE-CE.
 * Interconnectivity between different cloud environments, allowing for flexible network configurations through EDA-managed mode.
 
-## Supported Versions
+## Supported versions
 
 * Red Hat OpenStack Platform (RHOSP) 17.1
 * Red Hat OpenStack Services on OpenShift (RHOSO) 18.0
@@ -43,7 +43,7 @@ The internal topology is learned from the L2 Agent extension which stores the Ne
 This is then provided to the Connect service and together with the LLDP information of the fabric, the Connect service knows which downlinks in the
 fabrics need to be configured.
 
-### The Connect L2 Agent Extension
+### The Connect L2 agent extension
 
 The Connect L2 Agent Extensions extend the already existing L2 Agent that is present on every OpenStack compute. These extensions are responsible for
 mapping the relation between the physical NICs and the different networking constructs setup for the Neutron networks.
@@ -56,11 +56,11 @@ For VM metadata in the `networks` client table, see the [OpenStack Client Provid
 
 ## Features
 
-### Operational Modes
+### Operational modes
 
 The plugin supports two operational modes for managing networking, selectable on a per-network basis:
 
-#### OpenStack managed networks
+#### OpenStack-managed networks
 
 In OpenStack managed mode, all networking is defined in OpenStack. The standard API commands for creating networks and subnets remain valid.
 
@@ -91,7 +91,7 @@ Layer 3 OVN functionality is not supported together with the EDA Connect OpenSta
 
 ///
 
-#### EDA managed networks
+#### EDA-managed networks
 
 In addition to the OpenStack managed networking model, Connect supports networking managed by EDA itself. In this case, `VNET` or `BridgeDomain`
 resources are created first in EDA directly, and then are consumed in OpenStack.
@@ -99,7 +99,7 @@ resources are created first in EDA directly, and then are consumed in OpenStack.
 To support EDA managed networking, a proprietary extension has been added to Network: `eda_bridge_domain`. This refers to the `Name` of a
 `BridgeDomain` you want to link the network to.
 
-#### Using the EDA Managed operational mode
+#### Using the EDA-managed operational mode
 
 **Step 1** - Using the EDA rest API, the Kubernetes interface or the UI: Create a VNET with BridgeDomain or a standalone BridgeDomain.
 
@@ -221,16 +221,16 @@ conflict would still occur when DHCP is enabled on the subnets.
 If the deployment use cases demand this wiring (for example, some of the deployed VNFs rely on DHCP), the system's VLAN ranges must be segregated per
 physical network in the neutron/ML2 configuration.
 
-### Edge Topology Introspection
+### Edge topology introspection
 
-#### Automated Edge Topology Introspection
+#### Automated edge topology introspection
 
 When the nic-mapping agent extension is enabled, it will persist the _physnet_ <-> _compute,interface_ relation in the Neutron database so it can wire
 Neutron ports properly in the Fabric.
 
 The known interface mappings can be consulted using the CLI command `openstack eda interface mapping list`.
 
-#### LLDP Provisioning
+#### LLDP provisioning
 
 LLDP must be enabled on all data plane interfaces of the controllers and computes for topology discovery. For RHOSP 17.1, see the
 [RHOSP 17.1 Installation](installation/rhosp-installation.md#step-7-configure-lldp-on-overcloud-nodes) guide; for RHOSO 18, configure LLDP on EDPM nodes via an
@@ -243,7 +243,7 @@ Neutron instances. This can lead to a situation when multiple processing instanc
 results.
 It is recommended to ensure no Audit exist in Connect in `InProgress` state prior to creating a new Audit request.
 
-### Client Provider
+### Client provider
 
 The [OpenStack Client Provider](client-provider/index.md) is a technical preview. It publishes OpenStack VM NIC metadata into
 the EDA `networks` client table so that the Client Engine can correlate those VMs with fabric `BridgeDomain` resources.

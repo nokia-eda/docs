@@ -1,4 +1,4 @@
-# Kubernetes Plugin Helm Installation
+# Kubernetes plugin Helm installation
 
 This guide provides step-by-step instructions for installing the EDA Connect Kubernetes plugin using Helm charts.
 
@@ -13,9 +13,9 @@ described in the [Kubernetes Plugin Installation](index.md) guide.
 * EDA Kubernetes preparation steps (Service Account and Token) must be completed
 * Helm 3.x installed on your system
 
-## Installation Steps
+## Installation steps
 
-### Step 1: Fetch the EDA Connect OpenShift Plugin Helm Charts
+### Step 1: Fetch the EDA Connect OpenShift plugin Helm charts
 
 There are two ways to get the Helm charts to deploy the EDA Connect OpenShift plugin:
 
@@ -41,7 +41,7 @@ update the version number in the command accordingly.
 
 ///
 
-### Step 2: Create a Namespace for the OpenShift Plugin
+### Step 2: Create a namespace for the OpenShift plugin
 
 The OpenShift Plugin uses its own namespace to separate it from other resources in the OpenShift cluster:
 
@@ -49,7 +49,7 @@ The OpenShift Plugin uses its own namespace to separate it from other resources 
 kubectl create namespace eda-connect-k8s-controller
 ```
 
-### Step 3: Configure the Controller Image
+### Step 3: Configure the controller image
 
 When the EDA Connect OpenShift Plugin Controller is being installed in an internet-enabled cluster, no further configuration is needed.
 
@@ -83,7 +83,7 @@ to update the saved bundle with the latest image reference in the eda adm deploy
 
 ///
 
-### Step 4: Set Up the Helm Values
+### Step 4: Set up the Helm values
 
 Create a `helm-values.yaml` file with the following content and update the fields as appropriate:
 
@@ -91,7 +91,7 @@ Create a `helm-values.yaml` file with the following content and update the field
 --8<-- "docs/user-guide/connect/resources/openshift-helm-values.yaml"
 ```
 
-#### Helm Values Reference
+#### Helm values reference
 
 The possible Helm Values are:
 
@@ -145,7 +145,7 @@ echo "$TOKEN" | base64 --decode
 : The service account name for the account created in
 the [Create a Service Account](index.md#create-a-service-account) section.
 
-### Step 5: Deploy the Plugin
+### Step 5: Deploy the plugin
 
 Deploy the EDA Connect OpenShift Plugin using Helm:
 
@@ -155,7 +155,7 @@ helm install eda-k8s connect-k8s-helm-charts/ \
   -f helm-values.yaml
 ```
 
-## Post-Installation Verification
+## Post-installation verification
 
 After deployment, verify the installation was successful using the steps described in
 the [Post-Installation Verification](index.md#post-installation-verification) section of the
