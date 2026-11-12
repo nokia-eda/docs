@@ -130,8 +130,19 @@ The `VmwarePluginInstance` resource supports the following key parameters:
 | `authSecretRef`            | Name of the Kubernetes Secret containing VCSA credentials                                                  | Yes          |
 | `heartbeatIntervalSeconds` | Interval in seconds for plugin heartbeat to EDA (default: 30s).                                            | No           |
 | `vcsaTlsVerify`            | Whether to verify the TLS certificate of VCSA (default: true).                                             | No           |
-| `VCSACertificate`          | PEM encoded certificate for VCSA if self-signed (default: empty).                                          | No           |
+| `vcsaCertificate`          | Deprecated. PEM encoded certificate for VCSA (default: empty). See [TLS verification](#tls-verification).  | No           |
 | `operationalMode`          | Restricts the plugin to `Unrestricted`, `ConnectManagedOnly`, or `EDAManagedOnly` (default: Unrestricted). | No           |
+
+### TLS verification
+
+When `vcsaTlsVerify` is `true`, the plugin verifies the VCSA certificate against the Nokia EDA external trust bundle.
+The bundle contains the default public root CAs.
+If a private or self-signed CA signs the VCSA certificate, add that CA to the bundle.
+See [Adding certificates to the bundle](../../../security/certificate-management.md#adding-certificates-to-the-bundle).
+
+/// warning | vcsaCertificate deprecated
+The `vcsaCertificate` field is deprecated. When this field is set, the plugin trusts it in addition to the external trust bundle.
+///
 
 ## Post-installation verification
 
