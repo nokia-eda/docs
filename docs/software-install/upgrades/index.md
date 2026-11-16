@@ -60,7 +60,7 @@ In case you are upgrading EDA releases v26.4.x and below to a newer version of E
 2. Upgrade the Nokia EDA applications to the new version of EDA.
 3. Take the backup of the cluster.
 4. Deploy a new EDA cluster using the `edaadm` tool with the desired (or default) Kubernetes version that is newer than v1.35.
-5. Install the target EDA version and restore the backup collected in step 3.
+5. Install the target EDA version and [restore the backup](#restoring-a-backup-in-a-new-cluster) collected in step 3.
 
 ///
 
@@ -75,7 +75,7 @@ When running Nokia EDA cluster on virtual machines it might be easier to perform
 1. Take a backup of your existing Nokia EDA cluster.
 2. Download an `edaadm` version that comes with the desired Talos and Kubernetes versions as per the [version matrix](../index.md#version-information).
 3. Install a new Nokia EDA cluster following the [installation procedure](../index.md).
-4. Restore your backup in the new cluster and upgrade your EDA applications if necessary.
+4. [Restore your backup](#restoring-a-backup-in-a-new-cluster) in the new cluster, then upgrade your EDA applications and re-apply the platform resources.
 ///
 
 /// tab | Upgrade in a running EDA cluster
@@ -516,6 +516,12 @@ Restore your cluster to its previous state by running the following command:
 
 ```{.shell .no-select}
 edactl platform restore /tmp/eda-backup.tar.gz
+```
+
+The restore returns the cluster to the state captured in the backup, so it also removes platform resources that the backup does not contain, such as the HTTP proxy configuration and the external trust bundle. Once the restore completes, re-apply these resources and upgrade your applications to the versions compatible with the new Nokia EDA core, as described in [Upgrading your applications](#upgrading-your-applications):
+
+```{.shell .no-select}
+make eda-install-apps eda-upgrade-resources-after-restore
 ```
 
 [^1]: Replace with your base namespace if you modified it.
