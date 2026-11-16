@@ -19,6 +19,8 @@
 * `generate`: based on your API resources, defined in the Go files under `api/`, generate equivalent python models to be used as an SDK in your intents, CRDs, OpenAPI specs, and keep your manifest up-to-date. It also generates your [table schemas](#defining-table-schemas) from the Go files under `tableschemas/`.
 * `generate appsettings`: Scaffold a new `settings` directory, which you can further customise to provide documentation for your app's settings.
 * `generate appsettings-openapi`: Generate an OpenAPI spec based on the settings struct in your `settings` directory.
+* `docs serve`: preview your apps' [documentation](#building-app-documentation) on a local web server.
+* `docs build`: build your apps' [documentation](#building-app-documentation) as an HTML site.
 * `deploy`: build, publish and install your application in your EDA cluster, allowing you to test it immediately and iteratively, during development[^1].
 * `import pyapi`: import a Python API of an existing app into your app.[^2]
 
@@ -384,6 +386,41 @@ spec:
 `edabuilder generate` overwrites the files in `resources/generated/`, so make your changes in the Go structs. `edabuilder` derives the resource name from `--name`: `--name myEndpoints` creates a table named `my-endpoints`.
 
 These schemas describe the entries of a client table; they don't create them. Your provider writes its entries at runtime, under `.namespace.clienttables.v1.<table>.<table-version>{<keys>}.provider-<provider>`, where `<table-version>` is the `version` of the `ClientTable` resource. The LLDP provider, for example, writes under `.namespace.clienttables.v1.networks.v1{<keys>}.provider-lldp`. To see the resulting schema of the table, run `edactl schema .namespace.clienttables.v1.networks.v1`.
+
+## Building app documentation
+
+Each app stores Markdown documentation in its `docs` directory. See [Application Components](components.md#documentation). You need Docker or Podman because `edabuilder` renders the pages with MkDocs in a container.
+
+To preview the pages while you write them, serve them locally:
+
+```shell
+edabuilder docs serve
+```
+
+The site is available at `http://localhost:8000`. To use another port, add `--port <port>`.
+
+To build the site into a directory, for example to host it on your own web server, run:
+
+```shell
+edabuilder docs build --destination out
+```
+
+From the project root, the command builds one site for all apps. From an app root or with `--app <app-directory>`, it builds documentation for that app only. Repeat `--app` to combine several apps.
+
+The destination directory contains:
+
+* `site/`: the HTML site, with a directory per app named after the app group, for example `my-app.eda.local/`.
+* `md/`: the Markdown pages of each app, with the variables, macros, and snippets filled in.
+
+`edabuilder` writes only to an empty or nonexistent destination directory, or one that contains a previous build. It marks each build with a `.edabuilder-docs` file. It replaces a previous build only after the new build succeeds. For any other directory, the command stops:
+
+```text
+out does not look like a previous docs build, refusing to overwrite
+```
+
+`docs build` runs MkDocs in strict mode. Warnings, for example a link to a missing page, fail the build. To build the site despite warnings, add `--no-strict`. If MkDocs fails, `edabuilder` shows the MkDocs output and exits with the MkDocs exit code. Add `--verbose` to show the MkDocs output for a successful build.
+
+Both commands run an MkDocs container image from `ghcr.io/eda-labs`. To use another image, for example from a mirror, add `--image <image>`.
 
 ## Configuring deploy targets
 
