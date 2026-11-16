@@ -66,7 +66,7 @@ Apps that implement logic as Kubernetes controllers rather than Python intents r
 
 ## Documentation
 
-Each application contains its own documentation in the **`docs`** directory. The documentation is written in Markdown and includes the overview of the application, its components, license info, usage examples and documentation for each resource defined by the application.
+Each application contains its own documentation in the **`docs`** directory. The documentation is written in Markdown and includes the overview of the application, its components, license info, usage examples and documentation for each resource defined by the application. To preview or build the documentation, see [Building app documentation](edabuilder.md#building-app-documentation).
 
 ## Manifest
 
