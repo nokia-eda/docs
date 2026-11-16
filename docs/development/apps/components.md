@@ -4,19 +4,29 @@ Each application in EDA is its own directory in the EDA project repository[^1]. 
 
 ```title="contents of the bottom_toolbar app directory"
 .
+├── alarms
 ├── api
+├── build
 ├── crds
 ├── docs
 ├── examples
+├── i18n
 ├── intents
 ├── openapiv3
+├── rbac
+├── resources
+├── tableschemas
 ├── test
 ├── ui
-├── workflows
 ├── go.mod
 ├── go.sum
 └── manifest.yaml
 ```
+
+The `bottom_toolbar` app has no operators or workflows. When you add them to an app, `edabuilder` creates these directories:
+
+* **`operators`**: one directory per operator, with its controllers and webhooks. See [Operators](#operators).
+* **`workflows`**: one directory per workflow. See [Workflows](#workflows).
 
 ## Application API
 
@@ -47,6 +57,12 @@ The developers can create and bundle custom UI dashboards, adding observability 
 Workflows are the "run to completion" applications that can be triggered by the resources, users or API clients. Workflows are typically used to implement the logic of the application for one-shot operations - things like upgrades, network pings, route information collection or other operations that are not perpetually ongoing.
 
 Workflows are typically written in Go, but can be written in any language for which EDA Development Kit (EDK) support is available.
+
+`edabuilder create workflow --resource <kind>` scaffolds a workflow for a resource in the **`workflows`** directory.
+
+## Operators
+
+Apps that implement logic as Kubernetes controllers rather than Python intents run them in an operator. `edabuilder create operator --name <name>` scaffolds **`operators/<name>`** with a `Dockerfile` plus deployment and RBAC files that the manifest installs. To add a controller or webhook for a resource to the operator, use `edabuilder create controller` or `edabuilder create webhook` with `--operator <name> --resource <kind>`.
 
 ## Documentation
 
