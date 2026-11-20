@@ -69,41 +69,41 @@ To avoid excessive memory use by FlowEngine, Nokia EDA enforces the following:
 
 ## Workflows in the Nokia EDA UI
 
-### Workflow Definitions <span id="workflows-definition-list-page"></span>
+### Workflow definitions <span id="workflows-definition-list-page"></span>
 
-The **Workflow Definitions** page shows all available workflow definitions provided from Nokia EDA apps. From the **Main** navigation panel, click **Workflows** under the **SYSTEM** group. Then, select **Workflow Definitions** from the drop-down list.
+The **Workflow definitions** page shows all available workflow definitions provided from Nokia EDA apps. From the **Main** navigation panel, click **Workflows** under the **SYSTEM** group. Then, select **Workflow definitions** from the drop-down list.
 
--{{image(url="graphics/workflows-definitions-26_8_1.png", title="Workflow Definitions page", shadow=true, padding=20)}}-
+-{{image(url="graphics/workflows-definitions-26_8_1.png", title="The Workflow definitions page", shadow=true, padding=20)}}-
 
 The following table summarizes some of the workflow definitions shipped with the Nokia EDA apps.
 
 Table: Workflow definitions
 
-|Workflow definition|App Name|Description|
+|Workflow definition|App name|Description|
 |-------------------|-------|-------|
-|App Installer|EDA Store|Used to install or delete Nokia EDA apps.|
+|App installer|EDA Store|Used to install or delete Nokia EDA apps.|
 |Attachment Lookup|Routing|Used to look up attachments (where an address is attached in the network) on a set of nodes. The output shows the matching attachments, including the node, network instance, prefix, interface, and next hop group ID.|
 |Check BGP|Protocols|Checks the state and status of the BGP peers that match the selection criteria.|
-|Check Interfaces|Interfaces|Used to check the state and status of the matched nodes. Use interface selectors to select target interfaces on which to run this workflow.|
-|Deploy Image|Operating System|Used to upgrade or downgrade software images on specified targets.<br>  It also supports tranches, which are groups of targets that can be upgraded together. By default, the system runs a set of checks before and after the image change; you can update this behavior by setting the **Checks** field.<br> This workflow also supports canary nodes, which are used to test images before a broader rollout. Canary nodes are upgraded before any other targets. To identify the canary nodes, use node selectors that match labels on TopoNode resources, including those in the list of nodes to be imaged.|
-|Deploy Image Pipeline|Operating System|Orchestrates image deployment as a distributed pipeline on specified targets. It also supports tranches, which are groups of targets that can be upgraded together. By default, the system runs a set of checks before and after the image change; you can update this behavior by setting the **Checks** field.<br> This workflow also supports canary nodes, which are used to test images before a broader rollout. Canary nodes are upgraded before any other targets. To identify the canary nodes, use node selectors that match labels on TopoNode resources, including those in the list of nodes to be imaged.|
-|Fabric Topology|Fabrics|Used to provide input to define a fabric topology.|
-|Group Tag Pool Setup|Microsegmentation|Resizes the global and local Group Tag IndexAllocationPool resources (group-tag-pool-global and group-tag-pool-local) from which Group Tag IDs are allocated. Defines Global, Local, and Reserved index segments validated against 7220 IXR D2/D3 (max 127) and D4/D5 (max 16383) hardware limits. Refuses to apply a layout that would invalidate existing allocations; reserved segments can be held for future use.|
-|Edge Ping|Services|Used to initiate a ping to an edge interface resource; specify a gateway or edge mesh.|
-|ISL Ping|Fabrics|Used to ping inter-switch links (ISLs) to verify connectivity within a fabric. You can specify a list of fabrics, ISLs, or selectors for both to match ISLs. This workflow shows the results of the pings, including the status of each ISL.|
-|Load Image|Operating System|Loads a software image onto specified targets.|
+|Check interfaces|Interfaces|Used to check the state and status of the matched nodes. Use interface selectors to select target interfaces on which to run this workflow.|
+|Deploy image|Operating System|Used to upgrade or downgrade software images on specified targets.<br>  It also supports tranches, which are groups of targets that can be upgraded together. By default, the system runs a set of checks before and after the image change; you can update this behavior by setting the **Checks** field.<br> This workflow also supports canary nodes, which are used to test images before a broader rollout. Canary nodes are upgraded before any other targets. To identify the canary nodes, use node selectors that match labels on TopoNode resources, including those in the list of nodes to be imaged.|
+|Deploy image pipeline|Operating system|Orchestrates image deployment as a distributed pipeline on specified targets. It also supports tranches, which are groups of targets that can be upgraded together. By default, the system runs a set of checks before and after the image change; you can update this behavior by setting the **Checks** field.<br> This workflow also supports canary nodes, which are used to test images before a broader rollout. Canary nodes are upgraded before any other targets. To identify the canary nodes, use node selectors that match labels on TopoNode resources, including those in the list of nodes to be imaged.|
+|Fabric topology|Fabrics|Used to provide input to define a fabric topology.|
+|Group tag pool setup|Microsegmentation|Resizes the global and local Group Tag IndexAllocationPool resources (group-tag-pool-global and group-tag-pool-local) from which Group Tag IDs are allocated. Defines Global, Local, and Reserved index segments validated against 7220 IXR D2/D3 (max 127) and D4/D5 (max 16383) hardware limits. Refuses to apply a layout that would invalidate existing allocations; reserved segments can be held for future use.|
+|Edge ping|Services|Used to initiate a ping to an edge interface resource; specify a gateway or edge mesh.|
+|ISL ping|Fabrics|Used to ping inter-switch links (ISLs) to verify connectivity within a fabric. You can specify a list of fabrics, ISLs, or selectors for both to match ISLs. This workflow shows the results of the pings, including the status of each ISL.|
+|Load image|Operating system|Loads a software image onto specified targets.|
 |Locator|Support|Typically used to guide on-site technicians to the correct target requiring maintenance; enables the LED locator for a target.|
-|Network Topology|Topologies|Performs create, replace, and delete operations for topology resources.|
+|Network topology|Topologies|Performs create, replace, and delete operations for topology resources.|
 |Ping|OAM|Performs a ping to an address on a node or a set of nodes.|
 |Platform Backups|CoreExt|Used to create and manage platform backups.|
-|Push CLI Plugin|Environment|Used to push a CLI plug-in to a node. For SR Linux, the plug-in that you specify must include the `.py` extension, without leading slashes, for example, `"myplugin.py"`.|
-|Push Environment|Environment|Used to set up the global environment on a node. For SR Linux, this results in an overwrite of the `/etc/opt/srlinux/env` file.|
+|Push CLI plugin|Environment|Used to push a CLI plug-in to a node. For SR Linux, the plug-in that you specify must include the `.py` extension, without leading slashes, for example, `"myplugin.py"`.|
+|Push environment|Environment|Used to set up the global environment on a node. For SR Linux, this results in an overwrite of the `/etc/opt/srlinux/env` file.|
 |RebootNode|Components|Reboots specified nodes.|
-|Rotate Certificates|Bootstrap|Rotates certificates on specified targets.|
-|Route Lookup|Routing|Used to look up routes on a set of nodes. The output shows the matching route and the set of ingress interfaces used to reach it.|
-|Route Trace|Routing|Used to trace routes for specified targets.|
+|Rotate certificates|Bootstrap|Rotates certificates on specified targets.|
+|Route lookup|Routing|Used to look up routes on a set of nodes. The output shows the matching route and the set of ingress interfaces used to reach it.|
+|Route trace|Routing|Used to trace routes for specified targets.|
 |System Ping|Routing|Used to initiate a system ping from a set of nodes to verify connectivity.|
-|Tech Support|OAM|Generates technical support packages for a node or set of nodes; typically used for debugging.|
+|Tech support|OAM|Generates technical support packages for a node or set of nodes; typically used for debugging.|
 |TraceRoute|OAM|Performs a traceroute from a node or set of nodes to a destination address.|
 |Workflow|Core|A generic workflow definition. This workflow is used by some workflows to create subflows without a predefined schema.|
 |ZTP|Operating System|Performs zero-touch provisioning on specified targets, enabling nodes to bootstrap and download software, configuration, and other required artifacts.|
@@ -183,18 +183,18 @@ The execution of some workflows produces artifacts that you can download. If a f
 
 You can create a workflow using one of the following procedures:
 
-- [Running a workflow from the Workflow Definitions page](workflows.md#workflows-definition-list-page)
-- [Running a workflow from the Workflow Runs page](workflows.md#workflows-runs)
+- [Running a workflow from the Workflow definitions page](workflows.md#workflows-definition-list-page)
+- [Running a workflow from the Workflow runs page](workflows.md#workflows-runs)
 - [Triggering a workflow from the resource action menu](workflows.md#trigger-workflows-from-resource-action-menu)
 
-#### Running a workflow from the Workflow Definitions page <span id="run-workflow-from-workflow-definition-list-page"></span>
+#### Running a workflow from the Workflow definitions page <span id="run-workflow-from-workflow-definition-list-page"></span>
 
 You can run a workflow by creating a new instance of the selected workflow definition.
 
 **Procedure**
 /// html | div.steps
 
-1. Select the workflow definition that you want to run by double-clicking it or clicking **Run** from the **Table row actions** icon.
+1. Select the workflow definition that you want to run by double-clicking it or clicking **Run** from the **Table row actions** menu.
 
 2. In the form that displays, fill in the values for the workflow.
 
@@ -203,7 +203,7 @@ You can run a workflow by creating a new instance of the selected workflow defin
 3. Click **Run**.
 ///
 
-#### Running a workflow from the Workflow Runs page <span id="run-workflow-from-workflow-executions-page"></span>
+#### Running a workflow from the Workflow runs page <span id="run-workflow-from-workflow-executions-page"></span>
 
 You can create a new workflow by selecting the type of workflow that you want or by duplicating an existing workflow and updating the prepopulated specifications.
 
@@ -235,13 +235,13 @@ You can create a new workflow by selecting the type of workflow that you want or
 
 #### Triggering a workflow from the resource action menu <span id="trigger-workflows-from-resource-action-menu"></span>
 
-You can run a workflow from the **Row action menu** of target resources. Workflows are nested by UI category; if a workflow has no UI set, it remains at the top level under Workflows.
+You can run a workflow from the **Table row actions** menu of target resources. Workflows are nested by UI category; if a workflow has no UI set, it remains at the top level under Workflows.
 
 Workflow definitions define some types of resources as subjects. These workflows are listed in the action menu of the relevant resources. For example, the Ping workflow accepts a node as subject and can be triggered from the node action menu:
 
 -{{image(url="graphics/workflows-from-resources.png", title="Workflows from resources", shadow=true, padding=20)}}-
 
-Some workflows allow you to select multiple resources in the same workflow. For example, for the Deploy Image workflow, you can identify multiple Node resources. You cannot include resources from multiple namespaces in the same workflow input. The bulk workflow actions function is disabled when the UI page is set to **All Namespaces**.
+Some workflows allow you to select multiple resources in the same workflow. For example, for the Deploy image workflow, you can identify multiple Node resources. You cannot include resources from multiple namespaces in the same workflow input. The bulk workflow actions function is disabled when the UI page is set to **All namespaces**.
 
 The following example executes the Ping workflow.
 

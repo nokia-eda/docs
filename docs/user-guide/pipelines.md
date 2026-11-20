@@ -690,28 +690,28 @@ The **Pipelines** page displays a datagrid with the following information:
 | -------- | ------------- |
 | **Name** | Runner name (for example, `tnx-82-runner-1`). |
 | **Namespace** | The namespace of the runner. |
-| **API Version** | API group and version of the resource (for example, `core.eda.nokia.com/v1`). |
+| **API version** | API group and version of the resource (for example, `core.eda.nokia.com/v1`). |
 | **Kind** | Resource kind. Pipeline runners are listed as `TransactionPipelineRunner`. |
 | **Labels** | Labels applied on the runner. |
 | **State** | Run state—one of **WaitingToStart**, **Running**, **Completed**, or **Failed**. |
 | **Runner ID** | Runtime identifier for the runner (for example, `1`). |
 | **Reason** | Why the runner is in this state (for example, `PreCommitFailed`). |
 | **Error** | Error details when the run fails. |
-| **Start Time** | When the run started. |
-| **Last Update** | When the runner status was last updated. |
+| **Start time** | When the run started. |
+| **Last update** | When the runner status was last updated. |
 | **Duration** | Elapsed time of the run. |
-| **Pipeline Runs** | Link to the pipeline runs for this runner (for example, **1 item(s)**). |
+| **Pipeline runs** | Link to the pipeline runs for this runner (for example, **1 item(s)**). |
 | **Transaction ID** | Link to the transaction that triggered the run (for example, `82`). |
 
 From the **Pipelines** page, double-click a runner to display the summary for that run or click the transaction ID to go to the transaction that triggered the pipeline.
 
-### The Runner Summary page
+### The Runner summary page
 
-The **Runner Summary** page includes a **Runner Summary** panel and a **Jobs** panel.
+The **Runner summary** page includes a **Runner summary** panel and a **Jobs** panel.
 
-The **Runner Summary** panel shows run state, commit result, and links to phase and job details for the selected runner.
+The **Runner summary** panel shows run state, commit result, and links to phase and job details for the selected runner.
 
--{{image(url="graphics/pipelines-runner-summary.png", title="**Runner Summary** page", shadow=true, padding=20)}}-
+-{{image(url="graphics/pipelines-runner-summary.png", title="**Runner summary** page", shadow=true, padding=20)}}-
 
 The **Jobs** panel lists all jobs per phase and whether each job succeeded, failed, or was skipped. Click the expand icon to display all jobs per phase.
 

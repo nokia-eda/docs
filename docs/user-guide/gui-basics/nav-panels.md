@@ -5,9 +5,9 @@ The Nokia EDA side navigation panel always includes a set of core items. As you 
 By default, the menu items are divided into two panels:
 
 - **Main**: this panel contains the majority of options you can use to manage resources with Nokia EDA.
-- **System Administration**: this panel contains options you can use to manage the Nokia EDA application itself, as well as user management and node management selections.
+- **System administration**: this panel contains options you can use to manage the Nokia EDA application itself, as well as user management and node management selections.
 
-You can use the menu options to display the **Main** panel; or the **System Administration** menu; or select **All** to display items from both.
+You can use the menu options to display the **Main** panel; or the **System administration** menu; or select **All** to display items from both.
 
 -{{image(url="../graphics/sc0208.png", title="Menu display options", shadow=true, padding=20)}}-
 
@@ -40,7 +40,7 @@ Custom panels can also include links to saved EQL queries, and saved dashboards,
 
 To further help you manage navigation, you can also show or hide any of the standard or custom Nokia EDA navigation panels.
 
-Using the [**Manage Panels**](#managing-panels) option in the Nokia EDA menu, you can:
+Using the [**Manage panels**](#managing-panels) option in the Nokia EDA menu, you can:
 
 - Duplicate an existing standard or custom navigation panel (a duplicated navigation panel generally serves as the starting point for creating a modified version of it)
 - Edit or duplicate an existing custom panel
@@ -75,11 +75,11 @@ Table: Elements of the Custom Navigation Panel Editor
 
 1. Do either of the following:
 
-    - To build a custom navigation panel from scratch, from the **Main** navigation panel, click **Main** and select **Create Panel** from the drop-down list.
+    - To build a custom navigation panel from scratch, from the **Main** navigation panel, click **Main** and select **Create panel** from the drop-down list.
 
-    - To start your design from an existing navigation panel, from the **Main** navigation panel click **Main** and select  **Manage Panels** from the drop-down list. Select a navigation panel from the resulting list, and click **Duplicate Panel** from the available actions for that selection.
+    - To start your design from an existing navigation panel, from the **Main** navigation panel click **Main** and select  **Manage panels** from the drop-down list. Select a navigation panel from the resulting list, and click **Duplicate** from the available actions for that selection.
 
-1. Enter a name for your panel in the **Panel Name** field.
+1. Enter a name for your panel in the **Panel name** field.
 
 1. Add one or more categories from the standard navigation panels into your custom panel.
 
@@ -99,7 +99,7 @@ Table: Elements of the Custom Navigation Panel Editor
 
     1. <span id="cnp-substep3a"></span>Click **Create new category** to open the **Create Category** form.
 
-    1. Enter a name in the **Category Name** field.
+    1. Enter a name in the **Category name** field.
 
     1. <span id="cnp-substep3c"></span>Select an icon to display next to this category in the custom navigation panel.
 
@@ -107,29 +107,29 @@ Table: Elements of the Custom Navigation Panel Editor
 
 1. Add one or more custom menu items to your navigation panel and define their target.
 
-    1. <span id="cnp-substep4a"></span>Click **+ Add menu item** to open the **Create Custom Menu** form.
+    1. <span id="cnp-substep4a"></span>Click **+ Add menu item** to open the **Create custom menu** form.
 
     1. Select a **Category** already in your custom navigation panel to contain your menu item.
 
-    1. <span id="cnp-substep4c"></span>Enter a **Custom Menu Name** for your menu item.
+    1. <span id="cnp-substep4c"></span>Enter a **Custom menu name** for your menu item.
 
-    1. Specify the target page for the custom link by providing a URL in the **Custom Menu Link** field. Both internal and external links are supported.
+    1. Specify the target page for the custom link by providing a URL in the **Custom menu link** field. Both internal and external links are supported.
 
-        - For an internal link, click the **Custom Menu Link** drop-down list and select an existing page in the Nokia EDA UI from the displayed list. Some internal links require additional configuration:
+        - For an internal link, click the **Custom menu link** drop-down list and select an existing page in the Nokia EDA UI from the displayed list. Some internal links require additional configuration:
 
-            - Alarms: Select a **Screen Name** to identify the specific Alarms page to display. If navigating to the alarm list screen, optionally enter an EQL expression to filter the set of alarms displayed. Click **Validate** to confirm the EQL expression is valid before saving the custom menu item.
+            - Alarms: Select a **Screen name** to identify the specific Alarms page to display. If navigating to the alarm list screen, optionally enter an EQL expression to filter the set of alarms displayed. Click **Validate** to confirm the EQL expression is valid before saving the custom menu item.
 
-            - Dashboard: Use the **Available Dashboards** drop-down list to select an existing dashboard as the link target.
+            - Dashboard: Use the **Available dashboards** drop-down list to select an existing dashboard as the link target.
 
             - Query: Enter and validate an EQL query.
 
-            - Merge Requests: Optionally enter and validate an EQL expression to filter the Merge Requests lists.
+            - Merge requests: Optionally enter and validate an EQL expression to filter the Merge requests lists.
 
-            - Role-Based Access Control: Select a **Screen Name** to identify the specific User Management page to display.
+            - Role-Based Access Control: Select a **Screen name** to identify the specific User Management page to display.
 
-            - Resources: Select a Group, Version, and Kind in the **GVK Definition** field to specify the target resource. Select a **Screen Name** to identify the specific Resources page to display; the default screen is the resource list view. Optionally enter and validate an EQL expression to filter the resource list.
+            - Resources: Select a Group, Version, and Kind in the **GVK definition** field to specify the target resource. Select a **Screen name** to identify the specific Resources page to display; the default screen is the resource list view. Optionally enter and validate an EQL expression to filter the resource list.
 
-        - For an external link, click the **Custom Menu Link** drop-down and select External to display the **URL Endpoint** field. In this field, enter our external link as a URL. For example: [https://docs.eda.dev/](https://docs.eda.dev/).
+        - For an external link, click the **Custom menu link** drop-down and select External to display the **URL endpoint** field. In this field, enter our external link as a URL. For example: [https://docs.eda.dev/](https://docs.eda.dev/).
   
     1. <span id="cnp-substep4f"></span>Use the **Open link in new tab** check box to indicate whether the target page should replace the current tab, or open a new tab when it opens.
 
@@ -159,8 +159,8 @@ Table: Elements of the Custom Navigation Panel Editor
        - For a menu item: change any of the properties of the menu item, including:
 
          - Category
-         - Custom Menu Item Name
-         - Custom Menu Link
+         - Custom menu item name
+         - Custom menu link
          - 'Open link in new tab' option
 
 4. Click **Save**.
@@ -173,7 +173,7 @@ To manage existing standard and custom navigation panels:
 
 /// html | div.steps
 
-1. Open the drop-down menu at the top of the navigation panel and click **Manage Panels**.
+1. Open the drop-down menu at the top of the navigation panel and click **Manage panels**.
 
 1. Find the navigation panel you want to work with in the resulting list.
 
@@ -193,5 +193,5 @@ Published panels are available to all users who have read access to shared user 
 
 /// admonition | Note
     type: subtle-note
-You cannot edit or delete the standard Main or System Administration navigation panels.
+You cannot edit or delete the standard **Main** or **System administration** navigation panels.
 ///

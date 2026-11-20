@@ -189,7 +189,7 @@ EDA supports the following synchronization operations:
 | **Rebase** | Rebase | Updates the branch baseline to match the current state of main, then reapplies changes made in the branch. If main and branch both changed the same resources, EDA performs a three-way merge and may require you to resolve conflicts in the branch UI before the rebase completes. During rebase, any existing branch changes are held in a merge request **within the branch cluster** until you merge that MR; if the branch contains no changes, no merge request is created. |
 | **Restore** | Restore | Discards all changes in the branch and realigns the branch cluster with the current state of main. Use this when you want to abandon branch work and start fresh from main. |
 | **Diff** | Diffs | Lists custom resources whose configuration in the branch differs from main, compared against the **last rebase point**. Viewing diffs does not modify either cluster. Diffs remain until you rebase the branch. |
-| **Merge to main** | Merge to Main | Squashes the branch's configuration changes into a single merge request on main. When creating the merge request from the UI, you must provide a description. From main, complete the MR using the standard merge request workflow. See [Merge requests](../user-guide/merge-requests.md). |
+| **Merge to main** | Merge to main | Squashes the branch's configuration changes into a single merge request on main. When creating the merge request from the UI, you must provide a description. From main, complete the MR using the standard merge request workflow. See [Merge requests](../user-guide/merge-requests.md). |
 
 For remote branches operating in public cloud, connectivity from the branch back to main is not guaranteed. EDA addresses this by having the main cluster initiate outbound connections to the branch, as described in [Branching concepts](#branching-concepts).
 
@@ -207,7 +207,7 @@ In the branch cluster, the user is allowed to commit resource changes for which 
     type: subtle-note
 Users, user groups, and role assignments are stored in Keycloak and therefore synchronized automatically between main and branches.
 
-However, the Cluster Roles and Roles themselves are resources local to the branch. When modifying a Cluster Role or Role on main, the branch will not apply these changes until the branch is rebased or restored from main.
+However, the Cluster roles and Roles themselves are resources local to the branch. When modifying a Cluster role or Role on main, the branch will not apply these changes until the branch is rebased or restored from main.
 ///
 
 ## Application changes in branches
@@ -223,7 +223,7 @@ Most EDA resources in a branch can be modified and later merged to main. The fol
 
 ### SimLink and SimNode
 
-`SimLink` and `SimNode` resources are available in the branch UI and API even when simulation is disabled in `EngineConfig` (`.spec.simulate` is `false` on main). They appear under a **Simulation** category in system administration.
+`SimLink` and `SimNode` resources are available in the branch UI and API even when simulation is disabled in `EngineConfig` (`.spec.simulate` is `false` on main). They appear under a **SIMULATION** category in **System administration**.
 
 - On branch **creation** or **rebase**, SimLink and SimNode resources are synchronized from main into the branch.
 - When you create a **merge request** from the branch to main, changes to SimLink and SimNode resources are included in the MR.
@@ -263,7 +263,7 @@ Also, when you are in a branch that is not main, the Branch UI does not show the
 
 ### The Branches page
 
-The **Branches** page of the EDA UI can be found by selecting **System Administration / Platform / Branches** in the EDA navigation menu.
+The **Branches** page of the EDA UI can be found by selecting **System administration** > **PLATFORM** > **Branches** in the EDA navigation menu.
 
 The page displays a list of all current branches.
 
@@ -287,21 +287,21 @@ You must be in the main cluster UI to create new branches. You cannot create a n
 
 /// html | div.steps
 
-1. In the **System Administration/Platform** menu, select **Branches**.
+1. In the **System administration** > **PLATFORM** menu, select **Branches**.
 
 1. Click **Create** at the top of the **Branches** page.
 
-1. On the **Create Branch** page, enter a **Name** and, optionally, **Labels** and **Annotations** for this branch.
+1. On the **Branches** dialog, enter a **Name** and, optionally, **Labels** and **Annotations** for this branch.
 
 1. If this is a remote branch, enter the name of a `ClusterProvider`.
 
 1. Do one of the following:
      - Click **Commit** to immediately apply the changes and trigger any configured pipelines for pre- and post-commit tasks.
      - Click the drop-down control beside the **Commit** button and select **Commit without pipeline** to commit the change immediately without running any pre- or post-commit tasks from any associated pipelines.
-     - Click the drop-down control beside the **Commit** button and select **Add To Basket** to store these changes to be processed later as part of a transaction.
-     - Click the drop-down control beside the **Commit** button and select **Dry Run** to test your changes immediately, and reveal any issues before proceeding.
+     - Click the drop-down control beside the **Commit** button and select **Add to basket** to store these changes to be processed later as part of a transaction.
+     - Click the drop-down control beside the **Commit** button and select **Dry run** to test your changes immediately, and reveal any issues before proceeding.
 
-After you create at least one branch, the **Branch Selector** control displays at the top of the EDA UI.
+After you create at least one branch, the **Branch selector** control displays at the top of the EDA UI.
 
 ///
 
@@ -311,9 +311,9 @@ When you have a branch open other than main, follow these steps to perform actio
 
 /// html | div.steps
 
-1. Click the **Branch Selector** at the top of the EDA UI and select your branch from the displayed list.
+1. Click the **Branch selector** at the top of the EDA UI and select your branch from the displayed list.
 
-    EDA opens a new browser tab; in that tab, the UI switches to the selected branch. If you switched to a branch that is not main, the **Branch Selector** adopts color shading as an indicator that you are not in main.
+    EDA opens a new browser tab; in that tab, the UI switches to the selected branch. If you switched to a branch that is not main, the Branch Selector adopts color shading as an indicator that you are not in main.
 
 2. Choose one of the following:
 
@@ -324,7 +324,7 @@ When you have a branch open other than main, follow these steps to perform actio
 
 3. <span id="mbr-step-3"></span>To rebase your branch, do the following:
 
-      1. Click the **Branch Selector** and select **Rebase** from the action list.
+      1. Click the **Branch selector** and select **Rebase** from the action list.
 
       2. Click **OK** in the resulting confirmation dialog.
 
@@ -334,7 +334,7 @@ When you have a branch open other than main, follow these steps to perform actio
 
 4. <span id="mbr-step-4"></span>To restore your branch, do the following:
 
-      1. Click the **Branch Selector** and select **Restore** from the action list.
+      1. Click the **Branch selector** and select **Restore** from the action list.
 
       2. Click **OK** in the resulting confirmation dialog.
 
@@ -342,13 +342,13 @@ When you have a branch open other than main, follow these steps to perform actio
 
 5. <span id="mbr-step-5"></span>To view differences between your current branch and main, do the following:
 
-      1. Click the **Branch Selector** and select **Diffs** from the action list.
+      1. Click the **Branch selector** and select **Diffs** from the action list.
 
-         EDA displays a **Branch Diffs** view for your branch, showing where its resource configurations differ from those on main.
+         EDA displays a **Branch diffs** view for your branch, showing where its resource configurations differ from those on main.
 
       2. Optionally toggle between side-by-side and inline view using the buttons at the top right of the view.
 
-      3. Click Close to close the **Branch Diffs** view.
+      3. Click Close to close the **Branch diffs** view.
 
         /// admonition | Note
             type: subtle-note
@@ -357,13 +357,13 @@ When you have a branch open other than main, follow these steps to perform actio
 
 6. <span id="mbr-step-6"></span>To create a merge request to merge your branch into main, do the following:
 
-      1. Click the **Branch Selector** and select **Merge to Main** from the displayed list.
+      1. Click the **Branch selector** and select **Merge to main** from the displayed list.
 
-         The **Create Merge Request** dialog displays.
+         The **Create merge request** dialog displays.
 
       2. Enter a description for the merge request in the dialog and click **Create**.
 
-        EDA creates a new merge request for this transaction. A new tab opens showing the Merge Requests details page in the main branch.
+        EDA creates a new merge request for this transaction. A new tab opens showing the **Merge requests details** page in the main branch.
 
         From here, depending on the state of the merge request, you might be able to proceed immediately with the merge; or you might need to resolve merge conflicts before proceeding. For information about working with merge requests in EDA, see [Merge requests](../user-guide/merge-requests.md).
 

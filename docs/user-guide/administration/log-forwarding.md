@@ -24,7 +24,7 @@ To configuring syslog forwarding from the EDA UI:
 **Procedure**
 /// html | div.steps
 
-1. From the **System Administration** navigation panel, click **Log Outputs** in the **Platform** category.
+1. From the **System administration** navigation panel, click **Log outputs** in the **PLATFORM** category.
 2. Click **Create**.
 3. Enter a name
 4. Click the **Syslog** toggle.
@@ -33,11 +33,11 @@ To configuring syslog forwarding from the EDA UI:
 
       - **Port**: port of the remote server
       - **Mode**: TCP or UDP
-      - **Syslog Format**: RFC5424 or RFC3164
-      - **Max Size**: the maximum message size, in bytes
+      - **Syslog format**: RFC5424 or RFC3164
+      - **Max size**: the maximum message size, in bytes
 
 7. Optionally enable TLS, and configure settings:
-      - **Skip Verify**: disable server-certificate verification
-      - **Client Certificate**: enabled mTLS authentication
+      - **Skip verify**: disable server-certificate verification
+      - **Client certificate**: enabled mTLS authentication
   
 ///

@@ -31,13 +31,13 @@ You have access to every available namespace if you are:
 
 The data displayed in data grids always conforms to the selected namespace.
 
-- If you have selected **All Namespaces**, data grids contain data from all namespaces. You must have permissions defined in a cluster role to access data in this view.
+- If you have selected **All namespaces**, data grids contain data from all namespaces. You must have permissions defined in a cluster role to access data in this view.
 - If you have selected a specific namespace, data grids contain data exclusively from that namespace. You must have permissions defined in either a cluster role or a namespace role to access data in this view.
 - If you have permission for non-namespace resources, these are displayed in the Nokia EDA GUI for any selected namespace.
 
     /// Admonition | Note
         type: subtle-note
-    For EQL queries, **All Namespaces** must be selected to see results from the base namespace.
+    For EQL queries, **All namespaces** must be selected to see results from the base namespace.
     ///
 
 The currently selected namespace is automatically used as the **Namespace** value for any resource you create in the GUI. To create a resource in a different namespace, you must select the intended namespace in the selector.
@@ -52,7 +52,7 @@ Only users with sufficient privileges can create a new namespace.
 
 /// html | div.steps
 
-1. From the **System Administration** navigation panel, click **Namespaces**.
+1. From the **System administration** navigation panel, click **Namespaces**.
 
 2. On the **Namespaces** page, click **Create**.
 
@@ -63,6 +63,6 @@ Only users with sufficient privileges can create a new namespace.
     - Labels
     - Annotations
 
-4. Click **Commit** to commit your change immediately or click **Add To Transaction** to add this item to transactions to commit later.
+4. Click **Commit** to commit your change immediately or click **Add to transaction** to add this item to transactions to commit later.
 
 ///

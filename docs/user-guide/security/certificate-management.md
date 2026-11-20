@@ -1,4 +1,4 @@
-# Certificate Management
+# Certificate management
 
 -{{ js_script("/javascripts/viewer-static.min.js") }}-
 
@@ -174,7 +174,7 @@ Changes to these fields are picked up the next time the API pod is reconciled (f
 
 Nokia EDA API certificates can be customized to integrate with your organization's PKI infrastructure. There are two approaches: modify the API issuer to chain Nokia EDA certificates to your CA, or provide pre-generated certificates directly.
 
-##### Option 1: Modify the API Issuer
+##### Option 1: Modify the API issuer
 
 This approach integrates Nokia EDA into your organization's trust domain by modifying the default `eda-api-issuer` to chain to your enterprise CA. The CSI driver continues to handle certificate generation and automatic renewal, but certificates are now signed by your CA hierarchy.
 /// tab | EDA API User CA Issuer
@@ -184,13 +184,13 @@ This approach integrates Nokia EDA into your organization's trust domain by modi
 -{{ diagram(path='diagrams/eda-tls-issuers.drawio', title='EDA API Vault Issuer', page=4, zoom=1.0) }}-
 ///
 
-> You can use any Cert-Manager issuer type. Refer to the Cert-Manager documentation to choose and configure the Issuer that best fits your needs.
+> You can use any Cert-Manager Issuer type. Refer to the Cert-Manager documentation to choose and configure the issuer that best fits your needs.
 
-The procedure to modify the API Issuer to use your own (intermediate) CA includes the following steps:
+The procedure to modify the API issuer to use your own (intermediate) CA includes the following steps:
 
 /// html | div.steps
 
-1. **Create a Secret with your CA credentials**
+1. **Create a secret with your CA credentials**
 
     Create a Kubernetes Secret containing your intermediate CA certificate and private key:
 
@@ -226,7 +226,7 @@ The procedure to modify the API Issuer to use your own (intermediate) CA include
         secretName: enterprise-api-ca
     ```
 
-    Alternatively, if your organization uses a different issuer type (such as Vault, Venafi, or an ACME server), configure the Issuer accordingly:
+    Alternatively, if your organization uses a different issuer type (such as Vault, Venafi, or an ACME server), configure the issuer accordingly:
 
     ```yaml
     # Example: HashiCorp Vault issuer (or the community-driven fork OpenBao)
@@ -316,7 +316,7 @@ The procedure to provide your own API certificates includes the following steps:
         eda-api.${EDA_BASE_NAMESPACE}.svc.cluster.local
         ```
 
-    - **IP Addresses:** Nokia EDA IPv4 and/or IPv6 addresses, if IP access is allowed.
+    - **IP addresses:** Nokia EDA IPv4 and/or IPv6 addresses, if IP access is allowed.
 ///
 
 **When to use this approach:**
@@ -327,7 +327,7 @@ The procedure to provide your own API certificates includes the following steps:
 
 #### Distributing trust
 
-Clients that connect to the servers that use certificates signed by the Nokia EDA API Issuer must trust the Nokia EDA API CA certificate. The distribution of this CA certificate is handled using Cert-Manager's [**TrustManager Bundle**](https://cert-manager.io/docs/trust/trust-manager/#usage).
+Clients that connect to the servers that use certificates signed by the Nokia EDA API issuer must trust the Nokia EDA API CA certificate. The distribution of this CA certificate is handled using Cert-Manager's [**TrustManager Bundle**](https://cert-manager.io/docs/trust/trust-manager/#usage).
 
 The Nokia EDA API CA certificate is needed by a handful of pods, including the API server itself, Toolbox, Cert Checker, and the CX controller.
 Nokia EDA API CA is distributed using `eda-api-trust-bundle` Bundle resource:
@@ -363,7 +363,7 @@ spec:
 2. This bundle distributes `shadow-trust-bundle.pem` certificates from any secret with label `eda.nokia.com/shadow-ca: api` in `eda-system` namespace.
 3. The resulting set of certificates collected from `sources` is written to a configMap called `eda-api-trust-bundle` under key `trust-bundle.pem` in `eda-system` namespace.
 
-The TrustManager Bundle collects the current API CA certificate (`ca.crt`) and previously used (up to two) CA certificates stored under the `shadow-trust-bundle.pem` key in ConfigMaps labeled with `eda.nokia.com/shadow-ca: api`. It then consolidates these certificates into a single trust bundle, which is written to a ConfigMap named `eda-api-trust-bundle` within Nokia EDA's base namespace. Any system or component that needs to trust the Nokia EDA API should import this trust bundle.
+The TrustManager bundle collects the current API CA certificate (`ca.crt`) and previously used (up to two) CA certificates stored under the `shadow-trust-bundle.pem` key in ConfigMaps labeled with `eda.nokia.com/shadow-ca: api`. It then consolidates these certificates into a single trust bundle, which is written to a ConfigMap named `eda-api-trust-bundle` within Nokia EDA's base namespace. Any system or component that needs to trust the Nokia EDA API should import this trust bundle.
 
 To retrieve the current trust bundle, use:
 
@@ -534,11 +534,11 @@ The alarm is cleared once the certificate is successfully rotated.
 
 If this alarm is generated, check the status of Nokia EDA cert-manager, related CertificateRequest custom resources, and bootstrap server logs, and ensure the node is reachable so that its certificate key pair can be rotated.
 
-#### Bring your own Node Issuer
+#### Bring your own node issuer
 
 You can replace the default `eda-node-issuer` with a custom Cert-Manager Issuer that integrates with your organization's PKI. This allows node certificates to be signed by your enterprise CA while Nokia EDA continues to handle automatic certificate generation and rotation.
 
-Unlike the API Issuer (which is a single issuer for all API certificates), node issuers are referenced per `NodeSecurityProfile`. This enables different groups of nodes to use different issuers based on their security requirements or organizational boundaries.
+Unlike the API issuer (which is a single issuer for all API certificates), node issuers are referenced per `NodeSecurityProfile`. This enables different groups of nodes to use different issuers based on their security requirements or organizational boundaries.
 
 -{{ diagram(path='diagrams/eda-tls-issuers.drawio', title='EDA Node Certificate lifecycle', page=6, zoom=1.0) }}-
 

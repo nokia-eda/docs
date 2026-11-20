@@ -6,8 +6,8 @@ This chapter provides the following information:
 - background information about zero-touch provisioning (ZTP)
 - how to display information about and interact with nodes using the following views from the **Nodes** section the Nokia Event-Driven Automation (EDA) UI:
     - Resources view
-    - Deleted Resources view
-    - Discovered Resources view
+    - Deleted resources view
+    - Discovered nodes view
 
 ## Bootstrapping
 
@@ -212,14 +212,14 @@ The following table lists the default columns shown in the **Node Resources** pa
 |Platform|The operational platform type of this node.|
 |Version|The software version of this node.|
 |Onboarded|Indicates if the node has been bootstrapped or is reachable using the configured credentials.|
-|Operating System|The operating system running on this node.|
-|MAC Address|The MAC address associated with this node.|
+|Operating system|The operating system running on this node.|
+|MAC address|The MAC address associated with this node.|
 |Serial Number|The serial number of this node.|
 |System Interface|Deprecated - no longer used.|
 |License|The reference to a ConfigMap containing a license for the TopoNode.|
 |Components|Details about the hardware:<br><ul><li>Kind: identifies the component, for example, if it is a line card.</li><li>Type: the type of hardware provisioned.</li><li>Slot: the slot in which this component resides. 1 indicates the line card in slot 1, 1/1 indicates line card slot 1, mda slot 1.|
 |Mode|The mode in which this node is functioning: <br><ul><li>`Normal`: (the default) indicates that NPP is expecting an endpoint to exist and accepts and confirm changes only if the endpoint accepts them.</li><li>`maintenance`: no changes accepted for the TopoNode, regardless of whether the endpoint is up and reachable, except if an upgrade is occurring, in which case changes are accepted.</li><li>`null`: changes are accepted from CRs and no NPP is spun up. NPP validation does not occur.</li><li>`emulate`: changes are accepted at the NPP level, without pushing them to a endpoint. NPP validation still occurs. Also displayed if no IP address is present.</li></ul>|
-|Node Profile|The node profile applied to this node.|
+|Node profile|The node profile applied to this node.|
 |Production address:|The production addresses that this TopoNode uses.|
 
 Click the **Row actions menu** for a node to display the actions that you can perform on the node. For example:
@@ -235,7 +235,7 @@ You can select from one of the following options:
 - **Edit:** edit the settings of a node
 - **Duplicate**: create a new TopoNode based on an existing node
 - **Delete**: delete a node
-- **Node Configuration**: view the node configuration (its CR)
+- **Node configuration**: view the node configuration (its CR)
 - Under the **Workflows** options, you can run the following tasks with the node as the target:
     - update the image of the node
     - ping the node
@@ -244,13 +244,13 @@ You can select from one of the following options:
     - do a route trace
     - do an attachment lookup
 
-    For more information about these workflows, see [Workflow Definitions](workflows.md#workflow-definitions).
+    For more information about these workflows, see [Workflow definitions](workflows.md#workflow-definitions).
 
 ### Creating a TopoNode
 
 /// html | div.steps
 
-1. Create a new node from the **Node Resource** view using one of the following options.
+1. Create a new node from the **Node** > **Resources** page using one of the following options.
 
     - Create a new node by copying the settings of an existing node. Locate the node and click the **Table row actions** icon at the end of its row. Select **Duplicate**. In the form that displays, some fields are pre-populated, but you need to provide node-specific information, such as the name, MAC address, serial number, license, and production addresses for the new node.
     - Click **Create**. In the form that displays, the fields are all blank.
@@ -270,9 +270,9 @@ You can select from one of the following options:
     - Platform
     - Version
     - Onboarded
-    - Operating System
-    - Node Profile
-    - MAC Address
+    - Operating system
+    - Node profile
+    - MAC address
     - Serial Number (deprecated)
     - System Interface
     - License
@@ -297,51 +297,51 @@ You can select from one of the following options:
 
 ///
 
-### Deleted Resources page
+### Deleted resources page
 
-The **Deleted Resources** page displays all of the nodes that have previously been deleted from the system. From here you can view details about the reverted nodes, and if necessary, revert the deletion.
+The **Deleted resources** page displays all of the nodes that have previously been deleted from the system. From here you can view details about the reverted nodes, and if necessary, revert the deletion.
 
--{{image(url="graphics/sc0281.png", title="The Deleted Resources view", shadow=true, padding=20)}}-
+-{{image(url="graphics/sc0281.png", title="The Deleted resources page", shadow=true, padding=20)}}-
 
 |\#|Name|Function|
 |:---:|----|--------|
-|1|Actions menu|Use the Actions menu to perform the following actions on a selected node:<br><ul><li>**View**: Opens the Detail view for the deleted node, clearly marked as a deleted version. Buttons on this view allow you to **Cancel** (close the Detail view) or **Revert** (to open the Revert view for this deleted node).</li><li>**Revert**: Opens the **Detail** view for the deleted node, clearly marked as a deleted version. Buttons on this view allow you to **Revert** (to immediately restore this configuration of the deleted node) or **Add to Transaction** (to add the reversion to a transaction to be committed later).</li></ul>|
+|1|Actions menu|Use the Actions menu to perform the following actions on a selected node:<br><ul><li>**View**: Opens the Detail view for the deleted node, clearly marked as a deleted version. Buttons on this view allow you to **Cancel** (close the Detail view) or **Revert** (to open the Revert view for this deleted node).</li><li>**Revert**: Opens the **Detail** view for the deleted node, clearly marked as a deleted version. Buttons on this view allow you to **Revert** (to immediately restore this configuration of the deleted node) or **Add to basket** (to add the reversion to a transaction to be committed later).</li></ul>|
 
-The list of nodes in the **Deleted Resources** page displays the following columns by default:
+The list of nodes in the **Deleted resources** page displays the following columns by default:
 
 |Column|Description|
 |------|-----------|
 |Name|The name of the deleted node.|
 |Namespace|The namespace to which the deleted node belonged.|
 |Transaction ID|The ID of the transaction within EDA that deleted this node.|
-|Commit Hash|The commit hash for the commit within EDA that deleted this node.|
+|Commit hash|The commit hash for the commit within EDA that deleted this node.|
 |Commit Time|The date and time at which the deletion of this node was committed.|
 
-### Discovered Nodes page
+### Discovered nodes page
 
-The **Discovered Nodes** page contains a list of discovered nodes that have not been assigned to a fabric. When a discovered node is assigned to a fabric, it is removed from the Discovered Nodes list and added to the main list of nodes.
+The **Discovered nodes** page contains a list of discovered nodes that have not been assigned to a fabric. When a discovered node is assigned to a fabric, it is removed from the Discovered nodes list and added to the main list of nodes.
 
 |\#|Name|Function|
 |:---:|----|--------|
 |1|Actions menu|Use the Actions menu to perform the following actions on a selected node:<br><ul><li>**Create new node**: Allows you to create a node from scratch or from an existing node</li><li>**Associate to existing node**: Allows you to copy relevant discovered node fields into a selected existing node.</li></ul>|
 
-The list of nodes in the **Discovered Nodes** view displays the following columns by default.
+The list of nodes in the **Discovered nodes** view displays the following columns by default.
 
 |Column|Description|
 |------|-----------|
 |Client ID|Indicates the ID sent by the client. The Client ID may refer to serial numbers, MAC addresses, or any other arbitrary string.|
 |Version|Indicates the software version of the selected node.|
-|Client ID Type|Indicates a string provided by the client.|
-|Hardware Address|The MAC address of the client.|
-|IP Address|The IP address of the client.|
-|Last Received|Indicates the time at which a packet was last received by the client.|
+|Client ID type|Indicates a string provided by the client.|
+|Hardware address|The MAC address of the client.|
+|IP address|The IP address of the client.|
+|Last received|Indicates the time at which a packet was last received by the client.|
 |Namespace|Indicates the namespace to which the node belongs.|
-|Node Name|Indicates the name of the node.|
-|Relay Circuit ID|The parsed version of the Relay Info, indicating only the Circuit ID value, if any.|
-|Relay Info|A raw dump of options passed by the DHCP, if any.|
-|Relay Remote ID|The parsed version of the Relay Info, indicating only the Remote ID value, if any.|
+|Node name|Indicates the name of the node.|
+|Relay circuit ID|The parsed version of the Relay info, indicating only the Circuit ID value, if any.|
+|Relay info|A raw dump of options passed by the DHCP, if any.|
+|Relay remote ID|The parsed version of the Relay info, indicating only the Remote ID value, if any.|
 |Transaction ID|The DHCP protocol specific transaction ID.|
-|Vendor Class|The vendor class of the client.|
+|Vendor class|The vendor class of the client.|
 
 ### Creating a new node
 
@@ -349,7 +349,7 @@ You can create a new node from scratch or from an existing node.
 
 /// html | div.steps
 
-1. At the right side of the Discovered Nodes list, click the **Table row actions** button.
+1. At the right side of the Discovered nodes list, click the **Table row actions** button.
 
 2. Click **Create a new node**.
 
@@ -367,10 +367,10 @@ You can create a new node from scratch or from an existing node.
         - Namespace
         - Platform
         - Version
-        - Operating System
-        - Node Profile
+        - Operating system
+        - Node profile
 
-    3. Click **Commit** to commit your change immediately or click **Add To Transaction** to add this item to transactions to commit later.
+    3. Click **Commit** to commit your change immediately or click **Add To basket** to add this item to transactions to commit later.
 
 4. <span id="nm-step4"></span>To create a node from an existing node:
 
@@ -385,7 +385,7 @@ You can create a new node from scratch or from an existing node.
         - Platform
         - Version
         - Operating System
-        - Node Profile
+        - Node profile
 
     3. Fill out any remaining required fields.
 
@@ -399,7 +399,7 @@ You can associate a selected discovered node to an existing node.
 
 /// html | div.steps
 
-1. At the right side of the Discovered Nodes list, click the **Table row actions** button.
+1. At the right side of the Discovered nodes list, click the **Table row actions** button.
 
 2. Click **Associate to existing node**.
 
@@ -407,7 +407,7 @@ You can associate a selected discovered node to an existing node.
 
 3. Click **Next**.
 
-    After a discovered node has been associated with an existing node, the discovered node is removed from the Discovered Nodes list.
+    After a discovered node has been associated with an existing node, the discovered node is removed from the Discovered nodes list.
 
 ///
 
