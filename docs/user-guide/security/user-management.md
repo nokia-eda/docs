@@ -56,20 +56,14 @@ The Nokia EDA API server blocks all edits to federated users except for adding o
 Nokia EDA only configures federation providers in Keycloak using unsynchronized mode. This mode imports users and groups into Nokia EDA's Keycloak database, but does not write local changes back to the Lightweight Directory Access Protocol (LDAP) server.
 ///
 
-When connecting a federation provider using LDAPS or STARTTLS, Keycloak must trust the server's TLS certificate. To add certificate authorities to the EDA Keycloak truststore, create a Kubernetes secret named `ldap-ca-secret` of type `Opaque` in the EDA base namespace with a base64 encoded PEM certificate in the `ca` field. For example:
+The platform **external trust bundle** (`eda-external-trust-bundle`) is used to verify TLS connections to remote directories.
+To add a certificate to the bundle, see [Certificate management — Adding certificates to the bundle](/user-guide/security/certificate-management/#adding-certificates-to-the-bundle).
 
-```yaml
-apiVersion: v1
-kind: Secret
-type: Opaque
-metadata:
-  name: ldap-ca-secret
-  namespace: eda-system #Enter the base namespace of your EDA installation
-data:
-  ca: <base64 certificate> # Base64 encoded PEM certificate
-```
+/// admonition | Note
+    type: subtle-note
 
-Nokia EDA monitors this secret and if it changes, Nokia EDA updates the certificate authority information used by Keycloak. Modifying the authority information results in a restart of the Keycloak server.
+In EDA 26.8 and earlier, remote directory trust bundles were configured in the `ldap-ca-secret` secret. This is no longer supported. If `ldap-ca-secret` is configured in your cluster, add the certificate to the external bundle.
+///
 
 ### Password policies
 
@@ -719,7 +713,7 @@ LDAP groups are displayed in the **User groups** page only after they are import
     Set the following parameters:
 
     - **Connection URL**
-    - **Use TLS**: If this field is set to True, the certificate should be established on the LDAP server side. After configuring certificate from LDAP server, create the LDAP CA secret (`ldap-ca-secret`) on the platform where Nokia EDA is managed.
+    - **Use TLS**: If this field is set to True, the certificate should be established on the LDAP server side. Ensure the LDAP server's CA is included in the [external trust bundle](certificate-management.md/#adding-certificates-to-the-bundle).
     - **Bind Type**
     - **User DN**
     - **Username LDAP Attribute**

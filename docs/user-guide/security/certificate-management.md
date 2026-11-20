@@ -828,7 +828,6 @@ webhooks:
 1. This annotation injects the CA ca.crt value in the `clientConfig` section of the Webhook. CA [Injector docs](https://cert-manager.io/docs/concepts/ca-injector/)
 2. This annotation injects the CA ca.crt value in the `clientConfig` section of the Webhook. CA [Injector docs](https://cert-manager.io/docs/concepts/ca-injector/)
 
-
 ### External
 
 External communication encompasses traffic initiated by EDA pods towards an external[^2] service. The following EDA pods use the external trust bundle:
@@ -836,7 +835,9 @@ External communication encompasses traffic initiated by EDA pods towards an exte
 - EDA Store & App Installer workflow: Used for connections to app catalogs and registries
 - Artifact Server: Used for fetching artifacts from remote servers
 - Config Engine: Used for connecting to remote Git servers
-- Cloud Connect plugins & Client Providers: Used for connections to the external system.
+- AI Engine: Used for HTTPS connections to configured LLM provider endpoints (Ask EDA)
+- Keycloak: Used for LDAPS and STARTTLS connections to federation directory servers
+- Cloud Connect plugins & client providers: Used for connections to the external system.
 
 External trust bundles are distributed using `eda-external-trust-bundle` [**TrustManager Bundle**](https://cert-manager.io/docs/trust/trust-manager/#usage).
 
@@ -872,7 +873,7 @@ The bundle includes the default root certificate bundle derived from Debian's ca
 
 #### Adding certificates to the bundle
 
-To extend the external trust bundle with your own certificate authoritiy (CA), create a configmap with label `eda.nokia.com/ca: external`. Example:
+To extend the external trust bundle with your own certificate authority (CA), create a configmap with the label `eda.nokia.com/ca: external`. Example:
 
 ```yaml
 apiVersion: v1
