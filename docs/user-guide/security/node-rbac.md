@@ -76,9 +76,9 @@ spec:
 
 /// html | div.steps
 
-1. From the **System Administration** navigation panel, expand **NODE MANAGEMENT**, then click **Node Groups**.
+1. From the **System administration** navigation panel, expand **AAA**, then click **Node Groups**.
 
-2. If not already selected, click **Resources** from the **Node Users** drop-down list.
+2. If not already selected, click **Resources** from the drop-down list.
 
 3. Click **Create**.
 
@@ -100,12 +100,12 @@ spec:
     Set the following fields to define the operating system match rule for this group:
 
     - **Action**: select an action from the drop-down list
-    - **Operating System**: select **srl** for SR Linux or **sros** for SR OS.
+    - **Operating system**: select **srl** for SR Linux or **sros** for SR OS.
     - **Match**: a string to match input against; for example, **interface** for SR Linux or **configure port** for SR OS. Rules here should be specified in the target specific format.
   
 7. If TACACS is used for authentication, in the **TACACS** section, select the privilege level.
 
-8. Click **Commit** to commit your change immediately or click **Add To Transaction** to add this item to transactions to commit later.
+8. Click **Commit** to commit your change immediately or click **Add to transaction** to add this item to transactions to commit later.
 
 ///
 
@@ -121,9 +121,9 @@ The `NodeUser` resource defines a node user using the following parameters:
 
 /// html | div.steps
 
-1. From the **System Administration** navigation panel, expand **NODE MANAGEMENT**, then click **Node Users**.
+1. From the **System administration** navigation panel, expand **AAA**, then click **Node Users**.
 
-2. If not already selected, click **Resources** from the **Node Users** drop-down list.
+2. If not already selected, click **Resources** from the drop-down list.
 
 3. Click **Create**.
 
@@ -144,14 +144,14 @@ The `NodeUser` resource defines a node user using the following parameters:
 
     - Select the TopoNodes.
   
-        - To use a label selector to select nodes, in the **Node Selector** section, click **Add a Label Selector**.
+        - To use a label selector to select nodes, in the **Node selector** section, click **Add a label selector**.
         - To identify specific nodes, in the **Nodes** section, click **Add item** to select TopoNodes from the drop-down list.
   
     - In the **Groups** section, click **Add** to specify the node groups to which this user belongs.
 
 7. In the **SSH Public Keys** field, click **Add item** to set the SSH public key to deploy for the user.
 
-8. Click **Commit** to commit your change immediately or click **Add To Transaction** to add this item to transactions to commit later.
+8. Click **Commit** to commit your change immediately or click **Add to transaction** to add this item to transactions to commit later.
 
 ///
 

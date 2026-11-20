@@ -3,7 +3,7 @@ search:
   boost: 4
 ---
 
-# Network Topology
+# Network topology
 
 A network topology in a broad sense describes the network design on physical and logical levels. Whether Clos, a Fat Tree or a Ring design, the topology is what inherently defines the network.
 
@@ -32,8 +32,8 @@ There is almost no difference with a physical topology. To see the topology diag
 
 -{{image(url='graphics/CleanShot_2025-12-01_at_12.08.14.webp')}}-
 
-/// note | Digital Twin topology
-The Network Topology is used to model both the physical network and its matching Digital Twin. The Digital Twin topology (also known as the simulation topology) is covered in more detail on the [Digital Twin](../digital-twin/index.md) page.
+/// note | Digital twin topology
+The network topology is used to model both the physical network and its matching digital Twin. The digital twin topology (also known as the simulation topology) is covered in more detail on the [Digital Twin](../digital-twin/index.md) page.
 ///
 
 Viewing and working with network topologies in the EDA GUI is described in more detail on the [Working with topology in the GUI](topology.md) page.
@@ -107,17 +107,17 @@ leaf2-spine1-2       21m
 
 The `TopoNode` and `TopoLink` objects make up a topology. You can create these resources directly in the EDA UI, with the CLI tools, or using the API; but doing so can be tedious and error-prone as the number of nodes, and especially links, grows quickly.
 
-To assist with the topology creation, EDA provides the Network Topology workflow - a workflow to define and deploy arbitrary topologies in a transactional manner.
+To assist with the topology creation, EDA provides the network topology workflow - a workflow to define and deploy arbitrary topologies in a transactional manner.
 
 ## Network topology workflow
 
-Instead of creating the topology resources individually, EDA provides a way to describe the topology via the Network Topology workflow that can be triggered using the UI, REST API, or via CLIs and applied in a single transaction.
+Instead of creating the topology resources individually, EDA provides a way to describe the topology via the network topology workflow that can be triggered using the UI, REST API, or via CLIs and applied in a single transaction.
 
 > A Workflow in EDA is a resource that defines a job or a set of jobs to be executed in a run-to-completion manner. A typical example of a workflow is the Image Upgrade workflow that performs the upgrade of a network device OS image.
 
-Below is an example of a Network Topology Workflow resource, and how the Try EDA topology is defined with it:
+Below is an example of a network topology Workflow resource, and how the Try EDA topology is defined with it:
 
-/// tab | Network Topology workflow structure
+/// tab | Network topology workflow structure
 
 ```yaml
 apiVersion: topologies.eda.nokia.com/v1
@@ -140,7 +140,7 @@ spec:
 
 ///
 /// tab | Try EDA topology workflow
-The three-node topology used in the Try EDA setup is defined with the following Network Topology workflow:
+The three-node topology used in the Try EDA setup is defined with the following network topology workflow:
 
 ```{.yaml .code-scroll-sm}
 --8<-- "docs/user-guide/try-eda-topo.yaml"
@@ -148,7 +148,7 @@ The three-node topology used in the Try EDA setup is defined with the following 
 
 ///
 
-The structure shows that the Network Topology workflow resource spec uses the template-based approach to define nodes and links. Corresponding templates are defined in the `nodeTemplates` and `linkTemplates` sections, and then referenced in the `nodes` and `links` sections, respectively.
+The structure shows that the network topology workflow resource spec uses the template-based approach to define nodes and links. Corresponding templates are defined in the `nodeTemplates` and `linkTemplates` sections, and then referenced in the `nodes` and `links` sections, respectively.
 
 Using the template-based approach reduces repetition in the topology definition and lets you quickly change the common parameters in one place.
 
@@ -231,7 +231,7 @@ A link represents a connection between two nodes in the topology. In EDA, you wi
 
 To define the links, create one or more link templates and reference them in the `links` section. The values specified on the link level override the template values.
 
-The following examples show common topology link definitions that you will find in the Network Topology workflow spec:
+The following examples show common topology link definitions that you will find in the network topology workflow spec:
 
 //// tab | Inter switch link
 
@@ -839,7 +839,7 @@ status:
 
 ### Breakouts
 
-Breakouts allow you to split a high-speed interface into multiple lower-speed channels. For example, a 400G port on Nokia SR Linux 7220 IXR-H4 can be broken out into multiple lower speed interfaces; for example, 4 by 100G. You enable port breakouts with the [`Breakout`][breakout-crd] resource, which you can provide in the Network Topology workflow's link template section.
+Breakouts allow you to split a high-speed interface into multiple lower-speed channels. For example, a 400G port on Nokia SR Linux 7220 IXR-H4 can be broken out into multiple lower speed interfaces; for example, 4 by 100G. You enable port breakouts with the [`Breakout`][breakout-crd] resource, which you can provide in the network topology workflow's link template section.
 
 [breakout-crd]: https://crd.eda.dev/breakouts.interfaces.eda.nokia.com/v1
 
@@ -932,11 +932,11 @@ The `Breakout` resource is responsible for configuring the breakout port on the 
 
 ## Topology operations
 
-Network Topology is a Workflow resource. You can trigger it using any of the EDA interfaces: UI, API, or CLI.
+Network topology is a workflow resource. You can trigger it using any of the EDA interfaces: UI, API, or CLI.
 
--{{video(url="https://gitlab.com/-/project/7617705/uploads/b17e9b8eda20991e79a2d0c79afda301/eda-nt-ui.mp4", title="Network Topology Workflow in EDA UI")}}-
+-{{video(url="https://gitlab.com/-/project/7617705/uploads/b17e9b8eda20991e79a2d0c79afda301/eda-nt-ui.mp4", title="Network topology workflow in EDA UI")}}-
 
-Regardless of the interface you choose to create the Network Topology resource, you need to populate the Network Topology resources and select the desired operation: `reconcile`, `create`, `replace`/`replaceAll`, or `delete`/`deleteAll`.
+Regardless of the interface you choose to create the network topology resource, you need to populate the network topology resources and select the desired operation: `reconcile`, `create`, `replace`/`replaceAll`, or `delete`/`deleteAll`.
 
 To demonstrate the behavior of each operation, create a `net-topo-test` namespace and use it to deploy the topology following the examples below.
 
@@ -948,7 +948,7 @@ edactl namespace bootstrap create --from-namespace eda net-topo-test #(1)!
 
 ### Create
 
-To create a Network Topology, select the `Create` operation in the Network Topology workflow spec. The `Create` operation generates an error if any of the topology resources already exist in the target namespace; therefore, it is suitable for either creating a new topology in an empty namespace, or adding new nodes and links to an existing topology without modifying the existing resources.
+To create a network topology, select the `Create` operation in the **Workflows** section of the EDA UI and select the Network topology workflow spec. The `Create` operation generates an error if any of the topology resources already exist in the target namespace; therefore, it is suitable for either creating a new topology in an empty namespace, or adding new nodes and links to an existing topology without modifying the existing resources.
 
 /// admonition | Workflow names
     type: subtle-note
@@ -1131,11 +1131,11 @@ Running this workflow will remove all topology resources from the `net-topo-test
 
 ## Topology checks
 
-Performing operations on the topology is a high-touch activity, as removing or changing the nodes and links accidentally would clearly impact the network services running on top of the network. To reduce the risk of making accidental changes to the topology, the Network Topology workflow allows you to run it in the Dry Run mode by setting the `.spec.checks.dryRun: true` field in the workflow spec.
+Performing operations on the topology is a high-touch activity, as removing or changing the nodes and links accidentally would clearly impact the network services running on top of the network. To reduce the risk of making accidental changes to the topology, the network topology workflow allows you to run it in the Dry run mode by setting the `.spec.checks.dryRun: true` field in the workflow spec.
 
-With Dry Run enabled, the workflow pauses and asks for your confirmation before adding, removing, or changing any of the topology resources.
+With Dry run enabled, the workflow pauses and asks for your confirmation before adding, removing, or changing any of the topology resources.
 
-To demonstrate how Dry Run works, the example below creates a workflow that uses the `replaceAll` operation to remove any existing topology, and creates a new one with just one `node1` node. The workflow definition is as follows:
+To demonstrate how Dry run works, the example below creates a workflow that uses the `replaceAll` operation to remove any existing topology, and creates a new one with just one `node1` node. The workflow definition is as follows:
 
 /// tab | Topology
 
@@ -1161,9 +1161,9 @@ The `replaceAll` operation translates to two actions:
 
 Therefore the workflow will pause twice. First it pauses to confirm the transaction that removes all existing topology elements and resources that were created for the nodes by EDA. After confirming this action, the workflow pauses a second time to confirm the creation of the new topology resources as a second transaction.
 
-The topology checks are implemented as a transaction in the Dry Run mode, so you will be able to inspect the transaction details as for any other transaction in EDA.
+The topology checks are implemented as a transaction in the Dry run mode, so you will be able to inspect the transaction details as for any other transaction in EDA.
 
-The below video demonstrates how the Dry Run mode works in practice.
+The below video demonstrates how the Dry run mode works in practice.
 
 -{{video(url='https://gitlab.com/-/project/7617705/uploads/2d6af323ca96d821286e5badf37acf2a/checks.mp4')}}-
 

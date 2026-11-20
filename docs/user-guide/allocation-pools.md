@@ -1,4 +1,4 @@
-# Allocation Pools
+# Allocation pools
 
 There comes a time where every automation platform needs to allocate addresses and indexes — Whether it’s an IP address, CIDR subnet, VLAN ID, subinterface index, autonomous system number, or more.
 
@@ -17,17 +17,17 @@ The maximum size of any allocation pool is 16.7M (24 bits).  A pool can be confi
 Reservations made in the bottom 16.7M index/address space will not be available for use and will consume a portion of that 16.7M (for example, if you create a pool with 4B indexes and reserve the bottom 17M, there will be no available indexes).
 ///
 
-## Allocation Pool Types
+## Allocation pool types
 
 EDA offers four types of allocation pools:
 
 1. **Indices**
     * Specify a size and starting value
     * Return an integer on allocation
-2. **IP Addresses**
+2. **IP addresses**
     * Specify an IPv4 or IPv6 subnet including mask in CIDR format (e.g. `192.0.2.0/24`)
     * Return an address from the subnet on allocation, without any mask information (e.g. `192.0.2.1`)
-3. **IP Addresses + Masks**
+3. **IP addresses + masks**
     * Specify an IPv4 or IPv6 subnet including mask in CIDR format (e.g. `192.0.2.0/24`)
     * Return an address from the subnet on allocation, with mask information (e.g. `192.0.2.1/24`)
     > By default, EDA will not allocate the first and last address in the subnet.  
@@ -39,7 +39,7 @@ EDA offers four types of allocation pools:
     * Specify an IPv4 or IPv6 subnet including mask in CIDR format (e.g. `192.0.2.0/24`), and a subnet length (e.g. `31`)
     * Return a subnet of the specified length from the provided subnet on allocation, with mask information (e.g. `192.0.2.8/31`)
 
-## Allocation Pool Segments and Next Allocation
+## Allocation pool segments and next allocation
 
 An allocation pool consists of a set of segments. You can think of a segment as a block of indexes — some indexes are taken (allocated) and some are free (either because they were freed or have yet to be used).
 
@@ -159,7 +159,7 @@ Note that index 100 was not impacted by the change, nor was index 200.
 
 While this example covers an IndexAllocationPool, the principles are the same across all pool types — the only difference is how you define the segment ranges.
 
-## Segment (Pre-)Allocations & Reservations
+## Segment (pre-)allocations and reservations
 
 Do you want to use allocation pools, but there are scenarios where you need to take the wheel and decide which IP address goes where?
 'Allocations' and 'Reservations' options are available in all allocation pool segments to give the manual control you need.
@@ -173,7 +173,7 @@ Do you want to use allocation pools, but there are scenarios where you need to t
 The allocation mechanism is also how a default gateway can be provided via a pool and retrieved via an EDA app.
 ///
 
-## Allocation Scope
+## Allocation scope
 
 Not every allocation needs to be global. For example, subinterface indexes in SR Linux are locally significant to their interface. A user shouldn't need to define separate allocation pools for each interface in the network.
 

@@ -2,7 +2,7 @@
 
 In EDA, you can construct your own dashboard pages to display the data you deem important for your operation.
 
-The Dashboards page allows you to construct a dashboard, which itself can contain one or more layouts. Each layout is a separate dashboard page, selectable using a drop-down in the breadcrumb navigation bar.
+The **Dashboards** page allows you to construct a dashboard, which itself can contain one or more layouts. Each layout is a separate dashboard page, selectable using a drop-down in the breadcrumb navigation bar.
 
 Each layout can consist of either a collection of dashlets, each displaying its own source data; or a simple list layout containing a single data grid.
 
@@ -14,11 +14,11 @@ Dashboards also support [filters](#dashboard-filters). Filters use variable subs
 
 ## Dashboards list <span id="dashboards-page"></span>
 
-The Dashboards page is the point from which you can access existing dashboards, and begin creating new dashboards.
+The **Dashboards** page is the point from which you can access existing dashboards, and begin creating new dashboards.
 
 The Dashboards list displays all of the dashboards available to you. Open the Dashboards list by selecting **Dashboards** from the main navigation panel.
 
--{{image(url="graphics/sc0218.png", title="The dashboards page", shadow=true, padding=20)}}-
+-{{image(url="graphics/sc0218.png", title="The Dashboards list", shadow=true, padding=20)}}-
 
 The list displays dashboards that can originate from three sources (as indicated in the **Source** column):
 
@@ -26,33 +26,33 @@ The list displays dashboards that can originate from three sources (as indicated
 - dashboards created by the current user
 - dashboards that the current or other users have chosen to share
 
-### Elements of the Dashboard list
+### Elements of the Dashboards list
 
-Table: Elements of the Dashboard list
+Table: Elements of the Dashboards list
 
 |\#|Name|Function|
 |:---:|----|--------|
-|1|Breadcrumb bar|Displays the current position in the set of Dashboard designer pages.|
-|2|Row actions|Clicking the Table row actions icon reveals the actions available for the current row in the dashboards data grid.|
-|3|**Create** button|Click to open the Dashboard Designer view for a new dashboard.|
-|4|**Import Layout** button|Click to open a file selection dialog. Select the file for a previously exported dashboard and click **Open** to import the selected dashboard. The new dashboard is then displayed in the Dashboards list.|
-|5|Information panel|A standard EDA information panel, displaying details about the dashboard that is currently selected in the dashboard list.|
+|1|Breadcrumb bar|Displays the current position in the set of dashboard designer pages.|
+|2|Row actions|Clicking the **Table row actions** button reveals the actions available for the current row in the dashboards data grid.|
+|3|**Create** button|Click to open the dashboard designer view for a new dashboard.|
+|4|**Import layout** button|Click to open a file selection dialog. Select the file for a previously exported dashboard and click **Open** to import the selected dashboard. The new dashboard is then displayed in the Dashboards list.|
+|5|Information panel|A standard EDA information panel, displaying details about the dashboard that is currently selected in the Dashboards list.|
 
-Table: Default Dashboard display columns
+Table: Default dashboard display columns
 
 |Column|Description|
 |------|-----------|
 |Name|The display name configured for the dashboard.|
-|Source|The source from which the dashboard originated. This can be one of the following values: <ul> <li>An app name (such as Fabrics or Default Routing): this is the source application for this dashboard. </li> <li>User Storage: this is a user-created dashboard.</li></ul>|
+|Source|The source from which the dashboard originated. This can be one of the following values: <ul> <li>An app name (such as Fabrics or Default routing): this is the source application for this dashboard. </li> <li>User storage: this is a user-created dashboard.</li></ul>|
 |Type|<ul><li>Application: a dashboard associated with EDA or one of its installed apps. You cannot edit, delete, or publish these dashboards, as signified by the lock icon beside the dashboard name.</li> <li>Personal: a dashboard created by the current user account.</li> <li>Shared: a user-created dashboard that has been published for sharing. When you share your own dashboards, the Shared version is a different entity than the original Personal dashboard. Both can be edited independently.</li></ul>|
-|Last Changed|The time and date that the last modification was saved for this dashboard.|
+|Last changed|The time and date that the last modification was saved for this dashboard.|
 
 Table: Non-default Dashboard display columns
 
 |Column|Description|
 |------|-----------|
 |ID|A unique ID assigned internally by the EDA system.|
-|File Name|The name and path for the JSON file that contains this dashboard configuration. For example, services/ui/router-dashboard-v0.2.json.|
+|File name|The name and path for the JSON file that contains this dashboard configuration. For example, services/ui/router-dashboard-v0.2.json.|
 |Group|The API group of the EDA app which provides this dashboard.|
 |Version|The API version of the EDA app which provides this dashboard.|
 
@@ -76,7 +76,7 @@ The dashboard designer page is the space in which to create a dashboard and its 
 
 -{{image(url="graphics/sc0219.png", title="The dashboard designer page", shadow=true, padding=20)}}-
 
-Table: Elements of the Dashboard Designer page
+Table: Elements of the dashboard designer page
 
 |\#|Name|Function|
 |:---:|----|--------|
@@ -84,7 +84,7 @@ Table: Elements of the Dashboard Designer page
 |2|Layout panel|This is the area that displays the dashboard layout you are designing. Drag objects from the Libraries tab into this space to add elements to the dashboard layout.<br>Select objects in this panel to view and configure their properties in the Properties tab.|
 |3|Properties|The Properties tab displays properties for the current dashboard, and for the row, column, or dashlet currently selected in the layout panel. Use this tab to configure the basic display properties for the dashboard.|
 |4|Filter configuration panel|Filters are an optional way to modify the data underlying dashlets contained on the dashboard. <br> <br>Use this panel to configure one or more filters for the current dashboard. <br> <br>When a filter is configured, you can include a corresponding "where" clause in the queries underlying individual dashlets. <br>Enable the **Show filters bar** property to display a widget on the layout panel that allows you to display and use specific filters you have configured. <br> <br>See the procedure for creating dashboard filters for the steps to create a filter, add a reference to the queries for dashlets, and use the filters to constrain the data displayed by those dashlets.|
-|5|Add, Add List Layout|Click to add another dashboard layout to the dashboard. Select **Add list layout** in the drop-down to add a List page to the dashboard.|
+|5|Add, Add list layout|Click to add another dashboard layout to the dashboard. Select **Add list layout** in the drop-down to add a List page to the dashboard.|
 |6|Save|Click to save the current dashboard design.|
 |7|Reset|Click to discard all changes since you last saved the layout, after confirmation.|
 |8|More icon|Click to view a list of available actions for the current Dashboard:<ul><li>**Preview saved changes**: open a new tab that displays the current dashboard design.</li><li>**Export**: save the dashboard design as a file, which others can import into their copy of EDA.</li></ul>|
@@ -103,8 +103,8 @@ For example, in the illustration below, the dashboard includes multiple flex row
 
 When you select a specific cell in the Layout panel, the Properties panel displays two properties that you can configure for the selected flex row or column:
 
-- **Vertical Alignment**: the vertical position of any dashlets that are placed in that cell.
-- **Horizontal Alignment**: the horizontal position of any dashlets that are placed in that cell.
+- **Vertical alignment**: the vertical position of any dashlets that are placed in that cell.
+- **Horizontal alignment**: the horizontal position of any dashlets that are placed in that cell.
 
 ### Dashlet types <span id="dashlet-types"></span>
 
@@ -127,9 +127,9 @@ Table: Counter dashlet properties
 |Fill available width|Dynamically changes the dashlet width based on the browser window and neighboring dashlets.|
 |Dashlet width|The relative width of the dashlet.|
 |Dashlet height|The relative height of the dashlet.|
-|API Specification|
-|Query|Click the More icon to open a page on which to configure the data source for this dashlet. On that page you configure the data source as one of the following:<ul><li>EQL Query</li><li>Natural Language query</li><li>GVK Definition</li><li> URL Endpoint</li></ul>|
-|Counters|These properties configure the highlighting of values that meet criteria on the counts dashlet:<ul><li>**Label**: the label shown beside qualifying values</li><li>**Color**: the color used to highlight qualifying values</li><li>**Field**: the field within the data source to be evaluated for possible highlighting</li><li>**Criteria** (Equals, Not Equal, Greater Than, Less Than): the logical operator that qualifies for this highlight (in combination with Value)</li><li>**Value**: the comparison value for the logical criterion.</li></ul>|
+|API specification|
+|Query|Click the More icon to open a page on which to configure the data source for this dashlet. On that page you configure the data source as one of the following:<ul><li>EQL query</li><li>Natural language query</li><li>GVK definition</li><li> URL endpoint</li></ul>|
+|Counters|These properties configure the highlighting of values that meet criteria on the counts dashlet:<ul><li>**Label**: the label shown beside qualifying values</li><li>**Color**: the color used to highlight qualifying values</li><li>**Field**: the field within the data source to be evaluated for possible highlighting</li><li>**Criteria** (Equals, Not equal, Greater than, Less than): the logical operator that qualifies for this highlight (in combination with Value)</li><li>**Value**: the comparison value for the logical criterion.</li></ul>|
 |Additional dashlet properties|
 |Show total|Indicates whether to display a count of all values retrieved in the source data set, in addition to qualifying values.|
 |Show total at end|When the total is shown, controls the position of the total display. Changes between the total being the first count, or the last.|
@@ -153,9 +153,9 @@ Table: Line dashlet properties
 |Fill available width|Dynamically changes the dashlet width based on the browser window and neighboring dashlets.|
 |Dashlet width|The relative width of the dashlet.|
 |Dashlet height|The relative height of the dashlet.|
-|API Specification|
-|Query|Click the More icon to open a page on which to configure the data source for this dashlet. On that page you configure the data source as one of the following: <ol><li>EQL Query </li><li> Natural Language query </li><li>GVK Definition </li><li>URL Endpoint </li></ol>|
-|Chart Configuration|These properties control the display of the line chart:<ul><li>Maximum number of data points</li><li>Y-Axis Units</li><li>Scaling Function (None, Metric Prefix Scaling)</li></ul>|
+|API specification|
+|Query|Click the More icon to open a page on which to configure the data source for this dashlet. On that page you configure the data source as one of the following: <ol><li>EQL query </li><li> Natural language query </li><li>GVK definition </li><li>URL endpoint </li></ol>|
+|Chart configuration|These properties control the display of the line chart:<ul><li>Maximum number of data points</li><li>Y-Axis Units</li><li>Scaling function (None, Metric prefix scaling)</li></ul>|
 
 #### Donut dashlet <span id="dashlet-donut"></span>
 
@@ -176,8 +176,8 @@ Table: Donut chart properties
 |Dashlet height|The relative height of the dashlet.|
 |Charts|
 |Charts|A single pie chart dashlet can include multiple pie charts.Use this space to add and configure each pie chart.<br><br>After configuring a pie chart, click the + icon to add and configure an additional pie chart for this dashlet.|
-|Donut Chart| Details An individual pie chart within the donut dashlet is configured on this page.|
-|Query Definition|Specifies the data source on which the pie chart's segments are based. Choose from:<ul><li>EQL Query </li><li>Natural Language query </li><li>GVK Definition </li><li>URL Endpoint </li></ul>|
+|Donut chart| Details An individual pie chart within the donut dashlet is configured on this page.|
+|Query definition|Specifies the data source on which the pie chart's segments are based. Choose from:<ul><li>EQL query </li><li>Natural language query </li><li>GVK definition </li><li>URL endpoint </li></ul>|
 |Hide title|Indicates whether to show the chart title on the chart, or not. Options: Yes or No.|
 |Show total|Indicates whether the sum of all segments should be displayed on the chart, or not. Options: Yes or No|
 |Show slice labels|Indicates whether each chart segment should display a label for its data.<br><br>Possible values: All, Percent, None|
@@ -185,7 +185,7 @@ Table: Donut chart properties
 |Label|Indicates whether this slice should display its own label.|
 |Color|The shading color applied to this slice.|
 |Field|From the selected data source, the individual field that corresponds to this slice.|
-|Criteria|The logical criterion for this slice (Equals, Not Equal, Greater Than, Less Than)|
+|Criteria|The logical criterion for this slice (Equals, Not equal, Greater than, Less than)|
 |Value|The fixed value against which the current field value and the Criteria are compared.|
 |+|Click this icon to add the slice configuration to the set of slices included in this chart.|
 
@@ -207,7 +207,7 @@ Table: Dataview properties
 |Dashlet width|The relative width of the dashlet.|
 |Dashlet height|The relative height of the dashlet.|
 |Charts|
-|Query|Click the More icon to open a page on which to configure the data source for this dashlet. On that page you configure the data source as one of the following: <ol> <li>EQL Query </li><li>Natural Language query </li> <li> GVK Definition</li><li> URL Endpoint</li></ol>|
+|Query|Click the More icon to open a page on which to configure the data source for this dashlet. On that page you configure the data source as one of the following: <ol> <li>EQL query </li><li>Natural language query </li> <li> GVK definition</li><li> URL endpoint</li></ol>|
 |Show information panel|Indicates whether an information panel should be available on this dashlet.|
 |Show status bar|Indicates whether to include a status bar on the dashlet, showing (for example) whether any filters are applied, and the total number of rows in the list.|
 
@@ -230,9 +230,9 @@ Table: Bar chart properties
 |Fill available width|Dynamically changes the dashlet width based on the browser window and neighboring dashlets.|
 |Dashlet width|The relative width of the dashlet.|
 |Dashlet height|The relative height of the dashlet.|
-|API Specification|
-|Query|Click the More icon to open a page on which to configure the data source for this dashlet. On that page you configure the data source as one of the following:<ol><li>EQL Query</li><li>Natural Language query</li><li>GVK Definition</li><li>URL Endpoint</li></ol>|
-|Chart Configuration|These properties control the display of the bar chart: <ul><li>Group By </li><li>Secondary Grouping </li><li>Value Field </li><li>Unit of Measure </li><li>Scaling Function (None, Metric Prefix Scaling) </li><li> Use Columns instead of Bars (yes/no) </li><li>Show stacked data (Off/Value/Percent) </li></ul>|
+|API specification|
+|Query|Click the More icon to open a page on which to configure the data source for this dashlet. On that page you configure the data source as one of the following:<ol><li>EQL query</li><li>Natural language query</li><li>GVK definition</li><li>URL endpoint</li></ol>|
+|Chart configuration|These properties control the display of the bar chart: <ul><li>Group by </li><li>Secondary grouping </li><li>Value field </li><li>Unit of measure </li><li>Scaling function (None, Metric prefix scaling) </li><li> Use Columns instead of Bars (yes/no) </li><li>Show stacked data (Off/Value/Percent) </li></ul>|
 
 ### Dashboard filters <span id="dashboard-filters"></span>
 
@@ -248,17 +248,17 @@ At a high level, configuring and using filters involves the following steps:
 
 2. For each dashlet to which a dashboard filter should apply, edit the dashlet's underlying query to include a "where" expression referring to one or more of the dashboard filters.
 
-3. Enable 'Show filters bar' in the dashboard designer to allow users to enter a filter.
+3. Enable **Show filters bar** in the dashboard designer to allow users to enter a filter.
 
 ///
 
 The dashboard designer supports three kinds of filters:
 
-- **Name/Namespace filter**: allows you to specify a particular resource name and namespace, to be used in a dashlet query where clause. 
+- **Name/namespace filter**: allows you to specify a particular resource name and namespace, to be used in a dashlet query where clause. 
 
     You can use a "where" clause in your dashlet query resembling `where (name = "${NNFilter.name}" and .namespace.name = "${NNFilter.namespace}")`
     
-    The available Name/Namespace values will be autocompleted in the filter bar for dashboard users
+    The available Name/namespace values will be autocompleted in the filter bar for dashboard users
 
 - **Custom filter**: allows you to specify a particular EQL query and field name, for which the field's value will be used in a dashlet query where clause. 
 
@@ -287,7 +287,7 @@ If a filter is configured, but no value is entered in the filter field, the dash
 2. Select the type of filter you are creating in the **Type** list control:
 
     - to add a string filter: go to step [3](#df-step-3).
-    - to add a Name/Namespace filter: go to step [5](#df-step-5).
+    - to add a Name/namespace filter: go to step [5](#df-step-5).
     - to add a custom filter: go to step [7](#df-step-7).
   
 3. <span id="df-step-3"></span> Configure a String filter for the dashboard by doing the following:
@@ -298,11 +298,11 @@ If a filter is configured, but no value is entered in the filter field, the dash
 
 4. Go to step [8](#df-step-8).
 
-5. <span id="df-step-5"></span> Configure a Name/Namespace filter for the dashboard by doing the following:
+5. <span id="df-step-5"></span> Configure a Name/namespace filter for the dashboard by doing the following:
 
     1. Enter a **Name** for the filter.
 
-    2. Use the **Query** field to create a query that generates the data set against which this filter is applied. This query can be in the form of an EQL Query, Natural Language query, GVK Definition, or URL Endpoint.
+    2. Use the **Query** field to create a query that generates the data set against which this filter is applied. This query can be in the form of an EQL query, Natural language query, GVK definition, or URL endpoint.
 
         /// admonition | Note
             type: subtle-note
@@ -324,7 +324,7 @@ If a filter is configured, but no value is entered in the filter field, the dash
 
     1. Enter a **Name** for the filter.
 
-    2. Use the **Query** field to create a query that produces the data against which this filter is applied. This query can be in the form of an EQL Query, Natural Language query, GVK Definition, or URL Endpoint.
+    2. Use the **Query** field to create a query that produces the data against which this filter is applied. This query can be in the form of an EQL query, Natural language query, GVK definition, or URL endpoint.
 
     3. While the focus is still on the **Query** field, press the **Enter** key to signal that you have finished configuring the query.
 
@@ -388,13 +388,13 @@ Targets can be configured at the dashlet level to add a 'View' link to the dashl
 If you set a navigation target for your dashlet, additional information may be required depending on your selection:
 
 - For an internal link, select an existing page in the EDA GUI from the **Route** dropdown list. Some internal links require additional configuration:
-    - Alarms: Select a **Screen Name** to identify the specific Alarms page to display. If navigating to the alarm list screen, optionally enter an EQL expression to filter the set of alarms displayed. Click **Validate** to confirm the EQL expression is valid before saving the custom menu item.
-    - Dashboard: Use the **Available Dashboards** drop-down list to select an existing dashboard as the link target.
+    - Alarms: Select a **Screen name** to identify the specific Alarms page to display. If navigating to the alarm list screen, optionally enter an EQL expression to filter the set of alarms displayed. Click **Validate** to confirm the EQL expression is valid before saving the custom menu item.
+    - Dashboard: Use the **Available dashboards** drop-down list to select an existing dashboard as the link target.
     - Query: Enter and validate an EQL query.
-    - Merge Requests: Optionally enter and validate an EQL expression to filter the Merge Requests lists.
-    - Role-Based Access Control: Select a **Screen Name** to identify the specific User Management page to display.
-    - Resources: Select a Group, Version, and Kind in the **GVK Definition** field to specify the target resource. Select a **Screen Name** to identify the specific Resources page to display; the default screen is the resource list view. Optionally enter and validate an EQL expression to filter the resource list.
-- For an external link, select External from the **Route** dropdown list to display the **URL Endpoint** field. In this field, enter an external link as a URL. For example: [https://docs.eda.dev/](https://docs.eda.dev/).
+    - Merge requests: Optionally enter and validate an EQL expression to filter the Merge requests lists.
+    - Role-Based Access Control: Select a **Screen name** to identify the specific User Management page to display.
+    - Resources: Select a Group, Version, and Kind in the **GVK definition** field to specify the target resource. Select a **Screen name** to identify the specific Resources page to display; the default screen is the resource list view. Optionally enter and validate an EQL expression to filter the resource list.
+- For an external link, select External from the **Route** dropdown list to display the **URL endpoint** field. In this field, enter an external link as a URL. For example: [https://docs.eda.dev/](https://docs.eda.dev/).
 
 The Data view type dashlet supports the specification of a navigation target template, which will then be used to generate dynamic navigation targets for each row based on the data. To configure the template, use `${raw_column_name}` in your nav target EQL expression. For example, if an alarms navigation target is configured with EQL expression `type = '${type}'` double-clicking an alarm type "InterfaceDown" in the data view will navigate to the alarms list filtered by 'type = 'InterfaceDown'.
 
@@ -420,7 +420,7 @@ This task guides you through the steps of adding and configuring layouts within 
     - To create a dashboard with a list layout, go to step [4](#dd-step-4).
     - To create a dashboard with a set of dashlets, go to step [10](#dd-step-10).
 
-4. <span id="dd-step-4"></span> Use the drop-down control beside **Add** to click **Add List Layout**.
+4. <span id="dd-step-4"></span> Use the drop-down control beside **Add** to click **Add list layout**.
 
 5. In the **Definition** panel, configure basic properties for the dashboard:
 
@@ -441,12 +441,12 @@ This task guides you through the steps of adding and configuring layouts within 
 
     1. Click the vertical dots beside the **Query** field to open a window in which to configure data source for the list.
 
-    2. In the Data View Details window, use the first drop-down to select a source type for the dashlet's query:
+    2. In the Data view details window, use the first drop-down to select a source type for the dashlet's query:
 
-        - EQL Query
-        - Natural Language query
-        - GVK Definition
-        - URL Endpoint
+        - EQL query
+        - Natural language query
+        - GVK definition
+        - URL endpoint
 
     3. Use the second field to enter the query expression, or to specify the GVK definition or URL endpoint.
 
@@ -459,15 +459,15 @@ This task guides you through the steps of adding and configuring layouts within 
 10. <span id="dd-step-10"></span>In the **Definition** panel, configure basic properties for the dashboard:
 
     - **Layout name**: an internal name for this layout. This name cannot include spaces or special characters.
-    - **Display name**: the name for this layout, as displayed within the EDA GUI. Unlike the layout name, you can include spaces in the Display name.
+    - **Display name**: the name for this layout, as displayed within the EDA GUI. Unlike the Layout name, you can include spaces in the Display name.
     - **Description**: an optional description of the layout and its purpose.
     - **Show navigation toolbar?**:
 
 11. In the **Properties** panel, configure screen properties for the dashboard:
 
-    - **Screen Name**
-    - **Screen Type**: This is set to Dashboard and cannot be altered.
-    - **Show screen in Navigation Bar?**:
+    - **Screen name**
+    - **Screen type**: This is set to Dashboard and cannot be altered.
+    - **Show screen in navigation bar?**:
     - **Default screen when layout is loaded?**:
 
 12. Optionally configure one or more filters for this dashboard.
@@ -489,11 +489,11 @@ This task guides you through the steps of adding and configuring layouts within 
     You can arrange dashlets on the dashboard even without creating rows and columns in advance; but configuring a grid gives you more control over dashlet positioning, and allows you to configure dashlets to span multiple cells in the grid arrangement.
     ///
 
-    1. To add rows to the dashboard, drag the **Flex Row** control into the layout panel. Repeat this to add more rows to the dashboard.
+    1. To add rows to the dashboard, drag the **Flex row** control into the layout panel. Repeat this to add more rows to the dashboard.
 
-    2. To add columns to the dashboard, drag the **Flex Column** control into the layout panel. Repeat this to add more columns to the dashboard.
+    2. To add columns to the dashboard, drag the **Flex column** control into the layout panel. Repeat this to add more columns to the dashboard.
 
-    3. In the Properties panel, configure the flex row or flex column you added by setting the **Vertical Alignment** and **Horizontal Alignment** properties.
+    3. In the Properties panel, configure the flex row or flex column you added by setting the **Vertical alignment** and **Horizontal alignment** properties.
 
 15. <span id="dd-step-15"></span>Add a dashlet to the dashboard by selecting a **Dashlet** control from those displayed, and dragging it into the layout area. If you previously added rows or columns, drop the dashlet into the appropriate position.
 
@@ -515,10 +515,10 @@ This task guides you through the steps of adding and configuring layouts within 
 
     2. In the Details window, use the first drop-down to select a source type for the dashlet's query:
 
-        - EQL Query
-        - Natural Language query
-        - GVK Definition
-        - URL Endpoint
+        - EQL query
+        - Natural language query
+        - GVK definition
+        - URL endpoint
 
     3. Use the second field to enter the query expression, or to specify the GVK definition or URL endpoint.
 
@@ -539,8 +539,8 @@ This task guides you through the steps of adding and configuring layouts within 
 
     - To save your dashboard, click the **Save Layout** icon.
     - To add a new dashboard layout to your dashboard, click **Add**.
-    - To add a new list layout to your dashboard, use the drop-down beside the **Add** control to select **Add List Layout**.
-    - To preview your dashboard, click the **More** icon and select **Preview Saved Changes** from the list of actions.
+    - To add a new list layout to your dashboard, use the drop-down beside the **Add** control to select **Add List layout**.
+    - To preview your dashboard, click the **More** icon and select **Preview saved changes** from the list of actions.
     - To save your dashboard layout as a file, suitable for others to import into their EDA system, click the **More** icon and select **Export** from the list of actions.
 
 ///
@@ -553,7 +553,7 @@ If you would like to share a dashboard for use by others, follow the steps in th
 
 /// admonition | Note
     type: subtle-note
-Once you share a dashboard, it appears as a new, shared entry in the dashboard list. This shared copy can be modified by other users. Changes to the shared dashboard do not alter the original Personal dashboard.
+Once you share a dashboard, it appears as a new, shared entry in the Dashboards list. This shared copy can be modified by other users. Changes to the shared dashboard do not alter the original Personal dashboard.
 
 To view shared dashboards, users require URL Rule read permission to path '/core/user-storage/v2/shared/**'
 
@@ -564,11 +564,11 @@ If you later modify a Personal dashboard that you previously published, you can 
 
 /// html | div.steps
 
-1. Use the **Main** navigation panel to select **Dashboards**.
+1. In the **Main** navigation panel, select **Dashboards**.
 
-2. Select a Personal dashboard in the list.
+2. Select a Personal dashboard from the list.
 
-3. Use the **Table row actions** drop-down list to click **Publish**.
+3. Click the **Table row actions** button and select **Publish**.
 
     A new copy of the selected dashboard is added to the Dashboards list, with the Type set to Shared.
 

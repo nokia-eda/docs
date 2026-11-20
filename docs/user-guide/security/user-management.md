@@ -15,7 +15,7 @@ Common Keycloak administrative actions including user and user group management,
 
 Nokia EDA users and user groups are stored in Keycloak.
 
-In the Nokia EDA UI, you can find Users and User Groups in the `System Administration` panel under `User Management` > `User Management`.
+In the Nokia EDA UI, you can find Users and User groups in the **System administration** panel under **USER MANAGEMENT** > **User management**.
 
 /// admonition | Note
     type: subtle-note
@@ -45,7 +45,7 @@ Nokia EDA supports:
 
 Federated users are imported into Keycloak the first time a user logs in or when the user list is read via the Nokia EDA API and UI. Additionally, you can configure periodic sync of created and updated users.
 
-In the Nokia EDA UI, federated users are identified in the **Federated User** field in the users list.
+In the Nokia EDA UI, federated users are identified in the **Federated user** field in the users list.
 
 When a federation is configured, system administrators can continue to create local users and groups in Nokia EDA.
 
@@ -82,7 +82,7 @@ The password policy options include password aging rules, password complexity ru
 Nokia recommends that system administrators configure a password policy for production deployments.
 ///
 
-### User Sessions
+### User sessions
 
 Keycloak maintains a list of active sessions. Each session is associated with a short-lived access token, and a longer lived refresh token.
 
@@ -118,7 +118,7 @@ You can create, edit, and delete these clients, and assign roles to service ccco
 /// admonition | Note
     type: subtle-note
 
-By default, service accounts do not appear in the [User Sessions](#user-sessions) list.<br>
+By default, service accounts do not appear in the [User sessions](#user-sessions) list.<br>
 This is because, as per [RFC 6749](https://datatracker.ietf.org/doc/html/rfc6749#section-4.4.3), client credentials grants should not use refresh tokens. Refresh tokens can be enabled per service account in the Keycloak Administrator Console under advanced options.
 
 ///
@@ -130,7 +130,7 @@ Nokia EDA `ClusterRole` and `Role` resources define permissions for users and fo
 
 Roles define permissions within a specific namespace, whereas Cluster Role permissions apply to all namespaces.
 
-Non-namespaced Nokia EDA API endpoints can only be enforced by Cluster Roles. This includes cluster-wide resources (for example, `LogOutputs`), Nokia EDA administrative APIs, and transaction results. In general, any API that does not specify a namespace in the path or payload is enforced by Cluster Roles.
+Non-namespaced Nokia EDA API endpoints can only be enforced by Cluster roles. This includes cluster-wide resources (for example, `LogOutputs`), Nokia EDA administrative APIs, and transaction results. In general, any API that does not specify a namespace in the path or payload is enforced by Cluster roles.
 
 /// admonition | Note
     type: subtle-note
@@ -139,9 +139,9 @@ While similar in concept, Nokia EDA `Role` and `ClusterRole` resources are not t
 
 For `ClusterRole` and `Role`, the following rule types are supported:
 
-- **Resource Rules**: defined Nokia EDA resource and workflow permissions using Group-Version-Kind (GVK) semantics.
-- **Table Rules**: defines permissions for queries to EDB.
-- **URL Rules**: defines permissions for Nokia EDA API endpoints based on their URL path. URL Rule permission is not required for API endpoints which are Resource Rule or Table Rule enforced.
+- **Resource rules**: defined Nokia EDA resource and workflow permissions using Group-Version-Kind (GVK) semantics.
+- **Table rules**: defines permissions for queries to EDB.
+- **URL rules**: defines permissions for Nokia EDA API endpoints based on their URL path. URL Rule permission is not required for API endpoints which are Resource Rule or Table Rule enforced.
 - **Core access items**: defines permissions for access to Nokia EDA platform capabilities that are not associated with a specific EDA resource, or EDB table.
 
 You can assign  `ClusterRole` and `Role` to user groups and to service account clients.
@@ -175,7 +175,7 @@ Access to transaction results is based on a user's access to the *input resource
 
   - If a user has read permission for **all** the input resources of a transaction, the user can list all changed resources (both input and derived) and view the resource diffs.
   - If a user has read permission for **none** or **some** of the input resources, that user cannot list any derived resources or view their diffs.
-  - Access to Node Configuration diffs requires the `node/config/read` core access item. This is because the Node Configuration diff API returns the full node config, and not limited to the scope of the transaction.
+  - Access to Node configuration diffs requires the `node/config/read` core access item. This is because the Node configuration diff API returns the full node config, and not limited to the scope of the transaction.
   - To revert a transaction, a user must have `readWrite` permission for **all** input resources of the transaction.
   - To restore the Nokia EDA cluster to a specific transaction, a user must have the `transaction/restore` core access item in a `ClusterRole`. Restore is a powerful action which should be limited to trusted administrators.
 
@@ -196,7 +196,7 @@ Table rules are similar to resource rules, except that they are relevant to the 
 
 - **Path**: Specifies the path of the database table for which this rule applies.
 
-    Table Rules support wildcarding of the final Nokia EDA path segment (`.*`) or multiple Nokia EDA path segments (`.**`)
+    Table rules support wildcarding of the final Nokia EDA path segment (`.*`) or multiple Nokia EDA path segments (`.**`)
 
 - **Permissions**: Specifies `none`, `read`, or `readWrite` permissions for the EDB table.
 
@@ -256,7 +256,7 @@ Wildcarding is supported:
 
 Namespaced items are applicable to both `Roles` and `ClusterRoles`. Non-namespace items are only applicable to `ClusterRoles`.
 
-**Alarm Management**
+**Alarm management**
 
 | Core access item {: .nowrap} | Description | Namespaced |
 |---|---|---|
@@ -271,7 +271,7 @@ Namespaced items are applicable to both `Roles` and `ClusterRoles`. Non-namespac
 |---|---|---|
 | `ai/chat` | Access to AskEDA AI chat features.<br>**Note:** Internal requests made by the AskEDA AI assistant is authorized by the user's access token; therefore AskEDA can only access data and perform actions for which the user has permission.<br>**Note:** This permission will not fall back to a urlRule check. | FALSE |
 
-**User Management**
+**User management**
 
 | Core access item {: .nowrap} | Description | Namespaced |
 |---|---|---|
@@ -290,7 +290,7 @@ Namespaced items are applicable to both `Roles` and `ClusterRoles`. Non-namespac
 | `aaa/client/read` | Read EDA service account clients and their roles. | FALSE |
 | `aaa/client/write` | Create, update, or delete EDA service account clients. | FALSE |
 
-**Transactions, Merge Requests, and Branches**
+**Transactions, merge requests, and branches**
 
 | Core access item {: .nowrap} | Description | Namespaced |
 |---|---|---|
@@ -500,7 +500,7 @@ spec:
 /// details | Example - Topologies access in specific namespace
     type: code-example
 
-Topology diagrams and their overlays are defined cluster-wide in Nokia EDA, but the state data which populates the topology diagrams is namespaced. Therefore, to limit topologies access to specific namespaces requires a combination of ClusterRoles and Roles.
+Topology diagrams and their overlays are defined cluster-wide in Nokia EDA, but the state data which populates the topology diagrams is namespaced. Therefore, to limit topologies access to specific namespaces requires a combination of Cluster roles and Roles.
 
 /// details | ClusterRole - Physical topology
     type: code-example
@@ -561,38 +561,38 @@ The **Users** page in the UI lists all local and remote Nokia EDA users and prov
 |Column|Description|
 |------|-----------|
 |Username|The login name for the user.|
-|First Name|The first name of the user.|
-|Last Name|The last name of the user.|
+|First name|The first name of the user.|
+|Last name|The last name of the user.|
 |Enabled|Indicates whether the user account is active or disabled.|
-|Last Successful Login|The timestamp for the user's last successful login.|
-|Federated User|The federation provider, if the user is a federation user.|
-|Failed Logins Since Successful Login|The number of failed log in attempts after a user successfully logs in. This counter resets to 0 after the user successfully logs in again.|
-|Last Failed Login|The timestamp for the user's last login failure.|
-|Temporarily Disabled|Indicates if a user is temporarily disabled because of exceeding the allowed number of failed log in attempts.|
+|Last successful login|The timestamp for the user's last successful login.|
+|Federated user|The federation provider, if the user is a federation user.|
+|Failed logins since successful login|The number of failed log in attempts after a user successfully logs in. This counter resets to 0 after the user successfully logs in again.|
+|Last failed login|The timestamp for the user's last login failure.|
+|Temporarily disabled|Indicates if a user is temporarily disabled because of exceeding the allowed number of failed log in attempts.|
 
 ### Creating a new local user
 
 /// html | div.steps
 
-1. From the **System Administration** navigation panel, expand **USER MANAGEMENT** and select **User Management**.
+1. From the **System administration** navigation panel, expand **USER MANAGEMENT** and select **User management**.
 
-2. From the **User Management** drop-down list, click **Users**.
+2. Select **Users** from the **User management** drop-down list.
 
 3. Click **Create**.
 
-4. In the **User Information** section, enter the required information for the new user.
+4. In the **User information** section, enter the required information for the new user.
 
     - a username
     - the user's first and last name
     - the user's email address
   
-5. Click **Set Password**.
+5. Click **Set password**.
 
     In the form that opens, provide a password and confirm it. By default, the password is temporary and a user must log in and provide a new password for the newly created account.
 
 6. Assign this user to one or more user groups.
 
-    From the **Assigned User Groups** drop-down list, select an existing user group. Optionally, you can create a user without assigning the user to a user group. Later, you can add the user to a user group.
+    From the **Assigned user groups** drop-down list, select an existing user group. Optionally, you can create a user without assigning the user to a user group. Later, you can add the user to a user group.
 
 7. Click **Save**.
 
@@ -607,16 +607,16 @@ A user with system-administrator privileges cannot delete the built-in admin use
 
 /// html | div.steps
 
-1. From the **System Administration** navigation panel, expand **USER MANAGEMENT** and click **User Management**.
+1. From the **System administration** navigation panel, expand **USER MANAGEMENT** and click **User management**.
 
-2. Click **Users** from the **User Management** drop-down list.
+2. Select **Users** from the **User management** drop-down list.
 
 3. You can act on a single user or many users.
 
     - To manage a single user, locate the user and click the action that you want to take from the **Table row actions** menu.
         - Click **Edit** to update details for a user such as user first name and last name, and assigned user groups. You can also enable or disable a user.
-        - Click **Set Password** to set a new password.
-    - Alternatively, you can select more than one user, then click the **Table settings &amp; actions button** icon. You can perform one of the following multi-row actions:
+        - Click **Set password** to set a new password.
+    - Alternatively, you can select more than one user, then click the **Table settings &amp; actions button** menu. You can perform one of the following multi-row actions:
         - Delete the selected users.
         - Set passwords for the selected users.
         - Disable or enable the selected users.
@@ -626,10 +626,10 @@ A user with system-administrator privileges cannot delete the built-in admin use
 
 ### Managing user sessions
 
-To display all user sessions, from the **System Administration** navigation panel, expand **USER MANAGEMENT** and select **User Sessions**.
+To display all user sessions, from the **System administration** navigation panel, expand **USER MANAGEMENT**, and select **User sessions**.
 
 - To filter sessions for a specific user, enter the user name in the filter box.
-- To terminate a session for a user, click the **Table row actions** menu and select **Logout**.
+- To terminate a session for a user, click the **Table row actions** button and select **Logout**.
 
 ### Changing your password
 
@@ -637,7 +637,7 @@ Perform this task from any page on the Nokia EDA UI.
 
 /// html | div.steps
 
-1. Click the user icon at the upper right of the screen and select **Change Password**.
+1. Click the user icon at the upper right of the screen and select **Change password**.
 
 2. When prompted, log in again with your credentials.
 
@@ -649,30 +649,30 @@ Perform this task from any page on the Nokia EDA UI.
 
 ### Viewing user groups
 
-From the **System Administration** navigation panel, expand **USER MANAGEMENT** and click **User Management**. Select **User Groups** from the drop-down list.
+From the **System administration** navigation panel, expand **USER MANAGEMENT**, and click **User management**. Select **User groups** from the drop-down list.
 
 /// admonition | Note
     type: subtle-note
-LDAP groups are displayed in the **User Groups** page only after they are imported from an LDAP server.
+LDAP groups are displayed in the **User groups** page only after they are imported from an LDAP server.
 ///
 
 ### Creating a user group
 
 /// html | div.steps
 
-1. From the **System Administration** navigation panel, expand the **USER MANAGEMENT** group, then click **User Management**.
+1. From the **System administration** navigation panel, expand the **USER MANAGEMENT** group, then click **User management**.
 
-2. Click **User Groups** from the **User Management** drop-down list.
+2. Select **User groups** from the **User management** drop-down list.
 
 3. Click **Create**.
 
 4. Provide a name for this user group.
 
-5. In the **Assigned Users** section, click **+ Add**.
+5. In the **Assigned users** section, click **+ Add**.
 
     Select the users that you want to assign to this user group, then click **Save**.
 
-6. From the **Assigned Roles** drop-down list, select a role to assign to the user group.
+6. From the **Assigned roles** drop-down list, select a role to assign to the user group.
 
     You can only select one role.
 
@@ -684,9 +684,9 @@ LDAP groups are displayed in the **User Groups** page only after they are import
 
 /// html | div.steps
 
-1. From the **System Administration** navigation panel, expand the **USER MANAGEMENT** group, then click **User Management**.
+1. From the **System administration** navigation panel, expand the **USER MANAGEMENT** group, then click **User management**.
 
-2. Click **User Groups** from the **User Management** drop-down list.
+2. Select **User groups** from the **User management** drop-down list.
 
 3. Delete one or more user groups.
 
@@ -701,9 +701,9 @@ LDAP groups are displayed in the **User Groups** page only after they are import
 
 /// html | div.steps
 
-1. From the **System Administration** navigation panel, expand **USER MANAGEMENT** and select **User Management**.
+1. From the **System administration** navigation panel, expand **USER MANAGEMENT** and select **User management**.
 
-2. From the **User Management** drop-down list, click **Federations**.
+2. Select **Federations** from the **User management** drop-down list.
 
 3. Click **Create**.
 
@@ -725,7 +725,7 @@ LDAP groups are displayed in the **User Groups** page only after they are import
     - **Username LDAP Attribute**
     - **Timeout**
 
-        Click **Test Connection** to test the connection to the LDAP server.
+        Click **Test connection** to test the connection to the LDAP server.
 
     - **RDN LDAP Attribute**
     - **ID Attribute**
@@ -743,7 +743,7 @@ LDAP groups are displayed in the **User Groups** page only after they are import
     - **Bind Credential**
     - **Bind DN**
   
-    Click **Test Authentication** to verify that the credentials are valid.
+    Click **Test authentication** to verify that the credentials are valid.
 
 7. Enable and configure group federation support.
 
@@ -767,9 +767,9 @@ LDAP groups are displayed in the **User Groups** page only after they are import
 
 /// html | div.steps
 
-1. From the **System Administration** navigation panel, expand **USER MANAGEMENT** and click **User Management**.
+1. From the **System administration** navigation panel, expand **USER MANAGEMENT** and click **User management**.
 
-2. From the **User Management** drop-down list, click **Federations**.
+2. Select **Federations** from the **User management** drop-down list.
 
 3. You can delete one federation or multiple federations at a time.
 
@@ -783,7 +783,7 @@ LDAP groups are displayed in the **User Groups** page only after they are import
 
 /// html | div.steps
 
-1. From the **System Administration** navigation panel, expand **USER MANAGEMENT**, click **Password Policy**, then click **Edit**.
+1. From the **System administration** navigation panel, expand **USER MANAGEMENT**, click **Password policy**, then click **Edit**.
 
     You can restore the default settings at this point or modify the password properties and lockout policy settings.
 
@@ -814,9 +814,9 @@ LDAP groups are displayed in the **User Groups** page only after they are import
 
 A `ClusterRole` resource defines a set of permissions to access Nokia EDA resources. Use this procedure to create a cluster role from the Nokia EDA UI.
 
-1. From the **System Administration** navigation panel, expand the **USER MANAGEMENT** group, then select **Cluster Roles**.
+1. From the **System administration** navigation panel, expand the **USER MANAGEMENT** group, then select **Cluster roles**.
 
-2. If not already selected, click **Resources** from the **Cluster Roles** drop-down list.
+2. If not already selected, click **Resources** from the **Cluster roles** drop-down list.
 
 3. Click **Create**.
 
@@ -828,7 +828,7 @@ A `ClusterRole` resource defines a set of permissions to access Nokia EDA resour
 
     In the Resource Rules section, click **+ Add**.
 
-    1. Under **API Groups**, click **Add Item** to create the list of API groups.
+    1. Under **API Groups**, click **Add item** to create the list of API groups.
 
     2. Click **None**, **read**, or **readWrite** in the **Permissions** drop-down list.
 
@@ -838,7 +838,7 @@ A `ClusterRole` resource defines a set of permissions to access Nokia EDA resour
 
     4. Click **Save**.
 
-7. In the Table Rules section, click **+ Add**.
+7. In the **Table rules** section, click **+ Add**.
 
     1. Provide the path to the database table to which this rule applies.
 
@@ -862,7 +862,7 @@ The `Role` resource defines a set of permissions to access Nokia EDA resources. 
 
 /// html | div.steps
 
-1. From the **System Administration** navigation panel, expand the **USER MANAGEMENT** group, then click **Roles**.
+1. From the **System administration** navigation panel, expand the **USER MANAGEMENT** group, then click **Roles**.
 
 2. If not already selected, click **Resources** from the **Roles** drop-down list.
 
@@ -875,9 +875,9 @@ The `Role` resource defines a set of permissions to access Nokia EDA resources. 
   
 5. Provide an optional description for this cluster role.
 
-6. In the **Resource Rules** section, click **+ Add**. Create resource rules for this cluster group.
+6. In the **Resource rules** section, click **+ Add**. Create resource rules for this cluster group.
 
-    1. Under **API Groups**, click **Add Item** to create the list of API groups.
+    1. Under **API Groups**, click **Add item** to create the list of API groups.
 
     2. Under **Permissions**, from the drop-down list, select **None**, **Read**, or **ReadWrite**.
 
@@ -887,7 +887,7 @@ The `Role` resource defines a set of permissions to access Nokia EDA resources. 
 
     4. Click **Add**.
 
-7. In the **Table Rules** section, click **+ Add**.
+7. In the **Table rules** section, click **+ Add**.
 
     1. Provide the path to the database table to which this rule applies.
 
@@ -895,7 +895,7 @@ The `Role` resource defines a set of permissions to access Nokia EDA resources. 
 
     3. Click **Save**.
 
-8. In the **URL Rules** section, click **+ Add**. Create resource rules for this cluster group.
+8. In the **URL rules** section, click **+ Add**. Create resource rules for this cluster group.
 
     1. Provide the path to the API server proxied URL to which this rule applies.
 
@@ -903,15 +903,15 @@ The `Role` resource defines a set of permissions to access Nokia EDA resources. 
 
     3. Click **Save**.
 
-9. Click **Commit** to commit your change immediately or click **Add To Transaction** to add this item to transactions to commit later.
+9. Click **Commit** to commit your change immediately or click **Add to transaction** to add this item to transactions to commit later.
 
 ///
 
 ### Viewing service accounts
 
-From the **System Administration** navigation panel, expand **USER MANAGEMENT** and select **User Management**. From the User Management drop-down list, click **Service Accounts**.
+From the **System administration** navigation panel, expand **USER MANAGEMENT** and select **User management**. Select **Service accounts** from the **User management** drop-down list.
 
-The **Service Accounts** page lists service account clients and the following client settings:
+The **Service accounts** page lists service account clients and the following client settings:
 
 | Parameter | Description |
 | --- | --- |
@@ -925,12 +925,12 @@ The **Service Accounts** page lists service account clients and the following cl
 
 /// html | div.steps
 
-1. From the **System Administration** navigation panel, expand **USER MANAGEMENT** and select **User Management**.
-2. From the **User Management** drop-down list, click **Service Accounts**.
+1. From the **System administration** navigation panel, expand **USER MANAGEMENT** and select **User management**.
+2. Select **Service accounts** from the **User management** drop-down list.
 3. Click **Create**.
 4. Enter a value for **Client ID**, and optionally provide a name and description.
 5. Leave **Enabled** selected if the service account should be able to authenticate immediately.
-6. In **Assigned Roles**, assign one or more `ClusterRole` or `Role` resources. When you assign a `Role`, select the namespace that contains it.
+6. In **Assigned roles**, assign one or more `ClusterRole` or `Role` resources. When you assign a `Role`, select the namespace that contains it.
 7. Click **Save**.
 
 ///
@@ -941,7 +941,7 @@ After you save, the system displays the client secret. Copy the client secret an
 
 /// html | div.steps
 
-1. From the **Service Accounts** page, double-click the service account, then click **Edit**.
+1. From the **Service accounts** page, double-click the service account, then click **Edit**.
 2. Update the name, description, enabled state, or assigned roles as needed. You cannot change the Client ID.
 3. To view the client secret, click the show icon. To copy it, click **Copy**.
 4. Click **Save**.
@@ -954,7 +954,7 @@ Regenerating the secret immediately invalidates the previous secret. Application
 
 /// html | div.steps
 
-1. From the **Service Accounts** page, double-click the service account.
+1. From the **Service accounts** page, double-click the service account.
 2. Click **Regenerate client secret**.
 3. Copy the new secret and update every application that uses this service account.
 4. Click **Save**.
@@ -965,10 +965,10 @@ Regenerating the secret immediately invalidates the previous secret. Application
 
 /// html | div.steps
 
-1. From the **Service Accounts** page, delete one or more service accounts.
+1. From the **Service accounts** page, delete one or more service accounts.
 
     - To delete one service account, locate it and click **Delete** from the **Table row actions** menu.
-    - Alternatively, select one or more service accounts, then click **Delete** from the **Table settings &amp; actions** menu.
+    - Alternatively, select one or more service accounts, then select **Delete** from the **Table settings &amp; actions** menu.
 
 2. Click **Save**.
 

@@ -274,9 +274,9 @@ spec:
 
 ## Creating a query with EQL
 
-1. Use the **Main** navigation panel to select **Queries** to open the Query Builder page.
+1. Use the **Main** navigation panel to select **Queries** to open the Query builder page.
 
-2. In the query types drop-down list, click **EQL Query**.
+2. In the query types drop-down list, click **EQL query**.
 
 3. Enter an expression using EDA Query Language (EQL), as described in [Elements of a query](#elements-of-a-query).
 
@@ -298,9 +298,9 @@ spec:
 
 ## Creating a query with natural language
 
-1. Use the **Main** navigation panel to select **Queries** and open the Query Builder page.
+1. Use the **Main** navigation panel to select **Queries** and open the Query builder page.
 
-2. In the query types drop-down list, click **Natural Language Query**.
+2. In the query types drop-down list, click **Natural language query**.
 
     /// admonition | Note
         type: subtle-note

@@ -17,9 +17,9 @@ Table: Data grid controls
 |2|Multiple row selector|Use this to toggle between selecting all rows, and un-selecting all rows.|
 |3|Text string filter|Enter an alphanumeric string to filter the list based on matching values in that column.|
 |4|Selection filter|Select a value to filter the list based on matching values in that column.|
-|5|Filter Applied indicator|When a dot is superimposed on the Filter icon, this field is currently applying a filter to the displayed list.|
+|5|Filter applied indicator|When a dot is superimposed on the Filter icon, this field is currently applying a filter to the displayed list.|
 |6|Table row actions|An example of the actions menu that is displayed after clicking the **Table row actions** button.|
-|7|Table settings and actions button|Click to open the menu of standard table actions, as well as the list of multi-row actions available for this table.|
+|7|Table settings &amp; actions button|Click to open the menu of standard table actions, as well as the list of multi-row actions available for this table.|
 |8|Information panel|Like other pages in Nokia EDA, this panel displays detailed information about the selected object – in this case, the row or rows that are selected in the data grid.|
 |9|Table row actions button|Click to select from a set of actions specific to the data in that row.|
 |10|Row and selection counter|Indicates the total number of rows, and the number of rows that are currently selected.|
@@ -35,13 +35,13 @@ Columns may be collected into groups; in this case, individual columns are neste
 
 For any table, you can select which columns are displayed and which are hidden from view.
 
-In the list of standard table actions, click **Manage columns** to open a Manage Columns form. This form lists all available columns; those checked are included in the data grid, and those unchecked are excluded. By default, some possible columns may already be excluded from view.
+In the list of standard table actions, click **Manage columns** to open a Manage columns form. This form lists all available columns; those checked are included in the data grid, and those unchecked are excluded. By default, some possible columns may already be excluded from view.
 
 Select or un-select the available columns and click **Apply** to close the form and update the data grid display based on your selections.
 
 To rearrange the position of a column, click the column header and drag it to its new position.
 
-To restore the default configuration for the data grid, click the **Table settings &amp; actions** icon and select **Reset Column Layout** from the action list.
+To restore the default configuration for the data grid, click the **Table settings &amp; actions** button and select **Reset column layout** from the action list.
 
 If the set of columns exceeds what can be shown at one time in the display area, the Nokia EDA UI adds a scroll bar to the bottom of the data grid. Scrolling horizontally moves all columns to the left or right as you would expect.
 
@@ -79,7 +79,7 @@ To sort by multiple columns, shift-click a series of column titles. Doing so has
 - displays the sorting icon next to each column title
 - displays a number next to each column title to indicate its rank in the overall sorting order
 
-To clear all sorting from the data grid, click the **Table settings &amp; actions** icon and select **Clear sorting** from the action list.
+To clear all sorting from the data grid, click the **Table settings &amp; actions** button and select **Clear sorting** from the action list.
 
 ## Filtering
 
@@ -89,7 +89,7 @@ You can filter the displayed data to include only those with specific values in 
 - For columns that display only a predetermined set of values, you can use a drop-down list to click a value. The list is filtered only to show rows with the selected value in that column.
 - For columns that display numbers, you can click the **Filter** icon to build a logical filter. The filter menu allows you to choose an operator and a value, and then add additional operator/value combinations to create a complete logical expression. The list is filtered only to show rows with the selected value in that column.
 
-To clear all filtering from the data grid, click the **Table settings &amp; actions** icon and select **Clear filters** from the action list.
+To clear all filtering from the data grid, click the **Table settings &amp; actions** button and select **Clear filters** from the action list.
 
 ## Advanced filtering
 
@@ -140,15 +140,15 @@ To return to the UI rendered values, click **Show user-friendly values** from th
 
 The following options are available for the menu of **Table settings and actions** for any table in the Nokia EDA UI.
 
-<!-- EDA-5677: Column width improvement; updated "Save Column Layout" bullet -->
+<!-- EDA-5677: Column width improvement; updated "Save column layout" bullet -->
 
 - **Clear sorting**: select to remove all sorting from all columns.
 - **Clear filters**: select to remove all filters from all columns.
 - **Manage columns**: for any table, the displayed columns may be a subset of all available columns. Select this option to view a list of all possible columns, and enable or disable any items.
 - **Autosize all columns**: if you have previously adjusted the width of any column, select this option to restore all columns to their default width.
 - **Export to CSV**: select to save a comma-separated-values (.csv) file containing all data for the currently displayed table. The file is saved to your default download directory.
-- **Save Column Layout**: select to save the column selection and column width for the table on this page. Select **Include column widths** or **Include applied filters** or both. These settings are saved as part of your user account and are retained in future sessions until you change them or reset the column layout.
-- **Reset Column Layout**: select to restore the column layout to the default settings.
+- **Save column layout**: select to save the column selection and column width for the table on this page. Select **Include column widths** or **Include applied filters** or both. These settings are saved as part of your user account and are retained in future sessions until you change them or reset the column layout.
+- **Reset column layout**: select to restore the column layout to the default settings.
 
 /// admonition | Note
     type: subtle-note
@@ -169,7 +169,7 @@ Some tables support actions that can be simultaneously applied to all selected r
 
 Some tables support special actions appropriate to the particular data displayed in the list. When available, these actions are displayed under a sub menu of the **Table settings and actions** menu.
 
--{{image(url="../graphics/sc0215.png", title="Special actions for Workflows", shadow=true, padding=20)}}-
+-{{image(url="../graphics/sc0215.png", title="Special actions for workflows", shadow=true, padding=20)}}-
 
 ## Counters
 
@@ -182,13 +182,13 @@ The Alarm column displays the number of active alarms, per severity, that are ra
 - minor
 - warning
 
-For Node resources, the alarm counters include alarms raised against the resource and alarms where the node is listed as an affected target.
+For node resources, the alarm counters include alarms raised against the resource and alarms where the node is listed as an affected target.
 
 The Deviation column displays the number of deviations associated with the specified resource.
 
 ## Information panel <span id="btn_information"></span>
 
-Data grids include an **Information** panel. You can open this panel by clicking the **Expand/Contract** control at the middle right of any grid or with the `i` hotkey.
+Data grids include an **Information** panel. You can open this panel by clicking the Expand/Contract control at the middle right of any grid or with the `i` hotkey.
 
 The Information panel displays information about any selected object on the corresponding grid.
 
@@ -198,11 +198,11 @@ To enhance readability, fields that would contain no information are excluded fr
 
 ## Bulk edits <span id="bulk-edits"></span>
 
-To aid on those occasions where you need to make the same change to multiple items, some data grids include a **Bulk Edit** option.
+To aid on those occasions where you need to make the same change to multiple items, some data grids include a **Bulk edit** option.
 
 -{{image(url="../graphics/sc0216.png", title="Actions for the nodes list", shadow=true, padding=20)}}-
 
-The **Bulk Edit** option allows you to:
+The **Bulk edit** option allows you to:
 
 1. Select a set of objects in a list.
 
@@ -210,27 +210,27 @@ The **Bulk Edit** option allows you to:
 
 3. Apply those same changes to all of the selected objects (immediately as a commit, or later as part of a transaction).
 
-After you select all of the objects that are the subject of your change (using the check box at the left of each row), selecting the **Bulk Edit** option from **Table settings & actions** opens the **Bulk Edit** page.
+After you select all of the objects that are the subject of your change (using the check box at the left of each row), selecting the **Bulk edit** option from **Table settings &amp; actions** opens the **Bulk edit** page.
 
-The **Bulk Edit** page indicates the number of objects selected, and lists all of the editable properties those objects share. For each property, a check box allows you to select it for modification.
+The **Bulk edit** page indicates the number of objects selected, and lists all of the editable properties those objects share. For each property, a check box allows you to select it for modification.
 
 After an item has been selected for editing, a drop-down control allows you to choose the type of change to make, and a field displays the specific changes you have indicated for that property.
 
 <!-- EDA-3520 Review selected resources in bulk edit -->
 
-The **Selected Items** split view button displays the selected items you are making changes to. You can deselect items from this list to exclude them from the bulk edit.
+The **Selected items** split view button displays the selected items you are making changes to. You can deselect items from this list to exclude them from the bulk edit.
 
 -{{image(url="../graphics/ui-basics-bulk-edits.png", title="The bulk edits page", shadow=true, padding=20)}}-
 
-Table: Elements of the **Bulk Edit** page
+Table: Elements of the **Bulk edit** page
 
 |Item|Description|
 |:---:|-----------|
 |1|The page name and the type of selected objects that are subject to these bulk changes after they are committed.|
 |2|A list of modifiable properties for the selected objects.|
 |3|The metadata, in this case, the **Labels** field is selected for modification. Because the field has been selected for modification, the actions drop-down list is displayed. Available options are specific to the **Labels** field.|
-|4|The **Selected Items** split view displays the selected items and allows you to select or deselect items from the list. This view can be collapsed.|
-|5|After configuring the set of changes for all parameters, choose from among the standard Commit options for this bulk edit:<ul><li>**Commit** to immediately apply the changes on this Bulk Edit page.</li><li>**Add To Basket** to store these changes to be processed later as part of a transaction (which can include other accumulated commits to be applied as part of the same operation).<li>**Dry Run** to test your changes, so you can reveal and resolve any issues before proceeding.<li> **Commit without pipeline** to apply the changes without running pipelines.|
+|4|The **Selected items** split view displays the selected items and allows you to select or deselect items from the list. This view can be collapsed.|
+|5|After configuring the set of changes for all parameters, choose from among the standard Commit options for this bulk edit:<ul><li>**Commit** to immediately apply the changes on this Bulk edit page.</li><li>**Add to basket** to store these changes to be processed later as part of a transaction (which can include other accumulated commits to be applied as part of the same operation).<li>**Dry run** to test your changes, so you can reveal and resolve any issues before proceeding.<li> **Commit without pipeline** to apply the changes without running pipelines.|
 
 The actions available for a specific parameter as part of a bulk edit depend on the type of data being modified.
 

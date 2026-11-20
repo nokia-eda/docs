@@ -19,15 +19,15 @@ The search bar is accessible using the **/** hotkey. Pressing **Enter** selects 
 
 The namespace drop-down specifies the namespace you are working in. The Nokia EDA UI includes the selected namespace in API server requests.
 
-If you have selected **All Namespaces**, data grids contain data from all namespaces. You must have permissions defined in a cluster role to access data in this view.
+If you have selected **All namespaces**, data grids contain data from all namespaces. You must have permissions defined in a cluster role to access data in this view.
 
 **Related information**  
 
 - [Namespaces](../namespaces.md)
 
-## Transaction Basket
+## Transactions basket
 
-Click the **Transaction basket** icon to open the Transactions drop-down panel.
+Click the **Transactions** basket icon to open the Transactions drop-down panel.
 
 -{{image(url="../graphics/btn-transactions.png", title="Transactions button", shadow=true, padding=20)}}-
 
@@ -78,24 +78,24 @@ Opening the **User** drop-down panel displays information and available actions 
     - name of the currently logged-in user
     - role of the user
     - date and time of the last successful login
-- **Appearance Theme**: click to select a display theme from among the following:
+- **Appearance theme**: click to select a display theme from among the following:
     - Follow system theme: ignore the Nokia EDA theme settings, and instead adopt a light or dark theme based on your system settings.
     - Light: primarily displays dark text on a light background
     - Dark: primarily displays light text on a dark background
-    - Enhanced Dark: like Dark, but employs even darker background shading
-- **High Contrast Charts**: controls the color selection for chart segments; enabling high-contrast charts makes Nokia EDA charts easier to read for colorblind users.
-- **Change Password**: click to change the password for the current user. You must re-authenticate before you can complete the password change.
-- **Sign Out**: click to sign out of the Nokia EDA application.
+    - Enhanced dark: like Dark, but employs even darker background shading
+- **High contrast charts**: controls the color selection for chart segments; enabling high-contrast charts makes Nokia EDA charts easier to read for colorblind users.
+- **Change password**: click to change the password for the current user. You must re-authenticate before you can complete the password change.
+- **Sign out**: click to sign out of the Nokia EDA application.
 
 ## Help <span id="btn_help"></span>
 
 Click to access the following available information:
 
-- API Documentation: opens the API Documentation page.
+- API documentation: opens the API documentation page.
 
 /// admonition | Note
     type: subtle-note
-From the API Documentation page, you can download the API documentation as a zip file.
+From the API documentation page, you can download the API documentation as a zip file.
 ///
 
 - Hotkeys: opens a form displaying the keyboard hotkeys available for action.
@@ -105,4 +105,4 @@ From the API Documentation page, you can download the API documentation as a zip
 You can also see the list of hotkeys by pressing "Shift-?" on your keyboard.
 ///
 
-- Release Information: opens a form displaying the Nokia EDA release number and version.
+- Release information: opens a form displaying the Nokia EDA release number and version.

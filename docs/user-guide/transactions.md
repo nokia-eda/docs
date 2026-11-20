@@ -46,28 +46,28 @@ After the dry run is complete, transaction details and diffs are available just 
 
 Nokia EDA provides the following summary information for completed transactions:
 
-- **Input Resources** are resources created, updated, or deleted by the user.
-- **Intents Run** are configuration intent scripts executed during the transaction.
-- **Output Resources** are resources derived from the intents run.
-- **Changed Resources** are input and output resources that are changed, compared to the previous committed transaction.
-- **Nodes Affected** are nodes which are impacted by this transaction. This includes node configuration changes, node version changes, or changes to the associated `TopoNode` resource in Nokia EDA.
+- **Input resources** are resources created, updated, or deleted by the user.
+- **Intents run** are configuration intent scripts executed during the transaction.
+- **Output resources** are resources derived from the intents run.
+- **Changed resources** are input and output resources that are changed, compared to the previous committed transaction.
+- **Nodes affected** are nodes which are impacted by this transaction. This includes node configuration changes, node version changes, or changes to the associated `TopoNode` resource in Nokia EDA.
 
 Diffs for changed resources, and node configurations of affected nodes are available in the transaction.
 
 Failed transactions may include the following error types:
 
-- **Intent Errors** - Errors returned by an intent script.
-- **Node Config Errors** - Error in YANG schema validation or errors returned by the node when pushing configuration.
-- **General Errors** - Errors related to the Nokia EDA environment.
+- **Intent errors** - Errors returned by an intent script.
+- **Node config errors** - Error in YANG schema validation or errors returned by the node when pushing configuration.
+- **General errors** - Errors related to the Nokia EDA environment.
 
 /// admonition | Note
     type: subtle-note
-Output Resources often include internal Nokia EDA resources that are not user-facing. For example, a Nokia EDA configuration intent may create a "state" resource that initializes the process for reporting operational status.
+Output resources often include internal Nokia EDA resources that are not user-facing. For example, a Nokia EDA configuration intent may create a "state" resource that initializes the process for reporting operational status.
 ///
 
 /// admonition | Note
     type: subtle-note
-`NodeConfig` is a special resource in Nokia EDA that is not published to EDB or Kubernetes, but that you will often see in transaction results. `NodeConfig` functions as an internal configlet that intent scripts create to contribute specific sections of node configuration. Nokia EDA combines all the `NodeConfig` resources into a complete node configuration. This is why you will see both 'NodeConfig' and 'Node Configuration' in the transaction diffs.
+`NodeConfig` is a special resource in Nokia EDA that is not published to EDB or Kubernetes, but that you will often see in transaction results. `NodeConfig` functions as an internal configlet that intent scripts create to contribute specific sections of node configuration. Nokia EDA combines all the `NodeConfig` resources into a complete node configuration. This is why you will see both 'NodeConfig' and 'Node configuration' in the transaction diffs.
 ///
 
 #### Retention period
@@ -117,9 +117,9 @@ Several elements within the Nokia EDA GUI support the creation and management of
 
     - **Commit without pipeline**: Commit the change immediately, and do not run any matching pipelines that a regular commit would invoke.
 
-    - Perform a **Dry Run** of the change.
+    - Perform a **Dry run** of the change.
 
-    - **Add to Basket**: add the resource change to a set of resources stored in the **Transactions** basket. These can be included together in a transaction that you commit later.
+    - **Add to basket**: add the resource change to a set of resources stored in the **Transactions** basket. These can be included together in a transaction that you commit later.
 
     /// admonition | Note
         type: subtle-note
@@ -128,7 +128,7 @@ Several elements within the Nokia EDA GUI support the creation and management of
 
     /// admonition | Note
         type: subtle-note
-    EDA does not run pipelines during a **dry run**.
+    EDA does not run pipelines during a Dry run.
     ///
 
 - The basket icon at the top of the Nokia EDA UI indicates how many resource changes are pending. Clicking the icon opens the **Transactions** basket.
@@ -137,9 +137,9 @@ Several elements within the Nokia EDA GUI support the creation and management of
 
     -{{image(url="graphics/resource-with-basket.png", title="A resource list showing the basket icon", shadow=true, padding=20, scale=0.3)}}-
 
-- The **Transactions Log** displays a record of past transactions.
+- The **Transactions** page displays a record of past transactions.
 
-- The **Transaction Summary** page displays details about one, selected transaction.
+- The **Transaction summary** page displays details about one, selected transaction.
 
 - The **Transaction status bar** displays at the top of any configured resource page, and allows you to view past states for the same resource that were associated with past commits.
 
@@ -173,7 +173,7 @@ You can also manage the individual resources within the **Transactions** basket.
 - from the actions menu, delete a resource (removing it from the basket)
 - select or un-select any resource, so that it will be included in, or excluded from, the transaction
 
-You also use the **Transactions** basket to view the **Transactions Log**.
+You also use the **Transactions** basket to view the **Transactions** page.
 
 -{{image(url="graphics/basket-with-callouts.png", title="The Transactions basket", shadow=true, padding=20, scale=0.5)}}-
 
@@ -183,14 +183,14 @@ Table: Elements of the Transactions basket
 
 |#|Description|
 |---|-----------|
-|1|**Clear Basket** button: click to clear all resource configuration changes from the basket.|
+|1|**Clear basket** button: click to clear all resource configuration changes from the basket.|
 |2|**Log** button: click to open the **Transactions Log**.|
-|3|**Actions** menu for the basket. Click and select either of the following: <ul><li>**Import Basket Items** to import a set of resources and their configurations from a JSON file you have prepared beforehand.</li><li>**Export basket items** to export the contents of the basket to a JSON file.</li>|
+|3|**Actions** menu for the basket. Click and select either of the following: <ul><li>**Import basket items** to import a set of resources and their configurations from a JSON file you have prepared beforehand.</li><li>**Export basket items** to export the contents of the basket to a JSON file.</li>|
 |4|**Select/un-select all resources**: Click this to toggle between select and un-selecting all of the resources in the basket.|
 |5|**Resource selectors**: Check or un-check the box beside a resource to include that resource in, or exclude it from, the transaction.|
 |6|**More** button for a resource: click <ul><li>**Edit** to modify the set of changes you are requesting for this resource as part of the transaction</li><li>click **Delete** to remove this resource and the planned changes from the basket</li>|
-|7|**Delete Items** button: click to remove only the selected resources from the basket.|
-|8|Transaction options:<ul><li>**Dry Run**: perform a dry run to evaluate the effects of the transaction before committing.</li><li>**Commit**: proceed with updating the selected resources as part of a transaction.</li><li>**Commit without pipeline**: proceed with updating the selected resources as part of a transaction, but do not run any matching configured pipelines and their pre- and post-commit jobs.</li><li>**Create merge request**: create a merge request consisting of the selected resource configuration changes, and empty the basket. The merge request can be performed as a transaction later on the **Merge Requests** page.</li></ul>|
+|7|**Delete items** button: click to remove only the selected resources from the basket.|
+|8|Transaction options:<ul><li>**Dry run**: perform a dry run to evaluate the effects of the transaction before committing.</li><li>**Commit**: proceed with updating the selected resources as part of a transaction.</li><li>**Commit without pipeline**: proceed with updating the selected resources as part of a transaction, but do not run any matching configured pipelines and their pre- and post-commit jobs.</li><li>**Create merge request**: create a merge request consisting of the selected resource configuration changes, and empty the basket. The merge request can be performed as a transaction later on the **Merge requests** page.</li></ul>|
 
 /// admonition | Note
     type: subtle-note
@@ -203,7 +203,7 @@ When your transaction is in progress, and while pipelines are running, a blue do
 
 1. Create, edit, or delete any resource in the Nokia EDA GUI.
 
-2. Select the **Add to Basket** action on the configuration form or delete prompt.
+2. Select the **Add to basket** action on the configuration form or delete prompt.
 
 The configuration change for this resource is added as an item in the basket. The change is not applied until you commit.
 
@@ -217,7 +217,7 @@ Closing the transaction basket dismisses the basket, but retains information abo
 
 #### Dry-run changes
 
-Clicking **Dry Run** performs a [dry run transaction](#dry-runs) of all the currently selected resources in the basket.
+Clicking **Dry run** performs a [dry run transaction](#dry-runs) of all the currently selected resources in the basket.
 
 After the dry run is complete, transaction details and diffs are available just as with a normal commit.
 
@@ -233,9 +233,9 @@ Each time the basket is opened, EDA checks if resource changes in the basket con
 
 Click on the **Recent** tab to view a list of the most recent transactions from the current user. A more complete list of transactions is available from the [Transactions Log](#transactions-log).
 
-### Transactions Log
+### Transactions log
 
-The **Transactions Log** displays a list of past transactions and is visible to all authenticated users.
+The **Transactions** log displays a list of past transactions and is visible to all authenticated users.
 
 The following information displays in the transactions log:
 
@@ -248,7 +248,7 @@ The following information displays in the transactions log:
 |Created by|The originator of the transaction. This could be a specific user, or a Nokia EDA component such as "workflow" or "admin" or "kubernetes".|
 |Completion Timestamp|The date and time the transaction was completed.|
 |State|The state of the completed transaction.|
-|Commit Hash|A unique string that identifies this transaction in the Nokia EDA repository.|
+|Commit hash|A unique string that identifies this transaction in the Nokia EDA repository.|
 
 /// admonition | Note
     type: subtle-note
@@ -257,18 +257,18 @@ The Transactions log retains the complete details of past transactions only for 
 
 #### Transaction row actions
 
-For each row in the Transactions Log, a set of actions is available from the **table row actions** menu:
+For each row in the transactions Log, a set of actions is available from the **Table row actions** menu:
 
 - **Details**, which opens the [Transaction Summary](#transaction-summary) page showing detailed information for one transaction.
 - **Diffs**, which opens the changed resource and node configuration diffs for this transaction.
 - **Revert**, [reverts](#revert) the changes in this transaction. A confirmation dialog displays before the Revert operation proceeds.
 - **Restore**: [restores](#restore) all configurations to a specific transaction commit. A confirmation dialog displays before the Restore operation proceeds.
 - **Add to Basket**: adds the transaction's input resources to the [Transactions basket](#the-transactions-basket). This allows you to retry the transaction (or a modified version of a previous transaction).
-- **Export Basket Items**: exports the transaction's input resources to a JSON file. The basket includes an option to import the contents of such a file.
+- **Export basket items**: exports the transaction's input resources to a JSON file. The basket includes an option to import the contents of such a file.
 
 ### Transaction Summary
 
-While the **Transactions Log** is a list of past transactions, the **Transaction Summary** page shows detailed information about a single transaction.
+While the **Transactions** log is a list of past transactions, the **Transaction summary** page shows detailed information about a single transaction.
 
 -{{image(url="graphics/transaction-summary.png", title="The Transaction summary page", shadow=true, padding=20)}}-
 
@@ -276,20 +276,20 @@ This includes:
 
 - The completion status, the name of the transaction, any description provided, and a timestamp for its completion.
 
-- If there were errors, an Error Summary panel showing the number of:
+- If there were errors, an Error summary panel showing the number of:
     - General errors: errors related to the EDA environment
     - Intent errors: errors returned by an intent script
-    - Node configuration errors: errors in YANG schema validation, or errors returned by the node when pushing configuration
+    - Node configuration errors: errors in YANG schema validation or errors returned by the node when pushing configuration
 
-- A Resource Summary panel, showing the number of:
-    - Input Resources: resources created, updated or deleted by the user
-    - Intents Run: configuration scripts executed during the transaction
-    - Output Resources: resources derived from the intent run
-    - Changed Resources: input and output resources that are changed, compared to the previous committed transaction
+- A Resource summary panel, showing the number of:
+    - Input resources: resources created, updated or deleted by the user
+    - Intents run: configuration scripts executed during the transaction
+    - Output resources: resources derived from the intent run
+    - Changed resources: input and output resources that are changed, compared to the previous committed transaction
 
 You can enable the **Advanced** toggle at the top of the page to hide internal Nokia EDA resources from the results.
 
-The advanced toggle is applicable to the **Diffs**, **Transaction Topology**, and resource lists in the **Details** view. It does not filter the counters in the **Resource Summary** of the **Details** view.
+The advanced toggle is applicable to the **Diffs**, **Topology**, and resource lists in the **Details** view. It does not filter the counters in the **Resource summary** of the **Details** view.
 
 <!-- EDA 4535 Pipline results in UI -->
 When pipeline results are relevant, the summary also displays a **Navigate to pipeline** icon.
@@ -300,9 +300,9 @@ Clicking this icon takes you to the pipeline runner summary. If a transaction fa
 
 #### Details
 
-The errors and resources that are summarized at the top of the Summary page can be viewed in detail in the Transaction Details panel. Different tabs display lists of input resources, changed resources, intents run, nodes affected, and errors.
+The errors and resources that are summarized at the top of the Summary page can be viewed in detail in the Transaction details panel. Different tabs display lists of input resources, changed resources, intents run, nodes affected, and errors.
 
-The information displayed can be [Detailed, Standard, or Basic](#retention-period). When only Basic or Standard results are available, a banner at the top of the Transaction Details page explains that this limitation is in effect.
+The information displayed can be [Detailed, Standard, or Basic](#retention-period). When only Basic or Standard results are available, a banner at the top of the Transaction details page explains that this limitation is in effect.
 
 #### Diffs
 
@@ -323,16 +323,16 @@ Output Resource diffs are only visible to users if they have read access to all 
 
 /// admonition | Note
     type: subtle-note
-Node Configuration diffs are only visible to users if they have read access to the transaction nodeconfig diff API endpoint.
+Node configuration diffs are only visible to users if they have read access to the transaction nodeconfig diff API endpoint.
 ///
 
 #### Topology
 
-From the breadcrumb at the top of the **Transactions Summary** page you can select **Topology** to view the set of resources affected by the transaction and their relationships.
+From the breadcrumb at the top of the **Transactions summary** page you can select **Topology** to view the set of resources affected by the transaction and their relationships.
 
 Resources are displayed as nodes within the topology.
 
-Links in the **Transaction Topology** page represent resource relationships established by the intent runs where:
+Links in the **Transaction** > **Topology** page represent resource relationships established by the intent runs where:
 
 - endpoint A represents the resource which triggered the intent script
 - endpoint B represents the resource that was updated or created by the intent script
@@ -350,9 +350,9 @@ If an intent error occurred during the transaction, the resource that triggered 
 
 /// admonition | Note
     type: subtle-note
-The **Transaction Topology** page only graphs `createUpdate` relationships. For example, when a fabric intent creates ISL resources, this is represented as links between the fabric resource and those ISL resources.
+The **Transaction** > **Topology** page only graphs `createUpdate` relationships. For example, when a fabric intent creates ISL resources, this is represented as links between the fabric resource and those ISL resources.
 
-The **Transaction Topology** page does not graph Read relationships. For example, when a fabric intent reads information from allocation pool resources, the links between the fabric resource and allocation pool resources are not illustrated in the **Transaction Topology** page.
+The **Transaction** > **Topology** page does not graph Read relationships. For example, when a fabric intent reads information from allocation pool resources, the links between the fabric resource and allocation pool resources are not illustrated in the **Transaction** > **Topology** page.
 ///
 
 Some elements in the illustration represent a group of resources. Click the **+** at the upper right of such elements to expand the group and see the complete set of individual resources.
@@ -365,13 +365,13 @@ Every committed resource configuration is associated with a particular transacti
 
 By default, viewing a resource in Nokia EDA shows the latest version of that resource. But you can view past versions of the same resource using the transaction status bar at the top of the page to view the resource's states in past commits.
 
--{{image(url="graphics/sc0473.png", title="Transaction status bar", shadow=true, padding=20, scale=0.8)}}-
+-{{image(url="graphics/sc0473.png", title="The Transaction status bar", shadow=true, padding=20, scale=0.8)}}-
 
 Table: Elements of the Transaction status bar
 
 |#|Name|Function|
 |:---:|----|--------|
 |1|Version indicator|Shows whether the currently displayed configuration is the latest version, or some previous version.|
-|2|Transaction selector|Displays a list of every transaction that includes a change to this resource's configuration. Select a past transaction to see a previous version of this resource.<br><br>**Note:** When you select a past transaction, the option to Revert is displayed as a button at the bottom of the page. Clicking **Revert** opens an editing window showing the modifications that reversion would make to the current version of the resource. You can then proceed with those changes, or alter them further. When the changes are correct, you can Dry Run, Commit, or Add the changes to the current transaction, just like any other change to a resource.|
+|2|Transaction selector|Displays a list of every transaction that includes a change to this resource's configuration. Select a past transaction to see a previous version of this resource.<br><br>**Note:** When you select a past transaction, the option to Revert is displayed as a button at the bottom of the page. Clicking **Revert** opens an editing window showing the modifications that reversion would make to the current version of the resource. You can then proceed with those changes, or alter them further. When the changes are correct, you can Dry run, Commit, or Add the changes to the current transaction, just like any other change to a resource.|
 |3|Navigate to Transaction button|Click to view details about the transaction that is currently shown in the **Transaction selector** drop-down.|
 |4|Diffs view button|Click to see a before-and-after comparison showing the specific changes that were applied by the resource as part of the selected transaction.|
