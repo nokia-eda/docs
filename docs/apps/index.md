@@ -212,19 +212,15 @@ Verification** on the [registry](#add-registry) hosting the image. See [App imag
 5. <span id="step_qd2_hb1_3gc"></span> If the app has settings associated with it, the system displays an **Installation
     Overview** page that describes the installation process for this app.
 
-    1. From the **Installation Overview** page, click **Next**.
+    1. From the **Installation details** form, click **Next**.
 
-        ![Installation Overview form](../user-guide/graphics/apps-install-overview.png "Installation Overview form")
+        ![Installation details form](../user-guide/graphics/apps-install-overview.png "Installation details form")
 
-    2. In the **Installation settings** page that displays, set the fields for your app.
+    2. In the **App settings** form, set the fields for your app.
 
-        ![Installation settings page](../user-guide/graphics/apps-install-settings.png "Installation settings page")
+        ![App settings](../user-guide/graphics/apps-install-settings.png "App settings page")
 
-        Click **Next**.
-
-    3. From the **Summary page**, click **Install** to complete the installation.
-
-        ![Summary page for an app with settings](../user-guide/graphics/apps-install-summary.png "Summary page for an app with settings")
+        Click **Install**.
 
         The procedure is complete at this point.
 
