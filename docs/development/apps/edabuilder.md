@@ -16,6 +16,8 @@
 * `publish`: publish your app to a catalog[^1].
 * `release`: build, push and publish your app in one go[^1].
 * `sign generate-key-pair`: generate a key pair to sign your app images with[^1].
+* `sign app`: sign published app versions in a [target](#configuring-targets)[^1].
+* `copy app`: copy published app versions from one [target](#configuring-targets) to another[^1].
 * `generate`: based on your API resources, defined in the Go files under `api/`, generate equivalent python models to be used as an SDK in your intents, CRDs, OpenAPI specs, and keep your manifest up-to-date. It also generates your [table schemas](#defining-table-schemas) from the Go files under `tableschemas/`.
 * `generate appsettings`: Scaffold a new `settings` directory, which you can further customise to provide documentation for your app's settings.
 * `generate appsettings-openapi`: Generate an OpenAPI spec based on the settings struct in your `settings` directory.
@@ -488,7 +490,36 @@ To provide this flexibility, the `read-authentication` Boolean setting is availa
 * When set to `false` (or when not present), both the catalog and registry are considered public, allowing read operations without authentication.
 * When set to `true`, authentication is required to read from the registry and catalog. During the `deploy` command, a prompt appears asking whether `edabuilder` should configure the necessary secrets using authentication data you previously provided with the `edabuilder login registry` or `edabuilder login catalog` commands (stored in `~/.config/edabuilder/auth.json`[^4]).
 
-If you choose "Yes," the matching authentication data is provisioned as a Kubernetes secret and referenced in the corresponding catalog or registry. If you select "No," no secrets are configured, and a prompt will inform you that these secrets should be created manually.
+If you choose "Yes," the matching authentication data is provisioned as a Kubernetes secret and referenced in the corresponding catalog or registry. If you select "No," no secrets are configured, and you are prompted to create these secrets manually.
+
+## Configuring targets
+
+Define named targets under `targets` in `~/.config/edabuilder/config.yaml`[^3] for `edabuilder sign app` and `edabuilder copy app`. Each target pairs an OCI registry with a Git catalog:
+
+```yaml
+targets:
+  staging:
+    registry:
+      # Registry host and optional repository prefix
+      url: registry.example.com/staging
+    catalog:
+      url: https://git.example.com/eda/staging-catalog.git
+      # Optional; defaults to the catalog's default branch
+      branch: release
+  production:
+    registry:
+      url: registry.example.com/production
+    catalog:
+      url: https://git.example.com/eda/catalog.git
+```
+
+Set `registry.url` to a registry host, optionally followed by a repository path. Use the image prefix shared across the apps in that target. In the example, `staging` and `production` use different repository prefixes on the same registry.
+
+The optional `catalog.branch` field selects the Git branch that `sign app` and `copy app` read and update. If you omit `branch`, they use the catalog's default branch. The EDA Store reads non-default branches only when you list them on the `Catalog` resource (see [Selecting Catalog Branches](../custom-catalog.md#catalog-branches)).
+
+Targets are separate from [deploy targets](#configuring-deploy-targets): `edabuilder deploy` reads `deploy-targets`, whereas `sign app` and `copy app` read `targets`. Both sections can reference the same registry and catalog.
+
+A target has no TLS, authentication, or mirror settings. Instead, `edabuilder` uses the credentials and `--skip-tls-verify` setting saved with `edabuilder login registry` and `edabuilder login git` (see [Build and Publish](build-publish.md#building-an-oci-app-image)). Configure a registry mirror with `edabuilder login registry --mirror`.
 
 [^1]: For more information on packaging, publishing and iteratively deploying apps, refer to [Build and Publish](build-publish.md)
 [^2]: For an example of how Python API of an existing app can be imported into your app, refer to [Building Abstractions](scripts/building-abstractions.md#dependencies).

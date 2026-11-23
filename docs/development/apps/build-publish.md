@@ -141,6 +141,8 @@ image is unsigned, or signed with a key the cluster doesn't know, the install fa
 signature verification for the registry hosting the image. Signing your app images means nobody has to lower that guard,
 and gives your users a guarantee that the image they install is the one you built.
 
+You can sign an image [when you build it](#signing-at-build-time) or [after you publish it](#signing-a-published-app).
+
 ### Generating a key pair
 
 `edabuilder` can create the key pair for you:
@@ -165,9 +167,9 @@ key is a different story.
 Anyone holding your private key can sign images in your name, and every cluster that trusts your public key will install
 them. Store it somewhere safe, back it up, and never commit it to a repository.
 
-If the key leaks, ask the administrators to remove your public key from their `SigningKey` resources right away. If you
-lose it, you can't sign with it anymore. Either way, you'll have to generate a new key pair, get the new public key
-trusted, and rebuild and republish your apps with `--sign`.
+If the key is exposed, ask the administrators to remove your public key from their `SigningKey` resources right away. If you
+lose it, you can't sign with it anymore. Either way, you must generate a new key pair, ask the administrators to trust
+the new public key, and sign your published app versions again with [`edabuilder sign app`](#signing-a-published-app).
 ///
 
 ### Signing at build time
@@ -195,6 +197,39 @@ a bundle, the app is published without a digest, and EDA refuses to install it f
 verification enabled. `publish` only warns you about a missing bundle when the `.sign` directory exists or
 `--sign-data-dir` is given, so run `build-push` and `publish` from the same project.
 ///
+
+### Signing a published app
+
+With `edabuilder sign app`, you can sign app versions that are already published. Use it when a separate release step
+holds the signing key or after you [copy an app](#copying-an-app-between-targets) to another registry. Pass a
+[target](edabuilder.md#configuring-targets) from your `edabuilder` configuration and the app version:
+
+```shell
+export SIGNING_KEY_PASSWORD=<passphrase>
+edabuilder sign app --target staging --app-version banners.eda.local:v1.0.0 #(1)!
+```
+
+1. Signs with the default private key. Pass `--key <path>` to use another key, or repeat `--app-version` to sign
+    multiple versions in one catalog commit.
+
+For each version, `edabuilder` reads the image digest from the published manifest on the target's
+[catalog branch](edabuilder.md#configuring-targets), signs the image by digest, and attaches the signature in the
+registry. It then marks the version as signed in the catalog version index on that branch without changing the app
+files.
+
+If the image already has a signature from that key and the catalog marks the version as signed, `sign app` makes no
+changes. Passing a different key attaches an additional signature, which lets you re-sign published versions when you
+rotate keys.
+
+Pass `--dry-run` to sign the images and stage the catalog commit in a local clone without attaching the signatures or
+pushing the commit.
+
+The published manifest must contain the image digest that `edabuilder publish` records from the `.sign` bundle. Without
+it, `sign app` stops:
+
+```text
+app banners.eda.local version v1.0.0: the catalog records no image digest; republish the version with its image digest before signing it
+```
 
 ### Trusting the key in EDA
 
@@ -227,6 +262,50 @@ The signature bundle, signed or not, goes straight into the catalog, there's no 
 between. Use `--force` to override an existing version, the same way as with `publish`. There is a `--dry-run` flag too,
 which stages the catalog commit without pushing it, but since it doesn't build the image either, the staged commit won't
 contain the new image digest or signature.
+
+## Copying an App Between Targets
+
+Use `edabuilder copy app` to promote a published app version between registries and catalogs, such as from staging to
+production. Define the source and destination [targets](edabuilder.md#configuring-targets) in your `edabuilder`
+configuration, and then run:
+
+```shell
+edabuilder copy app --app-version banners.eda.local:v1.0.0 --from-target staging --to-target production #(1)!
+```
+
+1. Repeat `--app-version` to copy multiple versions in one catalog commit.
+
+The command copies the image and its signatures by digest. In the image reference, it replaces the source target's
+registry prefix with the destination target's prefix. With the [example targets](edabuilder.md#configuring-targets),
+`registry.example.com/staging/banners` becomes `registry.example.com/production/banners`, which lets you copy between
+repositories in one registry or across registries. If the image is not under the source target's registry URL, the
+command stops.
+
+Next, `edabuilder` updates the image reference in the manifest and publishes the entry to the destination catalog.
+Because the image digest does not change, existing signatures remain valid and signed versions stay marked as signed.
+
+`copy app` reads versions from the source target's [catalog branch](edabuilder.md#configuring-targets) and publishes
+them to the destination target's branch. The source branch must exist on the remote; `edabuilder` creates the
+destination branch if it does not exist.
+
+If the version already exists in the destination target, `copy app` stops:
+
+```text
+already present in destination target 'production': catalog app version banners.eda.local v1.0.0; use -f or --force to overwrite
+```
+
+Use these options when copying:
+
+* `--new-version <version>`: publishes the copy under a new version and retags the image without changing its digest, so
+    existing signatures remain valid. Pass this flag when copying within the same target.
+* `--skip-signatures`: copies the app without signatures and leaves the destination entry unsigned. Use it when the
+    destination requires a different signing key, and then [sign the copy](#signing-a-published-app) in the destination
+    target:
+
+    ```shell
+    edabuilder copy app --app-version banners.eda.local:v1.0.0 --from-target staging --to-target production --skip-signatures
+    edabuilder sign app --target production --app-version banners.eda.local:v1.0.0 --key <release-key>
+    ```
 
 ## Configuring EDA Store with your publishing authority
 
