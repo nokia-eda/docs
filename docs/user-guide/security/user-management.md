@@ -9,7 +9,7 @@ Role-based access control (RBAC) restricts API requests based on the user's role
 
 Nokia EDA uses [Keycloak](https://www.keycloak.org/) as the OAuth 2.0 identity provider, authenticating users and group membership. The Nokia EDA API server validates request authorization based on the role(s) assigned to the user's group(s). Roles can also be assigned to service accounts to authorize API access for non-human entities.
 
-Common Keycloak administrative actions including user and user group management, are available via the Nokia EDA API and UI.
+Common Keycloak administrative actions, including user and user group management, are available via the Nokia EDA API and UI.
 
 ## Users and user groups
 
@@ -26,7 +26,7 @@ User passwords set by an administrator can be flagged as temporary; this will pr
 
 /// admonition | Note
     type: subtle-note
-Email server configuration is not exposed in the Nokia EDA API/UI. This must be configured directly in KeyCloak.
+Email server configuration is not exposed in the Nokia EDA API/UI. This must be configured directly in Keycloak.
 ///
 
 Nokia EDA comes with a default local user called `admin`. The admin user is assigned to the `system-administrator` group.
@@ -69,7 +69,9 @@ In EDA 26.8 and earlier, remote directory trust bundles were configured in the `
 
 The system enforces a password policy for local users. The password policy does not apply to users authenticated from remote directories or service accounts.
 
-The password policy options include password aging rules, password complexity rules, password history, and user lockout rules. An admin user can update the policy settings as needed. The policy also applies to the admin user.
+The password policy options include password aging rules, password complexity rules, password history, user lockout rules, and optional time-based one-time password (TOTP). An admin user can update the policy settings as needed. The policy also applies to the admin user.
+
+As part of the password policy, you can enable TOTP on the EDA Keycloak instance; by default, TOTP is disabled. If enabled, all users are prompted to set up second-factor authentication using Microsoft Authenticator, Google Authenticator, or other similar authenticator apps at next sign-in. See [Enabling OTP](#enabling-otp-from-the-eda-ui) for additional information.
 
 /// admonition | Note
     type: subtle-note
@@ -102,21 +104,20 @@ Session logout prevents the user from using a refresh token to get a new access 
 
 ## Service accounts
 
-Service accounts are non-human identities used by applications, controllers, and automation systems to access Nokia EDA APIs. Unlike user accounts, they do not use a username and password or any interactive login steps such as one-time-passward (OTP) or web browser redirect.
+Service accounts are non-human identities used by applications, controllers, and automation systems to access Nokia EDA APIs. Unlike user accounts, they do not use a username and password or any interactive login steps such as one-time-password (OTP) or web browser redirect.
 
 A service account is an Oauth client using the [Client Credentials grant type](https://oauth.net/2/grant-types/client-credentials/), typically authenticating with a client id and client secret[^1].
 Nokia EDA `ClusterRole` and `Role` resources are assigned directly to the service account for managing permissions.
 
-You can create, edit, and delete these clients, and assign roles to service cccounts from the Nokia EDA UI and API.
+You can create, edit, and delete these clients, and assign roles to service accounts from the Nokia EDA UI and API.
 
 /// admonition | Note
     type: subtle-note
 
-By default, service accounts do not appear in the [User sessions](#user-sessions) list.<br>
-This is because, as per [RFC 6749](https://datatracker.ietf.org/doc/html/rfc6749#section-4.4.3), client credentials grants should not use refresh tokens. Refresh tokens can be enabled per service account in the Keycloak Administrator Console under advanced options.
+By default, service accounts do not appear in the [User Sessions](#user-sessions) list.<br>
+This is because, as per [RFC 6749](https://datatracker.ietf.org/doc/html/rfc6749#section-4.4.3), client credentials grants should not use refresh tokens. Refresh tokens can be enabled per service account in the **Keycloak Admin Console** under advanced options.
 
 ///
-
 
 ## Roles
 
@@ -194,7 +195,7 @@ Table rules are similar to resource rules, except that they are relevant to the 
 
 - **Permissions**: Specifies `none`, `read`, or `readWrite` permissions for the EDB table.
 
-    `readWrite` access is not relevent for EDA UI and REST API users. This permission is intended for controller applications using [service account](#service-accounts) authentication for internal EDA gRPC services.
+    `readWrite` access is not relevant for EDA UI and REST API users. This permission is intended for controller applications using [service account](#service-accounts) authentication for internal EDA gRPC services.
 
 /// admonition | Implicit table rules for resource paths
     type: subtle-note
@@ -221,9 +222,9 @@ URL rules define generic enforcement of URL paths exposed by an API server.
 /// admonition | Deprecation notice
     type: note
 
-URL Rules are being replaced by [Core access items](#core-access-items), and will removed in a future major release.<br>
-In 26.8, the API Server will fall-back to a urlRule permission check for backwards compatibility with existing roles.<br>
-In 26.8, URL Rules are still required for the following APIs:
+URL Rules are being replaced by [Core access items](#core-access-items), and will be removed in a future major release. This new functionality authenticated by core access items does not have URL fallback (a URL rule wildcard will not apply). <br>
+In 26.12, the API Server will fall-back to a urlRule permission check for backwards compatibility with existing roles. Fallback is only available for API endpoints that existed in 26.8 and earlier.<br>
+In 26.12, URL Rules are still required for the following APIs:
 
 - `/core/store/v1` and all subpaths
 - `/core/topology/v1` and all subpaths
@@ -256,7 +257,7 @@ Namespaced items are applicable to both `Roles` and `ClusterRoles`. Non-namespac
 |---|---|---|
 | `alarm/read` | Read access to all alarms, or all alarms in a specific namespace.<br> Includes read permission to EDB table `.namespace.alarms.v1.alarm`| TRUE |
 | `alarm/delete` | Delete permission to all alarms, or all alarms in a specific namespace. | TRUE |
-| `alarm/acknowledge` | Acknowledge and unacknowlege permission to all alarms, or all alarms in a specific namespace. | TRUE |
+| `alarm/acknowledge` | Acknowledge and unacknowledge permission to all alarms, or all alarms in a specific namespace. | TRUE |
 | `alarm/suppress` | Suppress and unsuppress permission to all alarms, or all alarms in a specific namespace. | TRUE |
 
 **AI**
@@ -277,7 +278,7 @@ Namespaced items are applicable to both `Roles` and `ClusterRoles`. Non-namespac
 | `aaa/federation/read` | Read EDA user federation provider configuration. | FALSE |
 | `aaa/federation/write` | Create, update, or delete EDA user federation providers. | FALSE |
 | `aaa/federation/test` | Run connection and authentication tests for EDA federation providers. | FALSE |
-| `aaa/passwordpolicy/read` | Read the EDA password policy configuratio.n | FALSE |
+| `aaa/passwordpolicy/read` | Read the EDA password policy configuration | FALSE |
 | `aaa/passwordpolicy/write` | Update the EDA password policy configuration. | FALSE |
 | `aaa/session/read` | Read active EDA user sessions. | FALSE |
 | `aaa/session/logout` | Delete EDA user sessions. | FALSE |
@@ -548,8 +549,6 @@ spec:
 
 ## User management in the Nokia EDA UI
 
-### Users page
-
 The **Users** page in the UI lists all local and remote Nokia EDA users and provides a summary of user details. You can sort and filter for users using the typical mechanisms.
 
 |Column|Description|
@@ -638,6 +637,59 @@ Perform this task from any page on the Nokia EDA UI.
 3. Enter your new password and confirm it.
 
 4. Click **Save**.
+
+///
+
+### Enabling OTP from the EDA UI
+
+Use this procedure to enable OTP for all EDA users. When OTP is enabled, users must provide a one-time code when they sign in through the browser. For related information, see [Password policies](#password-policies).
+
+/// html | div.steps
+
+1. From the **System Administration** navigation panel, expand **USER MANAGEMENT**, click **Password Policy**, then click **Edit**.
+2. Toggle on the **Enforce OTP** field.
+3. Click **Save**.
+
+///
+
+/// admonition | Disabling and then reenabling OTP
+    type: subtle-note
+If OTP was enabled and then disabled, OTP credentials will no longer be required at login; however, OTP credentials are not removed. If OTP is re-enabled, existing OTP credentials are used at login.
+///
+
+### Resetting your own OTP credentials
+
+You can reset the OTP password for your own account at any time.
+
+/// html | div.steps
+
+1. From any page on the Nokia EDA UI, click the user icon at the upper right of the screen and select **Reset OTP credentials**.
+
+2. Click **OK** to confirm.
+
+///
+
+### Resetting the OTP password for another user
+
+Administrators with permission to core access item `aaa/user/resetpassword` can reset OTP passwords for users who cannot reset their own OTP passwords (for example, when a user has lost an authentication device).
+
+/// html | div.steps
+
+1. From the **System Administration** navigation panel, expand **USER MANAGEMENT** and select **Users**.
+2. From the **Table row actions** menu, click **Reset OTP credentials**.
+3. At the prompt, click **OK** to confirm.
+
+///
+
+### Resetting OTP credentials from Keycloak
+
+If all EDA administrators cannot reset OTP passwords from the EDA UI (for example, a scenario where all admins are unable to use their authentication devices), use this procedure to delete the OTP credentials for an account so the user can create a new one.
+
+/// html | div.steps
+
+1. Log in to the **Keycloak Admin Console** (`https://<domain>:<port>/core/proxy/v1/identity/`) using the internal administrative credentials.
+2. Go to the EDA realm, select **Users**, and double click a user.
+3. From the **Credentials** tab, click **Delete** from the row action menu.
 
 ///
 
@@ -801,6 +853,8 @@ LDAP groups are displayed in the **User groups** page only after they are import
     - duration, in seconds, after which failed login attempts are reset
 
 ///
+
+You can also enable two-factor authentication. For instructions, see [Enabling OTP](#enabling-otp-from-the-eda-ui).
 
 ### Creating a cluster role <span id="create-cluster-roles"></span>
 
@@ -978,8 +1032,8 @@ the same information for the purpose of restoring the users if a restore is requ
 /// Caution
 Ensure that you store the backup information securely and limit access to both the running environment and any backup storage environment.
 
-Handle all environments containing privacy sensitive information according to the regulations that apply
+Handle all environments containing privacy-sensitive information according to the regulations that apply
 to the location and users of the system and the data.
 ///
 
-[^1]: Other authentication options are available via the Keycloak Administrator Console. EDA UI and API only supports managing service accounts using client ID and client secret authentication
+[^1]: Other authentication options are available via the **Keycloak Admin Console**. The EDA UI and API support only managing service accounts using client ID and client secret authentication.
