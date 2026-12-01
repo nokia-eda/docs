@@ -151,17 +151,26 @@ Resource rules define access to Nokia EDA resources and Nokia EDA workflows. The
 
 A resource rule is defined by the following parameters:
 
-- **API groups**: Identifies the Nokia EDA API groups for the resources controlled by the rule, in the format `{group}/{version}`.
+- **API groups**: Identifies the Nokia EDA API groups for the resources controlled by the rule, in the format of `{group}` or `{group}/{version}`.
 
-    An asterisk `*` indicates wildcard of any API group. A `*` wildcard can also be used for the group version, for example, `core.eda.nokia.com/*`.
+    An asterisk `*` indicates wildcard of any API group.<br>A `*` wildcard can also be used for the group version, for example, `core.eda.nokia.com/*`. (`core.eda.nokia.com/*` and `core.eda.nokia.com` are equivalent).
+
+- **Resources**: The resource names of the resources controlled by the rule. For example `toponodes`.
+
+    An asterisk `*` indicates wildcard, which means match any resource in the specified API group.
 
 - **Permissions**: Specifies `none`, `read`, `readWrite`, or `readPropose` permissions for the Nokia EDA resources matching the rule.
 
     `readPropose` allows users to [dry-run](../transactions.md#dry-runs) transactions, create [merge requests](../merge-requests.md), and commit in a branch. It does not allow the user to commit directly to the main Nokia EDA cluster.
 
-- **Resources**: The resource names of the resources controlled by the rule. For example `toponodes`.
+*Table: resourceRule behavior for resources*
 
-    An asterisk `*` indicates wildcard, which means match any resource in the specified API group.
+|                   | Read<br>*(branch and main)* | Dry run<br>*(branch and main)* | Create MR<br>*(branch and main)* | Commit in branch | Commit in main |
+| ----------------- | --------------------------- | ------------------------------ | -------------------------------- | ---------------- | -------------- |
+| no rule or `none` | 🔴 Deny                     | 🔴 Deny                        | 🔴 Deny                          | 🔴 Deny          | 🔴 Deny        |
+| `read`            | 🟢 Allow                    | 🔴 Deny                        | 🔴 Deny                          | 🔴 Deny          | 🔴 Deny        |
+| `readPropose`     | 🟢 Allow                    | 🟢 Allow                       | 🟢 Allow                         | 🟢 Allow         | 🔴 Deny        |
+| `readWrite`       | 🟢 Allow                    | 🟢 Allow                       | 🟢 Allow                         | 🟢 Allow         | 🟢 Allow       |
 
 /// admonition | Transaction result RBAC
     type: subtle-note
@@ -170,18 +179,28 @@ Access to transaction results is based on a user's access to the *input resource
 
   - If a user has read permission for **all** the input resources of a transaction, the user can list all changed resources (both input and derived) and view the resource diffs.
   - If a user has read permission for **none** or **some** of the input resources, that user cannot list any derived resources or view their diffs.
-  - Access to Node configuration diffs requires the `node/config/read` core access item. This is because the Node configuration diff API returns the full node config, and not limited to the scope of the transaction.
+  - Access to node configuration diffs requires the `node/config/read` core access item. This is because the Node configuration diff API returns the full node config, and not limited to the scope of the transaction.
   - To revert a transaction, a user must have `readWrite` permission for **all** input resources of the transaction.
   - To restore the Nokia EDA cluster to a specific transaction, a user must have the `transaction/restore` core access item in a `ClusterRole`. Restore is a powerful action which should be limited to trusted administrators.
 
 ///
+
+*Table: resourceRule behavior for workflows*
+
+|                   | Read workflow (including logs and artifacts)<br>*(branch and main)* | Run workflow<br>*(branch and main)* | Terminate/delete/ack/nack workflow<br>*(branch and main)*
+| ----------------- | --------------------------- | ------------------------------ | ------------------------------ |
+| no rule or `none` | 🔴 Deny                     | 🔴 Deny                        | 🔴 Deny                        |
+| `read`            | 🟢 Allow                    | 🔴 Deny                        | 🔴 Deny                        |
+| `readPropose`     | 🟢 Allow                    | 🔴 Deny                        | 🔴 Deny                        |
+| `readWrite`       | 🟢 Allow                    | 🟢 Allow                       | 🟢 Allow                       |
+
 
 /// admonition | Workflow result RBAC
     type: subtle-note
 
 Access to workflow results is based on the user's access to the *root parent workflow*
 
-For example, a `DeployImage` workflow creates `Ping` subflows during its pre- and post-check stages. If user A has read permission to the `DeployImage` workflow definition they will be able to read the subflow results even if they do not have access to the `Ping` workflow definition.
+For example, a `DeployImage` workflow creates `Ping` subflows during its pre-check and post-check stages. If the user has read permission to the `DeployImage` workflow definition they will be able to read the subflow results even if they do not have access to the `Ping` workflow definition.
 
 ///
 
@@ -246,7 +265,7 @@ Wildcarding is supported:
 - **`{item}/*`**: Matches all permissions under an item, including subitems. A single `*` is recursive. For example, `aaa/*` matches `aaa/user/read`, `aaa/group/write`, and other `aaa` permissions.
 - **`{item}/{subitem}/*`**: Matches all permissions for a subresource. For example, `aaa/user/*` matches `aaa/user/read`, `aaa/user/write`, and `aaa/user/resetpassword`.
 
-/// details | List of capabilities controlled by Core access items
+/// details | List of core access items
     type: text
 
 Namespaced items are applicable to both `Roles` and `ClusterRoles`. Non-namespace items are only applicable to `ClusterRoles`.
@@ -265,6 +284,12 @@ Namespaced items are applicable to both `Roles` and `ClusterRoles`. Non-namespac
 | Core access item {: .nowrap} | Description | Namespaced |
 |---|---|---|
 | `ai/chat` | Access to AskEDA AI chat features.<br>**Note:** Internal requests made by the AskEDA AI assistant is authorized by the user's access token; therefore AskEDA can only access data and perform actions for which the user has permission.<br>**Note:** This permission will not fall back to a urlRule check. | FALSE |
+
+**EDASH**
+
+| Core access item {: .nowrap} | Description | Namespaced |
+|---|---|---|
+| `edash/connect` | Access to the EDA Shell (EDASH) environment in the EDA UI and API. | FALSE |
 
 **User management**
 
@@ -285,7 +310,7 @@ Namespaced items are applicable to both `Roles` and `ClusterRoles`. Non-namespac
 | `aaa/client/read` | Read EDA service account clients and their roles. | FALSE |
 | `aaa/client/write` | Create, update, or delete EDA service account clients. | FALSE |
 
-**Transactions, merge requests, and branches**
+**Transactions, merge requests, branches, and pipelines**
 
 | Core access item {: .nowrap} | Description | Namespaced |
 |---|---|---|
@@ -294,12 +319,27 @@ Namespaced items are applicable to both `Roles` and `ClusterRoles`. Non-namespac
 | `branch/merge` | Create a merge request on the main cluster from a branch. | FALSE |
 | `branch/rebase` | Rebase a branch from the main cluster. | FALSE |
 | `branch/restore` | Restore a branch from the main cluster. | FALSE |
+| `pipeline/runners/cancel` | Cancel a running pipeline. | FALSE |
+
+**Node**
+
+| Core access item {: .nowrap} | Description | Namespaced |
+|---|---|---|
+| `node/config/read` | Read node configuration of all nodes, or all nodes in a specific namespace. This includes node configuration diffs in transaction results. | TRUE |
+| `gnoi/file/get` | Allow Workflow Engine proxied gNOI requests for File Get RPC. | TRUE |
+| `gnoi/file/put` | Allow Workflow Engine proxied gNOI requests for File Put RPC. | TRUE |
+| `gnoi/file/remove` | Allow Workflow Engine proxied gNOI requests for File Remove RPC. | TRUE |
+| `gnoi/file/stat` | Allow Workflow Engine proxied gNOI requests for File Stat RPC. | TRUE |
+| `gnoi/system/ping` | Allow Workflow Engine proxied gNOI requests for System Ping RPC. | TRUE |
+| `gnoi/system/reboot` | Allow Workflow Engine proxied gNOI requests for System Reboot RPC. | TRUE |
+| `gnoi/system/switchcontrolprocessor` | Allow Workflow Engine proxied gNOI requests for System SwitchControlProcessor RPC. | TRUE |
+| `gnoi/system/traceroute` | Allow Workflow Engine proxied gNOI requests for System TraceRoute RPC. | TRUE |
+| `gnoi/all` | Allow Workflow Engine proxied gNOI requests for any gNOI RPC which does not have a specific core access item. | TRUE |
 
 **Other**
 
 | Core access item {: .nowrap} | Description | Namespaced |
 |---|---|---|
-| `node/config/read` | Read node configuration of all nodes, or all nodes in a specific namespace. This includes node configuration diffs in transaction results. | TRUE |
 | `sharedstorage/read` | Read a file or directory from shared user storage. This permission is needed for accessing shared dashboards and navigation panels. | FALSE |
 | `sharedstorage/write` | Create, update, or delete files or directories from shared user storage. This permission is needed for publishing dashboards and navigation panels. | FALSE |
 | `labels/global/read` | Allows label autocomplete results to include label key/values used by all resources in the cluster. Without this permission, label autocomplete results will only return key/values from resources with the specified GVK+namespace | FALSE |
@@ -310,14 +350,26 @@ Namespaced items are applicable to both `Roles` and `ClusterRoles`. Non-namespac
 
 Nokia EDA rules are additive. Users are granted the combined permission of all rules in the roles assigned to their user groups. If a request does not match any rule, it is implicitly denied.
 
-The `None` permission acts as an override; these are enforced before any other rule.
+The `None` permission acts as an override; these are enforced before other rules.
+
+/// admonition | `None` permission limitations
+    type: warning
+
+A `None` permission in a namespaced `Role` is not enforced for non-namespaced API requests and EQL queries.<br>For example, if a user has:
+
+- `none` permission for `toponodes` resources in an `eda` namespace Role; **and**
+- `read` permission for `toponodes` resources in a ClusterRole
+
+GET requests to `/apps/core.eda.nokia.com/v1/namespaces/eda/toponodes` (`eda` namespace) are denied, but GET requests to `/apps/core.eda.nokia.com/v1/toponodes` (all namespaces) are allowed. The all namespaces request includes `toponodes` from the `eda` namespace.
+
+///
 
 /// admonition | Best-practice recommendations
     type: code-example
 
 Create explicit read/readWrite rules for the resource, table, and URLs required for a role, avoiding wildcard rules where possible. A wildcard gives access to resources that exist today and resources that may exist in the future.
 
-Avoid `None` rules where possible. If resource, table, or URL access is not required for a role, do not include a matching rule for that resource/table/URL (that is, implicit deny). 'None' rules are explicit denials. They have priority over all permissive rules assigned to the user, including the rules defined in other groups and roles.
+Avoid `None` rules where possible. If resource, table, or URL access is not required for a role, do not include a matching rule for that resource/table/URL (that is, implicit deny). 'None' rules are explicit denials. They have priority over permissive rules assigned to the user, including the rules defined in other groups and roles.
 ///
 
 ### Examples
@@ -366,17 +418,17 @@ spec:
   description: ''
   resourceRules:
     - apiGroups:
-        - core.eda.nokia.com/v1
+        - core.eda.nokia.com
       permissions: read
       resources:
         - '*'
     - apiGroups:
-        - fabrics.eda.nokia.com/v1
+        - fabrics.eda.nokia.com
       resources:
         - fabrics
       permissions: readWrite
     - apiGroups:
-        - fabrics.eda.nokia.com/v1
+        - fabrics.eda.nokia.com
       resources:
         - '*'
       permissions: read
@@ -388,7 +440,7 @@ spec:
     type: code-example
 
 ```yaml
-apiVersion: core.eda.nokia.com/v1
+apiVersion: core.eda.nokia.com
 kind: Role
 metadata:
   name: ns-admin
@@ -419,16 +471,18 @@ spec:
 apiVersion: core.eda.nokia.com/v1
 kind: ClusterRole
 metadata:
-  name: readonly
+  name: read-only
   namespace: eda-system
-  labels: null
 spec:
   coreAccessItems:
     - '*/read'
-  description: Read only for everything
+    - gnoi/file/get
+    - gnoi/file/stat
+    - ai/chat
+    - edash/connect
   resourceRules:
     - apiGroups:
-      - '*'
+        - '*'
       permissions: read
       resources:
         - '*'
@@ -438,6 +492,8 @@ spec:
   urlRules:
     - path: /**
       permissions: read
+    - path: /core/topology/**
+      permissions: readWrite
 ```
 
 ///
@@ -456,14 +512,14 @@ spec:
   description: Read and Write for Fabrics and read-only for related resources
   resourceRules:
     - apiGroups:
-      - fabrics.eda.nokia.com/v1alpha1
+      - fabrics.eda.nokia.com
       permissions: readWrite
       resources:
         - '*'
     - apiGroups:
-        - routing.eda.nokia.com/v1alpha1
-        - protocols.eda.nokia.com/v1alpha1
-        - core.eda.nokia.com/v1
+        - routing.eda.nokia.com
+        - protocols.eda.nokia.com
+        - core.eda.nokia.com
       permissions: read
       resources:
         - '*'
@@ -765,7 +821,7 @@ LDAP groups are displayed in the **User groups** page only after they are import
     Set the following parameters:
 
     - **Connection URL**
-    - **Use TLS**: If this field is set to True, the certificate should be established on the LDAP server side. Ensure the LDAP server's CA is included in the [external trust bundle](certificate-management.md/#adding-certificates-to-the-bundle).
+    - **Use TLS**: If this field is set to True, the certificate should be established on the LDAP server side. Ensure the LDAP server's CA is included in the [external trust bundle](./certificate-management.md/#adding-certificates-to-the-bundle).
     - **Bind Type**
     - **User DN**
     - **Username LDAP Attribute**
