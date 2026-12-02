@@ -238,7 +238,7 @@ that works is described in [App image signing](../../apps/index.md#app-image-sig
 
 /// tip
 You don't need to sign anything while iterating with [`edabuilder deploy`](#local-development). The development registry
-it creates is configured to skip signature and digest verification.
+it creates is configured to skip signature, digest, and manifest integrity verification.
 ///
 
 ## Releasing an App

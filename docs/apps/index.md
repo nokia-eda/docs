@@ -185,6 +185,10 @@ Before the app is installed, Nokia EDA verifies the OCI image signature for the 
 unsigned or not signed with a trusted key, the installation fails. To install such an app, enable **Skip Signature
 Verification** on the [registry](#add-registry) hosting the image. See [App image signing](#app-image-signing).
 
+Nokia EDA also compares the app manifest in the catalog with the manifest sealed in the app image. If they differ, the
+installation fails. To install such an app, enable **Skip Manifest Integrity Verification** on the registry. See
+[Manifest integrity verification](#manifest-integrity-verification).
+
 **Procedure**
 /// html | div.steps
 
@@ -480,6 +484,9 @@ In the Nokia EDA UI, you can manage registries from the **System Administration*
       registry
     - **Skip Signature Verification**: enable this parameter to skip signature verification of app images hosted in this
       registry
+    - **Skip Manifest Integrity Verification**: enable this parameter to skip the comparison of the catalog manifest with
+      the manifest sealed in the app image of apps hosted in this registry. See
+      [Manifest integrity verification](#manifest-integrity-verification).
 
 ///
 
@@ -587,6 +594,35 @@ To allow installation of an unsigned or untrusted application, set `skipSignatur
 
 App developers can find how to sign their own app images
 in [Signing an App](../development/apps/build-publish.md#signing-an-app).
+
+### Manifest integrity verification <span id="manifest-integrity-verification"></span>
+
+When `edabuilder` builds an app image, it seals a copy of the app manifest into the image. Because the image signature
+covers the sealed manifest, the sealed copy cannot change without invalidating the signature.
+
+Before Nokia EDA installs an app, it compares the sealed manifest with the manifest in the catalog entry. If the two
+differ, the installation fails with the error `manifest integrity mismatch`. This check detects a catalog entry that was
+changed after the app image was built and signed.
+
+The comparison ignores the fields that change when the app is published: the image reference, the Git reference and
+path prefix, the image digest, and the dependency pull secrets.
+
+The installation also fails when the app image has no sealed manifest. Such an image was either tampered with or built
+with an older version of `edabuilder`. Rebuild and republish the app with a current `edabuilder` to fix this.
+
+To install an app without this check, set `skipManifestIntegrityVerification` to `true` for the
+[registry](#registries) hosting the image:
+
+```yaml
+apiVersion: appstore.eda.nokia.com/v1
+kind: Registry
+metadata:
+  name: my-registry
+  namespace: eda-system
+spec:
+  remoteURL: registry.example.com/apps
+  skipManifestIntegrityVerification: true
+```
 
 ## App documentation
 
