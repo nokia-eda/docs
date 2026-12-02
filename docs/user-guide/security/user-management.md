@@ -1,8 +1,8 @@
 # User management
 
 /// Caution
-This page covers access control of the Nokia Event-Driven Automation (EDA) API server.
-The Nokia Config Engine can also be operated via the Kubernetes API. Kubernetes access control should be considered when securing a Nokia EDA deployment.
+This page covers access control for the Nokia Event-Driven Automation (EDA) APIs.
+Nokia EDA can also be operated via the Kubernetes API. Kubernetes access control should be considered when securing a Nokia EDA deployment.
 ///
 
 Role-based access control (RBAC) restricts API requests based on the user's role in your organization. Nokia EDA uses the [OAuth 2.0](https://oauth.net/2/) standard for authorization.
@@ -57,7 +57,7 @@ Nokia EDA only configures federation providers in Keycloak using unsynchronized 
 ///
 
 The platform **external trust bundle** (`eda-external-trust-bundle`) is used to verify TLS connections to remote directories.
-To add a certificate to the bundle, see [Certificate management — Adding certificates to the bundle](/user-guide/security/certificate-management/#adding-certificates-to-the-bundle).
+To add a certificate to the bundle, see [Certificate management — Adding certificates to the bundle](./certificate-management.md#adding-certificates-to-the-bundle)
 
 /// admonition | Note
     type: subtle-note
