@@ -272,14 +272,14 @@ Here is a quick demonstration on how to use the powerful [EDA Query Language (EQ
 
 EDA is composed of many microservices, and it is often useful to have a log viewer to quickly inspect the logs distributed across the pods.
 
-The log aggregation that EDA uses is based on fluentbit/fluentd combination with the logs aggregated in the `eda-fluentd` deployment. To browse the logs you can use the [lnav](https://lnav.org/) CLI you would find in this deployment.
+The log aggregation that EDA uses is based on fluentbit with the logs aggregated in the `eda-logoutput-fluentbit-collector` deployment. To browse the logs you can use the [lnav](https://lnav.org/) CLI tool in this deployment.
 
 For convenience, you can set up an alias to quickly access the TUI logs viewer:
 
 ```bash
 alias edalogs='kubectl -n eda-system exec -it $(kubectl -n eda-system get pods \
--l eda.nokia.com/app=fluentd -o jsonpath="{.items[0].metadata.name}") \
--- sh -c "TERM=xterm-256color lnav /var/log/eda/*/*/*.log"'
+-l eda.nokia.com/app=logoutput-collector -o jsonpath="{.items[0].metadata.name}") \
+-- sh -c "TERM=xterm-256color lnav /data/logs/eda/errors.log /data/logs/eda/access.log /data/logs/eda/*/*/*.log"'
 ```
 
 ## helm

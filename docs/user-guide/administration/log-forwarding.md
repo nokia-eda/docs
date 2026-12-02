@@ -10,7 +10,7 @@ If you prefer to use your own logging service, you can disable Nokia EDA's Fluen
 
 If using the Nokia EDA logging service, syslog destinations can be configured using the `LogOutput` Resource.
 
-TLS is supported for syslog connections. The platform **external trust bundle** (`eda-external-trust-bundle`) is used to verify TLS connections to syslog servers. To add a certificate to the bundle, see [Certificate management — Adding certificates to the bundle](/user-guide/security/certificate-management/#adding-certificates-to-the-bundle).
+TLS is supported for syslog connections. The platform **external trust bundle** (`eda-external-trust-bundle`) is used to verify TLS connections to syslog servers. To add a certificate to the bundle, see [Certificate management — Adding certificates to the bundle](./certificate-management/#adding-certificates-to-the-bundle).
 
 /// admonition | Note
     type: subtle-note

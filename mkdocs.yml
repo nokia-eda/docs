@@ -67,6 +67,7 @@ nav:
       - Client tables & insights: user-guide/client-engine.md
       - Security:
           - User management: user-guide/security/user-management.md
+          - Access logs: user-guide/security/access-logs.md
           - Single-sign on: user-guide/security/single-sign-on.md
           - Certificate management: user-guide/security/certificate-management.md
           - Platform security: user-guide/security/platform-security.md
