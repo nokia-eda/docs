@@ -236,6 +236,7 @@ You can select from one of the following options:
 - **Duplicate**: create a new TopoNode based on an existing node
 - **Delete**: delete a node
 - **Node configuration**: view the node configuration (its CR)
+- **SSH**: open a secure shell connection to a node through the **EDASH** console
 - Under the **Workflows** options, you can run the following tasks with the node as the target:
     - update the image of the node
     - ping the node

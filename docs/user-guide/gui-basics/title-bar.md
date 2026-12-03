@@ -56,6 +56,14 @@ When you click the **Workflows** button, the 10 most recent workflows that you e
 - [Workflow Executions page](../workflows.md#workflow-runs)
 - [Workflow Summary page](../workflows.md#workflow-summary-page)
 
+## EDASH
+
+**EDASH**, or EDA shell, is a secure shell console from where you can use the EDA CLI tools.
+
+-{{image(url="../graphics/edash-icon.png", title="EDASH icon", shadow=true, padding=20)}}-
+
+From the **EDASH** console, you can open an SSH connection to a node and use CLI tools.
+
 ## Ask EDA
 
 **Ask EDA** is the EDA chat interface. You can click the Ask EDA icon from anywhere in the Nokia EDA to open a chat window.
@@ -83,9 +91,11 @@ Opening the **User** drop-down panel displays information and available actions 
     - Light: primarily displays dark text on a light background
     - Dark: primarily displays light text on a dark background
     - Enhanced dark: like Dark, but employs even darker background shading
+- **Language**: click to select the display language of the Nokia EDA UI.
 - **High contrast charts**: controls the color selection for chart segments; enabling high-contrast charts makes Nokia EDA charts easier to read for colorblind users.
+- **Relative timestamps**: click to change the display format of timestamps in the Nokia EDA UI; enabling relative timestamps causes timestamps to display as short phrases rather than exact dates and times, for example, `19 minutes ago`.
 - **Change password**: click to change the password for the current user. You must re-authenticate before you can complete the password change.
-- **Sign out**: click to sign out of the Nokia EDA application.
+- **Sign put**: click to sign out of the Nokia EDA application.
 
 ## Help <span id="btn_help"></span>
 

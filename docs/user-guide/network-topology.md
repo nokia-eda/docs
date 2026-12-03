@@ -30,7 +30,7 @@ The following diagram illustrates how the topology resources represent the same 
 
 There is almost no difference with a physical topology. To see the topology diagram in the EDA UI select **Topologies** in the left-hand menu and click on the **Physical** row in the table of topologies:
 
--{{image(url='graphics/CleanShot_2025-12-01_at_12.08.14.webp')}}-
+-{{image(url='graphics/CleanShot_2025-12-01_at_12.08.14.png')}}-
 
 /// note | Digital twin topology
 The network topology is used to model both the physical network and its matching digital Twin. The digital twin topology (also known as the simulation topology) is covered in more detail on the [Digital Twin](../digital-twin/index.md) page.
@@ -47,7 +47,7 @@ The `TopoNode` and `TopoLink` resources in EDA make up the network topology that
 //// tab | TopoNode
 TopoNodes are displayed in the EDA UI under **Targets** > **Nodes**:
 
--{{ image(url='graphics/CleanShot_2025-11-28_at_13.32.19.webp') }}-
+-{{ image(url='graphics/CleanShot_2025-11-28_at_13.32.19.png') }}-
 ////
 //// tab | TopoLink
 And to see the TopoLinks go to **Topology** > **Links**:
@@ -977,7 +977,7 @@ EOF
 ///
 You should expect the workflow created for this topology to create two nodes and one link in the `net-topo-test` namespace.
 
--{{image(url="graphics/CleanShot_2025-11-30_at_23.27.29.webp")}}-
+-{{image(url="graphics/CleanShot_2025-11-30_at_23.27.29.png")}}-
 
 > The `Create` operation fails if any of the topology resources provided in the spec already exist in the target namespace.
 

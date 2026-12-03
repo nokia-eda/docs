@@ -120,7 +120,15 @@ Available Commands:
   workflow     Workflow related commands
 ```
 
-Before you can use `edactl`, you need to fetch its configuration file from the Kubernetes cluster, and for this you need to have a valid kubeconfig file available. If you have done the [`kubectl` configuration](#kubectl) you can proceed to fetch the edactl configuration file with the following command:
+edactl is preconfigured in the EDA toolbox pod.
+
+### Running edactl outside the EDA cluster
+
+/// Caution
+This procedure configures edactl to authenticate with an internal TLS certificate. The certificate is used to authenticate EDA gRPC API requests, but does not enforce role-based access control (RBAC) or log actions against a specific EDA user.
+///
+
+Before you can use `edactl` outside of the EDA toolbox, you need to fetch its configuration file from the Kubernetes cluster, and for this you need to have a valid kubeconfig file available. If you have done the [`kubectl` configuration](#kubectl) you can proceed to fetch the edactl configuration file with the following command:
 
 ```bash
 edactl config generate
