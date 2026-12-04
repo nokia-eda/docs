@@ -26,17 +26,33 @@ Description
 /////
 ///// html | td
 The version of the Nokia EDA environment to be deployed.  
-Example: 25.4.1
+Example: -{{ eda_version }}-
 /////
 ////
 
 //// html | tr
-///// html | td
+///// html | td[style='white-space: nowrap;']
 `clusterName`
 /////
 ///// html | td
 The name of your Nokia EDA environment.  
 Example: `eda-production-cluster`
+/////
+////
+
+//// html | tr
+///// html | td
+`platform`
+/////
+///// html | td
+The Talos platform the nodes are deployed on. Required. `edaadm generate` fails validation when the field is missing or is not a valid Talos platform.
+
+* `nocloud`: KVM (the configuration is delivered in the cloud-init ISO created by `edaadm make-iso`).
+* `vmware`: VMware vSphere (the configuration is delivered in the OVA properties).
+
+The platform selects the Talos installer image written to `machine.install.image` in the generated machine configuration, and it must match the platform of the [VM Talos boot media](../preparing-for-installation.md#download-the-vm-talos-boot-media) the VMs boot from.
+
+Example: `nocloud`
 /////
 ////
 
@@ -63,16 +79,16 @@ Example: `eda-node01`
 ///////
 
 /////// html | tr
-//////// html | td
+//////// html | td[style='white-space: nowrap;']
 `endpoint`
 ////////
 //////// html | td
-The IP address on which the node is reachable for Talos to control. Optional.
+The IP address on which the node is reachable for Talos to control.
 ////////
 ///////
 
 /////// html | tr
-//////// html | td
+//////// html | td[style='white-space: nowrap;']
 `interfaces`
 ////////
 //////// html | td
@@ -102,10 +118,8 @@ A list of interfaces present in the node, each with the following settings:
 
     * `source`: a source interface for the route to apply to. Optional.
 
-* `deviceSelector`: specifies how to select the device associated with this interface.
-    * `busPath`: a PCI buspath that can contain wildcards. Optional.
-
-    * `hardwareAddr`: a MAC address that can contain wildcards. Optional.
+* `deviceSelector`: CEL expression that specifies how to select the device associated with this interface.
+    Example: `'"3a:9a:65:c6:1c:16" == mac(link.permanent_addr)'`
 ////////
 ///////
 
@@ -120,7 +134,7 @@ Identifies the disks available in the node:
 
     Typically `/dev/sda` or `/dev/vda`, depending on the hypervisor platform
 
-* `storage`: Optional disk for use with nodes that are to be part of the storage cluster.
+* `storage`: Optional disk for use with nodes that are to be part of the Rook Ceph storage cluster. Set it on exactly one node (non-production deployments) or on three or more nodes (production deployments). `edaadm generate` fails validation when exactly two nodes define a storage disk. The storage disk can be on any node, control plane or worker.
 ////////
 ///////
 
@@ -142,6 +156,19 @@ The Kubernetes-specific configuration. The following parameters define the Kuber
 
 <!-- k8s sub-table start -->
 ////// html | table
+
+/////// html | tr
+//////// html | td
+`version`
+////////
+//////// html | td
+Controls the Kubernetes version to be deployed.
+
+Optional. Defaults to the Kubernetes version controlled by the Talos version provided by the `edaadm`. See `edaadm` [Talos Kubernetes version matrix](../index.md#talos-kubernetes) for the matching Kubernetes version.
+
+Example: `1.36.2`
+////////
+///////
 
 /////// html | tr
 //////// html | td
@@ -183,7 +210,7 @@ The [Virtual IP (VIP) address](https://docs.siderolabs.com/talos/-{{ talos_versi
 ///////
 
 /////// html | tr
-//////// html | td
+//////// html | td[style='white-space: nowrap;']
 `primaryNode`
 ////////
 //////// html | td
@@ -411,7 +438,7 @@ Talos [logging](https://docs.siderolabs.com/talos/-{{ talos_version }}-/configur
 ////// html | table
 
 /////// html | tr
-//////// html | td
+//////// html | td[style='white-space: nowrap;']
 `destinations`
 ////////
 //////// html | td
@@ -464,6 +491,8 @@ The following examples show an EDAADM configuration file for a 6-node Kubernetes
 
 ///
 
+Save the EDAADM configuration file with a name that is unique for your deployment. The file name used in the examples is `eda-6-node.yaml`.
+
 ## Generating the Talos machine configurations
 
 After creating the EDAADM configuration file, the next step is to generate all the configuration files that are necessary to deploy the Kubernetes environment using Talos.
@@ -471,38 +500,50 @@ After creating the EDAADM configuration file, the next step is to generate all t
 Use the `edaadm` tool to generate the deployment files.
 
 ```bash
-edaadm generate -c eda-input-6-node.yaml
+edaadm generate -c eda-6-node.yaml
 ```
 
 <div class="embed-result">
 ```
-$ edaadm generate -c eda-input-6-node.yaml
-ConfigFile is eda-input-6-node.yaml
+$ edaadm generate -c eda-6-node.yaml
+ →  ConfigFile is eda-6-node.yaml
 ...
-[1/4] Validating Machines
-[1/4] Validated Machines
-[2/4] Validating PrimaryNode
-[2/4] Validated PrimaryNode
-[3/4] Validating Endpoint URL
-[3/4] Validated Endpoint URL
-[4/4] Validating Virtual IP
-[4/4] Validated Virtual IP
-[  OK  ] Spec is validated
-Generating secrets for eda-compute-cluster
-Created eda-compute-cluster/secrets.yaml
+ •  [1/9] Validating Platform
+ ✓  [1/9] Validated Platform
+ •  [2/9] Validating Machines
+ ✓  [2/9] Validated Machines
+ •  [3/9] Validating Machine K8s roles
+ ✓  [3/9] Validated Machine K8s roles
+ •  [4/9] Validating Primary Node
+ ✓  [4/9] Validated Primary Node
+ •  [5/9] Validating Endpoint URL
+ ✓  [5/9] Validated Endpoint URL
+ •  [6/9] Validating K8S Version
+ ✓  [6/9] Validated K8S Version
+ •  [7/9] Validating Stack
+ ✓  [7/9] Validated Stack
+ •  [8/9] Validating Virtual IP
+ ✓  [8/9] Validated Virtual IP
+ •  [9/9] Validating Storage
+ ✓  [9/9] Validated Storage
+ ✓  Spec is validated
+ ↳  Generating secrets for eda-compute-cluster
+ →  Created eda-compute-cluster/secrets.yaml
 generating PKI and tokens
-Created eda-compute-cluster/eda-node01.yaml
-Created eda-compute-cluster/talosconfig.yaml
+ →  Created eda-compute-cluster/eda-node01.yaml
+ →  Created eda-compute-cluster/talosconfig.yaml
 generating PKI and tokens
-Created eda-compute-cluster/eda-node02.yaml
+ →  Created eda-compute-cluster/eda-node02.yaml
 generating PKI and tokens
-Created eda-compute-cluster/eda-node03.yaml
+ →  Created eda-compute-cluster/eda-node03.yaml
 generating PKI and tokens
-Created eda-compute-cluster/eda-node04.yaml
+ →  Created eda-compute-cluster/eda-node04.yaml
 generating PKI and tokens
-Created eda-compute-cluster/eda-node05.yaml
+ →  Created eda-compute-cluster/eda-node05.yaml
 generating PKI and tokens
-Created eda-compute-cluster/eda-node06.yaml
+ →  Created eda-compute-cluster/eda-node06.yaml
+ →  Created eda-compute-cluster/rook-ceph-operator-values.yaml
+ →  Created eda-compute-cluster/rook-ceph-cluster-values.yaml
 ```
 </div>
 
@@ -527,6 +568,11 @@ edaadm generate -c <edaadm config file> --client-cert-duration 10m
 
 This section provides the procedures for deploying a Nokia EDA node as a virtual machine on KVM or VMware vSphere.
 
+/// admonition | Note
+    type: subtle-note
+The boot media for these VMs were downloaded while [preparing for installation](../preparing-for-installation.md#download-the-vm-talos-boot-media). `edaadm boot-media prepare` saves them under `boot-media/compute-node/`: `nocloud-amd64.iso` for KVM and `vmware-amd64.ova` for VMware vSphere.
+///
+
 ### Creating the VM on bridged networks on KVM
 
 Complete the following steps to deploy a Nokia EDA node as a virtual machine on KVM. These steps are executed directly on the Red Hat Enterprise Linux or Rocky Linux hypervisor. The steps below assume the deployment of the `eda-node01` virtual machine as per the above configuration file. Ensure that you use the correct machine configuration file generated by the `edaadm` tool.
@@ -545,16 +591,16 @@ This procedure expects two networks to be available on the KVM hypervisors. The 
     yum install virt-install
     ```
 
-2. Verify that the ISO image downloaded in [Downloading the KVM image](../preparing-for-installation.md#downloading-the-kvm-image) is available on the hypervisor.
+2. Verify that the `nocloud-amd64.iso` boot media from [Download the VM Talos boot media](../preparing-for-installation.md#download-the-vm-talos-boot-media) is available on the hypervisor.
 3. Create the cloud-init ISO file for the Nokia EDA nodes.
 
     Use the `edaadm` tool to generate the cloud-init files for the Nokia EDA nodes using the edaadm configuration file:
 
     ```bash
-    edaadm make-iso -c eda-input-6-node.yaml #(1)!
+    edaadm make-iso -c eda-6-node.yaml #(1)!
     ```
 
-    1. Where `eda-input-6-node.yaml` is the name of the EDAADM configuration file for your Nokia EDA deployment.
+    1. Where `eda-6-node.yaml` is the name of the EDAADM configuration file for your Nokia EDA deployment.
 
     The `<machine-name>-data.iso`[^1] file(s) will be created in the `<cluster-name>` folder containing the cloud-init information for all Nokia EDA VMs defined in the EDAADM configuration file:
 
@@ -563,11 +609,11 @@ This procedure expects two networks to be available on the KVM hypervisors. The 
     * `user-data` file containing the Talos machine configuration file for the corresponding Nokia EDA VM.
 
 4. Create the virtual machine.
-    This step uses both the newly created ISO file and the ISO file downloaded from the Talos Machine Factory.
+    This step uses both the newly created cloud-init ISO file and the `nocloud-amd64.iso` boot media.
 
     ```
     virt-install -n eda-node01 \
-    --description "Talos 1.9.2 vm for node eda-node01" \
+    --description "Talos vm for node eda-node01" \
     --noautoconsole --os-type=generic \
     --memory 65536 --vcpus 32 --cpu host \
     --disk eda-node01-rootdisk.qcow2,format=qcow2,bus=virtio,size=100 \
@@ -665,7 +711,7 @@ This procedure expects two networks (port groups) to be available on the ESXi hy
     In this example, the output is stored as an environment variable to make it easy to use in the command to deploy the image using the OVF Tool.
 
     ```
-    export NODECONFIG=$(base64 -i eda-node01.yaml)
+    export NODECONFIG=$(base64 -w 0 -i eda-node01.yaml)
     ```
 
 4. Deploy the OVA image using the OVF Tool.

@@ -51,7 +51,7 @@ Before you begin, ensure the following requirements are met:
 * The target OpenShift version is supported by Nokia EDA (4.20 or later).
 
     /// admonition | Note
-    Nokia EDA releases up to and including 26.4 support OpenShift versions up to and including 4.22.
+    Nokia EDA releases up to and including 26.4 support OpenShift versions up to and including 4.22. See [Supported Kubernetes versions](../kubernetes-compatibility.md#openshift-installations) for details.
     ///
 
 * You have cluster administrator access to the OpenShift environment.
