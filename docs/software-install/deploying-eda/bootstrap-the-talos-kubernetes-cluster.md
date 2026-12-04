@@ -15,29 +15,35 @@ After booting the Talos VMs, you can now bootstrap the Kubernetes cluster using 
 Execute the following command:
 
 ```bash
-edaadm bootstrap-k8s -c eda-input-6-node.yaml #(1)!
+edaadm bootstrap-k8s -c eda-6-node.yaml #(1)!
 ```
 
 1. `-c`: Specifies the EDAADM configuration file.
 
 Wait for several minutes for the Kubernetes cluster to come up and for all the nodes join the cluster. The process should take less than 15 minutes.
 
-## Obtaining the Kubernetes config file for kubectl
+/// admonition | Note
+    type: subtle-note
+If the nodes do not join the cluster, run `edaadm logs -c eda-6-node.yaml -o ./cluster-logs` to collect the Talos service states, kernel logs, and container logs of every node into the `cluster-logs` directory.
+///
+
+## Obtaining the Kubernetes config file
 
 Use the talosctl command to obtain the Kubernetes configuration file for use with kubectl.
 
 Obtain the Kubernetes configuration file with:
 
 ```bash
-edaadm get-kubeconfig -c eda-6-node-deployment.yaml #(1)!
+edaadm get-kubeconfig -c eda-6-node.yaml
 ```
 
-1. `-c`: Specifies the EDAADM configuration file.
+> The kubeconfig certificate is valid for 1 year by default. To renew the kubeconfig certificate, run this command again.
 
-You can configure your environment to use the `​kubeconfig`​ file for use with the kubectl command.
+You can configure your environment to use the `​kubeconfig`​ file for use with the `kubectl` command.
 
 ```bash
-export KUBECONFIG=eda-compute-cluster/kubeconfig
+# check the kubeconfig file path for your deployment
+export KUBECONFIG=eda-compute-cluster/kubeconfig.yaml
 ```
 
 Inspect your k8s cluster and check if all nodes are up and running.
@@ -50,7 +56,7 @@ When all the nodes are up and Kubernetes is stable, continue with [Setting up th
 
 ## Setting up the Rook Ceph storage cluster
 
-EDA uses Rook Ceph as a secure, distributed, and redundant data store for all the data it stores. Using Ceph guarantees redundancy and high availability of all data by providing multiple copies of all data. The following steps guide you through the configuration and deployment of Rook Ceph.
+Nokia EDA uses Rook Ceph as a secure, distributed, and redundant data store for all the data it stores. Using Ceph guarantees redundancy and high availability of all data by providing multiple copies of all data. The following steps guide you through the configuration and deployment of Rook Ceph.
 
 /// html | div.steps
 
@@ -58,7 +64,7 @@ EDA uses Rook Ceph as a secure, distributed, and redundant data store for all th
 
     /// admonition | Caution
         type: note
-    Only do this step for an **Internet based installation**, not for an Air-Gapped installation.
+    Perform this step for an **Internet based installation**, not for an air-gapped installation.
     ///
 
     ```
@@ -123,7 +129,7 @@ EDA uses Rook Ceph as a secure, distributed, and redundant data store for all th
 
     The output from this command can report missing CRDs; wait until the Rook Ceph Operator is running in the Kubernetes cluster.
 
-4. Using `kubectl` commands, verify that the operator is deployed and the necessary pods are deployed before installing the EDA application.
+4. Using `kubectl` commands, verify that the operator is deployed and the necessary pods are deployed before installing the Nokia EDA application.
     This example is for a six-node cluster, with six storage nodes.
 
     ```
@@ -169,5 +175,13 @@ EDA uses Rook Ceph as a secure, distributed, and redundant data store for all th
         type: subtle-note
     Some of the pods may restart as they initiate Ceph. This behavior is expected.
     ///
+
+5. Verify the status of the storage cluster with the `edaadm storage status` command.
+
+    ```bash
+    edaadm storage status -c eda-6-node.yaml --wait #(1)!
+    ```
+
+    1. The `--wait` flag polls the Ceph cluster until it can serve volumes. Without a value, the command waits for up to 600 seconds. The command uses the `kubeconfig.yaml` file that `edaadm get-kubeconfig` created.
 
 ///
