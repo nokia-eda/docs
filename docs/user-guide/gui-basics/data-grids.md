@@ -266,3 +266,25 @@ Labels are a special case of maps with support for "Remove by key" in addition t
 - **Remove by key** removes objects from the current set that match the specified key.
 
 -{{image(url="../graphics/sc0252.png", title="Bulk edit options for a label field", shadow=true, padding=20)}}-
+
+## Comparisons
+
+In resource data grids, you can compare two resources by selecting **Compare** from the **Table settings &amp; actions** menu. Doing so displays the selected resources side by side in YAML format.
+
+-{{image(url="../graphics/data-grids-compare-resources.png", title="Resource comparison", shadow=true, padding=20)}}-
+
+/// admonition | Note
+    type: subtle-note
+
+- You can select which resources to compare either before or after clicking **Compare**.
+- If you select more than two resources before clicking **Compare**, only the first two will be compared.
+
+///
+
+### Comparison of node configurations
+
+For the [TopoNode][topoNode-crd] resource data grid, in addition to **Compare**, a **Node configuration diff** option is available in the **Table settings &amp; actions** menu. Selecting this TopoNode-only option displays the node configurations of the selected resources side by side.
+
+-{{image(url="../graphics/data-grids-node-config-diff.png", title="Node configuration comparison", shadow=true, padding=20)}}-
+
+[topoNode-crd]: https://crd.eda.dev/toponodes.core.eda.nokia.com/v1

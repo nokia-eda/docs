@@ -204,23 +204,14 @@ The following table lists the default columns shown in the **Node Resources** pa
 |Namespace|The namespace to which this node belongs.|
 |Labels|The labels assigned to this node.|
 |Annotations|The annotations assigned to this node.|
-|NPP|The current state of the connection between ConfigEngine and NPP.|
-|NPP Pod|The NPP pod name.|
-|NPP Address|The NPP address and port for this TopoNode.|
 |Node|The current state of the connection between NPP and the node, which can be one of the following:<br><ul><li>TryingToConnect: NPP is attempting to establish connectivity to the node.</li><li>WaitingForInitialCfg: NPP is connected to the node but is waiting for the initial config to push.</li><li>Committing: NPP is in the process of committing.</li><li>RetryingCommit: NPP lost sync to the node and is re-pushing current config.</li><li>Synced : NPP is in a fully synched state.<li>Standby: On geo-redundant clusters, NPP is running in standby mode</li><li>NoIpAddress: NPP is running, but the node has no IP address; occurs only in simulator setups when CX has not created the simulated node or the simulated pod failed to launch because of an image error.</li></ul>|
 |Node Address|The address and port used to connect to the node.|
-|Platform|The operational platform type of this node.|
-|Version|The software version of this node.|
-|Onboarded|Indicates if the node has been bootstrapped or is reachable using the configured credentials.|
 |Operating system|The operating system running on this node.|
+|Version|The software version of this node.|
+|Platform|The operational platform type of this node.|
 |MAC address|The MAC address associated with this node.|
 |Serial Number|The serial number of this node.|
-|System Interface|Deprecated - no longer used.|
-|License|The reference to a ConfigMap containing a license for the TopoNode.|
-|Components|Details about the hardware:<br><ul><li>Kind: identifies the component, for example, if it is a line card.</li><li>Type: the type of hardware provisioned.</li><li>Slot: the slot in which this component resides. 1 indicates the line card in slot 1, 1/1 indicates line card slot 1, mda slot 1.|
-|Mode|The mode in which this node is functioning: <br><ul><li>`Normal`: (the default) indicates that NPP is expecting an endpoint to exist and accepts and confirm changes only if the endpoint accepts them.</li><li>`maintenance`: no changes accepted for the TopoNode, regardless of whether the endpoint is up and reachable, except if an upgrade is occurring, in which case changes are accepted.</li><li>`null`: changes are accepted from CRs and no NPP is spun up. NPP validation does not occur.</li><li>`emulate`: changes are accepted at the NPP level, without pushing them to a endpoint. NPP validation still occurs. Also displayed if no IP address is present.</li></ul>|
-|Node profile|The node profile applied to this node.|
-|Production address:|The production addresses that this TopoNode uses.|
+|Onboarded|Indicates if the node has been bootstrapped or is reachable using the configured credentials.|
 
 Click the **Row actions menu** for a node to display the actions that you can perform on the node. For example:
 
