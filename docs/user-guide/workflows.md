@@ -29,7 +29,7 @@ State represents a workflow's lifecycle and has the following possible values:
 
 Passed is a boolean value representing the domain-specific result of a finished workflow. Examples:
 
-- If a Ping workflow executed all it's Internet Control Management Protocol (ICMP) requests, but did not received ICMP responses, the workflow state would be `Completed` and passed `False`.
+- If a Ping workflow executed all its Internet Control Management Message Protocol (ICMP) requests, but did not receive ICMP responses, the workflow state would be `Completed` and passed `False`.
 - If the Ping workflow could not execute the ICMP requests, the workflow would return an error and would be state `Failed` and passed `False`.
 
 /// Admonition | Note
@@ -73,7 +73,7 @@ To avoid excessive memory use by FlowEngine, Nokia EDA enforces the following:
 
 The **Workflow definitions** page shows all available workflow definitions provided from Nokia EDA apps. From the **Main** navigation panel, click **Workflows** under the **SYSTEM** group. Then, select **Workflow definitions** from the drop-down list.
 
--{{image(url="graphics/workflows-definitions-26_8_1.png", title="The Workflow definitions page", shadow=true, padding=20)}}-
+-{{image(url="graphics/workflows-definitions-26_12_1.png", title="The Workflow definitions page", shadow=true, padding=20)}}-
 
 The following table summarizes some of the workflow definitions shipped with the Nokia EDA apps.
 
@@ -98,7 +98,8 @@ Table: Workflow definitions
 |Platform Backups|CoreExt|Used to create and manage platform backups.|
 |Push CLI plugin|Environment|Used to push a CLI plug-in to a node. For SR Linux, the plug-in that you specify must include the `.py` extension, without leading slashes, for example, `"myplugin.py"`.|
 |Push environment|Environment|Used to set up the global environment on a node. For SR Linux, this results in an overwrite of the `/etc/opt/srlinux/env` file.|
-|RebootNode|Components|Reboots specified nodes.|
+|Reboot node|Components|Reboots specified nodes. |
+|Replace node|Components|Replaces the specified node. The workflow supports draining the node, performing pre- and post-checks, and rollback of resources on failure.|
 |Rotate certificates|Bootstrap|Rotates certificates on specified targets.|
 |Route lookup|Routing|Used to look up routes on a set of nodes. The output shows the matching route and the set of ingress interfaces used to reach it.|
 |Route trace|Routing|Used to trace routes for specified targets.|
@@ -133,7 +134,7 @@ The **Summary** page provides details about a workflow execution. From the **Run
 
 The following example is for a `NetworkTopology` workflow.
 
--{{image(url="graphics/workflows-summary-26_8_1.png", title="Workflow Summary page", shadow=true, padding=20)}}-
+-{{image(url="graphics/workflows-summary.png", title="Workflow Summary page", shadow=true, padding=20)}}-
 
 The **Summary** panel provides the state of the workflow.
 
@@ -150,7 +151,7 @@ For finished workflows (state `Completed`, `Failed`, or `Terminated`), the summa
 
 #### Workflow results
 
-The **Results** tab displays the workflow run's input ("specification") and and output ("status"). The specification and status schema is unique to each workflow definition.
+The **Results** tab displays the workflow run's input ("specification") and output ("status"). The specification and status schema is unique to each workflow definition.
 
 In the following example, a `NetworkTopology` workflow completed successfully. The results show the overall result, the total number of resources processed, the operation duration, and a breakdown of created resources by type (nodes, links, interfaces, and simulation resources). The code panel shows the underlying `NetworkTopology` resource definition.
 
@@ -160,7 +161,7 @@ In the following example, a `NetworkTopology` workflow completed successfully. T
 
 The **Logs** view displays logs from the workflow container. Below the **Summary** panel, select the **Log** tab. The logs are used for troubleshooting and debugging purposes.
 
--{{image(url="graphics/workflows-logs-26_8_1.png", title="Sample workflow log", shadow=true, padding=20)}}-
+-{{image(url="graphics/workflows-logs.png", title="Workflow logs", shadow=true, padding=20)}}-
 
 Table: Workflow log columns
 
@@ -174,6 +175,12 @@ Table: Workflow log columns
 | Stacktrace | The stack trace associated with the log entry, if available. |
 | Error | Error details associated with the log entry, if available. |
 | Details | Additional details associated with the log entry, if available. |
+
+By default, logs are shown in datagrid view. To view raw data, click the **Show raw view** icon in the log toolbar. To return to the datagrid view, click the icon to the left of **Show raw view**.
+
+The **Auto scroll** toggle turns automatic scrolling on or off. When **Auto scroll** is on and the workflow is still running, the log view follows the latest line.
+
+-{{image(url="graphics/workflows-log-toolbar.png", title="Workflow log toolbar", shadow=true, padding=20)}}-
 
 #### Workflow artifacts
 
@@ -254,7 +261,7 @@ The following example executes the Ping workflow.
 
 3. Locate the resource and click the **Table row actions** menu. From the drop-down list, click the **Troubleshooting** category, then select **Ping**.
 
-4. In the form that opens, fill in the specifications for that  workflow.
+4. In the form that opens, fill in the specifications for that workflow.
 
     The contents of the form vary depending on the workflow definition that you selected.
 
