@@ -46,8 +46,8 @@ Table: Form shortcuts
 
 |Key|Action|
 |:---:|------|
-|`shift-y`|Toggle the YAML/JSON configuration view open or close|
-|`shift-d`|Toggle the descriptions of the properties|
+|`shift-y`|Toggle the YAML configuration view open or close|
+|`shift-j`|Toggle the JSON configuration view open or close|
 |`shift-f`|Takes cursor to the field search box|
 |`shift-t`|Add form to transaction|
 |`shift-c`|Commit the form|
