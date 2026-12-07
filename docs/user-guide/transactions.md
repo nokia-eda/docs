@@ -24,6 +24,8 @@ Pipelines run automated pre-commit and post-commit work around the transaction c
 
 Pipelines are optional for a transaction: if no pipeline definition matches the resources in the transaction, the transaction proceeds normally.
 
+Users may skip the pipeline by using the **Commit without pipeline** action.
+
 For more information about pipelines, see [Pipelines](pipelines.md).
 
 ### Commits
@@ -93,18 +95,33 @@ The **Revert** action reverses the changes from a specific transaction. On rever
 
 If any change in the revert operation conflicts with the latest resource values, EDA will detect this and fail the transaction. This prevents a revert operation from undoing changes to the resource that were committed more recently than the transaction being reverted.
 
-/// admonition | Note
+/// admonition | Access control
     type: subtle-note
-Executing a Revert operation requires Read-Write permission for all input resources in the transaction.
+To revert a transaction, a user must have Read-Write permission for all input resources in the transaction.
 ///
 
 ### Restore
 
 The **Restore** action selects a specific past commit and resets all Nokia EDA resources, apps, and allocations to their state at the time of the specified commit. To do this, it may undo the changes from multiple transactions.
 
+/// admonition | Access control
+    type: subtle-note
+To perform restore, the user must have the `transaction/restore` core access item in a `ClusterRole`. Restore is a powerful action which should be limited to trusted administrators.
+///
+
+## Bundled transactions
+
+For improved performance with high-frequency transactions, EDA may combine multiple transactions into a single commit as a **bundled transaction**. When this occurs, the original transactions' summaries include a `bundledTransactionId` value; referencing a new transaction ID where the commit occurred. The bundled transaction's summary includes `constituentTransactionIds`; a list of the original transaction IDs.
+
+If a bundled transaction fails, it becomes **unbundled** and each constituent transaction is re-attempted individually.
+
+Unbundling also may occur due to the matched pipeline definitions. If any triggered pipeline has a job that depends on commit, the transaction will be unbundled.
+
 /// admonition | Note
     type: subtle-note
-Executing a Restore operation requires Read-Write permission for the transaction restore API endpoint.
+Only transactions from the same user may be bundled together. This is to maintain accurate user activity auditing.
+
+Transactions created from the EDA UI are never bundled.
 ///
 
 ## Transactions in the Nokia EDA GUI
@@ -170,6 +187,7 @@ From the **Transactions** basket you can:
 You can also manage the individual resources within the **Transactions** basket. You can:
 
 - from the actions menu, edit a resource
+- from the actions menu, view the diffs for a changed resource
 - from the actions menu, delete a resource (removing it from the basket)
 - select or un-select any resource, so that it will be included in, or excluded from, the transaction
 
@@ -188,9 +206,9 @@ Table: Elements of the Transactions basket
 |3|**Actions** menu for the basket. Click and select either of the following: <ul><li>**Import basket items** to import a set of resources and their configurations from a JSON file you have prepared beforehand.</li><li>**Export basket items** to export the contents of the basket to a JSON file.</li>|
 |4|**Select/un-select all resources**: Click this to toggle between select and un-selecting all of the resources in the basket.|
 |5|**Resource selectors**: Check or un-check the box beside a resource to include that resource in, or exclude it from, the transaction.|
-|6|**More** button for a resource: click <ul><li>**Edit** to modify the set of changes you are requesting for this resource as part of the transaction</li><li>click **Delete** to remove this resource and the planned changes from the basket</li>|
+|6|**More** button for a resource:<ul><li>click **Edit** to modify the set of changes you are requesting for this resource as part of the transaction</li><li>click **Diff** to open view the changes for this resource, in YAML format</li><li>click **Delete** to remove this resource and the planned changes from the basket</li>|
 |7|**Delete items** button: click to remove only the selected resources from the basket.|
-|8|Transaction options:<ul><li>**Dry run**: perform a dry run to evaluate the effects of the transaction before committing.</li><li>**Commit**: proceed with updating the selected resources as part of a transaction.</li><li>**Commit without pipeline**: proceed with updating the selected resources as part of a transaction, but do not run any matching configured pipelines and their pre- and post-commit jobs.</li><li>**Create merge request**: create a merge request consisting of the selected resource configuration changes, and empty the basket. The merge request can be performed as a transaction later on the **Merge requests** page.</li></ul>|
+|8|Transaction options:<ul><li>**Dry run**: perform a dry run to evaluate the effects of the transaction before committing.</li><li>**Commit**: proceed with updating the selected resources as part of a transaction.</li><li>**Commit without pipeline**: proceed with updating the selected resources as part of a transaction, but do not run any matching configured pipelines and their pre- and post-commit jobs.</li><li>**Merge request**: create a merge request consisting of the selected resource configuration changes, and empty the basket. The merge request can be performed as a transaction later on the **Merge requests** page.</li></ul>|
 
 /// admonition | Note
     type: subtle-note
