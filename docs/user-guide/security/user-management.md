@@ -241,13 +241,14 @@ URL rules define generic enforcement of URL paths exposed by an API server.
 /// admonition | Deprecation notice
     type: note
 
-URL Rules are being replaced by [Core access items](#core-access-items), and will be removed in a future major release. This new functionality authenticated by core access items does not have URL fallback (a URL rule wildcard will not apply). <br>
+URL Rules are being replaced by [Core access items](#core-access-items) for APIs that are not resourceRule or tableRule enforced.<br>
 In 26.12, the API Server will fall-back to a urlRule permission check for backwards compatibility with existing roles. Fallback is only available for API endpoints that existed in 26.8 and earlier.<br>
 In 26.12, URL Rules are still required for the following APIs:
 
-- `/core/store/v1` and all subpaths
-- `/core/topology/v1` and all subpaths
-- EDA HTTP proxies configured with `inApiServer` authentication type
+- `/core/store/v1` and all subpaths.
+- `/core/topology/v1` and all subpaths.
+- EDA HTTP proxies configured with the `inApiServer` authentication type.
+- EDA HTTP proxies configured with the `oauthProxy` authentication and `enforceURLRules` set to `true`.
 
 ///
 
@@ -350,17 +351,23 @@ Namespaced items are applicable to both `Roles` and `ClusterRoles`. Non-namespac
 
 Nokia EDA rules are additive. Users are granted the combined permission of all rules in the roles assigned to their user groups. If a request does not match any rule, it is implicitly denied.
 
-The `None` permission acts as an override; these are enforced before other rules.
+The `none` permission acts as an override; these are enforced before other rules.
 
 /// admonition | `None` permission limitations
     type: warning
 
-A `None` permission in a namespaced `Role` is not enforced for non-namespaced API requests and EQL queries.<br>For example, if a user has:
+**Non-namespaced APIs**
+
+A `none` permission in a namespaced `Role` is not enforced for non-namespaced API requests and EQL queries.<br>For example, if a user has:
 
 - `none` permission for `toponodes` resources in an `eda` namespace Role; **and**
 - `read` permission for `toponodes` resources in a ClusterRole
 
 GET requests to `/apps/core.eda.nokia.com/v1/namespaces/eda/toponodes` (`eda` namespace) are denied, but GET requests to `/apps/core.eda.nokia.com/v1/toponodes` (all namespaces) are allowed. The all namespaces request includes `toponodes` from the `eda` namespace.
+
+**HTTP proxies with `oauthProxy` authentication type**
+
+EDA HTTP proxies with `oauthProxy` authentication type may enable `enforceURLRules` for role based access control.<br>The OAuth proxy does not support `none` permissions. If a user has both a `read` and `none` permission for a URL, a `GET` request will be allowed.
 
 ///
 
@@ -369,7 +376,7 @@ GET requests to `/apps/core.eda.nokia.com/v1/namespaces/eda/toponodes` (`eda` na
 
 Create explicit read/readWrite rules for the resource, table, and URLs required for a role, avoiding wildcard rules where possible. A wildcard gives access to resources that exist today and resources that may exist in the future.
 
-Avoid `None` rules where possible. If resource, table, or URL access is not required for a role, do not include a matching rule for that resource/table/URL (that is, implicit deny). 'None' rules are explicit denials. They have priority over permissive rules assigned to the user, including the rules defined in other groups and roles.
+Avoid `none` rules where possible. If resource, table, or URL access is not required for a role, do not include a matching rule for that resource/table/URL (that is, implicit deny). `none` rules are explicit denials. They have priority over permissive rules assigned to the user, including the rules defined in other groups and roles.
 ///
 
 ### Examples
