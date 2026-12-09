@@ -21,8 +21,9 @@ The downloaded assets are [transferred](downloading-the-assets.md#transferring-t
 These steps are to be executed in the air-gapped environment.
 ///
 
-The procedures for setting up the Assets VM and installing EDA use [Kpt](https://kpt.dev) - a package manager for Kubernetes. Kpt relies on the `kpt-apply-setters` container to be present in the local Docker image cache of the air-gapped system to be able to perform its operations.  
-The container image is part of the `eda-bundle-tools` bundle. If you downloaded the default bundle list, which includes `eda-bundle-tools`, you will have that bundle on your air-gapped system. If you do not have it yet, download the default bundle list on a system with Internet access using `make -C bundles/ save-default-bundles`.
+The Assets VM services are installed with `edaadm shipyard`, which includes the Assets VM packages and does not need any additional tools or container images.
+
+The Nokia EDA installation playground, which you use to [install Nokia EDA](../deploying-eda/installing-the-eda-application.md), uses [Kpt](https://kpt.dev) - a package manager for Kubernetes. Kpt relies on the `kpt-apply-setters` container to be present in the local Docker image cache of the system that runs the playground. The container image is part of the `eda-bundle-tools` bundle. If you downloaded the default bundle list, which includes `eda-bundle-tools`, you will have that bundle on your air-gapped system. If you do not have it yet, download the default bundle list on a system with Internet access using `make -C bundles/ save-default-bundles`.
 
 To load the `kpt-apply-setters` image from the `eda-bundle-tools` bundle, follow these steps:
 
@@ -36,10 +37,10 @@ To load the `kpt-apply-setters` image from the `eda-bundle-tools` bundle, follow
 
 2. Import the image into the local Docker image cache.
 
-    The bundle and `kpt-apply-setters` versions may change in future releases. In that case, replace `2-0-0` and `0-1-1` with the appropriate versions.
+    The bundle and `kpt-apply-setters` versions may change in future releases. In that case, replace `3-0-0` and `0-1-1` with the appropriate versions.
 
     ```bash
-    docker load -i ./bundles/eda-cargo/eda-bundle-tools-2-0-0/images/srl-labs-kpt-apply-setters-0-1-1
+    docker load -i ./bundles/eda-cargo/eda-bundle-tools-3-0-0/images/srl-labs-kpt-apply-setters-0-1-1
     ```
 
 ///
@@ -61,11 +62,12 @@ The EDAADM configuration file declaratively defines the machine/VM configuration
 
 * It is a config file for a single machine.
 * The `clusterName` must be unique and different from the Nokia EDA Kubernetes cluster.
-* The following additional fields must be present in the Assets VM edaadm config:
+* The top-level `platform` field must be set to the platform of the Assets VM boot media: `nocloud` for KVM or `vmware` for VMware vSphere.
+* The following additional fields must be present in the machine definition of the Assets VM:
 
     ```yaml
     enableImageCache: true
-    localPathProvisioner: "/var/local-path-provisioner"
+    localPathProvisioner: "/var/mnt/local-path-provisioner"
     ```
 
 /// admonition | Notes
@@ -73,7 +75,8 @@ The EDAADM configuration file declaratively defines the machine/VM configuration
 
 1. Consult the full list of edaadm configuration file options to customize your Assets VM configuration: **[EDAADM Configuration file fields](../deploying-eda/setting-up-the-eda-virtual-machine-nodes.md#edaadm-configuration-file-fields)**.
 2. The Assets VM needs only one network interface, preferably on the planned OAM network for the Nokia EDA Kubernetes cluster. It must be reachable from that OAM network during EDA installation.
-3. The `edaadm` tool still expects the definition of a storage disk in the machine definition, but this can be a reference to a non-existing disk.
+3. The Assets VM uses local path provisioner for storage and does not need a storage disk (`disks.storage`). Define the OS disk only. [^1]
+4. Leave `k8s.version` unset. The Assets VM runs the latest Kubernetes version that `edaadm` ships.[^3]
 ///
 
 Consider an example edaadm configuration for an Assets VM that you can use as a reference when creating your own configuration file:
@@ -81,11 +84,12 @@ Consider an example edaadm configuration for an Assets VM that you can use as a 
 ```yaml title="Example edaadm configuration for the Assets VM - <code>eda-assets-deployment.yaml</code>"
 version: -{{ eda_version }}- #(1)!
 clusterName: eda-airgap-assets #(2)!
+platform: nocloud #(3)!
 machines:
     - name: eda-assets
       endpoint: 192.0.2.228
       enableImageCache: true
-      localPathProvisioner: "/var/local-path-provisioner"
+      localPathProvisioner: "/var/mnt/local-path-provisioner"
       interfaces:
         - name: eth0
           dhcp: false
@@ -95,10 +99,9 @@ machines:
           routes:
             - network: 0.0.0.0/0
               gateway: 192.0.2.1
-          mtu: 9000 #(4)!
+          mtu: 9000 #(5)!
       disks:
-        os: /dev/vda
-        storage: /dev/vdb #(3)!
+        os: /dev/vda #(4)!
 k8s:
     stack: ipv4
     primaryNode: eda-assets
@@ -119,8 +122,9 @@ k8s:
 
 1. Nokia EDA version string. Not relevant for the Assets VM, but required by edaadm.
 2. The Kubernetes cluster name for the Assets VM must be unique and different from the names specified for the Nokia EDA Kubernetes cluster.
-3. The storage disk definition is required by edaadm, but the disk does not need to exist on the Assets VM. Can be set to any value.
-4. Pay attention to the configured MTU, as the Linux bridges, interfaces, and networks between the Assets VM and the Nokia EDA Kubernetes cluster nodes must support the same MTU.
+3. The Talos platform of the Assets VM: `nocloud` for KVM or `vmware` for VMware vSphere. It must match the platform used with `edaadm boot-media prepare`.
+4. Only the OS disk is defined. The Assets VM does not need a storage disk.
+5. Pay attention to the configured MTU, as the Linux bridges, interfaces, and networks between the Assets VM and the Nokia EDA Kubernetes cluster nodes must support the same MTU.
 
 Assuming you are in the `edaadm` repository root, save the configuration file as `eda-assets-deployment.yaml`.
 
@@ -137,28 +141,32 @@ edaadm generate -c eda-assets-deployment.yaml
 The output should look similar to the following (a portion has been removed):
 
 ```
-ConfigFile is eda-assets-deployment.yaml
+ →  ConfigFile is eda-assets-deployment.yaml
 ...
-[1/6] Validating Machines
-[1/6] Validated Machines
-[2/6] Validating Primary Node
-[2/6] Validated Primary Node
-[3/6] Validating Endpoint URL
-[3/6] Validated Endpoint URL
-[4/6] Validating Stack
-[4/6] Validated Stack
-[5/6] Validating Virtual IP
-[5/6] Validated Virtual IP
-[6/6] Validating Storage
-[6/6] Validated Storage
-[  OK  ] Spec is validated
-[ INFO ] Existing secrets file found - loading:eda-airgap-assets/secrets.yaml
-[ INFO ] Loaded secrets bundle eda-airgap-assets/secrets.yaml
+ •  [1/9] Validating Platform
+ ✓  [1/9] Validated Platform
+ •  [2/9] Validating Machines
+ ✓  [2/9] Validated Machines
+ •  [3/9] Validating Machine K8s roles
+ ✓  [3/9] Validated Machine K8s roles
+ •  [4/9] Validating Primary Node
+ ✓  [4/9] Validated Primary Node
+ •  [5/9] Validating Endpoint URL
+ ✓  [5/9] Validated Endpoint URL
+ •  [6/9] Validating K8S Version
+ ✓  [6/9] Validated K8S Version
+ •  [7/9] Validating Stack
+ ✓  [7/9] Validated Stack
+ •  [8/9] Validating Virtual IP
+ ✓  [8/9] Validated Virtual IP
+ •  [9/9] Validating Storage
+ ✓  [9/9] Validated Storage
+ ✓  Spec is validated
+ ↳  Generating secrets for eda-airgap-assets
+ →  Created eda-airgap-assets/secrets.yaml
 generating PKI and tokens
-Created eda-airgap-assets/eda-assets.yaml
-Created eda-airgap-assets/talosconfig.yaml
-Created eda-airgap-assets/rook-ceph-operator-values.yaml
-Created eda-airgap-assets/rook-ceph-cluster-values.yaml
+ →  Created eda-airgap-assets/eda-assets.yaml
+ →  Created eda-airgap-assets/talosconfig.yaml
 ```
 
 The generated Talos configuration files will be available in the `eda-airgap-assets` folder which is named after the `clusterName` specified in the EDAADM configuration file.  
@@ -189,15 +197,15 @@ This procedure is executed on the KVM Hypervisor which will host the Assets VM.
 
 2. Verify that the Assets VM ISO image is available.
 
-    The Assets VM ISO image was generated in the [Downloading the EDA Assets VM components](downloading-the-assets.md#downloading-the-eda-assets-vm-components) procedure (KVM tab) and should be available in the air-gapped environment after you [transfer the assets](downloading-the-assets.md#transferring-the-assets-to-the-air-gapped-environment) from the public environment.
+    The Assets VM ISO image was generated in the [Preparing the boot media](downloading-the-assets.md#preparing-the-boot-media) procedure (KVM tab) and should be available in the air-gapped environment after you [transfer the assets](downloading-the-assets.md#transferring-the-assets-to-the-air-gapped-environment) from the public environment.
 
     ```bash title="executing the <code>ls</code> command from the edaadm repository root"
-    ls -lh ./bundles/eda-cargo/talos-asset-vm-boot-imgs/asset-vm-nocloud-amd64.iso
+    ls -lh ./boot-media/asset-host/asset-host-nocloud-amd64.iso
     ```
 
     <div class="embed-result">
     ```{.text .no-select .no-copy}
-    -rw-r--r-- 1 root root 684M Nov 12 18:10 eda-cargo/talos-asset-vm-boot-imgs/asset-vm-nocloud-amd64.iso
+    -rw-r--r-- 1 root root 684M Nov 12 18:10 boot-media/asset-host/asset-host-nocloud-amd64.iso
     ```
     </div>
 
@@ -218,7 +226,7 @@ This procedure is executed on the KVM Hypervisor which will host the Assets VM.
     * `user-data` file containing the Talos machine configuration file for the Assets VM.
 
 4. Create the virtual machine.
-    This step uses both the cloud-init ISO created by `edaadm make-iso` (`eda-assets-data.iso`) and the Assets VM boot ISO generated by `create-asset-vm-nocloud-boot-iso` (`asset-vm-nocloud-amd64.iso`).
+    This step uses both the cloud-init ISO created by `edaadm make-iso` (`eda-assets-data.iso`) and the Assets VM boot ISO generated by `edaadm boot-media prepare` (`asset-host-nocloud-amd64.iso`).
 
     ```bash
     virt-install -n eda-assets \
@@ -226,7 +234,7 @@ This procedure is executed on the KVM Hypervisor which will host the Assets VM.
     --noautoconsole --os-variant=generic \ #(1)!
     --memory 16384 --vcpus 4 --cpu host \
     --disk eda-assets-rootdisk.qcow2,format=qcow2,bus=virtio,size=300 \
-    --cdrom ./bundles/eda-cargo/talos-asset-vm-boot-imgs/asset-vm-nocloud-amd64.iso \
+    --cdrom ./boot-media/asset-host/asset-host-nocloud-amd64.iso \
     --disk eda-assets-data.iso,device=cdrom \
     --network bridge=br0,model=virtio
     ```
@@ -260,7 +268,7 @@ This procedure is executed in the air-gapped environment for a VMware vSphere de
     export NODECONFIG=$(base64 -i eda-airgap-assets/eda-assets.yaml)
     ```
 
-    Deploy the Assets VM OVA image generated in the [Downloading the EDA Assets VM components](downloading-the-assets.md#downloading-the-eda-assets-vm-components) procedure (VMware vSphere tab) using the `ovftool` command:
+    Deploy the Assets VM OVA image generated in the [Preparing the boot media](downloading-the-assets.md#preparing-the-boot-media) procedure (VMware vSphere tab) using the `ovftool` command:
 
     ```bash
     ovftool --acceptAllEulas --noSSLVerify \
@@ -269,7 +277,7 @@ This procedure is executed in the air-gapped environment for a VMware vSphere de
     -n=eda-assets \
     --net:"VM Network=OAM" \
     --prop:talos.config="${NODECONFIG}" \
-    ./bundles/eda-cargo/talos-asset-vm-boot-imgs/asset-vm-vmware-amd64.ova \
+    ./boot-media/asset-host/asset-host-vmware-amd64.ova \
     vi://admin%40vsphere.local@vcenter.tld/My-DC/host/Cluster/Resources/My-Resource-Group
     ```
 
@@ -332,34 +340,113 @@ These services are not baked into the Assets VM image, but are deployed as appli
 
 -{{ diagram(path='./diagrams/assets-vm-services.drawio', title='Assets host services in Assets VM', page=0, zoom=1.0) }}-
 
+The `edaadm shipyard` command installs the services. The packages that make up the services are embedded in the `edaadm` binary and are applied in the following order:
+
+| Package | Content |
+|---------|---------|
+| `storage` | The local path provisioner that provides persistent volumes. |
+| `gateway` | The Kubernetes Gateway API CRDs, the agentgateway that routes the traffic to the services, and the `Gateway` that listens on ports 80 (HTTP) and 443 (HTTPS) of the Assets VM. HTTPS is terminated with the `eda-assets-tls` certificate that is part of the package. |
+| `shipyard` | The `eda-assets` deployment in the `eda-assets` namespace: Caddy as the front end, the Forgejo Git server, the container registry, and the web server for the artifacts. |
+
+The services are available on the Assets VM address at the following paths:
+
+| Path | Service |
+|------|---------|
+| `/v2` | Container registry. Anonymous pull, authenticated push. |
+| `/git` | Git server. |
+| `/artifacts-upload/` | Web server upload endpoint. Authenticated. |
+| `/artifacts/` | Read-only view of the uploaded artifacts. |
+| `/` | Landing page. |
+
 ### Customizing the assets host services
 
-The deployed assets host services can be customized by providing custom values for the services in the `kpt/config/kpt-setters.yaml` file of the cloned `edaadm` repository. To list the available custom keys, use the following command:
+The deployed assets host services can be customized by providing custom values (setters) for the services. To write the available setters with their default values to a file, run the following command from the `edaadm` repository:
 
 ```bash
-make -C kpt/ ls-setters
+edaadm shipyard list-setters --output-config kpt-setters.yaml
 ```
 
-The output will list the available custom keys and their current values.
+The command lists the available setters and their current values, and writes them to the `kpt-setters.yaml` file. The `kpt/configs/kpt-setters.yaml` file of the `edaadm` repository is a sample setters file in the same format.
 
-Populate the `kpt/config/kpt-setters.yaml` file with the desired values and run the following command to apply the configuration:
+Edit the values in the `kpt-setters.yaml` file. Delete the setters that you do not want to change. The following setters are the ones you are most likely to change:
 
-```bash
-make -C kpt/ eda-configure-shipyard
+| Setter | Default value | Description |
+|--------|---------------|-------------|
+| `B64_ASSET_HOST_GIT_USERNAME`<br>`B64_ASSET_HOST_GIT_PASSWORD` | `eda-admin`<br>`eda-admin` | Base64-encoded credentials of the Git server administrator. The username must differ from the organization name set by `FORGEJO_EDA_ORG_NAME`, because Forgejo users and organizations share one namespace. |
+| `B64_ASSET_HOST_ARTIFACTS_HTPASSWORD` | user `eda`, password `eda` | Base64-encoded htpasswd entry for the web server uploads. |
+| `B64_ASSET_HOST_REGISTRY_USERNAME`<br>`B64_ASSET_HOST_REGISTRY_PASSWORD_HASH` | user `eda`, password `eda` | Base64-encoded registry username, and the base64-encoded **bcrypt** hash of the registry password. A single registry user is supported. |
+| `FORGEJO_EDA_ORG_NAME` | `eda` | The Git organization that contains the EDA repositories. |
+| `USER_REPOS_TO_CREATE` | empty | A space-separated list of additional Git repositories to create, for example repositories of [user bundles](asset-bundles.md#custom-repositories). |
+| `EDA_ASSETS_REGISTRY_PVC_SIZE`<br>`EDA_ASSETS_ARTIFACTS_PVC_SIZE`<br>`FORGEJO_PV_CLAIM_SIZE` | `100Gi`<br>`100Gi`<br>`24Gi` | The size of the registry, artifacts, and Git server volumes. |
+| `REGISTRY` | `ghcr.io/nokia-eda/adm` | The registry prefix of the Assets VM service images. The default matches the image cache embedded in the Assets VM boot media. Change it only if you passed a different `--asset-host-source-registry` to `edaadm boot-media prepare`. |
+
+/// admonition | Git credentials changed in edaadm v5.0.0
+    type: warning
+
+The default Git server credentials of the Assets VM are `eda-admin` (username and password) when the Assets VM is deployed with `edaadm` v5.0.0 or later. Earlier `edaadm` releases, and any Assets VM that you booted during a previous installation and did not redeploy, use `eda` (username and password) for the Git server. Use the credentials that your Assets VM is actually running with when you upload the assets and when you configure the EDA installation. For `eda`/`eda`, the base64-encoded value of both the username and the password is `ZWRh`.
+///
+
+The following commands generate the values of the credential setters for a given user and password:
+
+```bash title="Generating the credential setter values"
+# B64_ASSET_HOST_GIT_USERNAME, B64_ASSET_HOST_GIT_PASSWORD, B64_ASSET_HOST_REGISTRY_USERNAME
+echo -n "<value>" | base64
+
+# B64_ASSET_HOST_ARTIFACTS_HTPASSWORD
+printf $(htpasswd -nb <user> <password>) | base64
+
+# B64_ASSET_HOST_REGISTRY_PASSWORD_HASH (bcrypt only, md5/apr1 hashes are rejected)
+htpasswd -nbB <user> <password> | head -n1 | cut -d: -f2- | tr -d '\n' | base64 -w0
 ```
+
+/// admonition | Note
+    type: subtle-note
+The credentials set here are the credentials that you provide when you [upload the assets](uploading-assets.md) and when you configure the Nokia EDA installation to use the Assets VM.
+///
 
 ### Deploying the assets host services
 
-To deploy the assets host services, run:
+To deploy the assets host services, run the following command from the root of the `edaadm` repository. The command uses the `KUBECONFIG` environment variable [exported earlier](#obtaining-the-kubernetes-config-file) to access the Assets VM cluster; use the `--kubeconfig` flag to select a different kubeconfig file.
+
+/// tab | Install with defaults
 
 ```bash
-make -C kpt/ eda-setup-shipyard
+edaadm shipyard install
 ```
 
-This command deploys the container registry, Git server, and web server on the Kubernetes cluster running on the Assets VM.
+The services are deployed with the default setter values.
+
+///
+
+/// tab | Install with custom settings
+
+```bash
+edaadm shipyard install --configure kpt-setters.yaml
+```
+
+The `kpt-setters.yaml` file is the setters file from [Customizing the assets host services](#customizing-the-assets-host-services).
+
+///
+
+The command applies the packages in order, and waits for the gateway and storage pods to be ready. It deploys the shipyard application which is a container registry, git server and a web server on the kubernetes cluster running on the Assets VM. Verify that the pods are running:
+
+```bash
+kubectl get pods -n eda-assets
+```
+
+/// admonition | Notes
+    type: subtle-note
+
+1. Rerunning the `edaadm shipyard install` command updates the existing installation.
+2. The registry credentials are passed to the `eda-assets` pod as environment variables. After you change the registry credentials, rerun the `edaadm shipyard install` command and restart the `eda-assets` pod with `kubectl -n eda-assets rollout restart deployment eda-assets`.
+3. To remove the services, run `edaadm shipyard uninstall`. If you deployed with `--configure`, pass the same file.
+4. An Assets VM that runs the services of an earlier `edaadm` release (v4.1.0 and earlier) cannot be upgraded in place. Create a new Assets VM instead and upload the assets to it.
+///
 
 Once the Assets VM is deployed and the hosting services are running, you need to upload the assets to the Assets Host.
 
 [:octicons-arrow-right-24: Upload the assets](uploading-assets.md)
 
+[^1]: The `localPathProvisioner` path creates a Talos user volume that the Assets VM services use for persistent storage. Talos mounts the user volume at `/var/mnt/<last element of the path>`, which is `/var/mnt/local-path-provisioner` for the path above. Use the path shown, because the Assets VM storage package is configured for this mount point. Do not define a storage disk for the Assets VM, otherwise `edaadm` generates a Rook Ceph configuration for it.
 [^2]: Where `eda-assets` is the name of the machine defined in the EDAADM configuration file.
+[^3]: The image cache embedded in the Assets VM boot media contains the images of the default Kubernetes version of `edaadm`, together with the Assets VM service images, so leave `k8s.version` unset. There is usually no need to change the Kubernetes version. To embed a different version, write the default image list with `edaadm bundle image-list-asset-host --write-bundle-file <file>` and the Kubernetes images for that version with `edaadm bundle image-list-k8s --k8s-version <version> --write-bundle-file <k8s-file>`. Include the images from `<k8s-file>` in `<file>`. The bundle passed to the cache replaces the whole image list, so `<file>` must still contain the Assets VM service images. Pass it to `edaadm boot-media prepare` with `--embed-image-cache-bundle <file>`. The version must be supported by the Talos version of `edaadm` and must not be newer than the default Kubernetes version of `edaadm`. See [Supported Kubernetes versions](../kubernetes-compatibility.md).

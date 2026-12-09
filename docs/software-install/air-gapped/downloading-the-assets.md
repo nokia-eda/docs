@@ -40,6 +40,8 @@ The user is free to choose which bundles to download based on the needs of the a
 
     The command will download the bundles from the default bundle list and store the downloaded assets in the `eda-cargo` folder.
 
+    The default bundle list includes the Talos Kubernetes bundle that matches the selected Nokia EDA version. To list the bundles of the default list, including the Talos Kubernetes bundle, run `make -C bundles/ ls-default-bundles`. If your `edaadm` configuration file pins a different Kubernetes version, see [Selecting a custom Kubernetes version](asset-bundles.md#selecting-a-custom-kubernetes-version).
+
 4. Download optional asset bundles.  
 
     In case additional application or simulator bundles are needed, they can be downloaded with respective make targets:
@@ -59,95 +61,51 @@ The user is free to choose which bundles to download based on the needs of the a
     The bundle names will be used in the upload step to upload the assets to the Assets Host or individual services capable of serving the downloaded assets in the air-gapped environment. Therefore, make sure to note the bundle names you used in the download step.
 ///
 
-## Downloading the Base Talos VM images
+## Preparing the boot media
 
-If Nokia EDA is deployed on its own Talos Kubernetes cluster, download the base Talos OS boot media. The command below fetches images for KVM (`nocloud`), VMware vSphere, and bare metal.
-
-/// html | div.steps
-
-1. Ensure you are in the `edaadm` repository.
-
-    In case you have changed directories, ensure that you are in the `edaadm` repository.
-
-    ```bash title="changing into edaadm repository directory"
-    cd path/to/edaadm
-    ```
-
-2. Download the base Talos images.
-
-    The following command downloads boot media for KVM (`nocloud`), VMware vSphere, and bare metal.
-
-    ```bash
-    make -C bundles/ download-talos-stock-boot-media
-    ```
-
-    The output should look similar to the following:
-
-    ```
-    --> INFO: List of goals: download-talos-stock-boot-media
-    --> Downloading boot media for vmware
-        From: https://factory.talos.dev/image/903b2da78f99adef03cbbd4df6714563823f63218508800751560d3bc3557e40/v1.9.2/vmware-amd64.iso
-        To: /path/to/edaadm-repository/bundles/eda-cargo/talos-stock-boot-media/vmware-amd64.iso
-    ############################################################################################################################### 100.0%
-        From: https://factory.talos.dev/image/903b2da78f99adef03cbbd4df6714563823f63218508800751560d3bc3557e40/v1.9.2/vmware-amd64.ova
-        To: /path/to/edaadm-repository/bundles/eda-cargo/talos-stock-boot-media/vmware-amd64.ova
-    ############################################################################################################################### 100.0%
-    --> Downloading boot media for nocloud
-        From: https://factory.talos.dev/image/376567988ad370138ad8b2698212367b8edcb69b5fd68c80be1f2ec7d603b4ba/v1.9.2/nocloud-amd64.iso
-        To: /path/to/edaadm-repository/bundles/eda-cargo/talos-stock-boot-media/nocloud-amd64.iso
-    ############################################################################################################################### 100.0%
-        From: https://factory.talos.dev/image/376567988ad370138ad8b2698212367b8edcb69b5fd68c80be1f2ec7d603b4ba/v1.9.2/nocloud-amd64.raw.xz
-        To: /path/to/edaadm-repository/bundles/eda-cargo/talos-stock-boot-media/nocloud-amd64.raw.xz
-    ############################################################################################################################### 100.0%
-    --> Downloading boot media for metal
-        From: https://factory.talos.dev/image/376567988ad370138ad8b2698212367b8edcb69b5fd68c80be1f2ec7d603b4ba/v1.9.2/metal-amd64.iso
-        To: /path/to/edaadm-repository/bundles/eda-cargo/talos-stock-boot-media/metal-amd64.iso
-    ############################################################################################################################### 100.0%
-        From: https://factory.talos.dev/image/376567988ad370138ad8b2698212367b8edcb69b5fd68c80be1f2ec7d603b4ba/v1.9.2/metal-amd64.raw.zst
-        To: /path/to/edaadm-repository/bundles/eda-cargo/talos-stock-boot-media/metal-amd64.raw.zst
-    ############################################################################################################################### 100.0%
-        From: https://factory.talos.dev/image/376567988ad370138ad8b2698212367b8edcb69b5fd68c80be1f2ec7d603b4ba/v1.9.2/metal-amd64.qcow2
-        To: /path/to/edaadm-repository/bundles/eda-cargo/talos-stock-boot-media/metal-amd64.qcow2
-    ############################################################################################################################### 100.0%
-    ```
-
-    The downloaded images are stored in `./bundles/eda-cargo/talos-stock-boot-media/` and provide the base Talos boot media for the Nokia EDA Kubernetes cluster nodes.
-
+/// admonition | Note
+    type: subtle-note
+This is the same `edaadm boot-media prepare --is-airgap` command as the air-gapped tab of [Download the VM Talos boot media](../preparing-for-installation.md#download-the-vm-talos-boot-media). If you already ran it there, the boot media are in the `boot-media` directory and the steps below repeat that procedure.
 ///
 
-## Downloading the EDA Assets VM components
+The command downloads the Talos boot media that the VMs boot from and builds the boot media for the Assets VM.
 
-If you choose to use the EDA Assets VM for all or some of the hosting services required to host the downloaded assets in the air-gapped environment, you need to download the EDA Assets VM components.
+The boot media are created for one Talos platform, selected with the `--platform` flag:
 
-> Read more on different [assets hosting models](../air-gapped/hosting-assets.md) available.
+| Platform | Environment |
+|----------|-------------|
+| `nocloud` | KVM |
+| `vmware` | VMware vSphere |
+
+The platform must match the `platform` field of the [`edaadm` configuration files](../deploying-eda/setting-up-the-eda-virtual-machine-nodes.md#edaadm-configuration-file-fields) that you use for the Assets VM and the Nokia EDA nodes.
+
+The command does the following:
+
+* Downloads the base Talos boot media for the Nokia EDA Kubernetes cluster nodes from the Talos image factory.
+* When the `--is-airgap` flag is set, creates an OCI image cache with the Talos, Kubernetes, and [Assets VM](assets-vm.md) service images, and embeds the cache in a copy of the Talos boot media. The Assets VM uses this cache to start its Kubernetes cluster and the Assets host services without a container registry.
 
 /// html | div.steps
 
-1. Ensure you are in the `edaadm` repository.
+1. Ensure you are in the root of the `edaadm` repository and that Docker is running.
 
-    In case you have changed directories, ensure that you are in the `edaadm` repository.
+    The command creates the `boot-media` directory in the current directory. Running the command from the `edaadm` repository root makes the boot media part of the repository archive that you [transfer](#transferring-the-assets-to-the-air-gapped-environment) to the air-gapped environment.
 
     ```bash title="changing into edaadm repository directory"
     cd path/to/edaadm
     ```
 
-2. Download the EDA Assets VM cache.
+    The command pulls the Talos imager container image and runs it to embed the image cache. To use a different container runtime, set the `--container-runtime` flag.
 
-    ```bash
-    make -C bundles/ create-assets-host-bootstrap-image-cache
-    ```
+2. Prepare the boot media.
 
-3. Create the EDA Assets VM boot media.
-
-    Based on the target hypervisor, run the appropriate command to create the EDA Assets VM boot media:
+    Run the command with the platform that matches your environment:
 
     /// tab | KVM
 
     ```bash
-    make -C bundles/ create-asset-vm-nocloud-boot-iso
+    edaadm boot-media prepare --platform nocloud --is-airgap
     ```
 
-    The ISO disk image will be saved at the relative path `./bundles/eda-cargo/talos-asset-vm-boot-imgs/asset-vm-nocloud-amd64.iso`.
     ///
 
     /// tab | VMware vSphere
@@ -155,12 +113,38 @@ If you choose to use the EDA Assets VM for all or some of the hosting services r
     > This command requires Linux kernel version 6 or higher[^1]
 
     ```bash
-    make -C bundles/ create-asset-vm-vmware-boot-ova
+    edaadm boot-media prepare --platform vmware --is-airgap
     ```
 
-    The OVA disk image will be saved at the relative path `./bundles/eda-cargo/talos-asset-vm-boot-imgs/asset-vm-vmware-amd64.ova`.
     ///
 
+    The command prints the steps it executes and the path of the boot media when it completes.
+
+3. Verify the boot media.
+
+    The boot media are stored in the `boot-media` directory:
+
+    ```{.text .no-select .no-copy}
+    boot-media/
+    ├── compute-node/
+    │   ├── nocloud-amd64.iso
+    │   └── nocloud-amd64.raw.xz
+    └── asset-host/
+        ├── image-cache/
+        └── asset-host-nocloud-amd64.iso
+    ```
+
+    * `compute-node/` contains the base Talos boot media for the Nokia EDA Kubernetes cluster nodes.
+    * `asset-host/` contains the boot media for the Assets VM with the embedded image cache: `asset-host-nocloud-amd64.iso` for KVM or `asset-host-vmware-amd64.ova` for VMware vSphere.
+
+///
+
+/// admonition | Notes
+    type: subtle-note
+
+1. If you do not use the Assets VM and host the assets on your own services, omit the `--is-airgap` flag to only download the base Talos boot media.
+2. If the Assets VM and the Nokia EDA nodes run on different platforms, run the command once per platform. Use `--skip-compute-media` for the platform that only hosts the Assets VM.
+3. The image cache is built from the images that the `--asset-host-source-registry` flag points to (default `ghcr.io/nokia-eda/adm`). The registry must be reachable from the system that runs the command.
 ///
 
 ## Transferring the assets to the air-gapped environment
@@ -168,7 +152,7 @@ If you choose to use the EDA Assets VM for all or some of the hosting services r
 The following components need to be transferred to the air-gapped environment:
 
 * The `playground` repository cloned during the ["Preparing for installation"](../preparing-for-installation.md#download-the-nokia-eda-installation-playground) step with the downloaded tools.
-* The `edaadm` repository, which includes the downloaded assets.
+* The `edaadm` repository, which includes the downloaded assets and the boot media (the `bundles/eda-cargo` and `boot-media` directories).
 
 The assets can be transferred to the air-gapped environment in several ways:
 
