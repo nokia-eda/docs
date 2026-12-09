@@ -16,6 +16,12 @@ If you already have a working Nokia EDA cluster, the upgrade procedure consists 
     type: info
 Whether your cluster is Internet-connected or air-gapped, the upgrade procedure is the same. For air-gapped installations, upload the target app bundles to the [Assets Host](../air-gapped/uploading-assets.md) before proceeding with an upgrade.
 
+An Assets VM deployed with `edaadm` **v5.0.0** or later uses different credentials for the Git Server. See [Uploading assets](../air-gapped/uploading-assets.md#uploading-assets-to-a-single-assets-host).
+
+Set the `B64_ASSET_HOST_GIT_USERNAME` and `B64_ASSET_HOST_GIT_PASSWORD` values in the playground `prefs.mk` file accordingly to match the deployed Assets Host. Upgrading EDA does not change the credentials of an existing Assets VM.
+
+An Assets VM that was not redeployed is still the older Git server. Its repositories are under `/git/<git username>` (the previous default user is `eda`). Set `SHIPYARD_V1 := 1` in `prefs.mk` so the playground keeps using that path. An Assets VM deployed with `edaadm` v5.0.0 or later stores the repositories in the Forgejo organization (default `eda`); leave `SHIPYARD_V1` unset. If you changed `FORGEJO_EDA_ORG_NAME`, set `ASSET_HOST_GIT_ORG` in `prefs.mk` to the same name.
+
 In geo-redundant clusters, cluster members cannot run different versions. Therefore, before the software upgrade, you must first break cluster redundancy and then restore redundancy after the upgrade. To break the redundancy, remove the `.spec.cluster.redundant` section from the `EngineConfig` resource as described later in this document.
 ///
 

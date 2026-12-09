@@ -47,6 +47,8 @@ While it is possible to deal with the individual bundles directly, an easier way
 * Notification app bundles - bundles that contain applications that send notifications to external systems (like email, Slack, etc.).
 * Connect app bundles - bundles that contain EDA Cloud Connect applications and plugins.
 * User bundles - bundles created by the user for custom applications and resources.
+* Kubernetes bundle - the Talos and Kubernetes images for the selected Kubernetes version. The bundle is part of the default bundle list and can be downloaded on its own, see [Selecting a custom Kubernetes version](#selecting-a-custom-kubernetes-version).
+* Storage bundle - the Rook Ceph storage images and Helm charts. The bundle is part of the default bundle list and can be downloaded on its own.
 
 /// warning
 
@@ -85,14 +87,16 @@ To list the bundles within a list:
     <div class="embed-result">
     ```
     --> INFO: List of goals: ls-default-bundles
-    --> Default eda core version to load/save: EDA_CORE_VERSION=26.4.1, EDA_APPS_VERSION=26.4.1
-    --> Default list:
-        eda-bundle-apps-26-4-1
-        eda-bundle-core-26-4-1
+    --> Default eda core version to load/save: EDA_CORE_VERSION=26.8.3, EDA_APPS_VERSION=26.8.3 K8S_VERSION=1.37.1
+    --> List of default bundles:
+        eda-bundle-apps-26-8-3
+        eda-bundle-core-26-8-3
+        eda-bundle-metallb-0-13-12
         eda-bundle-metallb-0-13-7
-        eda-bundle-storage-2-0-0
-        eda-bundle-talos-1-11-5
-        eda-bundle-tools-2-0-0
+        eda-bundle-metallb-0-16-1
+        eda-bundle-storage-3-0-0
+        eda-bundle-talos-1-14-6-k8s-1-37-1
+        eda-bundle-tools-3-0-0
     ```
     </div>
 
@@ -106,6 +110,8 @@ To list the bundles within a list:
     * `ls-connect-bundles`
     * `ls-sim-bundles`
     * `ls-user-bundles`
+    * `ls-k8s-bundles`
+    * `ls-storage-bundles`
 
 4. List all available bundles.
 
@@ -123,6 +129,53 @@ To list the bundles within a list:
     ```
 
 ///
+
+## Selecting the Kubernetes version
+
+The default bundle list includes one Talos Kubernetes versioned bundle, `eda-bundle-talos-<talos version>-k8s-<kubernetes version>`. The Makefile selects it from the Nokia EDA core version (`EDA_CORE_VERSION`). The default changed between these Nokia EDA releases:
+
+| Nokia EDA version | Default `K8S_VERSION` |
+| ----------------- | --------------------- |
+| 26.4 and earlier  | `1.34.1`              |
+| 26.8 and later    | `1.37.1`              |
+
+`ls-default-bundles` prints the version it selected:
+
+```text hl_lines="3"
+make -C bundles ls-default-bundles
+--> INFO: List of goals: ls-default-bundles
+--> Default eda core version to load/save: EDA_CORE_VERSION=26.8.3, EDA_APPS_VERSION=26.8.3 K8S_VERSION=1.37.1
+...(snipped)
+```
+
+* The [`edaadm` configuration file](../deploying-eda/setting-up-the-eda-virtual-machine-nodes.md#edaadm-configuration-file-fields) deploys the default Kubernetes version of `edaadm` when `k8s.version` is not set.
+* `edaadm version` lists the default and supported k8s [versions](../kubernetes-compatibility.md).
+* For Nokia EDA 26.4 and earlier, set `k8s.version` to `1.34.1` so the nodes run the Kubernetes version in the bundle.
+
+### Selecting a custom Kubernetes version
+
+The bundles for kubernetes/talos images need to be loaded in an airgap environment for the selected version that your EDA compute nodes run.
+
+To use another bundle from `ls-k8s-bundles`:
+
+* Export `K8S_VERSION` set to the version in that bundle's name before you [download the assets](downloading-the-assets.md#downloading-the-nokia-eda-assets-bundles) and [upload them](uploading-assets.md).
+* Set `k8s.version` in the `edaadm` configuration file to the same version.
+
+To use a Kubernetes version that has no shipped bundle, create one as:
+
+* Generate a [user bundle](#user-bundles) for that version with the `edaadm bundle image-list-k8s` command.
+
+    ```bash title="creating a user bundle for a Kubernetes version"
+    edaadm bundle image-list-k8s \
+        --k8s-version <version> \
+        --write-bundle-file bundles/user-bundles/talos-k8s-<version>.yaml
+    ```
+
+* Download and upload the bundle to the asset host.
+* Set `k8s.version` in the `edaadm` configuration file to the same version.
+* The version must be one this `edaadm` binary can deploy.
+  * See `edaadm version` for k8s version that Talos supports.
+  * See [Supported Kubernetes versions](../kubernetes-compatibility.md) for eda compatibility.
 
 ## User bundles
 
@@ -186,7 +239,7 @@ The following process describes how to create a user bundle for custom applicati
 
     Custom repositories that were added to the user bundle in step 1 need to be created in the Git server. If the Git server is not part of the Assets Host, create the repositories yourself before loading the user bundle.
 
-    If the Git server is provided as part of the Assets Host, add the repositories to `kpt/config/kpt-setters.yaml` in the cloned `edaadm` repository using the `USER_REPOS_TO_CREATE` variable. The variable is already present with an empty default value.
+    If the Git server is provided as part of the Assets Host, add the repositories to the setters file of the assets host services using the `USER_REPOS_TO_CREATE` setter, a space-separated list of repository names. If you have not created the setters file yet, run `edaadm shipyard list-setters --output-config kpt-setters.yaml` to write it, as described in [Customizing the assets host services](assets-vm.md#customizing-the-assets-host-services). The setter is present with an empty default value.
 
     ```yaml title="kpt-setters.yaml example"
     apiVersion: v1
@@ -198,7 +251,9 @@ The following process describes how to create a user bundle for custom applicati
       # other variables omitted for brevity
     ```
 
-    1. Creates the repository named `eda-labs-catalog` in the Git server
+    1. Creates the repository named `eda-labs-catalog` in the Git server. To create several repositories, separate the names with a space.
+
+    The repositories are created when you deploy the assets host services, or when you rerun `edaadm shipyard install --configure kpt-setters.yaml` on an Assets Host that is already deployed.
 
 3. List the user bundles.
 
