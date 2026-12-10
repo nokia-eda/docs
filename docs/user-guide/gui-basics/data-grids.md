@@ -91,7 +91,7 @@ You can filter the displayed data to include only those with specific values in 
 
 To clear all filtering from the data grid, click the **Table settings &amp; actions** button and select **Clear filters** from the action list.
 
-## Advanced filtering
+### Advanced filtering
 
 For EQL-based data grids such as alarms, resources, and queries, you have the option of filtering using the Nokia EDA query language (EQL). To switch to advanced filtering, select **Advanced filtering** from the **Table settings &amp; actions** menu.
 
@@ -103,6 +103,21 @@ The text input bar supports the EQL `where` clause syntax. For information about
     type: subtle-note
 Switching from advanced to basic mode will clear existing filters.
 ///
+
+## Export to file
+
+For EQL-based data grids such as alarms, resources, and queries, an **Export as** action is available in the **Table settings and actions** menu. Use this to download data from the currently displayed table as a **YAML**, **JSON**, or **CSV** file.
+
+/// admonition | Note
+    type: subtle-note
+
+For resource and alarm datagrids, the export can include all results from the EDA database (EDB). For large datasets export may take several minutes.<br>Select **Use applied filter** to exclude rows from the export.<br>Select **Include only visible columns** to exlude columns from the export.
+
+For the **Query builder** and dashboard datagrids, the export is limited to 1000 rows. This is done to support all EQL features in the export, such as sorting & aggregation.
+
+///
+
+For datagrids not EQL-based, an **Export to CSV** action is available. This export is performed client-side, and is limited to the rows and columns visible in the UI.
 
 ## Using the column menu
 
@@ -146,7 +161,6 @@ The following options are available for the menu of **Table settings and actions
 - **Clear filters**: select to remove all filters from all columns.
 - **Manage columns**: for any table, the displayed columns may be a subset of all available columns. Select this option to view a list of all possible columns, and enable or disable any items.
 - **Autosize all columns**: if you have previously adjusted the width of any column, select this option to restore all columns to their default width.
-- **Export to CSV**: select to save a comma-separated-values (.csv) file containing all data for the currently displayed table. The file is saved to your default download directory.
 - **Save column layout**: select to save the column selection and column width for the table on this page. Select **Include column widths** or **Include applied filters** or both. These settings are saved as part of your user account and are retained in future sessions until you change them or reset the column layout.
 - **Reset column layout**: select to restore the column layout to the default settings.
 
