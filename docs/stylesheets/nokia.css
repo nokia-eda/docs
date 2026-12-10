@@ -205,6 +205,11 @@ td.nowrap {
   white-space: nowrap;
 }
 
+/* Apply .nowrap on a first-column header to the entire first column. */
+.md-typeset table:has(th.nowrap:nth-child(1)) tr> :nth-child(1) {
+  white-space: nowrap;
+}
+
 /* Apply .nowrap on a third-column header to the entire third column. */
 .md-typeset table:has(th.nowrap:nth-child(3)) tr> :nth-child(3) {
   white-space: nowrap;
