@@ -1,4 +1,4 @@
-# Platform operations
+# Platform start and stop
 
 The `edactl platform` utility provides a set of commands for managing Nokia EDA operations such as taking EDA offline for maintenance, restarting the system, and uninstalling Nokia EDA.
 

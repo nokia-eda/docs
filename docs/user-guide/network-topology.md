@@ -33,14 +33,14 @@ There is almost no difference with a physical topology. To see the topology diag
 -{{image(url='graphics/CleanShot_2025-12-01_at_12.08.14.png')}}-
 
 /// note | Digital twin topology
-The network topology is used to model both the physical network and its matching digital Twin. The digital twin topology (also known as the simulation topology) is covered in more detail on the [Digital Twin](../digital-twin/index.md) page.
+The network topology is used to model both the physical network and its matching digital Twin. The digital twin topology (also known as the simulation topology) is covered in more detail on the [Digital Twin](../user-guide/digital-twin/cx.md) page.
 ///
 
 Viewing and working with network topologies in the EDA GUI is described in more detail on the [Working with topology in the GUI](topology.md) page.
 
 ## Topology resources
 
-The `TopoNode` and `TopoLink` resources in EDA make up the network topology that is used both by the real physical network and the [Digital Twin](../digital-twin/index.md). With the three-node topology created in the EDA cluster, you can see these resources in the EDA UI and using `kubectl` or `edactl` commands:
+The `TopoNode` and `TopoLink` resources in EDA make up the network topology that is used both by the real physical network and the [Digital Twin](../user-guide/digital-twin/cx.md). With the three-node topology created in the EDA cluster, you can see these resources in the EDA UI and using `kubectl` or `edactl` commands:
 
 /// tab | EDA UI
 
@@ -153,7 +153,7 @@ The structure shows that the network topology workflow resource spec uses the te
 Using the template-based approach reduces repetition in the topology definition and lets you quickly change the common parameters in one place.
 
 /// note
-This document does not dive into the details of the Digital Twin topology (`simulation` section). That topic is covered on the [Digital Twin](../digital-twin/index.md) page.
+This document does not dive into the details of the Digital Twin topology (`simulation` section). That topic is covered on the [Digital Twin](../user-guide/digital-twin/cx.md) page.
 ///
 
 ### Nodes
@@ -1180,7 +1180,7 @@ The `node-ssh` script below is a convenience wrapper around the `kubectl` and `s
 /// tab | script
 
 ```bash
---8<-- "docs/digital-twin/node-ssh"
+--8<-- "docs/user-guide/digital-twin/node-ssh"
 ```
 
 ///
@@ -1190,7 +1190,7 @@ You can paste this command in your terminal to add the script to `/usr/local/bin
 
 ```bash
 cat << 'EOF' | sudo tee /usr/local/bin/node-ssh
---8<-- "docs/digital-twin/node-ssh"
+--8<-- "docs/user-guide/digital-twin/node-ssh"
 EOF
 sudo chmod +x /usr/local/bin/node-ssh
 ```

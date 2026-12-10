@@ -740,7 +740,7 @@ You can open the [Network Topology workflow](network-topology.md) resource, copy
 
 ## Digital-twin (simulation) topology
 
-The Fabric Topology workflow currently uses [TestMan](../digital-twin/index.md#testman) pods to simulate workloads. It does not support other simulation pod types or custom simulation-topology wiring.
+The Fabric Topology workflow currently uses [TestMan](../user-guide/digital-twin/cx.md#testman) pods to simulate workloads. It does not support other simulation pod types or custom simulation-topology wiring.
 
 ## Examples
 

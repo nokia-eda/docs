@@ -131,7 +131,7 @@ When you install the application through the EDA Store UI, you will be prompted 
 The AI Engine validates HTTPS certificates for LLM provider endpoints using the platform **external trust bundle** (`eda-external-trust-bundle`), the same bundle used for Git, app catalogs, and other outbound connections.
 
 - Public providers whose certificates chain to well-known public CAs (for example, `https://api.openai.com`) typically work without extra configuration.
-- For private LLM gateways or TLS-intercepting proxies, add your issuing CA to the external bundle: create a ConfigMap or Secret in the EDA base namespace with label `eda.nokia.com/ca: external` and key `ca.crt` containing the PEM-encoded CA. See [Certificate management — Adding certificates to the bundle](/user-guide/security/certificate-management/#adding-certificates-to-the-bundle).
+- For private LLM gateways or TLS-intercepting proxies, add your issuing CA to the external bundle: create a ConfigMap or Secret in the EDA base namespace with label `eda.nokia.com/ca: external` and key `ca.crt` containing the PEM-encoded CA. See [Certificate management — Adding certificates to the bundle](./security/certificate-management.md#adding-certificates-to-the-bundle).
 - The `Provider` status fields `connected`, `error`, and `lastChecked` reflect the periodic connectivity check against the configured endpoint; TLS trust failures appear in `error`.
 
 ### Agents

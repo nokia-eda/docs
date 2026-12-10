@@ -2,7 +2,7 @@
 
 Nokia Event-Driven Automation (EDA) supports the use of branches, which allow you to configure changes on a sandboxed EDA instance that you plan to merge later into the main EDA cluster.
 
-In EDA, a "branch" is an EDA deployment that is a twin of the main, production EDA cluster.
+In EDA, a "branch" is an EDA deployment that is a digital twin of the main, production EDA cluster.
 
 There are two major types of branches:
 
