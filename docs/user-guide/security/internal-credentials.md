@@ -1,6 +1,4 @@
-# Platform security
-
-This section discusses how to secure the Nokia EDA infrastructure and manage internal passwords.
+# Internal credentials
 
 ## Changing internal passwords
 
@@ -22,7 +20,7 @@ The following scripts are also available in the Nokia EDA toolbox pod:
 
 - `reset-04-pgdb-password.sh`: resets the PostgreSQL database password
 
-### Updating the Git server password <span id="updating-git-server-password"></span>
+## Updating the Git server password <span id="updating-git-server-password"></span>
 
 /// html | div.steps
 
@@ -134,7 +132,7 @@ The following scripts are also available in the Nokia EDA toolbox pod:
 
 ///
 
-### Updating the Keycloak password <span id="keycloak-and-the-eda-ui"></span>
+## Updating the Keycloak password <span id="keycloak-and-the-eda-ui"></span>
 
 /// html | div.steps
 
@@ -185,7 +183,7 @@ The following scripts are also available in the Nokia EDA toolbox pod:
 
 ///
 
-### Updating the PostgreSQL database using the script <span id="update-postreg-database-using-script"></span>
+## Updating the PostgreSQL database using the script <span id="update-postreg-database-using-script"></span>
 
 /// html | div.steps
 
@@ -290,38 +288,3 @@ Use this procedure to change the Keycloak admin password.
     ```
 
 ///
-
-## Proxy forward headers
-
-Forward headers are required for accurate access-logging of the source IP on proxied servers, notably, Keycloak.
-The engine-config parameter `ProxyMode` controls Keycloak endpoint handles these headers. It has the following settings:
-
-- `None` (the default): if Nokia EDA is deployed behind a reverse proxy, the setting cannot be `None`; the setting must be `Forwarded` or `XForward`.
-- `Forward`: the API server trusts the `Forwarded` header on incoming traffic and forwards it unchanged to the destination. All `X-Forwarded-*` headers are dropped.
-- `XForward`: the API server trusts the `X-Forwarded-*` HTTP header on incoming traffic and forwards them unchanged to the destination. The `Forwarded` header is dropped.
-
-/// Admonition | Note
-    type: subtle-note
-The end user is responsible for the secure configuration of forward headers on their reverse proxy.
-///
-
-The setting for `ProxyMode` interacts with Keycloak configuration as follows:
-
-- If `ProxyMode` is set to None  or forwarded, configure Keycloak with "--proxy-headers forwarded"
-- If `ProxyMode` is set to **XForward**, configure Keycloak with "--proxy-headers xforwarded"
-
-Table: Summary of how Keycloak handles forward headers
-
-| | `relaxDomainNameEnforcement`=FALSE | `relaxDomainNameEnforcement`=TRUE |
-| --- | --- | --- |
-| `ProxyMode`=`None` | --proxy-headers forwarded | --hostname-strict false --proxy-headers forwarded |
-| `ProxyMode`=`Forward` | --proxy-headers forwarded | --hostname-strict false --proxy-headers forwarded |
-| `ProxyMode`=`XForward` | --proxy-headers xforwarded | --hostname-strict false --proxy-headers xforwarded |
-
-Table: Summary of how the API-server handles forward headers
-
-| | `relaxDomainNameEnforcement = FALSE` | `relaxDomainNameEnforcement = TRUE` |
-| ----------- | -------------------------------------- | -------------------------------------- |
-| `ProxyMode`=`None` | • Drop `Forwarded` and `X‑Forwarded‑*` headers.<br>• Generate a new `Forwarded` header containing a `for=` directive.<br>• Add a `host=` directive only for the built‑in identity proxy. | Pass all `Forwarded` and `X‑Forwarded‑*` headers unchanged. |
-| `ProxyMode`=`Forward` | • If a `Forwarded` header exists, append a `for=` directive and forward the rest unchanged.<br>• If absent, create a `Forwarded` header with a `for=` directive.<br>• Drop all `X‑Forwarded‑*` headers.<br>• No extra `host=` directives for the built‑in identity proxy. | Pass all `Forwarded` and `X‑Forwarded‑*` headers unchanged. |
-| `ProxyMode`=`XForward` | • If an `X‑Forwarded‑For` header exists, append the client IP to the list<br>• If absent, create an `X‑Forwarded‑For` header with the client IP.<br>• Forward other `X‑Forwarded‑*` headers unchanged.<br>• Drop the `Forwarded` header.<br>• No `X‑Forwarded‑Host` header for the built‑in identity proxy. | Pass all `Forwarded` and `X‑Forwarded‑*` headers unchanged. |

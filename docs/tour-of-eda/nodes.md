@@ -20,7 +20,7 @@ The Try EDA environment that you set up earlier, comes with a Kubernetes cluster
 
 -{{ diagram(path='./diagrams/digital-twin.drawio', title='', page=0, zoom=1.2) }}-
 
-> To learn more about EDA's Digital Twin and how to define virtualized topologies, refer to the [Digital Twin documentation](../digital-twin/index.md).
+> To learn more about EDA's Digital Twin and how to define virtualized topologies, refer to the [Digital Twin documentation](../user-guide/digital-twin/cx.md).
 
 Regardless of whether you are using web UI or any of the automation/CLI tools, the interaction with the EDA system is carried out over the REST API exposed by the EDA API server or Kubernetes API server respectively. Users, however, don't need to interact with the nodes directly, as all node management operations are powered by EDA. This connectivity diagram in its simplified form presented below:
 
@@ -108,7 +108,7 @@ edactl -n eda node get-config leaf1
 
 ## Node CLI
 
-While EDA UI/API is the primary interface for all interactions with the managed nodes, there are scenarios where direct CLI access to the nodes is required for troubleshooting or verification purposes. Users can access the CLI of any managed node using the [`node-ssh` script](../digital-twin/index.md#connecting-to-the-digital-twin-nodes) that opens the SSH session from one of the EDA pods to the target node.
+While EDA UI/API is the primary interface for all interactions with the managed nodes, there are scenarios where direct CLI access to the nodes is required for troubleshooting or verification purposes. Users can access the CLI of any managed node using the [`node-ssh` script](../user-guide/digital-twin/cx.md#connecting-to-simulated-nodes) that opens the SSH session from one of the EDA pods to the target node.
 
 Setup the `node-ssh` script as described in the referenced section and then you can connect to any of the nodes in the topology. For example, to connect to the `leaf1` node, run:
 

@@ -38,6 +38,11 @@ nav:
           - software-install/exposing-ui-api.md
   - User guide:
       - user-guide/index.md
+      - EDA fundamentals:
+        - Resources: user-guide/resources.md
+        - Namespaces: user-guide/namespaces.md
+        - Transactions: user-guide/transactions.md
+        - Allocation pools: user-guide/allocation-pools.md
       - UI basics:
           - Signing in: user-guide/gui-basics/sign-in.md
           - Signing out: user-guide/gui-basics/sign-out.md
@@ -48,35 +53,22 @@ nav:
           - Schema forms: user-guide/gui-basics/schema-forms.md
           - Topologies: user-guide/topology.md
           - Hotkeys: user-guide/gui-basics/hotkeys.md
-      - Dashboards: user-guide/dashboards.md
-      - Ask EDA: user-guide/ask-eda.md
-      - EDASH: user-guide/edash.md
-      - MCP server: user-guide/mcp-server.md
-      - Namespaces: user-guide/namespaces.md
-      - Resources: user-guide/resources.md
-      - Workflows: user-guide/workflows.md
-      - Alarms: user-guide/alarms.md
-      - EDA Query Language (EQL): user-guide/eda-query-language.md
-      - Branches: user-guide/branches.md
-      - Transactions: user-guide/transactions.md
-      - Pipelines: user-guide/pipelines.md
-      - Merge requests: user-guide/merge-requests.md
-      - Allocation pools: user-guide/allocation-pools.md
-      - Network topology: user-guide/network-topology.md
-      - Fabric topology: user-guide/fabric-topology.md
-      - Node management: user-guide/node-management.md
-      - Client tables & insights: user-guide/client-engine.md
-      - Security:
-          - User management: user-guide/security/user-management.md
-          - Access logs: user-guide/security/access-logs.md
-          - Single-sign on: user-guide/security/single-sign-on.md
-          - Certificate management: user-guide/security/certificate-management.md
-          - Platform security: user-guide/security/platform-security.md
-          - Node RBAC: user-guide/security/node-rbac.md
-      - Command line tools: user-guide/command-line-tools.md
+      - Telemetry:
+        - EDA Query Language (EQL): user-guide/eda-query-language.md
+        - Dashboards: user-guide/dashboards.md
+        - Alarms: user-guide/alarms.md
+        - Client insights: user-guide/client-engine.md
+      - AIOps:
+        - Ask EDA: user-guide/ask-eda.md
+        - MCP server: user-guide/mcp-server.md
       - Digital twin:
-          - digital-twin/index.md
-          - user-guide/containerlab-integration.md
+        - EDA CX: user-guide/digital-twin/cx.md
+        - Branches: user-guide/branches.md
+        - Containerlab integration: user-guide/containerlab-integration.md
+      - Merge requests: user-guide/merge-requests.md
+      - Workflows: user-guide/workflows.md
+      - Pipelines: user-guide/pipelines.md
+      - EDASH: user-guide/edash.md
       - Cloud Connect:
           - user-guide/connect/index.md
           - Installation: user-guide/connect/cloud-connect-installation.md
@@ -107,16 +99,31 @@ nav:
               - NSX:
                   - user-guide/connect/vmware/nsx/index.md
                   - Installation: user-guide/connect/vmware/nsx/installation.md
-      - Administration:
-          - Image management: user-guide/administration/image-management.md
+      - Topology creation:
+        - Network topology: user-guide/network-topology.md
+        - Fabric topology: user-guide/fabric-topology.md
+      - Node management: 
+        - Onboarding: user-guide/node-management/onboarding.md
+        - Authentication: user-guide/node-management/node-rbac.md
+        - Image management: user-guide/node-management/image-management.md
+        - Draining traffic: user-guide/node-management/drain-traffic.md
+        - Logs: user-guide/node-management/logs.md
+      - Platform administration:
           - Technical support: user-guide/administration/technical-support-script.md
-          - EDA UI localization: user-guide/administration/eda-ui-localization.md
-          - Talos Kubernetes cluster operations: user-guide/administration/cluster-operations.md
-          - Platform operations: user-guide/administration/platform-operations.md
           - Backup and restore: user-guide/administration/backup-and-restore.md
           - Redundancy: user-guide/administration/redundancy.md
-          - Draining traffic: user-guide/administration/drain-traffic.md
-          - Platform logging: user-guide/administration/log-forwarding.md
+          - Start and stop EDA: user-guide/administration/platform-operations.md
+          - Talos Kubernetes cluster operations: user-guide/administration/cluster-operations.md
+          - Log forwarding: user-guide/administration/log-forwarding.md
+          - EDA UI localization: user-guide/administration/eda-ui-localization.md
+          - User settings: user-guide/administration/user-settings.md
+      - Platform security:
+          - User management: user-guide/security/user-management.md
+          - Single-sign on: user-guide/security/single-sign-on.md
+          - Access logs: user-guide/security/access-logs.md
+          - Certificate management: user-guide/security/certificate-management.md
+          - Internal credentials: user-guide/security/internal-credentials.md
+      - Command line tools: user-guide/command-line-tools.md
   - Apps:
       - Overview: apps/index.md
       - AAA:
