@@ -44,7 +44,7 @@ Table: Default dashboard display columns
 |------|-----------|
 |Name|The display name configured for the dashboard.|
 |Source|The source from which the dashboard originated. This can be one of the following values: <ul> <li>An app name (such as Fabrics or Default routing): this is the source application for this dashboard. </li> <li>User storage: this is a user-created dashboard.</li></ul>|
-|Type|<ul><li>Application: a dashboard associated with EDA or one of its installed apps. You cannot edit, delete, or publish these dashboards, as signified by the lock icon beside the dashboard name.</li> <li>Personal: a dashboard created by the current user account.</li> <li>Shared: a user-created dashboard that has been published for sharing. When you share your own dashboards, the Shared version is a different entity than the original Personal dashboard. Both can be edited independently.</li></ul>|
+|Type|<ul><li>Application: a dashboard associated with one of the installed EDA apps. You cannot edit, delete, or publish these dashboards, as signified by the lock icon beside the dashboard name.</li> <li>Resource: a set of resource summary dashlets associated with one of the installed EDA apps.</li> <li>Personal: a dashboard created by the current user account.</li> <li>Shared: a user-created dashboard that has been published for sharing. When you share your own dashboards, the Shared version is a different entity than the original Personal dashboard. Both can be edited independently.</li></ul>|
 |Last changed|The time and date that the last modification was saved for this dashboard.|
 
 Table: Non-default Dashboard display columns
@@ -62,7 +62,7 @@ The following row actions are available for dashboards in the list:
 
 Table: Row actions for dashboards
 
-|Action|Description|Application dashboards?|Personal dashboards?|Shared dashboards?|
+|Action|Description|Application/Resource dashboards?|Personal dashboards?|Shared dashboards?|
 |------|-----------|:---------------------:|:------------------:|:----------------:|
 |Preview|Shows a preview of the dashboard and the data it contains.|Yes|Yes|Yes|
 |Duplicate|Make a copy of the current dashboard, which you can save under a different name and then modify as required.|Yes|Yes|Yes|
@@ -83,7 +83,7 @@ Table: Elements of the dashboard designer page
 |1|Definition/Library panel|The Definition tab displays basic parameters about the current dashboard layout, like its name and description. The Library tab displays elements that you can add to the current dashboard layout: flex rows, flex columns, and dashlets.|
 |2|Layout panel|This is the area that displays the dashboard layout you are designing. Drag objects from the Libraries tab into this space to add elements to the dashboard layout.<br>Select objects in this panel to view and configure their properties in the Properties tab.|
 |3|Properties|The Properties tab displays properties for the current dashboard, and for the row, column, or dashlet currently selected in the layout panel. Use this tab to configure the basic display properties for the dashboard.|
-|4|Filter configuration panel|Filters are an optional way to modify the data underlying dashlets contained on the dashboard. <br> <br>Use this panel to configure one or more filters for the current dashboard. <br> <br>When a filter is configured, you can include a corresponding "where" clause in the queries underlying individual dashlets. <br>Enable the **Show filters bar** property to display a widget on the layout panel that allows you to display and use specific filters you have configured. <br> <br>See the procedure for creating dashboard filters for the steps to create a filter, add a reference to the queries for dashlets, and use the filters to constrain the data displayed by those dashlets.|
+|4|Filter configuration panel|Filters are an optional way to modify the data underlying dashlets contained on the dashboard.<br> <br>Use this panel to configure one or more filters for the current dashboard. <br> <br>When a filter is configured, you can modify the queries underlying individual dashlets with the filter variables.<br> <br>Enable the **Show filters bar** property to display a widget on the layout panel that allows you to display and use specific filters you have configured. <br> <br>See the procedure for creating dashboard filters for the steps to create a filter, add a reference to the queries for dashlets, and use the filters to constrain the data displayed by those dashlets.|
 |5|Add, Add list layout|Click to add another dashboard layout to the dashboard. Select **Add list layout** in the drop-down to add a List page to the dashboard.|
 |6|Save|Click to save the current dashboard design.|
 |7|Reset|Click to discard all changes since you last saved the layout, after confirmation.|
@@ -128,7 +128,7 @@ Table: Counter dashlet properties
 |Dashlet width|The relative width of the dashlet.|
 |Dashlet height|The relative height of the dashlet.|
 |API specification|
-|Query|Click the More icon to open a page on which to configure the data source for this dashlet. On that page you configure the data source as one of the following:<ul><li>EQL query</li><li>Natural language query</li><li>GVK definition</li><li> URL endpoint</li></ul>|
+|Query|Click the More icon to open a page on which to configure the data source for this dashlet. On that page you configure the data source as one of the following:<ul><li>EQL query</li><li>Natural language query</li><li>GVK definition</li></ul>|
 |Counters|These properties configure the highlighting of values that meet criteria on the counts dashlet:<ul><li>**Label**: the label shown beside qualifying values</li><li>**Color**: the color used to highlight qualifying values</li><li>**Field**: the field within the data source to be evaluated for possible highlighting</li><li>**Criteria** (Equals, Not equal, Greater than, Less than): the logical operator that qualifies for this highlight (in combination with Value)</li><li>**Value**: the comparison value for the logical criterion.</li></ul>|
 |Additional dashlet properties|
 |Show total|Indicates whether to display a count of all values retrieved in the source data set, in addition to qualifying values.|
@@ -154,7 +154,7 @@ Table: Line dashlet properties
 |Dashlet width|The relative width of the dashlet.|
 |Dashlet height|The relative height of the dashlet.|
 |API specification|
-|Query|Click the More icon to open a page on which to configure the data source for this dashlet. On that page you configure the data source as one of the following: <ol><li>EQL query </li><li> Natural language query </li><li>GVK definition </li><li>URL endpoint </li></ol>|
+|Query|Click the More icon to open a page on which to configure the data source for this dashlet. On that page you configure the data source as one of the following: <ol><li>EQL query </li><li> Natural language query </li><li>GVK definition </li></ol>|
 |Chart configuration|These properties control the display of the line chart:<ul><li>Maximum number of data points</li><li>Y-Axis Units</li><li>Scaling function (None, Metric prefix scaling)</li></ul>|
 
 #### Donut dashlet <span id="dashlet-donut"></span>
@@ -177,7 +177,7 @@ Table: Donut chart properties
 |Charts|
 |Charts|A single pie chart dashlet can include multiple pie charts.Use this space to add and configure each pie chart.<br><br>After configuring a pie chart, click the + icon to add and configure an additional pie chart for this dashlet.|
 |Donut chart| Details An individual pie chart within the donut dashlet is configured on this page.|
-|Query definition|Specifies the data source on which the pie chart's segments are based. Choose from:<ul><li>EQL query </li><li>Natural language query </li><li>GVK definition </li><li>URL endpoint </li></ul>|
+|Query definition|Specifies the data source on which the pie chart's segments are based. Choose from:<ul><li>EQL query </li><li>Natural language query </li><li>GVK definition </li></ul>|
 |Hide title|Indicates whether to show the chart title on the chart, or not. Options: Yes or No.|
 |Show total|Indicates whether the sum of all segments should be displayed on the chart, or not. Options: Yes or No|
 |Show slice labels|Indicates whether each chart segment should display a label for its data.<br><br>Possible values: All, Percent, None|
@@ -207,7 +207,7 @@ Table: Dataview properties
 |Dashlet width|The relative width of the dashlet.|
 |Dashlet height|The relative height of the dashlet.|
 |Charts|
-|Query|Click the More icon to open a page on which to configure the data source for this dashlet. On that page you configure the data source as one of the following: <ol> <li>EQL query </li><li>Natural language query </li> <li> GVK definition</li><li> URL endpoint</li></ol>|
+|Query|Click the More icon to open a page on which to configure the data source for this dashlet. On that page you configure the data source as one of the following: <ol> <li>EQL query </li><li>Natural language query </li> <li> GVK definition</li></ol>|
 |Show information panel|Indicates whether an information panel should be available on this dashlet.|
 |Show status bar|Indicates whether to include a status bar on the dashlet, showing (for example) whether any filters are applied, and the total number of rows in the list.|
 
@@ -231,151 +231,136 @@ Table: Bar chart properties
 |Dashlet width|The relative width of the dashlet.|
 |Dashlet height|The relative height of the dashlet.|
 |API specification|
-|Query|Click the More icon to open a page on which to configure the data source for this dashlet. On that page you configure the data source as one of the following:<ol><li>EQL query</li><li>Natural language query</li><li>GVK definition</li><li>URL endpoint</li></ol>|
+|Query|Click the More icon to open a page on which to configure the data source for this dashlet. On that page you configure the data source as one of the following:<ol><li>EQL query</li><li>Natural language query</li><li>GVK definition</li></ol>|
 |Chart configuration|These properties control the display of the bar chart: <ul><li>Group by </li><li>Secondary grouping </li><li>Value field </li><li>Unit of measure </li><li>Scaling function (None, Metric prefix scaling) </li><li> Use Columns instead of Bars (yes/no) </li><li>Show stacked data (Off/Value/Percent) </li></ul>|
 
 ### Dashboard filters <span id="dashboard-filters"></span>
 
 Filters constrain the data used by the dashlets on a dashboard. For example, a dashboard which displays data for all nodes can be filtered to display only data from a specific node you specify in the filter field.
 
-After you have configured filters, you can modify the underlying query of any dashlet on the dashboard to include a reference to one or more of those filters. When you specify a value within the filter field on the dashboard, those dashlets display only results that satisfy that filter.
+After you have configured filters, you can modify the underlying query of any dashlet on the dashboard to include a reference to one or more of those filters. When you specify a value within the filters bar on the dashboard, the dashlets display only results that satisfy that filter. If the specified filter value is not applicable to the information displayed in a dashlet, that dashlet is grayed out.
 
-At a high level, configuring and using filters involves the following steps:
+At a high level, configuring filters involves the following steps:
 
 /// html | div.steps
 
 1. Add one or more filters in the dashboard designer.
 
-2. For each dashlet to which a dashboard filter should apply, edit the dashlet's underlying query to include a "where" expression referring to one or more of the dashboard filters.
+2. Enable **Show filters bar** in the dashboard designer to allow users to use the filter.
 
-3. Enable **Show filters bar** in the dashboard designer to allow users to enter a filter.
+2. For each dashlet to which a dashboard filter should apply, toggle **Enable advanced filtering** to on.
 
 ///
 
 The dashboard designer supports three kinds of filters:
 
-- **Name/namespace filter**: allows you to specify a particular resource name and namespace, to be used in a dashlet query where clause. 
+- **Namespace filter**: allows filtering by namespace.
 
-    You can use a "where" clause in your dashlet query resembling `where (name = "${NNFilter.name}" and .namespace.name = "${NNFilter.namespace}")`
-    
-    The available Name/namespace values will be autocompleted in the filter bar for dashboard users
+    This filter is always displayed when **Show filters bar** is enabled. By default, the filter matches the selected namespace in the EDA UI title bar.
 
-- **Custom filter**: allows you to specify a particular EQL query and field name, for which the field's value will be used in a dashlet query where clause. 
+- **GVK filters**: allows filtering by the name of an EDA resource.
 
-    The dashboard creator can use the "where" clause in their dashlet query resembling `where (<field> = "${CustomFilter}").`
+    These filters are automatically added when the dashboard contains a dashlet with a supported resource query. Supported resource queries include queries to the following EDB tables:
 
-    The available filter values will be autocompleted in the filter bar for dashboard users
+    - `.namespace.resources.cr.{group}.{version}.{kind}`
+    - `.namespace.node.normal.{group}.{version}.{kind}` and all sub-tables
+    - `.namespace.apps.cr.{group}.{version}.{kind}` and all sub-tables
 
-- **String filter**: allows you to specify a free-form string, to be used in a dashlet query where clause.
+    When the user selects a resource name from the filter bar, EDA automatically appends the relevant EQL `where` clause to these dashlets.
 
-    The "where" clause for a string filter resembles `where (<field> = "${StringFilter}").`
+    For each resource definition (Group-Version-Kind), the dashboard designer can enable or disable the GVK filter.
 
-After you have configured one or more filters, filter fields are displayed in the following places in the EDA GUI:
+- **Custom filter**: allows filtering by any field in the EQL query.
 
-- on the query configuration page for every dashlet within the dashboard. Here you can add the filter variables to the dashlet's query where clause and test the result by entering filter values to immediately constrain the dashlet's underlying data set.
+    For each custom filter the dashboard designer specifies a **Name**, and an optional **Model** and **Field**. The model and field comprise an EQL query for autocompletion of filter input for the dashboard user.
 
-- on top of the dashboard, if you enable **Show filters bar** in the dashboard designer. Entering a filter value here immediately impacts the data displayed in each dashlet whose query uses the filter.
+    Custom filters can then be applied to a dashlet's API specification. The dashboard designer associates the custom filter to an EQL query field, and when the filter is used EDA automatically appends an EQL `where` clause to the query.
 
-If a filter is configured, but no value is entered in the filter field, the dashlet query filter variables are set to wildcards (*) so that the filter has no effect.
+    Multiple dashlets can apply the same filter input to different queries and fields. For example, a "node" filter might filter `.namespace.node.name` for some dashlets queries, and `status.nodes` for another dashlet.
 
-#### Creating dashboard filters <span id="creating-dashboard-filters"></span>
+After you have configured one or more filters, filter fields are displayed in the following places in the EDA UI:
+
+- on the query configuration page for every dashlet within the dashboard. Here you can add the filter variables to the dashlet's query and test the result by entering filter values to immediately constrain the dashlet's underlying data set.
+
+- on top of the dashboard, if you enable **Show filters bar** in the dashboard designer. Entering a filter value here immediately impacts the data displayed in each dashlet whose query uses the filter. If the entered filter value is not applicable to the information displayed in a dashlet, that dashlet is grayed out.
+
+#### Creating GVK filters <span id="creating-dashboard-filters"></span>
+
+In the dashboard designer:
 
 /// html | div.steps
 
-1. Click the + beside the **Filters** label.
+1. Add a dashlet to your dashboard with a supported query in the dashlet's API configuration.
 
-2. Select the type of filter you are creating in the **Type** list control:
+    GVK filters are supported for queries to the following EDB tables:
 
-    - to add a string filter: go to step [3](#df-step-3).
-    - to add a Name/namespace filter: go to step [5](#df-step-5).
-    - to add a custom filter: go to step [7](#df-step-7).
-  
-3. <span id="df-step-3"></span> Configure a String filter for the dashboard by doing the following:
+    - `.namespace.resources.cr.{group}.{version}.{kind}`
+    - `.namespace.node.normal.{group}.{version}.{kind}` and all sub-tables
+    - `.namespace.apps.cr.{group}.{version}.{kind}` and all sub-tables
 
-    1. Enter a **Name** for the filter.
+2. Set **Enable advanced filtering** in the dashlet properties panel.
 
-    2. Click **Save**.
+3. In the **Properties** pane under **Filters**, enable **Show filters bar**.
 
-4. Go to step [8](#df-step-8).
+4. In the **Properties** pane under **Filters**, select the GVK filters you want to make available to dashboard users.
 
-5. <span id="df-step-5"></span> Configure a Name/namespace filter for the dashboard by doing the following:
+    Disabled filters are displayed with strikethrough text.
 
-    1. Enter a **Name** for the filter.
+///
 
-    2. Use the **Query** field to create a query that generates the data set against which this filter is applied. This query can be in the form of an EQL query, Natural language query, GVK definition, or URL endpoint.
+#### Creating custom filters <span id="creating-dashboard-filters"></span>
 
-        /// admonition | Note
-            type: subtle-note
-        The resulting data set must include the Name and Namespace fields. If those fields are not present in the data set, the filter fails.
-        ///
+In the dashboard designer:
 
-    3. While the focus is still on the **Query** field, press the **Enter** key to signal that you have finished configuring the query.
+/// html | div.steps
 
-        /// admonition | Note
-                type: subtle-note
-        If you do not press the Enter key, the EDA UI does not recognize that the query is complete and you are unable to proceed.
-        ///
+1. In the **Properties** pane under **Filters**, enable **Show filters bar**.
 
-    4. Click **Save**.
+2. Click the + beside the **Custom** label.
 
-6. Go to step [8](#df-step-8).
+3. Enter a **Name** for the filter.
 
-7. <span id="df-step-7"></span> Configure a Custom filter for the dashboard by doing the following:
+4. (Optional) Enter an **Model** and **Field**.
 
-    1. Enter a **Name** for the filter.
+    This configuration provides autocompletion of filter input for the dashboard user. Omit **Model** and **Field** to allow free-form text in the filter input.
 
-    2. Use the **Query** field to create a query that produces the data against which this filter is applied. This query can be in the form of an EQL query, Natural language query, GVK definition, or URL endpoint.
+    **Model** can be selected using either an **EQL query** or **Natural language**. Click **Validate** to ensure the input is valid before selecting a **Field**.
 
-    3. While the focus is still on the **Query** field, press the **Enter** key to signal that you have finished configuring the query.
+5. Click **Save**.
 
-        /// admonition | Note
-            type: subtle-note
-        If you do not press the Enter key, the EDA UI does not recognize that the query is complete and you are unable to proceed.
+6. To apply one or more of the dashboard's filters to one of its dashlets, do the following:
 
-        You may need to wait a moment for the system to finish resolving the query before selecting a field from the query results in the next step.
-        ///
+    1. Select the dashlet and set **Enable advanced filtering** in the properties panel.
 
-    4. After you have created the query, and the system has had a chance to resolve it and can identify the fields of data returned, use the **Field** list to select one of the fields within the resulting data set. The field you select here is the field against which the filter text you enter later is compared.
+    2. Open the dashlet's API configuration.
 
-    5. Click **Save**.
+    3. From the **Filters** section, click **Add**, select a filter under the **Filter** column, and enter an appropriate text under the **Field** column.
 
-8. <span id="df-step-8"></span> To apply one or more of the dashboard's filters to one of its dashlets, do the following:
+    Repeat this step to add multiple filters to the dashlet's query, as necessary.
 
-    1. Select the dashlet and open its Details page to configure its underlying query.
+///
 
-        /// admonition | Note
-            type: subtle-note
-        On the Details page, a field displays for each filter you have configured for the dashboard. Beneath each filter field is a text template for a "where" clause that refers to that filter. Because the syntax for a "where" clause must be precise, these templates are a useful starting point for incorporating the filter into the dashlet's query.
-        ///
+#### Applying a filter
 
-    2. Choose a filter and copy its template "where" clause text.
+When viewing a dashboard:
 
-    3. Paste the template text to the appropriate position for a "where" clause within the dashlet query string.
+/// html | div.steps
 
-    4. Edit the "where" clause so that it refers to a valid field within the query's data set.
+1. Click the filter icon on the filters bar.
 
-        /// admonition | Note
-            type: subtle-note
-        Take care to ensure that the resulting "where" clause precisely matches the spacing and syntax of the template provided. Symbols and spaces must all be placed correctly. If there is any error in the formatting of the clause, the query fails.
-        ///
+2. Select a filter from the empty left-hand dropdown.
 
-    5. Repeat substeps b, c, and d to add more filters to the query if required. Be sure to precisely follow the correct syntax for multiple filters in a query.
+3. From the adjacent dropdown, select a filter value.
 
-9. Repeat step [8](#df-step-8) for every dashlet on the dashboard that should be subject to the dashboard's filters.
+    The filter is applied to the dashboard dashlets.
 
-10. To apply dashboard filters to the dashlets on the dashboard designer page, do the following:
+    Any dashlet for which the filter is not applicable will be grayed-out.
 
-    1. Enable the **Show filters bar** to turn on the dashboard designer page to display the filter fields on the dashboard designer page.
+4. To add more filters, select **Add filter** to introduce additional dropdown fields and specify filters and filter values as appropriate.
 
-        The filters bar displays at the top of the dashboard's Layouts panel.
+5. To remove a filter, select the delete icon adjacent to the filter's dropdown fields.
 
-    2. Click the filter icon on the filters bar to display a list of available filters, and click a filter in the displayed list.
-
-    3. Repeat substep b to display additional filter fields if required.
-
-    4. Enter values into one or more of the displayed filter fields.
-
-        All dashlets on the dashboard whose underlying queries use one of the filter values update to constrain their data to results matching the filter values.
+6. Close the **Filters** panel by clicking X.
 
 ///
 
@@ -446,9 +431,8 @@ This task guides you through the steps of adding and configuring layouts within 
         - EQL query
         - Natural language query
         - GVK definition
-        - URL endpoint
 
-    3. Use the second field to enter the query expression, or to specify the GVK definition or URL endpoint.
+    3. Use the second field to enter the query expression or to specify the GVK definition.
 
     4. Click **Query** to retrieve data associated with the expression you entered.
 
@@ -518,9 +502,8 @@ This task guides you through the steps of adding and configuring layouts within 
         - EQL query
         - Natural language query
         - GVK definition
-        - URL endpoint
 
-    3. Use the second field to enter the query expression, or to specify the GVK definition or URL endpoint.
+    3. Use the second field to enter the query expression or to specify the GVK definition.
 
     4. Click **Query** to retrieve data associated with the expression you entered.
 
