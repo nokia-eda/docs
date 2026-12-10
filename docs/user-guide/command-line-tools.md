@@ -85,96 +85,52 @@ If the nodes are listed, your `kubectl` is correctly configured.
 
 `edactl` is a swiss-knife for EDA users, the go-to tool for managing resources, scripting, running queries, creating branches, scheduling workflows, running synthetic traffic tests, and automating pipelines with EDA.
 
+`edactl` acts as a drop-in replacement for `kubectl` when used for EDA resource management. The `get`, `apply`, `replace`, `delete`, and `patch` commands are supported and work similarly to their `kubectl` counterparts.
+
 It offers a comprehensive suite of commands that enable users to interact with a wide array of features and capabilities of the platform.
 
 ```title="edactl commands"
 Available Commands:
-  aaa          aaa user command
-  alarms       List alarms or details of a specific alarm
-  apply        Apply a configuration to a resource by file name or stdin
-  branch       Branch operations
-  certificates Certificate related commands
-  completion   Generate the autocompletion script for the specified shell
-  config       Interactions with EDACONFIG
-  create       Create a resource from a file or from stdin
-  delete       Delete resources by file name
-  dhcp         DHCP related commands
-  edge-if-ping Ping from an edge interface
-  get          Displays one or many resources
-  git          Git related commands
-  help         Help about any command
-  intent       intent
-  labels       Display the label key/values in use
-  mergerequest List merge requests
-  namespace    Display active namespaces
-  node         Node related commands
-  patch        Update fields of a resource using JSON patch
-  platform     Show cluster status and platform related commands
-  query        Run an EQL query
-  replace      Replace a resource by file name or stdin
-  schema       Print Json Schema for given path
-  sdk          Manipulate EDA sdk
-  sub          Subscribe to state updates
-  testman      testman related commands
-  transaction  List transaction results
-  workflow     Workflow related commands
+  aaa           aaa user command
+  alarms        List alarms or details of a specific alarm
+  apply         Apply a configuration to a resource by file name or stdin
+  branch        Branch operations
+  certificates  Certificate related commands
+  completion    Generate the autocompletion script for the specified shell
+  config        Interactions with EDACONFIG
+  create        Create a resource from a file or from stdin
+  delete        Delete resources by file name
+  dhcp          DHCP related commands
+  edash         Create, list, stop, and subscribe to edash deployments
+  edge-if-ping  Ping from an edge interface
+  get           Displays one or many resources
+  git           Git related commands
+  help          Help about any command
+  i18n          Manage i18n resources
+  intent        intent
+  labels        Display the label key/values in use
+  mergerequest  List merge requests
+  namespace     Display active namespaces
+  node          Node related commands
+  patch         Update fields of a resource using JSON patch
+  pipeline      Pipeline runner command
+  platform      Show cluster status and platform related commands
+  query         Run an EQL query
+  replace       Replace a resource by file name or stdin
+  schema        Print Json Schema for given path
+  sdk           Manipulate EDA sdk
+  sharedstorage Manage shared storage resources
+  sub           Subscribe to state updates
+  template      Work with TemplateDefinitions and their instances
+  testman       testman related commands
+  transaction   List transaction results
+  version       Show the version of edactl
+  workflow      Workflow related commands
 ```
-
-edactl is preconfigured in the EDA toolbox pod.
-
-### Running edactl outside the EDA cluster
-
-/// Caution
-This procedure configures edactl to authenticate with an internal TLS certificate. The certificate is used to authenticate EDA gRPC API requests, but does not enforce role-based access control (RBAC) or log actions against a specific EDA user.
-///
-
-Before you can use `edactl` outside of the EDA toolbox, you need to fetch its configuration file from the Kubernetes cluster, and for this you need to have a valid kubeconfig file available. If you have done the [`kubectl` configuration](#kubectl) you can proceed to fetch the edactl configuration file with the following command:
-
-```bash
-edactl config generate
-```
-
-<div class="embed-result highlight">
-```{.text .no-copy .no-select}
-Config written to /home/roman/.eda/config.yml
-```
-</div>
-
-The `edactl` configuration file is written to `~/.eda/config.yml` by default and resembles kubeconfig in its structure. To ensure that `edactl` is configured correctly, run the following command:
-
-```bash
-edactl platform
-```
-
-<div class="embed-result highlight">
-```{.text .no-copy .no-select}
-Name           Address  Port  ActivityState  BuildVersion                 CoreVersion  AvgLatency(ms)  Reachable  Synchronized  SyncedNpps  SyncedNodes
-engine-config  self           Active         v0.0.0-2603282119-gfdcd02b8  v4.0.0-0                     true       true          1/1         1/1  
-```
-</div>
-
-If the `edactl platform` command returns the platform information, you are ready to use `edactl` to its full potential. In case the command does not work, inspect the `edactl` config file that contains the external address of the `eda-api` service and the port (`51206` by default) the grpc api proxy listens on. Make sure the address and port are correct and the service is reachable.
-
-It is recommended to add the `e` alias for `edactl` to your shell configuration file to make it easier to use:
-
-/// tab | Bash
-
-```bash
-echo 'alias e="edactl"' >> ~/.bashrc
-```
-
-///
-
-/// tab | Zsh
-
-```bash
-echo 'alias e="edactl"' >> ~/.zshrc
-```
-
-///
 
 /// details | Shell completions
-`edactl` acts as a drop-in replacement for `kubectl` when used for EDA resource management. The `get`, `apply`, `replace`, `delete`, and `patch` commands are supported and work similarly to their `kubectl` counterparts. To assist you with the commands and objects hierarchy, `edactl` provides shell completions for the common shells.
+
+To assist you with the commands and objects hierarchy, `edactl` provides shell completions for the common shells.
 
 //// tab | Bash
 
@@ -247,6 +203,226 @@ Now you can use `~/.oh-my-zsh/custom/completions` for your completions as shown 
 ////
 Start a new shell for this setup to take effect.
 ///
+
+The `edactl` edaconfig file is automatically configured in the EDA toolbox pod.
+
+### edactl outside the EDA cluster
+
+/// Caution
+This procedure issues an internal TLS client certificate for `edactl` to authenticate with EDA gRPC APIs.<br>EDA gRPC requests authenticated by internal certificate **do not** enforce role-based access control (RBAC) and access logs **are not** written for these requests.
+
+The TLS key pair is stored in the `edaconfig` file. Please ensure your host OS and filesystem restricts access to unauthorized users.
+///
+
+Before you can use `edactl` outside of the EDA toolbox, you need to generate its configuration file from the Kubernetes cluster, and for this you need to have a valid kubeconfig file available. If you have done the [`kubectl` configuration](#kubectl) you can proceed to generate the `edactl` configuration file with the following command:
+
+```bash
+edactl config generate
+```
+
+<div class="embed-result highlight">
+```{.text .no-copy .no-select}
+Config written to /home/roman/.eda/config.yml
+```
+</div>
+
+The `edactl` configuration file is written to `~/.eda/config.yml` by default and resembles kubeconfig in its structure. To ensure that `edactl` is configured correctly, run the following command:
+
+```bash
+edactl platform
+```
+
+<div class="embed-result highlight">
+```{.text .no-copy .no-select}
+Name           Address  Port  ActivityState  BuildVersion                 CoreVersion  AvgLatency(ms)  Reachable  Synchronized  SyncedNpps  SyncedNodes
+engine-config  self           Active         v0.0.0-2603282119-gfdcd02b8  v4.0.0-0                     true       true          1/1         1/1
+```
+</div>
+
+If the `edactl platform` command returns the platform information, you are ready to use `edactl` to its full potential. In case the command does not work, inspect the `edactl` config file that contains the external address of the `eda-api` service and the port the gRPC API proxy listens on (`51206` by default). Make sure the address and port are correct and the service is reachable.
+
+
+### edactl access control
+
+`edactl` can be configured to use an Oauth 2.0 access token to authenticate with EDA gRPC services. This provides role-based access control (RBAC) and access logging for edactl users.
+
+/// admonition | EDA 26.12 limitations
+    type: subtle-note
+
+OAuth-authenticated gRPC services are not currently available outside the EDA cluster.
+
+Not all EDA gRPC APIs support OAuth authentication. `edactl` will display an unimplemented error for certain commands when using OAuth.
+
+///
+
+`edactl` supports the following authentication flows for fetching an access token from the EDA identity provider:
+
+- OAuth 2.0 device authorization grant. This is recommended for most users.
+- OAuth 2.0 client credentials grant (Service account). This is recommended for machine-to-machine use cases, such as a scheduled shell script.
+
+An access token can also be directly configured in `edaconfig`. [EDASH](./edash.md) uses this method to configure `edactl` with the user's EDA UI session access token.
+
+#### Device authorization grant
+
+/// html | div.steps
+
+1. Create an `edaconfig` file in your user directory (`~/.eda/config.yml`) from the following template:
+
+    ```yaml
+    apiVersion: edk.eda.nokia.com/v1
+    kind: Config
+    currentContext: {context name}
+    useKubeConfig: false
+    clusters:
+      - name: {context name}
+        cluster:
+          certificateAuthorityData: {BASE64 encoded EDA internal trustbundle} # Used for TLS verify of gRPC API connections
+          server: dummy.example.com:51206 # Not used for communication inside the cluster, but must be populated for edactl config login command. Any valid hostname:port will work here.
+    contexts:
+      - name: {context name}
+        context:
+          cluster: {context name}
+          user: {context name}
+          edaNamespace: {EDA base namespace} # typically "eda-system"
+          namespace: {EDA base namespace} # typically "eda-system"
+    users:
+      - name: {context name}
+        user:
+          identityServerURL: {EDA API Server URL}
+          insecureHttps: false # edactl using the host OS truststore for verifying connections to the identity server. Set insecureHttps true to test with TLS skip verify.
+
+    ```
+
+    ///// details | Example
+        type: subtle-note
+
+    ```yaml
+    apiVersion: edk.eda.nokia.com/v1
+    clusters:
+    - cluster:
+        certificateAuthorityData: LS0tLS1CRUdJTiBDRVJUSUZJQ0FURS0tLS0tCk1JSUJ2RENDQVdLZ0F3SUJBZ0lVTElxWWZBQ2lHK2VQWTUxRmFKeGhSK3YvMXNZd0NnWUlLb1pJemowRUF3SXcKUERFT01Bd0dBMVVFQ2hNRlRtOXJhV0V4Q3pBSkJnTlZCQXNUQWs1Sk1SMHdHd1lEVlFRREV4UmxaR0V0YVc1MApaWEp1WVd3dGNtOXZkQzFqWVRBZUZ3MHlOakV5TURJeE1EUTBNalphRncweU56RXlNREl4TURRME1qWmFNRHd4CkRqQU1CZ05WQkFvVEJVNXZhMmxoTVFzd0NRWURWUVFMRXdKT1NURWRNQnNHQTFVRUF4TVVaV1JoTFdsdWRHVnkKYm1Gc0xYSnZiM1F0WTJFd1dUQVRCZ2NxaGtqT1BRSUJCZ2dxaGtqT1BRTUJCd05DQUFSdERRQjU1MzJJYVVMWAoxN3FsZUp6SnAwalAybkdtYnhPNkpZTFhyM3NHd3k2OFduKzFncTZMVnpsaURrMzZ4ZUc4citZbFl0azZiVG9MCldERTVtRm1MbzBJd1FEQU9CZ05WSFE4QkFmOEVCQU1DQVFZd0R3WURWUjBUQVFIL0JBVXdBd0VCL3pBZEJnTlYKSFE0RUZnUVVaajhtMHpCVW4yVkJRMWRDWCs2SG9DZ2FCY293Q2dZSUtvWkl6ajBFQXdJRFNBQXdSUUlnZVBKdwpJYm1TUUp0N0JFWnQ2Zy9yaWwvZDg2WEZVOXFiem9kcGwyREJiTVlDSVFDMHhlL01PZXZTQU14d1Y0UjluYkszCm1scjk1b2lMRG5CVjIzUE0xZTdwNUE9PQotLS0tLUVORCBDRVJUSUZJQ0FURS0tLS0t
+        server: eda.example.com:51206
+      name: oauth
+    contexts:
+    - context:
+        cluster: oauth
+        edaNamespace: eda-system
+        namespace: eda-system
+        user: oauth
+      name: oauth
+    currentContext: oauth
+    kind: Config
+    users:
+    - name: oauth
+      user:
+        identityServerURL: https://eda.example.com:9443/
+        insecureHttps: false
+    ```
+    /////
+
+2. Run `edactl config view` to verify `edactl` is reading your `edaconfig` file.
+
+3. Run `edactl config login device-grant` to start the device-grant flow.
+
+    ```shell
+    ❯ edactl config login device-grant
+    Visit https://eda.example.com:9443/core/proxy/v1/identity/realms/eda/device and enter code: YEFY-TXGY
+    Or open: https://eda.example.com:9443/core/proxy/v1/identity/realms/eda/device?user_code=YEFY-TXGY
+    Waiting for authorization...
+    ```
+
+4. Open the displayed URL in your web browser to authenticate and approve access for `edactl`.
+
+///
+
+Once approved, `edactl` will be issued an "offline" refresh token valid for 30 days (default value). You may run `edactl config logout` to logout earlier.
+
+/// Caution
+The offline token is stored in the `edaconfig` file. Please ensure your host OS and filesystem restricts access to unauthorized users.
+///
+
+An administrator may revoke the offline session from **User management** > **User sessions** in the EDA UI or via the **Keycloak Admin Console**.
+
+
+#### Client credentials grant
+
+/// html | div.steps
+
+1. [Create a service account](./security/user-management.md#creating-a-service-account). The client ID and client secret will be used in a later step.
+
+2. Create an `edaconfig` file in your user directory (`~/.eda/config.yml`) from the following template:
+
+    ```yaml
+    apiVersion: edk.eda.nokia.com/v1
+    kind: Config
+    currentContext: {context name}
+    useKubeConfig: false
+    clusters:
+      - name: {context name}
+        cluster:
+          certificateAuthorityData: {BASE64 encoded EDA internal trustbundle} # Used for TLS verify of gRPC API connections
+          server: dummy.example.com:51206 # Not used for communication inside the cluster, but must be populated for edactl config login command. Any valid hostname:port will work here.
+    contexts:
+      - name: {context name}
+        context:
+          cluster: {context name}
+          user: {context name}
+          edaNamespace: {EDA base namespace} # typically "eda-system"
+          namespace: {EDA base namespace} # typically "eda-system"
+    users:
+      - name: {context name}
+        user:
+          identityServerURL: {EDA API Server URL}
+          insecureHttps: false # edactl using the host OS truststore for verifying connections to the identity server. Set insecureHttps true to test with TLS skip verify.
+
+    ```
+
+    ///// details | Example
+        type: subtle-note
+
+    ```yaml
+    apiVersion: edk.eda.nokia.com/v1
+    clusters:
+    - cluster:
+        certificateAuthorityData: LS0tLS1CRUdJTiBDRVJUSUZJQ0FURS0tLS0tCk1JSUJ2RENDQVdLZ0F3SUJBZ0lVTElxWWZBQ2lHK2VQWTUxRmFKeGhSK3YvMXNZd0NnWUlLb1pJemowRUF3SXcKUERFT01Bd0dBMVVFQ2hNRlRtOXJhV0V4Q3pBSkJnTlZCQXNUQWs1Sk1SMHdHd1lEVlFRREV4UmxaR0V0YVc1MApaWEp1WVd3dGNtOXZkQzFqWVRBZUZ3MHlOakV5TURJeE1EUTBNalphRncweU56RXlNREl4TURRME1qWmFNRHd4CkRqQU1CZ05WQkFvVEJVNXZhMmxoTVFzd0NRWURWUVFMRXdKT1NURWRNQnNHQTFVRUF4TVVaV1JoTFdsdWRHVnkKYm1Gc0xYSnZiM1F0WTJFd1dUQVRCZ2NxaGtqT1BRSUJCZ2dxaGtqT1BRTUJCd05DQUFSdERRQjU1MzJJYVVMWAoxN3FsZUp6SnAwalAybkdtYnhPNkpZTFhyM3NHd3k2OFduKzFncTZMVnpsaURrMzZ4ZUc4citZbFl0azZiVG9MCldERTVtRm1MbzBJd1FEQU9CZ05WSFE4QkFmOEVCQU1DQVFZd0R3WURWUjBUQVFIL0JBVXdBd0VCL3pBZEJnTlYKSFE0RUZnUVVaajhtMHpCVW4yVkJRMWRDWCs2SG9DZ2FCY293Q2dZSUtvWkl6ajBFQXdJRFNBQXdSUUlnZVBKdwpJYm1TUUp0N0JFWnQ2Zy9yaWwvZDg2WEZVOXFiem9kcGwyREJiTVlDSVFDMHhlL01PZXZTQU14d1Y0UjluYkszCm1scjk1b2lMRG5CVjIzUE0xZTdwNUE9PQotLS0tLUVORCBDRVJUSUZJQ0FURS0tLS0t
+        server: eda.example.com:51206
+      name: oauth
+    contexts:
+    - context:
+        cluster: oauth
+        edaNamespace: eda-system
+        namespace: eda-system
+        user: oauth
+      name: oauth
+    currentContext: oauth
+    kind: Config
+    users:
+    - name: oauth
+      user:
+        identityServerURL: https://eda.example.com:9443/
+        insecureHttps: false
+    ```
+    /////
+
+2. Run `edactl config view` to verify `edactl` is reading your `edaconfig` file.
+
+3. Run `edactl config login service-account {client id}`. At the prompt, enter your client secret.
+
+    ```shell
+    ❯ edactl config login service-account myapp
+    Client secret: 
+    Authenticating as OAuth client (service account) "myapp"...
+    ```
+
+///
+
+`edactl` is now configured to use the service account. To remove the service account credentials, delete `serviceClientCreds` in your `edaconfig` file.
+
+/// Caution
+The client secret is stored in the `edaconfig` file. Please ensure your host OS and filesystem restricts access to unauthorized users.
+///
+
+To revoke access, delete the service account or rotate the service account client secret. This can be done from **User management** > **Service accounts** in the EDA UI, or via the **Keycloak Admin Console**.
 
 ## k9s
 
