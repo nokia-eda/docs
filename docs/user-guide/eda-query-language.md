@@ -2,20 +2,7 @@
 
 EDA supports queries using a syntax that is collectively referred to as the EDA Query Language, or EQL.
 
-EQL allows the full surface area of the EDA API, its managed endpoints, and all state information in EDB to be queried and parsed in real time. Queries can be run during troubleshooting, providing instantaneous, streaming results across the entire fleet of the managed devices. Queries can also be sourced as data for visualizations, and streamed via the API, allowing external applications to constrain event triggers.
-
-/// details | EQL via REST API
-    type: subtle-note
-In addition to using the UI, EDA Query Language and Natural Query Language responses can be retrieved using API requests with media types of the following:
-
-- `application/json` (default)
-- `application/yaml`
-- `text/csv`
-
-The media type `application/xml` is not currently supported.
-
-You can also perform EQL queries using EDA's `edactl` command-line interface.
-///
+EQL allows EDA resources, alarms, managed nodes, and all state information in the EDA database (EDB) to be queried and parsed in real time. Queries can be run during troubleshooting, providing instantaneous, streaming results across the entire fleet of the managed devices. Queries can also be sourced as data for visualizations, and streamed via the API, allowing external applications to constrain event triggers.
 
 In EDA, a query consists of:
 
@@ -40,18 +27,12 @@ For example:
 - `.namespace.node.srl.interface limit 10`
 - `.namespace.node.srl.interface delta 10ms`
 
-EDA also supports queries using [Natural Query Language](#natural-language-queries).
-
-## Queries and namespaces
-
-Query results are always constrained to the set of [namespaces](namespaces.md) to which the current user has access permissions. By default, a system administrator can see query results spanning all namespaces; but users with fewer namespace privileges see results from only some namespaces, or only a single namespace.
-
-If you have permission to access multiple namespaces, you can cite one or more specific namespaces as part of the filter to constrain the result to those namespaces.
-
 /// admonition | Note
     type: subtle-note
 `.namespace.node.srl` is only relevant for SR Linux devices. SR OS devices publish to `.namespace.node.sros`, and StateEngine apps that normalize data should publish to `.namespace.node.normal`.
 ///
+
+EDA also supports queries using [natural language](#natural-language-queries).
 
 ## Elements of a query
 
@@ -65,7 +46,9 @@ In simple terms, each node within the JSPath file is its own table: `.namespace.
 
 A `Table` can be identified in the format of a JSPath path without keys. For example: `.namespace.node.srl.interface.subinterface`
 
-Tables cannot currently be qualified with keys. Instead, use a 'where' clause. For example, to select all interfaces on a specific node: `.namespace.node.srl.interface where (.node.name = "leaf1")`.
+You can qualify the table with JSPath key selectors on path segments using the `==` operator, for example, `.namespace.node{.name=="spine-2"}.srl.interface{.name=="ethernet-1/1"}.transceiver`. The query builder will autocomplete the in-path key names, but not key values.
+
+You can still constrain keys in a `where` clause when you query a table without key selectors. For example, to select all interfaces on a specific node: `.namespace.node.srl.interface` where (.node.name = "leaf1").
 
 ### Selector
 
@@ -76,7 +59,9 @@ A Selector is denoted by the `fields` keyword, where the value is an array of fi
 - No fields other than those defined are returned. If no fields are selected, then all fields from the table are returned.
 - The `fields` keyword must precede any `where` or `order by` keywords.
 
-A set of functions can assist with evaluation and aggregation. For example:
+#### Aggregation
+
+A set of functions inside the field selector can assist with evaluation and aggregation. For example:
 
 - `average()` to evaluate the average of a field matching a `Filter` over time (the time window here is currently fixed to the current set of data).
 - `count()` to return the count of unique combinations matching a `Filter`.
@@ -99,7 +84,7 @@ A set of functions can assist with evaluation and aggregation. For example:
 
 A Filter is a string defining any filters to use. A Filter is defined with a `where` term. The following rules apply:
 
-- A `Filter` consists of an ordered set of fields, operators, values, and keywords.
+- A Filter consists of an ordered set of fields, operators, values, and keywords.
     - Keywords may be capitalized or not. For example, both `and` and `AND` are valid.
     - Operators include:
         - Comparison operators with `where` clause - `=`, `!=`, `<=`, `>=`, `>`, `<`
@@ -107,7 +92,7 @@ A Filter is a string defining any filters to use. A Filter is defined with a `wh
         - `in` operator, allowing an array of values to be provided for comparison
         - `not in` operator, allowing an array of values to be provided for exclusion in the comparison
 
-- Field names in a `Filter` are unquoted, and values are quoted where they are strings, and unquoted when they are integers:
+- Field names in a Filter are unquoted, and values are quoted where they are strings, and unquoted when they are integers:
     - For example, `.namespace.node.srl.interface where (oper-state = "up")`.
     - For example, `.namespace.node.srl.interface where (ifindex = 49150)`.
 
@@ -137,7 +122,13 @@ A Filter is a string defining any filters to use. A Filter is defined with a `wh
 
     You cannot currently filter on parent fields other than the key.
 
-#### Regular expressions for filters
+- A Filter can be used on lists in the table with the use of a nested `where` clause.
+
+    For example, to filter the alarms table by an affected node: `.namespace.alarms.v1.alarm where (targetsAffected where ( name = "leaf-1-1" and kind = "TopoNode"))`
+
+    If the where condition is true on any element in the list, the condition is true.
+
+#### Regular expressions
 
 Some EQL expressions must match substring (or contains), prefix, and suffix matching on fields. To support these cases (among others), the `~` operator is supported. This allows the matching of regular expressions against values.
 
@@ -180,6 +171,24 @@ The following regex operations are supported:
     - `^` to match the start of a string.
     - `$` to match the end of a string.
 
+#### Multi-field matching
+
+Use `*`, `**`, or `any(field1, field2, ...)` on the left of a `where` comparison to filter values without naming each field. The comparison is true if it matches any candidate value. Natural-language queries that mention a value but not a field, typically generate a `** ~ "value"` where clause.
+
+| Form | Meaning |
+| --- | --- |
+| `*` | Every scalar field at the current level. Nested objects and lists are skipped. |
+| `**` | Every scalar field at the current level and recursively inside nested objects and lists of objects. |
+| `any(f1, f2, ...)` | Exactly the listed fields. Each entry is an ordinary EQL path, relative or absolute. |
+
+For example:
+
+```
+.namespace.node.srl.interface.ethernet where (* ~ "02:72:6E")
+.namespace.alarms.v1.alarm where (** ~ "interface")
+.namespace.alarms.v1.alarm where (any(name,description) ~ "interface")
+```
+
 ### Sort
 
 A Sort controls the ordering of results. A Sort is denoted by the `ORDER BY` keywords which control the ordering (sorting) of data.
@@ -209,15 +218,34 @@ A Frequency allows you to control the rate at which data is returned, and is den
 - The value is the minimum period at which results are updated for the query.
 - Valid units are `seconds` and `milliseconds`.
 
+## Namespaces and access control
 
+Query results are constrained to the [namespace](namespaces.md) specified in the request. The user must have read permission to the queried EDB table in either a `ClusterRole` or in a `Role` in the specified namespace.
+
+If no namespace is specified in the request, the response will span all namespaces and the user must have `ClusterRole` permission to the EDB table.
+
+/// admonition | Note
+    type: subtle-note
+Namespace selection is specified in the API request header, not in the EQL query. An EQL `where` clause may be used to filter results by namespace but the `where` clause does not impact access control.
+
+The EDA UI sets the namespace request header based on the namespace selector in the UI title bar.
+///
+
+/// admonition | Non-namespaced EDA resources
+    type: subtle-note
+Cluster-wide EDA resources are associated with the EDA base namespace (default `eda-system`) in EDB.
+
+If another namespace is specified in the request header, EQL will not return results. For example, to query `.namespace.resources.cr.core_eda_nokia_com.v1.alarmdefinition` from the EDA UI the namespace selector must be set to "All namespaces".
+
+///
 
 ## Consolidated JSON to support EQL
 
-It is common to query for values that are presented as a single object in the EDA GUI, but in fact span multiple containers or lists as they are normally stored within EDA. Such queries can exceed the usual supported scope of a single EQL query.
+It is common to query for values that are presented as a single object in the EDA UI, but in fact span multiple containers or lists as they are normally stored within EDA. Such queries can exceed the usual supported scope of a single EQL query.
 
 For example, a query like "show me all 100G interfaces that are enabled" requires data involving the `enabled` field which is stored as `.spec.enabled`, and the `speed` field stored as `.spec.ethernet.speed`.
 
-To support such queries, Custom Resource (CR) entries are merged into a single nested table entry so that:
+To support such queries, EDA resource entries are merged into a single nested table entry so that:
 
 - all configuration and state are in the same table
 - queries can thereby span all fields within an object
@@ -272,7 +300,9 @@ spec:
 
 ///
 
-## Creating a query with EQL
+## EQL in the EDA UI
+
+### Creating a query with EQL
 
 1. Use the **Main** navigation panel to select **Queries** to open the Query builder page.
 
@@ -296,7 +326,7 @@ spec:
     Results are limited to the first 1,000 matches.
     ///
 
-## Creating a query with natural language
+### Creating a query with natural language
 
 1. Use the **Main** navigation panel to select **Queries** and open the Query builder page.
 
@@ -325,3 +355,19 @@ spec:
         type: subtle-note
     Results are limited to the first 1,000 matches.
     ///
+
+## EQL with REST API
+
+In addition to using the UI, EDA Query Language and Natural Query Language responses can be retrieved using API requests.
+
+/// admonition | Note
+    type: subtle-note
+EQL responses are limited to the first 1,000 matches. For exporting full datasets, a DB API is available.<br>
+The DB API supports field selectors and filters, but does not support additional EQL features such as sorting and aggregation. 
+///
+
+The EQL and DB APIs support the following media types:
+
+- `application/json` (default)
+- `application/yaml`
+- `text/csv`
