@@ -231,6 +231,7 @@ plugins:
   - privacy:
       assets_exclude:
         - giscus.app/*
+        - gitlab.com/*
 
 # Customization
 extra:
