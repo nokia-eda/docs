@@ -1,0 +1,13 @@
+apiVersion: nutanix.eda.nokia.com/v2
+kind: NutanixPluginInstance
+metadata:
+  name: my-nutanix-plugin # A unique name for the plugin resource
+  namespace: eda-system # The system namespace.
+spec:
+  pluginNamespace: eda # The namespace in the EDA deployment holding the fabric associated with this plugin
+  heartbeatIntervalSeconds: 30
+  prismCentralHost: example-host # The IP address or FQDN of the Prism Central
+  prismCentralTlsVerify: true # To verify TLS of the Prism Central
+  authSecretRef: my-nutanix-creds # Credentials are hosted in a separate Secret
+  operationalMode: Unrestricted # The operational mode of the plugin, can be ConnectManagedOnly, EDAManagedOnly or Unrestricted
+

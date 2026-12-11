@@ -1,0 +1,184 @@
+---
+apiVersion: apiextensions.k8s.io/v1
+kind: CustomResourceDefinition
+metadata:
+  annotations:
+    controller-gen.kubebuilder.io/version: v0.23.0
+  name: checkdefaultbgppeerss.protocols.eda.nokia.com
+spec:
+  group: protocols.eda.nokia.com
+  names:
+    kind: CheckDefaultBgpPeers
+    listKind: CheckDefaultBgpPeersList
+    plural: checkdefaultbgppeerss
+    singular: checkdefaultbgppeers
+  scope: Namespaced
+  versions:
+  - additionalPrinterColumns:
+    - jsonPath: .status.result
+      name: Result
+      type: string
+    - jsonPath: .metadata.creationTimestamp
+      name: Age
+      type: date
+    deprecated: true
+    deprecationWarning: This version is deprecated and will no longer be supported
+      in the next version.
+    name: v1
+    schema:
+      openAPIV3Schema:
+        description: CheckDefaultBgpPeers is the Schema for the checkdefaultbgppeerss
+          API
+        properties:
+          apiVersion:
+            description: |-
+              APIVersion defines the versioned schema of this representation of an object.
+              Servers should convert recognized schemas to the latest internal value, and
+              may reject unrecognized values.
+              More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources
+            type: string
+          kind:
+            description: |-
+              Kind is a string value representing the REST resource this object represents.
+              Servers may infer this from the endpoint the client submits requests to.
+              Cannot be updated.
+              In CamelCase.
+              More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
+            type: string
+          metadata:
+            type: object
+          spec:
+            description: CheckDefaultBgpPeersSpec defines the desired state of CheckDefaultBgpPeers
+            properties:
+              nodeSelector:
+                items:
+                  type: string
+                type: array
+              nodes:
+                items:
+                  type: string
+                type: array
+              waitFor:
+                format: int64
+                type: integer
+            type: object
+          status:
+            description: CheckDefaultBgpPeersStatus defines the observed state of
+              CheckDefaultBgpPeers
+            properties:
+              result:
+                description: Aggregate result of the Flow
+                type: string
+            type: object
+        type: object
+    served: true
+    storage: false
+    subresources:
+      status: {}
+  - additionalPrinterColumns:
+    - jsonPath: .status.result
+      name: Result
+      type: string
+    - jsonPath: .metadata.creationTimestamp
+      name: Age
+      type: date
+    name: v2
+    schema:
+      openAPIV3Schema:
+        description: CheckDefaultBgpPeers is the Schema for the checkdefaultbgppeerss
+          API
+        properties:
+          apiVersion:
+            description: |-
+              APIVersion defines the versioned schema of this representation of an object.
+              Servers should convert recognized schemas to the latest internal value, and
+              may reject unrecognized values.
+              More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources
+            type: string
+          kind:
+            description: |-
+              Kind is a string value representing the REST resource this object represents.
+              Servers may infer this from the endpoint the client submits requests to.
+              Cannot be updated.
+              In CamelCase.
+              More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
+            type: string
+          metadata:
+            type: object
+          spec:
+            description: CheckDefaultBgpPeersSpec defines the desired state of CheckDefaultBgpPeers
+            properties:
+              nodeSelectors:
+                items:
+                  type: string
+                type: array
+                x-kubernetes-list-type: set
+              nodes:
+                items:
+                  type: string
+                type: array
+                x-kubernetes-list-type: set
+            type: object
+          status:
+            description: CheckDefaultBgpPeersStatus defines the observed state of
+              CheckDefaultBgpPeers
+            properties:
+              comparison:
+                description: |-
+                  Comparison records the per-target compare with a previous workflow run.
+                  It is set only when that compare ran against non-empty, compatible baseline scratchpad.
+                properties:
+                  checks:
+                    additionalProperties:
+                      description: |-
+                        BaselineTargets names baseline targets in the two gating classes.
+                        Recovered and current-only targets are omitted.
+                      properties:
+                        notCovered:
+                          description: Targets present in the baseline and absent
+                            from this run.
+                          items:
+                            type: string
+                          type: array
+                          x-kubernetes-list-type: set
+                        regressed:
+                          description: Targets healthy in the baseline and unhealthy
+                            in this run.
+                          items:
+                            type: string
+                          type: array
+                          x-kubernetes-list-type: set
+                      type: object
+                    description: Per-check gating lists. Keys are workflow-specific
+                      check keys in this map.
+                    type: object
+                  previousPipelineJobIdentity:
+                    description: |-
+                      Canonical pipeline execution and baseline workflow job identity.
+                      Omitted when the compare used only a workflow ID.
+                    type: string
+                  previousWorkflowID:
+                    description: Workflow ID of the baseline run.
+                    format: int64
+                    type: integer
+                  summary:
+                    description: Summary is built from the regressed and not covered
+                      lists.
+                    type: string
+                  verdict:
+                    description: Verdict is BaselineMet or BaselineNotMet. Only BaselineNotMet
+                      fails the workflow run.
+                    enum:
+                    - BaselineMet
+                    - BaselineNotMet
+                    type: string
+                type: object
+              result:
+                description: Aggregate result of the Flow
+                type: string
+            type: object
+        type: object
+    served: true
+    storage: true
+    subresources:
+      status: {}

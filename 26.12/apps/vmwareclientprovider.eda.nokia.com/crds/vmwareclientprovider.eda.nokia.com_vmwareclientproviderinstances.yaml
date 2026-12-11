@@ -1,0 +1,101 @@
+---
+apiVersion: apiextensions.k8s.io/v1
+kind: CustomResourceDefinition
+metadata:
+  annotations:
+    controller-gen.kubebuilder.io/version: v0.23.0
+  name: vmwareclientproviderinstances.vmwareclientprovider.eda.nokia.com
+spec:
+  group: vmwareclientprovider.eda.nokia.com
+  names:
+    kind: VmwareClientProviderInstance
+    listKind: VmwareClientProviderInstanceList
+    plural: vmwareclientproviderinstances
+    singular: vmwareclientproviderinstance
+  scope: Namespaced
+  versions:
+  - name: v1
+    schema:
+      openAPIV3Schema:
+        description: VmwareClientProviderInstance is the Schema for the vmwareclientproviderinstances
+          API
+        properties:
+          apiVersion:
+            description: |-
+              APIVersion defines the versioned schema of this representation of an object.
+              Servers should convert recognized schemas to the latest internal value, and
+              may reject unrecognized values.
+              More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources
+            type: string
+          kind:
+            description: |-
+              Kind is a string value representing the REST resource this object represents.
+              Servers may infer this from the endpoint the client submits requests to.
+              Cannot be updated.
+              In CamelCase.
+              More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
+            type: string
+          metadata:
+            type: object
+          spec:
+            description: VmwareClientProviderInstanceSpec defines the desired state
+              of VmwareClientProviderInstance
+            properties:
+              confidenceLevelOffset:
+                description: |-
+                  Adjust the confidence level reported by this provider for uncertain data,
+                  such as cross-referenced IP address information.
+                  The base cross-table borrow confidence is 80%; this offset is added to it,
+                  allowing operators to tune the reported confidence for their environment.
+                  The resulting confidence is clamped to the range [0, 100].
+                type: integer
+              namespace:
+                description: The Namespace this Instance will monitor and collect
+                  Client information for.
+                type: string
+              remoteConnectionDetails:
+                description: RemoteConnectionDetails contains the information needed
+                  to connect to the remote vCenter Server Appliance.
+                properties:
+                  authSecretRef:
+                    description: The name of a secret containing 'username' and 'password'
+                      keys to authenticate to vSphere.
+                    type: string
+                  vcsaHost:
+                    description: The URL or IP address of the VCSA, without scheme.
+                    type: string
+                  vcsaTlsVerify:
+                    default: true
+                    description: Whether the client will verify the server's certificate.
+                    type: boolean
+                required:
+                - authSecretRef
+                - vcsaHost
+                - vcsaTlsVerify
+                type: object
+            required:
+            - confidenceLevelOffset
+            - namespace
+            - remoteConnectionDetails
+            type: object
+          status:
+            description: VmwareClientProviderInstanceStatus defines the observed state
+              of VmwareClientProviderInstance
+            properties:
+              errorMessage:
+                description: |-
+                  Contains a human-readable description of the last error when OperationalStatus is Error.
+                  Empty when the provider is Pending or Operational.
+                type: string
+              operationalStatus:
+                description: Reports whether the provider is running and discovering
+                  clients.
+                type: string
+            required:
+            - operationalStatus
+            type: object
+        type: object
+    served: true
+    storage: true
+    subresources:
+      status: {}

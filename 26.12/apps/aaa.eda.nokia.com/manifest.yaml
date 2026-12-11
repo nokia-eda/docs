@@ -1,0 +1,194 @@
+apiVersion: core.eda.nokia.com/v1
+kind: Manifest
+metadata:
+  name: aaa
+spec:
+  group: aaa.eda.nokia.com
+  version: v1
+  title: AAA
+  description: |
+    This application provides functionality relating to authentication, authorization, and accounting.
+
+    It allows the deployment of users, groups, and AAA policy, performing any alarming as necessary.
+  image: ghcr.io/nokia-eda/apps/aaa:v8.999.0
+  gitReference: 1da44402c90fbeba1161ccb8ea3350ef0353843d
+  gitPathPrefix: /
+  author: nokia
+  supportedEndpoints:
+    - "srl:24.10.*"
+    - "srl:25.3.*"
+    - "srl:25.7.*"
+    - "srl:25.10.*"
+    - "srl:26.3.*"
+    - "srl:26.7.*"
+    - "srl:26.10.*"
+    - "sros:24.10.r4+"
+    - "sros:25.3.r2+"
+    - "sros:25.7.*"
+    - "sros:25.10.*"
+    - "sros:26.3.*"
+    - "sros:26.7.*"
+    - "sros:26.10.*"
+    - "eos:4.36.2f:beta"
+    - "cumulus:5.16.5:beta"
+    - "junos:26.2r1:alpha"
+  supportedCoreVersions:
+    - "v7.0"
+  appInfo:
+    categories:
+      - "system"
+    documentation: aaa/docs
+  components:
+    - crd:
+        path: aaa/crds/aaa.eda.nokia.com_userdeployments.yaml
+        schema: aaa/openapiv3/eda_oas_aaa.eda.nokia.com_userdeployments.json
+        api:
+          expose: none
+        namespaced: false
+        conversionScript: aaa/intents/userdeployment/conversion_v1.py
+    - crd:
+        path: aaa/crds/aaa.eda.nokia.com_nodegroupdeployments.yaml
+        schema: aaa/openapiv3/eda_oas_aaa.eda.nokia.com_nodegroupdeployments.json
+        conversionScript: aaa/intents/nodegroupdeployment/conversion_v1.py
+    - crd:
+        path: aaa/crds/aaa.eda.nokia.com_nodegroups.yaml
+        schema: aaa/openapiv3/eda_oas_aaa.eda.nokia.com_nodegroups.json
+        ui:
+          category: AAA
+          name: Node user groups
+          icon: AdminSettings
+          # panel: system_administration
+        api:
+          expose: readWrite
+        conversionScript: aaa/intents/nodegroup/conversion_v1.py
+    - crd:
+        path: aaa/crds/aaa.eda.nokia.com_nodeuserstates.yaml
+        schema: aaa/openapiv3/eda_oas_aaa.eda.nokia.com_nodeuserstates.json
+        conversionScript: aaa/intents/nodeuserstate/conversion_v1.py
+    - cr:
+        path: aaa/resources/default.yaml
+    - cr:
+        path: aaa/resources/engine_v1_nodegroup_sudo.yaml
+    - script:
+        path: aaa/intents/userdeployment/userdeployment.py
+        type: config
+        trigger:
+          kind: UserDeployment
+    - script:
+        path: aaa/intents/nodeuserstate/nodeuserstate_intent.py
+        type: state
+        trigger:
+          kind: NodeUserState
+    - script:
+        path: aaa/intents/nodegroupdeployment/nodegroupdeployment_intent.py
+        type: config
+        trigger:
+          kind: NodeGroupDeployment
+          # - script:
+          #     path: core/userdeploymentstate.py
+          #     type: state
+          #     trigger:
+          #       kind: UserDeploymentState
+    - crd:
+        api:
+          expose: readWrite
+        path: aaa/crds/aaa.eda.nokia.com_servergroups.yaml
+        schema: aaa/openapiv3/eda_oas_aaa.eda.nokia.com_servergroups.json
+        ui:
+          category: AAA
+          name: Server groups
+          icon: DatabaseAuthentication
+    - script:
+        path: aaa/intents/servergroup/servergroup_intent.py
+        trigger:
+          kind: ServerGroup
+        type: config
+    - crd:
+        api:
+          expose: readWrite
+        path: aaa/crds/aaa.eda.nokia.com_servergroupstates.yaml
+        schema: aaa/openapiv3/eda_oas_aaa.eda.nokia.com_servergroupstates.json
+    - script:
+        path: aaa/intents/servergroupstate/servergroupstate_intent.py
+        trigger:
+          kind: ServerGroupState
+        type: state
+    - crd:
+        api:
+          expose: readWrite
+        path: aaa/crds/aaa.eda.nokia.com_authenticationpolicies.yaml
+        schema: aaa/openapiv3/eda_oas_aaa.eda.nokia.com_authenticationpolicies.json
+        ui:
+          category: AAA
+          name: Authentication policies
+          icon: Security
+    - script:
+        path: aaa/intents/authenticationpolicy/authenticationpolicy_intent.py
+        trigger:
+          kind: AuthenticationPolicy
+        type: config
+    - cr:
+        path: aaa/alarms/alarms.yaml
+    - crd:
+        api:
+          expose: readWrite
+        path: aaa/crds/aaa.eda.nokia.com_authenticationpolicystates.yaml
+        schema: aaa/openapiv3/eda_oas_aaa.eda.nokia.com_authenticationpolicystates.json
+    - script:
+        path: aaa/intents/authenticationpolicystate/authenticationpolicystate_intent.py
+        trigger:
+          kind: AuthenticationPolicyState
+        type: state
+    - crd:
+        api:
+          expose: readWrite
+        path: aaa/crds/aaa.eda.nokia.com_accountingpolicies.yaml
+        schema: aaa/openapiv3/eda_oas_aaa.eda.nokia.com_accountingpolicies.json
+        ui:
+          category: AAA
+          name: Accounting policies
+          icon: Security
+    - script:
+        path: aaa/intents/accountingpolicy/accountingpolicy_intent.py
+        trigger:
+          kind: AccountingPolicy
+        type: config
+    - crd:
+        api:
+          expose: readWrite
+        path: aaa/crds/aaa.eda.nokia.com_accountingpolicystates.yaml
+        schema: aaa/openapiv3/eda_oas_aaa.eda.nokia.com_accountingpolicystates.json
+    - script:
+        path: aaa/intents/accountingpolicystate/accountingpolicystate_intent.py
+        trigger:
+          kind: AccountingPolicyState
+        type: state
+    - i18n:
+        path: aaa/i18n/en_US.json
+  dependencies:
+    - file:
+        path: common/
+    - file:
+        path: utils/
+    - file:
+        path: aaa/intents
+    - file:
+        path: core/pysrc
+    - file:
+        path: aaa/api
+    - file:
+        path: aaa/api/v1/pysrc
+    - file:
+        path: aaa/intents/servergroupstate/common.py
+    - file:
+        path: aaa/alarms/pysrc
+    - file:
+        path: aaa/intents/common/common.py
+    - file:
+        path: routing/api/v1/pysrc
+    - file:
+        path: bootstrap/api/v1/pysrc
+    - file:
+        path: management/utils
+    - file:
+        path: services/api/v2/pysrc

@@ -1,0 +1,28 @@
+apiVersion: jira.eda.nokia.com/v1alpha1
+kind: JiraIssue
+metadata:
+  name: interface-down
+  namespace: eda
+spec:
+  enabled: true
+  instance: acme-jira
+  project: NETOPS
+  issueType: Bug
+  trigger:
+    alarm:
+      include:
+        - InterfaceDown
+      exclude:
+        - InterfaceFlapped
+  issue:
+    summary: '{{ .type }} on {{ .resource }} ({{ .severity }})'
+    description: |
+      Alarm: {{ .name }}
+      Resource: {{ .resource }}
+  resolve:
+    autoResolve: true
+    action: Transition
+    state: Done
+  reopen:
+    duration: 24h
+    state: "To Do"

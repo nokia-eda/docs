@@ -1,0 +1,174 @@
+---
+apiVersion: apiextensions.k8s.io/v1
+kind: CustomResourceDefinition
+metadata:
+  annotations:
+    controller-gen.kubebuilder.io/version: v0.23.0
+  name: nutanixplugininstances.nutanix.eda.nokia.com
+spec:
+  group: nutanix.eda.nokia.com
+  names:
+    kind: NutanixPluginInstance
+    listKind: NutanixPluginInstanceList
+    plural: nutanixplugininstances
+    singular: nutanixplugininstance
+  scope: Namespaced
+  versions:
+  - deprecated: true
+    deprecationWarning: This version is deprecated and will no longer be supported
+      in the next version.
+    name: v1
+    schema:
+      openAPIV3Schema:
+        description: NutanixPluginInstance is the Schema for the nutanixplugininstances
+          API
+        properties:
+          apiVersion:
+            description: |-
+              APIVersion defines the versioned schema of this representation of an object.
+              Servers should convert recognized schemas to the latest internal value, and
+              may reject unrecognized values.
+              More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources
+            type: string
+          kind:
+            description: |-
+              Kind is a string value representing the REST resource this object represents.
+              Servers may infer this from the endpoint the client submits requests to.
+              Cannot be updated.
+              In CamelCase.
+              More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
+            type: string
+          metadata:
+            type: object
+          spec:
+            description: NutanixPluginInstanceSpec defines the desired state of NutanixPluginInstance
+            properties:
+              authSecretRef:
+                description: AuthSecretRef is the name of a secret containing 'username'
+                  and 'password' keys to authenticate with Prism Central.
+                type: string
+              heartbeatInterval:
+                default: 10
+                description: HeartbeatInterval is the time interval in seconds between
+                  successive heartbeats.
+                type: integer
+              pluginNamespace:
+                description: PluginNamespace is the namespace for the custom resources.
+                type: string
+              prismCentralCertificate:
+                description: PrismCentralCertificate is the certificate for the server
+                  to verify.
+                type: string
+              prismCentralHost:
+                description: PrismCentralHost is the URL to the Nutanix Prism Central.
+                type: string
+              prismCentralPollInterval:
+                default: 2
+                description: PrismCentralPollInterval determines how often the plugin
+                  polls prism central for state changes. Unit is seconds.
+                type: integer
+              prismCentralTlsVerify:
+                default: true
+                description: PrismCentralTLSVerify defines whether the client verifies
+                  the server's certificate.
+                type: boolean
+            required:
+            - authSecretRef
+            - heartbeatInterval
+            - pluginNamespace
+            - prismCentralHost
+            - prismCentralPollInterval
+            - prismCentralTlsVerify
+            type: object
+          status:
+            description: NutanixPluginInstanceStatus defines the observed state of
+              NutanixPluginInstance
+            type: object
+        type: object
+    served: true
+    storage: false
+    subresources:
+      status: {}
+  - name: v2
+    schema:
+      openAPIV3Schema:
+        description: NutanixPluginInstance is the Schema for the nutanixplugininstances
+          API
+        properties:
+          apiVersion:
+            description: |-
+              APIVersion defines the versioned schema of this representation of an object.
+              Servers should convert recognized schemas to the latest internal value, and
+              may reject unrecognized values.
+              More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources
+            type: string
+          kind:
+            description: |-
+              Kind is a string value representing the REST resource this object represents.
+              Servers may infer this from the endpoint the client submits requests to.
+              Cannot be updated.
+              In CamelCase.
+              More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
+            type: string
+          metadata:
+            type: object
+          spec:
+            description: NutanixPluginInstanceSpec defines the desired state of NutanixPluginInstance
+            properties:
+              authSecretRef:
+                description: 'The name of a secret containing Prism Central credentials:
+                  ''username'' and ''password'', and/or ''apiKey''. Require (username
+                  and password) or apiKey.'
+                type: string
+              heartbeatIntervalSeconds:
+                default: 10
+                description: The time interval in seconds between successive heartbeats.
+                type: integer
+              operationalMode:
+                default: Unrestricted
+                description: Option to restrict the plugin to either Connect or EDA
+                  managed networking.
+                enum:
+                - ConnectManagedOnly
+                - EDAManagedOnly
+                - Unrestricted
+                type: string
+              pluginNamespace:
+                description: The namespace for the Plugin resources.
+                type: string
+              prismCentralCertificate:
+                description: |-
+                  Deprecated: use EDA external trust bundle instead. Inline certificates on this field are no longer recommended.
+                  Optional certificate string to use to verify the server identity.
+                type: string
+              prismCentralHost:
+                description: The URL to the Nutanix Prism Central, with http(s) scheme
+                  and port.
+                type: string
+              prismCentralPollIntervalSeconds:
+                default: 2
+                description: The interval between polls to Prism Central for state
+                  changes, in seconds.
+                type: integer
+              prismCentralTlsVerify:
+                default: true
+                description: Whether the client will verify the server's certificate.
+                type: boolean
+            required:
+            - authSecretRef
+            - heartbeatIntervalSeconds
+            - operationalMode
+            - pluginNamespace
+            - prismCentralHost
+            - prismCentralPollIntervalSeconds
+            - prismCentralTlsVerify
+            type: object
+          status:
+            description: NutanixPluginInstanceStatus defines the observed state of
+              NutanixPluginInstance
+            type: object
+        type: object
+    served: true
+    storage: true
+    subresources:
+      status: {}

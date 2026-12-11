@@ -1,0 +1,108 @@
+apiVersion: core.eda.nokia.com/v1
+kind: Manifest
+metadata:
+  name: operatingsystem
+spec:
+  appInfo:
+    categories:
+      - system
+    documentation: operatingsystem/docs
+  author: Nokia
+  components:
+    - cr:
+        path: operatingsystem/workflows/image/core_v1_flowdefinition.yaml
+    - crd:
+        api:
+          expose: readWrite
+        namespaced: true
+        path: operatingsystem/crds/os.eda.nokia.com_deployimages.yaml
+        schema: operatingsystem/openapiv3/eda_oas_os.eda.nokia.com_deployimages.json
+        workflow: true
+        ui:
+          name: Deploy image
+          category: Maintenance
+        conversionScript: operatingsystem/intents/deployimage/conversion_v1.py
+    - crd:
+        api:
+          expose: readWrite
+        namespaced: true
+        path: operatingsystem/crds/os.eda.nokia.com_loadimages.yaml
+        schema: operatingsystem/openapiv3/eda_oas_os.eda.nokia.com_loadimages.json
+        ui:
+          name: Load image
+          category: Maintenance
+        workflow: true
+    - cr:
+        path: operatingsystem/workflows/loadimage/core_v1_flowdefinition.yaml
+    - crd:
+        api:
+          expose: readWrite
+        namespaced: true
+        path: operatingsystem/crds/os.eda.nokia.com_ztps.yaml
+        schema: operatingsystem/openapiv3/eda_oas_os.eda.nokia.com_ztps.json
+        ui:
+          name: ZTP
+          category: Maintenance
+        workflow: true
+    - cr:
+        path: operatingsystem/workflows/ztp/core_v1_flowdefinition.yaml
+    - crd:
+        api:
+          expose: readWrite
+        namespaced: true
+        path: operatingsystem/crds/os.eda.nokia.com_deployimagepipelines.yaml
+        schema: operatingsystem/openapiv3/eda_oas_os.eda.nokia.com_deployimagepipelines.json
+        ui:
+          name: Deploy image pipeline
+          category: Maintenance
+        workflow: true
+    - cr:
+        path: operatingsystem/workflows/deployimagepipeline/core_v1_flowdefinition.yaml
+    - cr:
+        path: operatingsystem/pipelines/deployimage.yaml
+    - i18n:
+        path: operatingsystem/i18n/en_US.json
+  dependencies:
+    - file:
+        path: operatingsystem/api
+    - file:
+        path: operatingsystem/api/v1/pysrc
+    - file:
+        path: utils/
+    - file:
+        path: core/pysrc
+    - container:
+        image: registry.eda.dev/operatingsystem/workflows/ztp:latest
+        name: ztp
+    - container:
+        image: registry.eda.dev/operatingsystem/workflows/image:latest
+        name: image
+    - container:
+        image: registry.eda.dev/operatingsystem/workflows/loadimage:latest
+        name: loadimage
+    - container:
+        image: registry.eda.dev/operatingsystem/workflows/deployimagepipeline:latest
+        name: deployimagepipeline
+  description: |
+    This application provides workflows managing the operating system version of targets.
+  gitPathPrefix: /
+  gitReference: 1da44402c90fbeba1161ccb8ea3350ef0353843d
+  group: os.eda.nokia.com
+  image: ghcr.io/nokia-eda/apps/os:v8.999.0
+  supportedCoreVersions:
+    - "v7.0"
+  supportedEndpoints:
+    - "srl:24.10.*"
+    - "srl:25.3.*"
+    - "srl:25.7.*"
+    - "srl:25.10.*"
+    - "srl:26.3.*"
+    - "sros:24.10.r4+"
+    - "sros:25.3.r2+"
+    - "sros:25.7.*"
+    - "sros:25.10.*"
+    - "sros:26.3.*"
+    - "eos:4.33.2f:beta"
+    - "nxos:10.5.2:alpha"
+  title: Operating System
+  version: v1

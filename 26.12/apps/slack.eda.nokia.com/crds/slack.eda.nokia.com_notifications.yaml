@@ -1,0 +1,331 @@
+---
+apiVersion: apiextensions.k8s.io/v1
+kind: CustomResourceDefinition
+metadata:
+  annotations:
+    controller-gen.kubebuilder.io/version: v0.23.0
+  name: notifications.slack.eda.nokia.com
+spec:
+  group: slack.eda.nokia.com
+  names:
+    kind: Notification
+    listKind: NotificationList
+    plural: notifications
+    shortNames:
+    - noti
+    singular: notification
+  scope: Namespaced
+  versions:
+  - additionalPrinterColumns:
+    - jsonPath: .status.conditions[?(@.type=="Ready")].status
+      name: Ready
+      type: string
+    - jsonPath: .status.delivered
+      name: Delivered
+      type: integer
+    - jsonPath: .status.lastDelivered
+      name: LastDelivered
+      priority: 1
+      type: date
+    - jsonPath: .metadata.creationTimestamp
+      name: Age
+      type: date
+    name: v1alpha1
+    schema:
+      openAPIV3Schema:
+        description: Notification is the Schema for the notifications API
+        properties:
+          apiVersion:
+            description: |-
+              APIVersion defines the versioned schema of this representation of an object.
+              Servers should convert recognized schemas to the latest internal value, and
+              may reject unrecognized values.
+              More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources
+            type: string
+          kind:
+            description: |-
+              Kind is a string value representing the REST resource this object represents.
+              Servers may infer this from the endpoint the client submits requests to.
+              Cannot be updated.
+              In CamelCase.
+              More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
+            type: string
+          metadata:
+            type: object
+          spec:
+            description: NotificationSpec defines the desired state of Notification.
+            properties:
+              botRef:
+                description: Bot to deliver the notification through.
+                type: string
+              buttons:
+                description: Buttons attached to every message produced by this Notification.
+                items:
+                  description: NotificationButton is a Slack message button attached
+                    to notifications.
+                  properties:
+                    action:
+                      description: Action executed when a user clicks the button.
+                      properties:
+                        ackAlarm:
+                          description: Acknowledge the alarm or query row that triggered
+                            the message.
+                          properties:
+                            comment:
+                              description: Optional comment to attach to the alarm
+                                acknowledgement.
+                              type: string
+                            disableAfterClick:
+                              default: true
+                              description: Disable the button after a successful ack.
+                              type: boolean
+                          type: object
+                        eql:
+                          description: Run an EQL query and reply with the result.
+                          properties:
+                            eql:
+                              description: EQL query string.
+                              type: string
+                          required:
+                          - eql
+                          type: object
+                        http:
+                          description: Call an HTTP endpoint.
+                          properties:
+                            body:
+                              description: Request body (Go template, evaluated against
+                                the command invocation arguments).
+                              type: string
+                            headers:
+                              additionalProperties:
+                                type: string
+                              description: Request headers.
+                              type: object
+                            method:
+                              description: HTTP method.
+                              enum:
+                              - GET
+                              - POST
+                              - PUT
+                              - PATCH
+                              - DELETE
+                              type: string
+                            timeout:
+                              description: Per-request timeout.
+                              type: string
+                            url:
+                              description: Target URL.
+                              type: string
+                          required:
+                          - method
+                          - url
+                          type: object
+                        suppressAlarm:
+                          description: Suppress the alarm or query row that triggered
+                            the message.
+                          properties:
+                            comment:
+                              description: Optional comment to attach to the suppression.
+                              type: string
+                            disableAfterClick:
+                              default: true
+                              description: Disable the button after a successful suppress.
+                              type: boolean
+                            duration:
+                              description: How long to suppress the alarm for.
+                              type: string
+                          type: object
+                        workflow:
+                          description: Trigger an EDA workflow.
+                          properties:
+                            workflow:
+                              description: Reference to the workflow to trigger.
+                              type: string
+                          required:
+                          - workflow
+                          type: object
+                      type: object
+                    disabled:
+                      description: Render the button as disabled.
+                      type: boolean
+                    emoji:
+                      description: Optional emoji shown next to the label.
+                      type: string
+                    label:
+                      description: Display label shown on the button. Slack limits
+                        this to 75 characters.
+                      maxLength: 75
+                      type: string
+                    style:
+                      description: Visual style of the button.
+                      enum:
+                      - primary
+                      - danger
+                      - default
+                      - link
+                      type: string
+                    url:
+                      description: Target URL for style=link.
+                      type: string
+                  required:
+                  - label
+                  - style
+                  type: object
+                maxItems: 25
+                type: array
+              channels:
+                description: |-
+                  Channel IDs to deliver the notification to. When unset, the notification
+                  is posted to every channel in the Bot's allowedChannels. A channel that is
+                  not in the Bot's allowedChannels is skipped (never replaced by another
+                  channel) and reported in the ChannelsValid status condition. Changes to the
+                  Bot's allowedChannels take effect the next time the Bot attaches.
+                items:
+                  type: string
+                type: array
+              description:
+                description: A user provided description of this Notification.
+                type: string
+              enabled:
+                default: true
+                description: Enable or disable this Notification.
+                type: boolean
+              sources:
+                description: |-
+                  Trigger source: alarms and/or query. At least one of alarms or query is required;
+                  an empty alarms object delivers every alarm.
+                properties:
+                  alarms:
+                    description: Listen to EDA alarms.
+                    properties:
+                      exclude:
+                        description: Alarm types to exclude.
+                        items:
+                          type: string
+                        type: array
+                      include:
+                        description: Alarm types to include.
+                        items:
+                          type: string
+                        type: array
+                      namespaces:
+                        description: A list of namespaces to listen to.
+                        items:
+                          type: string
+                        type: array
+                    type: object
+                  query:
+                    description: Run a query and notify on each row of its results.
+                    properties:
+                      color:
+                        description: Color of notifications generated from this query.
+                        type: string
+                      fields:
+                        description: Fields to include in the query results.
+                        items:
+                          type: string
+                        type: array
+                      table:
+                        description: The table to use for the query.
+                        type: string
+                      template:
+                        description: Go template applied to each result row when sending
+                          notifications.
+                        type: string
+                      title:
+                        description: Title used when presenting results for this query.
+                        type: string
+                      where:
+                        description: A where clause for the query.
+                        type: string
+                    type: object
+                type: object
+                x-kubernetes-validations:
+                - message: sources needs at least one of alarms or query
+                  rule: has(self.alarms) || has(self.query)
+              threadReplies:
+                default: false
+                description: ThreadReplies posts follow-up messages in the notification
+                  thread.
+                type: boolean
+            required:
+            - botRef
+            - sources
+            type: object
+          status:
+            description: NotificationStatus defines the observed state of Notification.
+            properties:
+              conditions:
+                description: Conditions of the notification delivery worker.
+                items:
+                  description: Condition contains details for one aspect of the current
+                    state of this API Resource.
+                  properties:
+                    lastTransitionTime:
+                      description: |-
+                        lastTransitionTime is the last time the condition transitioned from one status to another.
+                        This should be when the underlying condition changed.  If that is not known, then using the time when the API field changed is acceptable.
+                      format: date-time
+                      type: string
+                    message:
+                      description: |-
+                        message is a human readable message indicating details about the transition.
+                        This may be an empty string.
+                      maxLength: 32768
+                      type: string
+                    observedGeneration:
+                      description: |-
+                        observedGeneration represents the .metadata.generation that the condition was set based upon.
+                        For instance, if .metadata.generation is currently 12, but the .status.conditions[x].observedGeneration is 9, the condition is out of date
+                        with respect to the current state of the instance.
+                      format: int64
+                      minimum: 0
+                      type: integer
+                    reason:
+                      description: |-
+                        reason contains a programmatic identifier indicating the reason for the condition's last transition.
+                        Producers of specific condition types may define expected values and meanings for this field,
+                        and whether the values are considered a guaranteed API.
+                        The value should be a CamelCase string.
+                        This field may not be empty.
+                      maxLength: 1024
+                      minLength: 1
+                      pattern: ^[A-Za-z]([A-Za-z0-9_,:]*[A-Za-z0-9_])?$
+                      type: string
+                    status:
+                      description: status of the condition, one of True, False, Unknown.
+                      enum:
+                      - "True"
+                      - "False"
+                      - Unknown
+                      type: string
+                    type:
+                      description: type of condition in CamelCase or in foo.example.com/CamelCase.
+                      maxLength: 316
+                      pattern: ^([a-z0-9]([-a-z0-9]*[a-z0-9])?(\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*/)?(([A-Za-z0-9][-A-Za-z0-9_.]*)?[A-Za-z0-9])$
+                      type: string
+                  required:
+                  - lastTransitionTime
+                  - message
+                  - reason
+                  - status
+                  - type
+                  type: object
+                type: array
+              delivered:
+                description: Delivered is the number of messages posted by this Notification.
+                format: int64
+                type: integer
+              error:
+                description: Error is set when the last delivery attempt failed.
+                type: string
+              lastDelivered:
+                description: LastDelivered is the time of the last successful post.
+                format: date-time
+                type: string
+            type: object
+        type: object
+    served: true
+    storage: true
+    subresources:
+      status: {}

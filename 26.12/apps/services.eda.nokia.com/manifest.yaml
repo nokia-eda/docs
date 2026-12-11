@@ -1,0 +1,462 @@
+apiVersion: core.eda.nokia.com/v1
+kind: Manifest
+metadata:
+  name: services
+spec:
+  group: services.eda.nokia.com
+  version: v2
+  title: Services
+  description: |
+    This application provides EVPN services for various Network Operating Systems.
+  image: ghcr.io/nokia-eda/apps/services:v8.999.0
+  gitReference: 1da44402c90fbeba1161ccb8ea3350ef0353843d
+  gitPathPrefix: /
+  author: Nokia
+  appInfo:
+    documentation: services/docs
+    categories:
+      - "networking"
+  supportedEndpoints:
+    - "srl:24.10.*"
+    - "srl:25.3.*"
+    - "srl:25.7.*"
+    - "srl:25.10.*"
+    - "srl:26.3.*"
+    - "srl:26.7.*"
+    - "srl:26.10.*"
+    - "sros:24.10.r4+"
+    - "sros:25.3.r2+"
+    - "sros:25.7.*"
+    - "sros:25.10.*"
+    - "sros:26.3.*"
+    - "sros:26.7.*"
+    - "sros:26.10.*"
+    - "eos:4.36.2f:beta"
+    - "cumulus:5.16.5:beta"
+    - "nxos:10.5.2:alpha"
+  supportedCoreVersions:
+    - "v7.0"
+  components:
+    - crd:
+        path: services/crds/services.eda.nokia.com_vlans.yaml
+        schema: services/openapiv3/eda_oas_services.eda.nokia.com_vlans.json
+        ui:
+          category: Virtual networks
+          name: VLANs
+          icon: LogicalObject
+          dashlets: services/ui/vlans_summary.json
+        api:
+          expose: readWrite
+        kubernetes:
+          exportPolicy: all # needed for connect controllers
+          importPolicy: spec # needed for connect controllers
+        conversionScript: services/intents/vlan/conversion_v2.py
+    - crd:
+        path: services/crds/services.eda.nokia.com_vlanstates.yaml
+        schema: services/openapiv3/eda_oas_services.eda.nokia.com_vlanstates.json
+        api:
+          expose: none
+    - crd:
+        path: services/crds/services.eda.nokia.com_virtualnetworks.yaml
+        schema: services/openapiv3/eda_oas_services.eda.nokia.com_virtualnetworks.json
+        ui:
+          category: Virtual networks
+          name: Virtual networks
+          icon: Service
+          dashlets: services/ui/vnets_summary.json
+        api:
+          expose: readWrite
+        conversionScript: services/intents/virtualnetwork/conversion_v2.py
+    - crd:
+        path: services/crds/services.eda.nokia.com_virtualnetworkstates.yaml
+        schema: services/openapiv3/eda_oas_services.eda.nokia.com_virtualnetworkstates.json
+        api:
+          expose: none
+    - crd:
+        path: services/crds/services.eda.nokia.com_routers.yaml
+        schema: services/openapiv3/eda_oas_services.eda.nokia.com_routers.json
+        ui:
+          category: Virtual networks
+          name: Routers
+          icon: RouterCircle
+          dashlets: services/ui/routers_summary.json
+        api:
+          expose: readWrite
+        kubernetes:
+          exportPolicy: all # needed for connect controllers
+          importPolicy: spec # needed for connect controllers
+        conversionScript: services/intents/router/conversion_v2.py
+    - crd:
+        path: services/crds/services.eda.nokia.com_routerstates.yaml
+        schema: services/openapiv3/eda_oas_services.eda.nokia.com_routerstates.json
+        api:
+          expose: none
+    - crd:
+        path: services/crds/services.eda.nokia.com_routerdeployments.yaml
+        schema: services/openapiv3/eda_oas_services.eda.nokia.com_routerdeployments.json
+        api:
+          expose: none
+        conversionScript: services/intents/routerdeployment/conversion_v2.py
+    - crd:
+        path: services/crds/services.eda.nokia.com_bridgedomains.yaml
+        schema: services/openapiv3/eda_oas_services.eda.nokia.com_bridgedomains.json
+        ui:
+          category: Virtual networks
+          name: Bridge domains
+          icon: Intranet
+          dashlets: services/ui/bridgedomains_summary.json
+        kubernetes:
+          exportPolicy: all # needed for connect controllers
+          importPolicy: spec # needed for connect controllers
+        api:
+          expose: readWrite
+        conversionScript: services/intents/bridgedomain/conversion_v2.py
+    - crd:
+        path: services/crds/services.eda.nokia.com_bridgedomainstates.yaml
+        schema: services/openapiv3/eda_oas_services.eda.nokia.com_bridgedomainstates.json
+        api:
+          expose: none
+    - crd:
+        path: services/crds/services.eda.nokia.com_bridgedomaindeployments.yaml
+        schema: services/openapiv3/eda_oas_services.eda.nokia.com_bridgedomaindeployments.json
+        api:
+          expose: none
+        conversionScript: services/intents/bridgedomaindeployment/conversion_v2.py
+    - crd:
+        path: services/crds/services.eda.nokia.com_bridgeinterfaces.yaml
+        schema: services/openapiv3/eda_oas_services.eda.nokia.com_bridgeinterfaces.json
+        ui:
+          category: Virtual networks
+          name: Bridge interfaces
+          icon: Interface
+          dashlets: services/ui/bridgeinterfaces_summary.json
+        api:
+          expose: readWrite
+        conversionScript: services/intents/bridgeinterface/conversion_v2.py
+    - crd:
+        path: services/crds/services.eda.nokia.com_bridgeinterfacestates.yaml
+        schema: services/openapiv3/eda_oas_services.eda.nokia.com_bridgeinterfacestates.json
+        api:
+          expose: none
+    - crd:
+        path: services/crds/services.eda.nokia.com_routedinterfaces.yaml
+        schema: services/openapiv3/eda_oas_services.eda.nokia.com_routedinterfaces.json
+        ui:
+          category: Virtual networks
+          name: Routed interfaces
+          icon: DestinationSubnet
+          dashlets: services/ui/routedinterfaces_summary.json
+        api:
+          expose: readWrite
+        conversionScript: services/intents/routedinterface/conversion_v2.py
+    - crd:
+        path: services/crds/services.eda.nokia.com_routedinterfacestates.yaml
+        schema: services/openapiv3/eda_oas_services.eda.nokia.com_routedinterfacestates.json
+        api:
+          expose: none
+    - crd:
+        path: services/crds/services.eda.nokia.com_irbinterfaces.yaml
+        schema: services/openapiv3/eda_oas_services.eda.nokia.com_irbinterfaces.json
+        ui:
+          category: Virtual networks
+          name: IRB interfaces
+          icon: ArrowInOut
+          dashlets: services/ui/irbinterfaces_summary.json
+        api:
+          expose: readWrite
+        kubernetes:
+          exportPolicy: all # needed for connect controllers
+          importPolicy: spec # needed for connect controllers
+        conversionScript: services/intents/irbinterface/conversion_v2.py
+    - crd:
+        path: services/crds/services.eda.nokia.com_irbinterfacestates.yaml
+        schema: services/openapiv3/eda_oas_services.eda.nokia.com_irbinterfacestates.json
+        api:
+          expose: none
+    - crd:
+        path: services/crds/services.eda.nokia.com_dhcprelays.yaml
+        schema: services/openapiv3/eda_oas_services.eda.nokia.com_dhcprelays.json
+        ui:
+          category: DHCP
+          name: DHCP relay
+          icon: IcmpPing
+        api:
+          expose: readWrite
+        conversionScript: services/intents/dhcprelay/conversion_v2.py
+    - crd:
+        path: services/crds/services.eda.nokia.com_stateconfigs.yaml
+        schema: services/openapiv3/eda_oas_services.eda.nokia.com_stateconfigs.json
+        api:
+          expose: none
+        conversionScript: services/intents/stateconfig/conversion_v2.py
+    - script:
+        path: services/intents/stateconfig/stateconfig_intent.py
+        type: state
+        trigger:
+          kind: StateConfig
+    - script:
+        path: services/intents/vlan/vlan_intent.py
+        type: config
+        trigger:
+          kind: VLAN
+    - script:
+        path: services/intents/vlanstate/vlanstate_intent.py
+        type: state
+        trigger:
+          kind: VLANState
+    - script:
+        path: services/intents/virtualnetwork/virtualnetwork_intent.py
+        type: config
+        trigger:
+          kind: VirtualNetwork
+    - script:
+        path: services/intents/virtualnetworkstate/virtualnetworkstate_intent.py
+        type: state
+        trigger:
+          kind: VirtualNetworkState
+    - script:
+        path: services/intents/router/router_intent.py
+        type: config
+        trigger:
+          kind: Router
+    - script:
+        path: services/intents/routerstate/routerstate_intent.py
+        type: state
+        trigger:
+          kind: RouterState
+    - script:
+        path: services/intents/routerdeployment/routerdeployment_intent.py
+        type: config
+        trigger:
+          kind: RouterDeployment
+    - script:
+        path: services/intents/bridgedomain/bridgedomain_intent.py
+        type: config
+        trigger:
+          kind: BridgeDomain
+    - script:
+        path: services/intents/bridgedomainstate/bridgedomainstate_intent.py
+        type: state
+        trigger:
+          kind: BridgeDomainState
+    - script:
+        path: services/intents/bridgedomaindeployment/bridgedomaindeployment_intent.py
+        type: config
+        trigger:
+          kind: BridgeDomainDeployment
+    - script:
+        path: services/intents/bridgeinterface/bridgeinterface_intent.py
+        type: config
+        trigger:
+          kind: BridgeInterface
+    - script:
+        path: services/intents/bridgeinterfacestate/bridgeinterfacestate_intent.py
+        type: state
+        trigger:
+          kind: BridgeInterfaceState
+    - script:
+        path: services/intents/routedinterface/routedinterface_intent.py
+        type: config
+        trigger:
+          kind: RoutedInterface
+    - script:
+        path: services/intents/routedinterfacestate/routedinterfacestate_intent.py
+        type: state
+        trigger:
+          kind: RoutedInterfaceState
+    - script:
+        path: services/intents/irbinterface/irbinterface_intent.py
+        type: config
+        trigger:
+          kind: IRBInterface
+    - script:
+        path: services/intents/irbinterfacestate/irbinterfacestate_intent.py
+        type: state
+        trigger:
+          kind: IRBInterfaceState
+    - script:
+        path: services/intents/dhcprelay/dhcprelay_intent.py
+        type: config
+        trigger:
+          kind: DHCPRelay
+    - view:
+        path: services/ui/vlan-dashboard.json
+        ui:
+          category: Virtual networks
+          name: VLANs
+    - view:
+        path: services/ui/router-dashboard.json
+        ui:
+          category: Virtual networks
+          name: Routers
+    - view:
+        path: services/ui/vnet-dashboard.json
+        ui:
+          category: Virtual networks
+          name: Virtual networks
+    - view:
+        path: services/ui/bridgedomain-dashboard.json
+        ui:
+          category: Virtual networks
+          name: Bridge domains
+    - cr:
+        path: services/workflows/edgeping/core_v1_flowdefinition.yaml
+    - crd:
+        api:
+          expose: readWrite
+        namespaced: true
+        path: services/crds/services.eda.nokia.com_edgepings.yaml
+        schema: services/openapiv3/eda_oas_services.eda.nokia.com_edgepings.json
+        workflow: true
+        ai:
+          matchTags:
+            - netops
+        conversionScript: services/intents/edgeping/conversion_v2.py
+        ui:
+          name: Edge ping
+          category: Troubleshooting
+    - cr:
+        path: services/alarms/alarms.yaml
+    - cr:
+        path: services/resources/connectionprofile-id-pool.yaml
+    - crd:
+        api:
+          expose: readWrite
+        path: services/crds/services.eda.nokia.com_routerinterconnects.yaml
+        schema: services/openapiv3/eda_oas_services.eda.nokia.com_routerinterconnects.json
+        ui:
+          category: Virtual networks
+          name: Router interconnect
+          icon: ConnectionExternal
+          dashlets: services/ui/routerinterconnects_summary.json
+    - crd:
+        api:
+          expose: readWrite
+        path: services/crds/services.eda.nokia.com_bridgedomaininterconnects.yaml
+        schema: services/openapiv3/eda_oas_services.eda.nokia.com_bridgedomaininterconnects.json
+        ui:
+          category: Virtual networks
+          name: Bridge domain interconnect
+          icon: ConnectionLt2P
+          dashlets: services/ui/bridgedomaininterconnects_summary.json
+    - script:
+        path: services/intents/bridgedomaininterconnect/config_intent.py
+        trigger:
+          kind: BridgeDomainInterconnect
+        type: config
+    - script:
+        path: services/intents/routerinterconnect/config_intent.py
+        trigger:
+          kind: RouterInterconnect
+        type: config
+    - crd:
+        api:
+          expose: none
+        path: services/crds/services.eda.nokia.com_bridgedomaininterconnectstates.yaml
+        schema: services/openapiv3/eda_oas_services.eda.nokia.com_bridgedomaininterconnectstates.json
+    - crd:
+        api:
+          expose: none
+        path: services/crds/services.eda.nokia.com_routerinterconnectstates.yaml
+        schema: services/openapiv3/eda_oas_services.eda.nokia.com_routerinterconnectstates.json
+    - script:
+        path: services/intents/bridgedomaininterconnectstate/state_intent.py
+        trigger:
+          kind: BridgeDomainInterconnectState
+        type: state
+    - script:
+        path: services/intents/routerinterconnectstate/state_intent.py
+        trigger:
+          kind: RouterInterconnectState
+        type: state
+    - i18n:
+        path: services/i18n/en_US.json
+  dependencies:
+    - file:
+        path: services/intents
+    - file:
+        path: services/api
+    - file:
+        path: services/ui
+    - file:
+        path: common/
+    - file:
+        path: utils/
+    - file:
+        path: core/pysrc
+    - file:
+        path: filters/api/v1/pysrc
+    - file:
+        path: filters/intents/common/filterqoscommon.py
+    - file:
+        path: filters/intents/common/filterutils.py
+    - file:
+        path: protocols/api/v1/pysrc
+    - file:
+        path: protocols/api/v1alpha1/pysrc
+    - file:
+        path: protocols/api/v2/pysrc
+    - file:
+        path: protocols/intents/bgpgroup/conversion_v1.py
+    - file:
+        path: protocols/intents/bgpgroup/conversion_v2.py
+    - file:
+        path: protocols/intents/bgppeer/conversion_v1.py
+    - file:
+        path: protocols/intents/bgppeer/conversion_v2.py
+    - file:
+        path: protocols/intents/common/conversioncommon.py
+    - file:
+        path: protocols/intents/ospfarea/conversion_v2.py
+    - file:
+        path: protocols/intents/ospfinstance/conversion_v2.py
+    - file:
+        path: protocols/intents/ospfinterface/conversion_v2.py
+    - file:
+        path: routing/alarms/pysrc/alarms.py
+    - file:
+        path: routing/alarms/pysrc/constants.py
+    - file:
+        path: routing/api/v1/pysrc
+    - file:
+        path: routing/intents/common/utils.py
+    - file:
+        path: routingpolicies/api/v1/pysrc
+    - file:
+        path: routingpolicies/api/v1alpha1/pysrc
+    - file:
+        path: routingpolicies/intents/common/policycommon.py
+    - file:
+        path: routingpolicies/intents/policy/conversion_v1.py
+    - file:
+        path: routingpolicies/intents/prefixset/conversion_v1.py
+    - file:
+        path: qos/api/v2/pysrc
+    - file:
+        path: qos/intents/common/common.py
+    - file:
+        path: interfaces/api/v1/pysrc
+    - file:
+        path: interfaces/intents/common/utils.py
+    - file:
+        path: security/api/v1/pysrc
+    - file:
+        path: services/alarms/pysrc
+    - file:
+        path: services/api/v2/pysrc
+    - container:
+        image: registry.eda.dev/services/workflows/edgeping:latest
+        name: edgeping
+  requirements:
+    - appId: protocols.eda.nokia.com
+      version: v8.999.0
+    - appId: routingpolicies.eda.nokia.com
+      version: v8.999.0
+    - appId: interfaces.eda.nokia.com
+      version: v8.999.0
+    - appId: qos.eda.nokia.com
+      version: v8.999.0
+    - appId: security.eda.nokia.com
+      version: v8.999.0
+    - appId: filters.eda.nokia.com
+      version: v8.999.0

@@ -1,0 +1,9 @@
+apiVersion: connect.eda.nokia.com/v2
+kind: ConnectAudit
+metadata:
+  name: audit-vcenter-01
+  namespace: eda-system
+spec:
+  connectPluginName: vcenter-01
+  scope: Plugin
+  finished: false

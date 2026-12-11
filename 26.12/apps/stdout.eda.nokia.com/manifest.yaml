@@ -1,0 +1,60 @@
+apiVersion: core.eda.nokia.com/v1
+kind: Manifest
+metadata:
+  name: stdout-exporter
+spec:
+  group: stdout.eda.nokia.com
+  version: v1alpha1
+  title: Standard Out Exporter
+  description: EDA APP that writes network and EDA data to stdout.
+  image: ghcr.io/nokia-eda/apps/stdout:v8.999.0
+  author: Nokia
+  gitPathPrefix: /
+  supportedCoreVersions:
+    - "v7.0"
+  appInfo:
+    readme: stdoutexporter/README.md
+    documentation: stdoutexporter/docs
+    license: LICENSE
+    categories:
+      - "integrations"
+    settings: stdoutexporter/settings/openapi/eda_oas_stdout.eda.nokia.com_appsettings.json
+  components:
+    - crd:
+        path: stdoutexporter/crds/stdout.eda.nokia.com_standardouts.yaml
+        schema: stdoutexporter/openapiv3/eda_oas_stdout.eda.nokia.com_standardouts.json
+        namespaced: true
+        api:
+          expose: readWrite
+        ui:
+          category: Standard out exporter
+          name: Standard out
+        kubernetes:
+          exportPolicy: all
+          importPolicy: all
+    - crd:
+        path: stdoutexporter/crds/stdout.eda.nokia.com_clusterstandardouts.yaml
+        schema: stdoutexporter/openapiv3/eda_oas_stdout.eda.nokia.com_clusterstandardouts.json
+        namespaced: false
+        api:
+          expose: readWrite
+        ui:
+          category: Standard out exporter
+          name: Cluster standard out
+        kubernetes:
+          exportPolicy: all
+          importPolicy: all
+    - cr:
+        path: stdoutexporter/operators/controller/config/service.yaml
+    - cr:
+        path: stdoutexporter/manifests/webhooks.yaml
+    - cr:
+        path: stdoutexporter/operators/controller/config/deployment.yaml
+    - i18n:
+        path: stdoutexporter/i18n/en_US.json
+  dependencies:
+    - container:
+        name: stdout-exporter-controller
+        image: registry.eda.dev/stdoutexporter/operators/controller:latest
+    - file:
+        path: stdoutexporter/api

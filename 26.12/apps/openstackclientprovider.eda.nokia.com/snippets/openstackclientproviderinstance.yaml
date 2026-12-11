@@ -1,0 +1,17 @@
+apiVersion: openstackclientprovider.eda.nokia.com/v1
+kind: OpenStackClientProviderInstance
+metadata:
+  name: test-oscp
+  namespace: eda-system
+spec:
+  namespace: eda
+  confidenceLevelOffset: 0
+  remoteConnectionDetails:
+    authURL: https://openstack.example:5000/v3
+    regionName: RegionOne
+    identityInterface: public
+    authSecretRef: my-openstack-creds
+  sync:
+    mode: Polling
+    polling:
+      fullSyncIntervalSeconds: 300

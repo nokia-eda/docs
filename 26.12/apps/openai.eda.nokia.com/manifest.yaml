@@ -1,0 +1,25 @@
+apiVersion: core.eda.nokia.com/v1
+kind: Manifest
+metadata:
+  name: openai
+spec:
+  appInfo:
+    categories:
+      - ai
+    documentation: openai/docs
+    settings: openai/settings/openapi/eda_oas_openai.eda.nokia.com_appsettings.json
+  author: nokia
+  description: This application installs the OpenAI Provider.
+  group: openai.eda.nokia.com
+  image: ghcr.io/nokia-eda/apps/openai:v8.999.0
+  supportedCoreVersions:
+    - "v7.0"
+  title: OpenAI
+  version: v1
+  components:
+    - cr:
+        path: openai/resources/openai.yaml
+    - cr:
+        path: openai/resources/openai-embeddings.yaml
+    - i18n:
+        path: openai/i18n/en_US.json

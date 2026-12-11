@@ -1,0 +1,661 @@
+apiVersion: core.eda.nokia.com/v1
+kind: Manifest
+metadata:
+  name: protocols
+spec:
+  group: protocols.eda.nokia.com
+  version: v2
+  title: Protocols
+  description: |
+    This application provides resources related to routing protocols for various Network Operating Systems.
+  image: ghcr.io/nokia-eda/apps/protocols:v8.999.0
+  gitReference: 1da44402c90fbeba1161ccb8ea3350ef0353843d
+  gitPathPrefix: /
+  author: Nokia
+  appInfo:
+    documentation: protocols/docs
+    categories:
+      - "networking"
+  supportedEndpoints:
+    - "srl:24.10.*"
+    - "srl:25.3.*"
+    - "srl:25.7.*"
+    - "srl:25.10.*"
+    - "srl:26.3.*"
+    - "srl:26.7.*"
+    - "srl:26.10.*"
+    - "sros:24.10.r4+"
+    - "sros:25.3.r2+"
+    - "sros:25.7.*"
+    - "sros:25.10.*"
+    - "sros:26.3.*"
+    - "sros:26.7.*"
+    - "sros:26.10.*"
+    - "eos:4.36.2f:beta"
+    - "cumulus:5.16.5:beta"
+    - "junos:26.2r1:alpha"
+    - "nxos:10.5.2:alpha"
+  supportedCoreVersions:
+    - "v7.0"
+  components:
+    - view:
+        path: protocols/ui/defaultbgppeer_dashboard.json
+        ui:
+          category: Underlay routing
+          name: Default BGP peers
+    - view:
+        path: protocols/ui/defaultbgpgroup_dashboard.json
+        ui:
+          category: Underlay routing
+          name: Default BGP groups
+    - view:
+        path: protocols/ui/defaultroutereflector_dashboard.json
+        ui:
+          category: Underlay routing
+          name: Default route reflectors
+    - view:
+        path: protocols/ui/defaultroutereflectorclient_dashboard.json
+        ui:
+          category: Underlay routing
+          name: Default route reflector clients
+    - crd:
+        path: protocols/crds/protocols.eda.nokia.com_defaultbgpgroups.yaml
+        schema: protocols/openapiv3/eda_oas_protocols.eda.nokia.com_defaultbgpgroups.json
+        ui:
+          category: Underlay routing
+          name: Default BGP groups
+          icon: LogicalObjectGroup
+          dashlets: protocols/ui/defaultbgpgroups_summary.json
+        api:
+          expose: readWrite
+        conversionScript: protocols/intents/defaultbgpgroup/conversion_v2.py
+    - crd:
+        path: protocols/crds/protocols.eda.nokia.com_defaultbgpgroupdeployments.yaml
+        schema: protocols/openapiv3/eda_oas_protocols.eda.nokia.com_defaultbgpgroupdeployments.json
+        api:
+          expose: none
+        conversionScript: protocols/intents/defaultbgpgroupdeployment/conversion_v2.py
+    - crd:
+        path: protocols/crds/protocols.eda.nokia.com_defaultbgppeers.yaml
+        schema: protocols/openapiv3/eda_oas_protocols.eda.nokia.com_defaultbgppeers.json
+        ui:
+          category: Underlay routing
+          name: Default BGP peers
+          icon: Protocol
+          dashlets: protocols/ui/defaultbgppeers_summary.json
+        api:
+          expose: readWrite
+        conversionScript: protocols/intents/defaultbgppeer/conversion_v2.py
+    - crd:
+        path: protocols/crds/protocols.eda.nokia.com_defaultstaticroutes.yaml
+        schema: protocols/openapiv3/eda_oas_protocols.eda.nokia.com_defaultstaticroutes.json
+        ui:
+          category: Underlay routing
+          name: Default static routes
+          icon: RoutesManaged
+          dashlets: protocols/ui/defaultstaticroutes_summary.json
+        api:
+          expose: readWrite
+        conversionScript: protocols/intents/defaultstaticroute/conversion_v2.py
+    - crd:
+        path: protocols/crds/protocols.eda.nokia.com_defaultaggregateroutes.yaml
+        schema: protocols/openapiv3/eda_oas_protocols.eda.nokia.com_defaultaggregateroutes.json
+        ui:
+          category: Underlay routing
+          name: Default aggregate routes
+          icon: GroupCircle
+        api:
+          expose: readWrite
+        conversionScript: protocols/intents/defaultaggregateroute/conversion_v2.py
+    - crd:
+        path: protocols/crds/protocols.eda.nokia.com_defaultroutereflectors.yaml
+        schema: protocols/openapiv3/eda_oas_protocols.eda.nokia.com_defaultroutereflectors.json
+        ui:
+          category: Underlay routing
+          name: Default route reflectors
+          icon: PathSingleVirtual
+          dashlets: protocols/ui/defaultroutereflectors_summary.json
+        api:
+          expose: readWrite
+        conversionScript: protocols/intents/defaultroutereflector/conversion_v2.py
+    - crd:
+        path: protocols/crds/protocols.eda.nokia.com_defaultroutereflectorclients.yaml
+        schema: protocols/openapiv3/eda_oas_protocols.eda.nokia.com_defaultroutereflectorclients.json
+        ui:
+          category: Underlay routing
+          name: Default route reflector clients
+          icon: Protocol
+          dashlets: protocols/ui/defaultroutereflectorclients_summary.json
+        api:
+          expose: readWrite
+        conversionScript: protocols/intents/defaultroutereflectorclient/conversion_v2.py
+    - crd:
+        path: protocols/crds/protocols.eda.nokia.com_bgpgroups.yaml
+        schema: protocols/openapiv3/eda_oas_protocols.eda.nokia.com_bgpgroups.json
+        ui:
+          category: Virtual networks
+          name: BGP groups
+          icon: LogicalObjectGroup
+          dashlets: protocols/ui/bgpgroups_summary.json
+        api:
+          expose: readWrite
+        conversionScript: protocols/intents/bgpgroup/conversion_v2.py
+    - crd:
+        path: protocols/crds/protocols.eda.nokia.com_bgpgroupdeployments.yaml
+        schema: protocols/openapiv3/eda_oas_protocols.eda.nokia.com_bgpgroupdeployments.json
+        api:
+          expose: none
+        conversionScript: protocols/intents/bgpgroupdeployment/conversion_v2.py
+    - crd:
+        path: protocols/crds/protocols.eda.nokia.com_bgpgroupstates.yaml
+        schema: protocols/openapiv3/eda_oas_protocols.eda.nokia.com_bgpgroupstates.json
+        api:
+          expose: none
+        conversionScript: protocols/intents/bgpgroupstate/conversion_v2.py
+    - crd:
+        path: protocols/crds/protocols.eda.nokia.com_bgppeers.yaml
+        schema: protocols/openapiv3/eda_oas_protocols.eda.nokia.com_bgppeers.json
+        ui:
+          category: Virtual networks
+          name: BGP peers
+          icon: Protocol
+          dashlets: protocols/ui/bgppeers_summary.json
+        api:
+          expose: readWrite
+        conversionScript: protocols/intents/bgppeer/conversion_v2.py
+    - crd:
+        path: protocols/crds/protocols.eda.nokia.com_staticroutes.yaml
+        schema: protocols/openapiv3/eda_oas_protocols.eda.nokia.com_staticroutes.json
+        ui:
+          category: Virtual networks
+          name: Static routes
+          icon: RoutesManaged
+          dashlets: protocols/ui/staticroutes_summary.json
+        api:
+          expose: readWrite
+        conversionScript: protocols/intents/staticroute/conversion_v2.py
+    - crd:
+        path: protocols/crds/protocols.eda.nokia.com_aggregateroutes.yaml
+        schema: protocols/openapiv3/eda_oas_protocols.eda.nokia.com_aggregateroutes.json
+        ui:
+          category: Virtual networks
+          name: Aggregate routes
+          icon: GroupCircle
+        api:
+          expose: readWrite
+        conversionScript: protocols/intents/aggregateroute/conversion_v2.py
+    - crd:
+        path: protocols/crds/protocols.eda.nokia.com_bgppeerstates.yaml
+        schema: protocols/openapiv3/eda_oas_protocols.eda.nokia.com_bgppeerstates.json
+        api:
+          expose: none
+        conversionScript: protocols/intents/bgppeerstate/conversion_v2.py
+    - crd:
+        path: protocols/crds/protocols.eda.nokia.com_routereflectors.yaml
+        schema: protocols/openapiv3/eda_oas_protocols.eda.nokia.com_routereflectors.json
+        ui:
+          category: Virtual networks
+          name: Route reflectors
+          icon: PathSingleVirtual
+          dashlets: protocols/ui/routereflectors_summary.json
+        api:
+          expose: readWrite
+        conversionScript: protocols/intents/routereflector/conversion_v2.py
+    - crd:
+        path: protocols/crds/protocols.eda.nokia.com_routereflectorclients.yaml
+        schema: protocols/openapiv3/eda_oas_protocols.eda.nokia.com_routereflectorclients.json
+        ui:
+          category: Virtual networks
+          name: Route reflector clients
+          icon: Protocol
+          dashlets: protocols/ui/routereflectorclients_summary.json
+        api:
+          expose: readWrite
+        conversionScript: protocols/intents/routereflectorclient/conversion_v2.py
+    - crd:
+        path: protocols/crds/protocols.eda.nokia.com_routereflectorstates.yaml
+        schema: protocols/openapiv3/eda_oas_protocols.eda.nokia.com_routereflectorstates.json
+        api:
+          expose: none
+        conversionScript: protocols/intents/routereflectorstate/conversion_v2.py
+    - crd:
+        path: protocols/crds/protocols.eda.nokia.com_routereflectorclientstates.yaml
+        schema: protocols/openapiv3/eda_oas_protocols.eda.nokia.com_routereflectorclientstates.json
+        api:
+          expose: none
+        conversionScript: protocols/intents/routereflectorclientstate/conversion_v2.py
+    - crd:
+        api:
+          expose: readWrite
+        path: protocols/crds/protocols.eda.nokia.com_defaultospfinstances.yaml
+        schema: protocols/openapiv3/eda_oas_protocols.eda.nokia.com_defaultospfinstances.json
+        ui:
+          category: Underlay routing
+          name: Default OSPF instances
+          icon: Path
+          dashlets: protocols/ui/defaultospfinstances_summary.json
+        conversionScript: protocols/intents/defaultospfinstance/conversion_v2.py
+    - crd:
+        api:
+          expose: none
+        path: protocols/crds/protocols.eda.nokia.com_defaultospfinstancedeployments.yaml
+        schema: protocols/openapiv3/eda_oas_protocols.eda.nokia.com_defaultospfinstancedeployments.json
+        conversionScript: protocols/intents/defaultospfinstancedeployment/conversion_v2.py
+    - crd:
+        api:
+          expose: readWrite
+        path: protocols/crds/protocols.eda.nokia.com_defaultospfareas.yaml
+        schema: protocols/openapiv3/eda_oas_protocols.eda.nokia.com_defaultospfareas.json
+        ui:
+          category: Underlay routing
+          name: Default OSPF areas
+          icon: Network
+        conversionScript: protocols/intents/defaultospfarea/conversion_v2.py
+    - crd:
+        api:
+          expose: none
+        path: protocols/crds/protocols.eda.nokia.com_defaultospfareadeployments.yaml
+        schema: protocols/openapiv3/eda_oas_protocols.eda.nokia.com_defaultospfareadeployments.json
+        conversionScript: protocols/intents/defaultospfareadeployment/conversion_v2.py
+    - crd:
+        api:
+          expose: readWrite
+        path: protocols/crds/protocols.eda.nokia.com_defaultospfinterfaces.yaml
+        schema: protocols/openapiv3/eda_oas_protocols.eda.nokia.com_defaultospfinterfaces.json
+        ui:
+          category: Underlay routing
+          name: Default OSPF interfaces
+          icon: Interface
+          dashlets: protocols/ui/defaultospfinterfaces_summary.json
+        conversionScript: protocols/intents/defaultospfinterface/conversion_v2.py
+    - crd:
+        api:
+          expose: readWrite
+        path: protocols/crds/protocols.eda.nokia.com_ospfinstances.yaml
+        schema: protocols/openapiv3/eda_oas_protocols.eda.nokia.com_ospfinstances.json
+        ui:
+          category: Virtual networks
+          name: OSPF instances
+          icon: Path
+          dashlets: protocols/ui/ospfinstances_summary.json
+        conversionScript: protocols/intents/ospfinstance/conversion_v2.py
+    - crd:
+        api:
+          expose: none
+        path: protocols/crds/protocols.eda.nokia.com_ospfinstancedeployments.yaml
+        schema: protocols/openapiv3/eda_oas_protocols.eda.nokia.com_ospfinstancedeployments.json
+        conversionScript: protocols/intents/ospfinstancedeployment/conversion_v2.py
+    - crd:
+        api:
+          expose: readWrite
+        path: protocols/crds/protocols.eda.nokia.com_ospfareas.yaml
+        schema: protocols/openapiv3/eda_oas_protocols.eda.nokia.com_ospfareas.json
+        ui:
+          category: Virtual networks
+          name: OSPF areas
+          icon: Network
+        conversionScript: protocols/intents/ospfarea/conversion_v2.py
+    - crd:
+        api:
+          expose: none
+        path: protocols/crds/protocols.eda.nokia.com_ospfareadeployments.yaml
+        schema: protocols/openapiv3/eda_oas_protocols.eda.nokia.com_ospfareadeployments.json
+        conversionScript: protocols/intents/ospfareadeployment/conversion_v2.py
+    - crd:
+        api:
+          expose: readWrite
+        path: protocols/crds/protocols.eda.nokia.com_ospfinterfaces.yaml
+        schema: protocols/openapiv3/eda_oas_protocols.eda.nokia.com_ospfinterfaces.json
+        ui:
+          category: Virtual networks
+          name: OSPF interfaces
+          icon: Interface
+          dashlets: protocols/ui/ospfinterfaces_summary.json
+        conversionScript: protocols/intents/ospfinterface/conversion_v2.py
+    - crd:
+        path: protocols/crds/protocols.eda.nokia.com_ospfareastates.yaml
+        schema: protocols/openapiv3/eda_oas_protocols.eda.nokia.com_ospfareastates.json
+        api:
+          expose: none
+        conversionScript: protocols/intents/ospfareastate/conversion_v2.py
+    - crd:
+        path: protocols/crds/protocols.eda.nokia.com_ospfinstancestates.yaml
+        schema: protocols/openapiv3/eda_oas_protocols.eda.nokia.com_ospfinstancestates.json
+        api:
+          expose: none
+        conversionScript: protocols/intents/ospfinstancestate/conversion_v2.py
+    - crd:
+        path: protocols/crds/protocols.eda.nokia.com_ospfinterfacestates.yaml
+        schema: protocols/openapiv3/eda_oas_protocols.eda.nokia.com_ospfinterfacestates.json
+        api:
+          expose: none
+        conversionScript: protocols/intents/ospfinterfacestate/conversion_v2.py
+    - cr:
+        path: protocols/resources/nodesidpool.yaml
+    - script:
+        path: protocols/intents/defaultbgpgroup/defaultbgpgroup_intent.py
+        type: config
+        trigger:
+          kind: DefaultBGPGroup
+    - script:
+        path: protocols/intents/defaultbgpgroupdeployment/defaultbgpgroupdeployment_intent.py
+        type: config
+        trigger:
+          kind: DefaultBGPGroupDeployment
+    - script:
+        path: protocols/intents/defaultbgppeer/defaultbgppeer_intent.py
+        type: config
+        trigger:
+          kind: DefaultBGPPeer
+    - script:
+        path: protocols/intents/defaultstaticroute/defaultstaticroute_intent.py
+        type: config
+        trigger:
+          kind: DefaultStaticRoute
+    - script:
+        path: protocols/intents/defaultaggregateroute/defaultaggregateroute_intent.py
+        type: config
+        trigger:
+          kind: DefaultAggregateRoute
+    - script:
+        path: protocols/intents/defaultroutereflector/defaultroutereflector_intent.py
+        type: config
+        trigger:
+          kind: DefaultRouteReflector
+    - script:
+        path: protocols/intents/defaultroutereflectorclient/defaultroutereflectorclient_intent.py
+        type: config
+        trigger:
+          kind: DefaultRouteReflectorClient
+    - script:
+        path: protocols/intents/bgpgroup/bgpgroup_intent.py
+        type: config
+        trigger:
+          kind: BGPGroup
+    - script:
+        path: protocols/intents/bgpgroupdeployment/bgpgroupdeployment_intent.py
+        type: config
+        trigger:
+          kind: BGPGroupDeployment
+    - script:
+        path: protocols/intents/bgpgroupstate/bgpgroupstate_intent.py
+        type: state
+        trigger:
+          kind: BGPGroupState
+    - script:
+        path: protocols/intents/bgppeer/bgppeer_intent.py
+        type: config
+        trigger:
+          kind: BGPPeer
+    - script:
+        path: protocols/intents/bgppeerstate/bgppeerstate_intent.py
+        type: state
+        trigger:
+          kind: BGPPeerState
+    - script:
+        path: protocols/intents/staticroute/staticroute_intent.py
+        type: config
+        trigger:
+          kind: StaticRoute
+    - script:
+        path: protocols/intents/aggregateroute/aggregateroute_intent.py
+        type: config
+        trigger:
+          kind: AggregateRoute
+    - script:
+        path: protocols/intents/routereflector/routereflector_intent.py
+        type: config
+        trigger:
+          kind: RouteReflector
+    - script:
+        path: protocols/intents/routereflectorclient/routereflectorclient_intent.py
+        type: config
+        trigger:
+          kind: RouteReflectorClient
+    - script:
+        path: protocols/intents/routereflectorstate/routereflectorstate_intent.py
+        type: state
+        trigger:
+          kind: RouteReflectorState
+    - script:
+        path: protocols/intents/routereflectorclientstate/routereflectorclientstate_intent.py
+        type: state
+        trigger:
+          kind: RouteReflectorClientState
+    - script:
+        path: protocols/intents/defaultospfarea/defaultospfarea_intent.py
+        type: config
+        trigger:
+          kind: DefaultOSPFArea
+    - script:
+        path: protocols/intents/defaultospfareadeployment/defaultospfareadeployment_intent.py
+        type: config
+        trigger:
+          kind: DefaultOSPFAreaDeployment
+    - script:
+        path: protocols/intents/defaultospfinstance/defaultospfinstance_intent.py
+        type: config
+        trigger:
+          kind: DefaultOSPFInstance
+    - script:
+        path: protocols/intents/defaultospfinstancedeployment/defaultospfinstancedeployment_intent.py
+        type: config
+        trigger:
+          kind: DefaultOSPFInstanceDeployment
+    - script:
+        path: protocols/intents/defaultospfinterface/defaultospfinterface_intent.py
+        type: config
+        trigger:
+          kind: DefaultOSPFInterface
+    - script:
+        path: protocols/intents/ospfarea/ospfarea_intent.py
+        type: config
+        trigger:
+          kind: OSPFArea
+    - script:
+        path: protocols/intents/ospfareadeployment/ospfareadeployment_intent.py
+        type: config
+        trigger:
+          kind: OSPFAreaDeployment
+    - script:
+        path: protocols/intents/ospfinstance/ospfinstance_intent.py
+        type: config
+        trigger:
+          kind: OSPFInstance
+    - script:
+        path: protocols/intents/ospfinstancedeployment/ospfinstancedeployment_intent.py
+        type: config
+        trigger:
+          kind: OSPFInstanceDeployment
+    - script:
+        path: protocols/intents/ospfinterface/ospfinterface_intent.py
+        type: config
+        trigger:
+          kind: OSPFInterface
+    - script:
+        path: protocols/intents/ospfareastate/ospfareastate_intent.py
+        type: state
+        trigger:
+          kind: OSPFAreaState
+    - script:
+        path: protocols/intents/ospfinstancestate/ospfinstancestate_intent.py
+        type: state
+        trigger:
+          kind: OSPFInstanceState
+    - script:
+        path: protocols/intents/ospfinterfacestate/ospfinterfacestate_intent.py
+        type: state
+        trigger:
+          kind: OSPFInterfaceState
+    - script:
+        path: protocols/intents/defaultisisinstance/defaultisisinstance_intent.py
+        type: config
+        trigger:
+          kind: DefaultISISInstance
+    - script:
+        path: protocols/intents/defaultisisinstancedeployment/defaultisisinstancedeployment_intent.py
+        type: config
+        trigger:
+          kind: DefaultISISInstanceDeployment
+    - script:
+        path: protocols/intents/defaultisisinterface/defaultisisinterface_intent.py
+        type: config
+        trigger:
+          kind: DefaultISISInterface
+    - script:
+        path: protocols/intents/isisinstance/isisinstance_intent.py
+        type: config
+        trigger:
+          kind: ISISInstance
+    - script:
+        path: protocols/intents/isisinstancedeployment/isisinstancedeployment_intent.py
+        type: config
+        trigger:
+          kind: ISISInstanceDeployment
+    - script:
+        path: protocols/intents/isisinterface/isisinterface_intent.py
+        type: config
+        trigger:
+          kind: ISISInterface
+    - script:
+        path: protocols/intents/isisinstancestate/isisinstancestate_intent.py
+        type: state
+        trigger:
+          kind: ISISInstanceState
+    - script:
+        path: protocols/intents/isisinterfacestate/isisinterfacestate_intent.py
+        type: state
+        trigger:
+          kind: ISISInterfaceState
+    - cr:
+        path: protocols/workflows/analyzealarm/core_v1_flowdefinition.yaml
+    - crd:
+        namespaced: true
+        path: protocols/crds/protocols.eda.nokia.com_analyzealarms.yaml
+        schema: protocols/openapiv3/eda_oas_protocols.eda.nokia.com_analyzealarms.json
+        workflow: true
+    - cr:
+        path: protocols/workflows/checkdefaultbgppeers/core_v1_flowdefinition.yaml
+    - crd:
+        api:
+          expose: readWrite
+        namespaced: true
+        path: protocols/crds/protocols.eda.nokia.com_checkdefaultbgppeerss.yaml
+        schema: protocols/openapiv3/eda_oas_protocols.eda.nokia.com_checkdefaultbgppeerss.json
+        workflow: true
+        conversionScript: protocols/intents/checkdefaultbgppeers/conversion_v2.py
+        ui:
+          name: Check BGP
+          category: Troubleshooting
+    - cr:
+        path: protocols/alarms/alarms.yaml
+    - crd:
+        api:
+          expose: readWrite
+        path: protocols/crds/protocols.eda.nokia.com_isisinstances.yaml
+        schema: protocols/openapiv3/eda_oas_protocols.eda.nokia.com_isisinstances.json
+        ui:
+          category: Virtual networks
+          name: ISIS instances
+          icon: Path
+          dashlets: protocols/ui/isisinstances_summary.json
+    - crd:
+        api:
+          expose: readWrite
+        path: protocols/crds/protocols.eda.nokia.com_defaultisisinstances.yaml
+        schema: protocols/openapiv3/eda_oas_protocols.eda.nokia.com_defaultisisinstances.json
+        ui:
+          category: Underlay routing
+          name: Default ISIS instances
+          icon: Path
+          dashlets: protocols/ui/defaultisisinstances_summary.json
+    - crd:
+        api:
+          expose: none
+        path: protocols/crds/protocols.eda.nokia.com_defaultisisinstancedeployments.yaml
+        schema: protocols/openapiv3/eda_oas_protocols.eda.nokia.com_defaultisisinstancedeployments.json
+    - crd:
+        api:
+          expose: none
+        path: protocols/crds/protocols.eda.nokia.com_isisinstancedeployments.yaml
+        schema: protocols/openapiv3/eda_oas_protocols.eda.nokia.com_isisinstancedeployments.json
+    - crd:
+        api:
+          expose: readWrite
+        path: protocols/crds/protocols.eda.nokia.com_isisinterfaces.yaml
+        schema: protocols/openapiv3/eda_oas_protocols.eda.nokia.com_isisinterfaces.json
+        ui:
+          category: Virtual networks
+          name: ISIS interfaces
+          icon: Interface
+          dashlets: protocols/ui/isisinterfaces_summary.json
+    - crd:
+        api:
+          expose: readWrite
+        path: protocols/crds/protocols.eda.nokia.com_defaultisisinterfaces.yaml
+        schema: protocols/openapiv3/eda_oas_protocols.eda.nokia.com_defaultisisinterfaces.json
+        ui:
+          category: Underlay routing
+          name: Default ISIS interfaces
+          icon: Interface
+          dashlets: protocols/ui/defaultisisinterfaces_summary.json
+    - crd:
+        path: protocols/crds/protocols.eda.nokia.com_isisinstancestates.yaml
+        schema: protocols/openapiv3/eda_oas_protocols.eda.nokia.com_isisinstancestates.json
+        api:
+          expose: none
+    - crd:
+        path: protocols/crds/protocols.eda.nokia.com_isisinterfacestates.yaml
+        schema: protocols/openapiv3/eda_oas_protocols.eda.nokia.com_isisinterfacestates.json
+        api:
+          expose: none
+    - i18n:
+        path: protocols/i18n/en_US.json
+  dependencies:
+    - file:
+        path: protocols/intents
+    - file:
+        path: common/
+    - file:
+        path: utils/
+    - file:
+        path: core/pysrc
+    - file:
+        path: interfaces/api/v1/pysrc
+    - file:
+        path: routing/api/v1/pysrc
+    - file:
+        path: routing/intents/defaultinterface/common.py
+    - file:
+        path: routing/intents/common/interfacecommon.py
+    - file:
+        path: mpls/api/v1alpha1/pysrc
+    - file:
+        path: routingpolicies/api/v1/pysrc
+    - file:
+        path: routingpolicies/intents/common/policycommon.py
+    - file:
+        path: services/api/v2/pysrc
+    - file:
+        path: security/api/v1/pysrc
+    - file:
+        path: protocols/alarms/pysrc
+    - file:
+        path: protocols/api/v2/pysrc
+    - container:
+        image: registry.eda.dev/protocols/workflows/analyzealarm:latest
+        name: analyzealarm
+    - container:
+        image: registry.eda.dev/protocols/workflows/checkdefaultbgppeers:latest
+        name: checkdefaultbgppeers
+    - file:
+        path: protocols/api
+    - file:
+        path: protocols/ui
+  requirements:
+    - appId: interfaces.eda.nokia.com
+      version: v8.999.0
+    - appId: routing.eda.nokia.com
+      version: v8.999.0
+    - appId: security.eda.nokia.com
+      version: v8.999.0

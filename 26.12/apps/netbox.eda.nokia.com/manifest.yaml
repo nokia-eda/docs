@@ -1,0 +1,93 @@
+apiVersion: core.eda.nokia.com/v1
+kind: Manifest
+metadata:
+  name: netbox
+spec:
+  group: netbox.eda.nokia.com
+  version: v1alpha1
+  title: NetBox
+  description: Create EDA allocations from NetBox.
+  image: ghcr.io/nokia-eda/apps/netbox:v8.999.0
+  author: Nokia
+  gitPathPrefix: /
+  supportedCoreVersions:
+    - "v7.0"
+  appInfo:
+    readme: netbox/README.md
+    documentation: netbox/docs
+    license: LICENSE
+    screenshots:
+      - netbox/assets/netbox-logo.png
+    categories:
+      - "integrations"
+    settings: netbox/settings/openapi/eda_oas_netbox.eda.nokia.com_appsettings.json
+  components:
+    - crd:
+        path: netbox/crds/netbox.eda.nokia.com_allocations.yaml
+        schema: netbox/openapiv3/eda_oas_netbox.eda.nokia.com_allocations.json
+        namespaced: true
+        api:
+          expose: readWrite
+        ui:
+          category: NetBox
+          name: Allocation
+        kubernetes:
+          exportPolicy: all
+          importPolicy: all
+    - crd:
+        path: netbox/crds/netbox.eda.nokia.com_instances.yaml
+        schema: netbox/openapiv3/eda_oas_netbox.eda.nokia.com_instances.json
+        namespaced: true
+        api:
+          expose: readWrite
+        ui:
+          category: NetBox
+          name: Instance
+        kubernetes:
+          exportPolicy: all
+          importPolicy: all
+    - crd:
+        path: netbox/crds/netbox.eda.nokia.com_applyallocations.yaml
+        schema: netbox/openapiv3/eda_oas_netbox.eda.nokia.com_applyallocations.json
+        namespaced: true
+        workflow: true
+        api:
+          expose: readWrite
+        ui:
+          name: Apply allocation
+          category: NetBox
+    - crd:
+        path: netbox/crds/netbox.eda.nokia.com_applytopologies.yaml
+        schema: netbox/openapiv3/eda_oas_netbox.eda.nokia.com_applytopologies.json
+        namespaced: true
+        workflow: true
+        api:
+          expose: readWrite
+        ui:
+          name: Apply topology
+          category: NetBox
+    - cr:
+        path: netbox/workflows/applyallocation/core_v1_flowdefinition.yaml
+    - cr:
+        path: netbox/workflows/applytopology/core_v1_flowdefinition.yaml
+    - cr:
+        path: netbox/operators/controller/config/deployment.yaml
+    - cr:
+        path: netbox/alarms/alarms.yaml
+    - i18n:
+        path: netbox/i18n/en_US.json
+  requirements:
+    - appId: topologies.eda.nokia.com
+      version: v8.999.0
+  dependencies:
+    - container:
+        name: netboxcontroller
+        image: registry.eda.dev/netbox/operators/controller:latest
+    - container:
+        image: registry.eda.dev/netbox/workflows/applyallocation:latest
+        name: applyallocation
+    - container:
+        image: registry.eda.dev/netbox/workflows/applytopology:latest
+        name: applytopology
+    - file:
+        path: netbox/api

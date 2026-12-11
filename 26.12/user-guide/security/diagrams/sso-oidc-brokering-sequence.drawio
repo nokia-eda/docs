@@ -1,0 +1,95 @@
+<mxfile host="65bd71144e">
+    <diagram id="sso-oidc-brokering" name="SSO OIDC brokering">
+        <mxGraphModel dx="982" dy="903" grid="1" gridSize="10" guides="1" tooltips="1" connect="0" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1100" pageHeight="600" background="#ffffff" math="0" shadow="0">
+            <root>
+                <mxCell id="0"/>
+                <mxCell id="1" parent="0"/>
+                <mxCell id="p_user" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#E4F0FF;strokeColor=#005AFF;fontColor=#001135;fontFamily=Google Sans;fontStyle=1" value="&lt;font face=&quot;Verdana&quot;&gt;User&lt;/font&gt;" vertex="1">
+                    <mxGeometry height="40" width="100" x="58" y="40" as="geometry"/>
+                </mxCell>
+                <mxCell id="p_ui" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#E4F0FF;strokeColor=#005AFF;fontColor=#001135;fontFamily=Google Sans;fontStyle=1" value="&lt;font face=&quot;Verdana&quot;&gt;EDA UI&lt;/font&gt;" vertex="1">
+                    <mxGeometry height="40" width="100" x="238" y="40" as="geometry"/>
+                </mxCell>
+                <mxCell id="p_kc" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#E4F0FF;strokeColor=#005AFF;fontColor=#001135;fontFamily=Google Sans;fontStyle=1" value="&lt;font face=&quot;Verdana&quot;&gt;EDA Keycloak&lt;br&gt;(realm eda)&lt;/font&gt;" vertex="1">
+                    <mxGeometry height="40" width="140" x="411" y="40" as="geometry"/>
+                </mxCell>
+                <mxCell id="p_idp" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#E4F0FF;strokeColor=#005AFF;fontColor=#001135;fontFamily=Google Sans;fontStyle=1" value="&lt;font face=&quot;Verdana&quot;&gt;External IdP&lt;/font&gt;" vertex="1">
+                    <mxGeometry height="40" width="120" x="652" y="40" as="geometry"/>
+                </mxCell>
+                <mxCell id="l_user" edge="1" parent="1" style="endArrow=none;dashed=1;html=1;strokeColor=#005AFF;dashPattern=8 8" value="">
+                    <mxGeometry relative="1" as="geometry">
+                        <mxPoint x="108" y="80" as="sourcePoint"/>
+                        <mxPoint x="108" y="480" as="targetPoint"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="l_ui" edge="1" parent="1" style="endArrow=none;dashed=1;html=1;strokeColor=#005AFF;dashPattern=8 8" value="">
+                    <mxGeometry relative="1" as="geometry">
+                        <mxPoint x="288" y="80" as="sourcePoint"/>
+                        <mxPoint x="288" y="480" as="targetPoint"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="l_kc" edge="1" parent="1" style="endArrow=none;dashed=1;html=1;strokeColor=#005AFF;dashPattern=8 8" value="">
+                    <mxGeometry relative="1" as="geometry">
+                        <mxPoint x="481" y="80" as="sourcePoint"/>
+                        <mxPoint x="481" y="480" as="targetPoint"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="l_idp" edge="1" parent="1" style="endArrow=none;dashed=1;html=1;strokeColor=#005AFF;dashPattern=8 8" value="">
+                    <mxGeometry relative="1" as="geometry">
+                        <mxPoint x="712" y="80" as="sourcePoint"/>
+                        <mxPoint x="712" y="480" as="targetPoint"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="m1" edge="1" parent="1" style="endArrow=block;html=1;rounded=0;strokeColor=#001135;fontColor=#001135;fontFamily=Google Sans;fontSize=11" value="&lt;font face=&quot;Verdana&quot; style=&quot;font-size: 10px;&quot;&gt;Open EDA login&lt;/font&gt;">
+                    <mxGeometry relative="1" as="geometry">
+                        <mxPoint x="108" y="120" as="sourcePoint"/>
+                        <mxPoint x="290" y="120" as="targetPoint"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="m2" edge="1" parent="1" style="endArrow=block;html=1;rounded=0;strokeColor=#001135;fontColor=#001135;fontFamily=Google Sans;fontSize=11" value="&lt;font face=&quot;Verdana&quot; style=&quot;font-size: 10px;&quot;&gt;OIDC login (client eda)&lt;/font&gt;">
+                    <mxGeometry relative="1" as="geometry">
+                        <mxPoint x="288" y="160" as="sourcePoint"/>
+                        <mxPoint x="483" y="160" as="targetPoint"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="m3" edge="1" parent="1" style="endArrow=open;html=1;rounded=0;strokeColor=#001135;fontColor=#001135;dashPattern=8 8;fontFamily=Google Sans;fontSize=11" value="&lt;font face=&quot;Verdana&quot; style=&quot;font-size: 10px;&quot;&gt;Show IdP button&lt;/font&gt;">
+                    <mxGeometry relative="1" as="geometry">
+                        <mxPoint x="478" y="203" as="sourcePoint"/>
+                        <mxPoint x="109" y="203" as="targetPoint"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="m4" edge="1" parent="1" style="endArrow=block;html=1;rounded=0;strokeColor=#001135;fontColor=#001135;fontFamily=Google Sans;fontSize=11" value="&lt;font face=&quot;Verdana&quot; style=&quot;font-size: 10px;&quot;&gt;Browser redirect: authenticate&lt;/font&gt;">
+                    <mxGeometry relative="1" as="geometry">
+                        <mxPoint x="108" y="248" as="sourcePoint"/>
+                        <mxPoint x="710" y="248" as="targetPoint"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="m5" edge="1" parent="1" style="endArrow=block;html=1;rounded=0;strokeColor=#001135;fontColor=#001135;fontFamily=Google Sans;fontSize=11" value="&lt;font face=&quot;Verdana&quot;&gt;Browser redirect: auth code to broker endpoint&lt;/font&gt;">
+                    <mxGeometry relative="1" as="geometry">
+                        <mxPoint x="108" y="291" as="sourcePoint"/>
+                        <mxPoint x="483" y="291" as="targetPoint"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="m6" edge="1" parent="1" style="endArrow=block;html=1;rounded=0;strokeColor=#001135;fontColor=#001135;fontFamily=Google Sans;fontSize=11" value="&lt;font face=&quot;Verdana&quot; style=&quot;font-size: 10px;&quot;&gt;Server HTTPS token exchange and JWKS&lt;/font&gt;">
+                    <mxGeometry relative="1" x="-0.0435" as="geometry">
+                        <mxPoint as="offset"/>
+                        <mxPoint x="480" y="332" as="sourcePoint"/>
+                        <mxPoint x="710" y="332" as="targetPoint"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="m7" edge="1" parent="1" style="endArrow=open;html=1;rounded=0;strokeColor=#001135;fontColor=#001135;dashPattern=8 8;fontFamily=Google Sans;fontSize=11" value="&lt;font face=&quot;Verdana&quot;&gt;First broker login (if new federated user)&lt;/font&gt;">
+                    <mxGeometry relative="1" as="geometry">
+                        <mxPoint x="480" y="367" as="sourcePoint"/>
+                        <mxPoint x="110" y="367" as="targetPoint"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="m8" edge="1" parent="1" style="endArrow=open;html=1;rounded=0;strokeColor=#001135;fontColor=#001135;dashPattern=8 8;fontFamily=Google Sans;fontSize=11" value="&lt;font face=&quot;Verdana&quot;&gt;Session established&lt;/font&gt;">
+                    <mxGeometry relative="1" as="geometry">
+                        <mxPoint x="478" y="416" as="sourcePoint"/>
+                        <mxPoint x="287" y="416" as="targetPoint"/>
+                    </mxGeometry>
+                </mxCell>
+            </root>
+        </mxGraphModel>
+    </diagram>
+</mxfile>

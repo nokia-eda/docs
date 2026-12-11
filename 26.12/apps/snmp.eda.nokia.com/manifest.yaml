@@ -1,0 +1,83 @@
+apiVersion: core.eda.nokia.com/v1
+kind: Manifest
+metadata:
+  name: snmp-traps
+spec:
+  group: snmp.eda.nokia.com
+  version: v1alpha1
+  title: SNMP Traps
+  author: Nokia
+  description: Sends traps to external destinations
+  image: ghcr.io/nokia-eda/apps/snmp:v8.999.0
+  gitPathPrefix: /
+  supportedCoreVersions:
+    - "v7.0"
+  appInfo:
+    readme: snmptraps/README.md
+    documentation: snmptraps/docs
+    license: LICENSE
+    screenshots:
+      - snmptraps/assets/screenshot1.png
+      - snmptraps/assets/screenshot2.png
+    categories:
+      - "integrations"
+    settings: snmptraps/settings/openapi/eda_oas_snmp.eda.nokia.com_appsettings.json
+  components:
+    - crd:
+        path: snmptraps/crds/snmp.eda.nokia.com_destinations.yaml
+        schema: snmptraps/openapiv3/eda_oas_snmp.eda.nokia.com_destinations.json
+        namespaced: true
+        api:
+          expose: readWrite
+        ui:
+          category: Snmptraps
+          name: Destination
+        kubernetes:
+          exportPolicy: all
+          importPolicy: spec
+    - crd:
+        path: snmptraps/crds/snmp.eda.nokia.com_trapgroups.yaml
+        schema: snmptraps/openapiv3/eda_oas_snmp.eda.nokia.com_trapgroups.json
+        namespaced: true
+        api:
+          expose: readWrite
+        ui:
+          category: Snmptraps
+          name: Trap group
+        kubernetes:
+          exportPolicy: all
+          importPolicy: spec
+    - crd:
+        path: snmptraps/crds/snmp.eda.nokia.com_clusterdestinations.yaml
+        schema: snmptraps/openapiv3/eda_oas_snmp.eda.nokia.com_clusterdestinations.json
+        namespaced: false
+        api:
+          expose: readWrite
+        ui:
+          category: Snmptraps
+          name: Cluster destination
+        kubernetes:
+          exportPolicy: all
+          importPolicy: spec
+    - crd:
+        path: snmptraps/crds/snmp.eda.nokia.com_clustertrapgroups.yaml
+        schema: snmptraps/openapiv3/eda_oas_snmp.eda.nokia.com_clustertrapgroups.json
+        namespaced: false
+        api:
+          expose: readWrite
+        ui:
+          category: Snmptraps
+          name: Cluster trap group
+        kubernetes:
+          exportPolicy: all
+          importPolicy: spec
+    - cr:
+        path: snmptraps/operators/controller/config/deployment.yaml
+    - i18n:
+        path: snmptraps/i18n/en_US.json
+  dependencies:
+    - container:
+        name: snmp-traps-controller
+        image: registry.eda.dev/snmptraps/operators/controller:latest
+    - file:
+        path: snmptraps/api

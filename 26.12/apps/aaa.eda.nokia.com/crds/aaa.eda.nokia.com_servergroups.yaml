@@ -1,0 +1,220 @@
+---
+apiVersion: apiextensions.k8s.io/v1
+kind: CustomResourceDefinition
+metadata:
+  annotations:
+    controller-gen.kubebuilder.io/version: v0.23.0
+  name: servergroups.aaa.eda.nokia.com
+spec:
+  group: aaa.eda.nokia.com
+  names:
+    kind: ServerGroup
+    listKind: ServerGroupList
+    plural: servergroups
+    singular: servergroup
+  scope: Namespaced
+  versions:
+  - name: v1
+    schema:
+      openAPIV3Schema:
+        description: ServerGroup is the Schema for the servergroups API
+        properties:
+          apiVersion:
+            description: |-
+              APIVersion defines the versioned schema of this representation of an object.
+              Servers should convert recognized schemas to the latest internal value, and
+              may reject unrecognized values.
+              More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources
+            type: string
+          kind:
+            description: |-
+              Kind is a string value representing the REST resource this object represents.
+              Servers may infer this from the endpoint the client submits requests to.
+              Cannot be updated.
+              In CamelCase.
+              More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
+            type: string
+          metadata:
+            type: object
+          spec:
+            properties:
+              aaaServers:
+                description: The AAA servers that are part of this ServerGroup.
+                items:
+                  properties:
+                    address:
+                      description: Address of the AAA server, must be either IPv4
+                        or IPv6, or an FQDN.
+                      type: string
+                    secret:
+                      description: Secret used for the AAA server.
+                      type: string
+                  required:
+                  - address
+                  - secret
+                  type: object
+                type: array
+                x-kubernetes-list-map-keys:
+                - address
+                x-kubernetes-list-type: map
+              nodeGroupSelectors:
+                description: Label selector for NodeGroup resources to deploy on the
+                  node for this ServerGroup.
+                items:
+                  type: string
+                type: array
+                x-kubernetes-list-type: set
+              nodeGroups:
+                description: Which NodeGroup resources to deploy on the node for this
+                  ServerGroup.
+                items:
+                  type: string
+                type: array
+                x-kubernetes-list-type: set
+              radius:
+                description: RADIUS parameters.
+                properties:
+                  accountingPort:
+                    default: 1813
+                    description: Accounting port of the Radius server(s).
+                    format: int32
+                    maximum: 65535
+                    minimum: 1
+                    type: integer
+                  authenticationPort:
+                    default: 1812
+                    description: Authentication port of the Radius server(s).
+                    format: int32
+                    maximum: 65535
+                    minimum: 1
+                    type: integer
+                  retransmitAttempts:
+                    description: Retransmit attempts per Radius server.
+                    format: int32
+                    maximum: 10
+                    minimum: 1
+                    type: integer
+                type: object
+              router:
+                description: Name of the Router custom resource used to reach the
+                  AAA servers.
+                type: string
+              routerKind:
+                description: Kind of the router used to reach the AAA servers.
+                enum:
+                - DefaultRouter
+                - ManagementRouter
+                - Router
+                type: string
+              sourceInterface:
+                description: Interface to use as the source of AAA traffic. If none
+                  is specified, the node's default behavior is used.
+                type: string
+              sourceInterfaceKind:
+                description: Kind of interface to use as the source of AAA traffic.
+                enum:
+                - IRBInterface
+                - RoutedInterface
+                - DefaultInterface
+                - SystemInterface
+                type: string
+              tacacs:
+                description: TACACS+ parameters.
+                properties:
+                  port:
+                    default: 49
+                    description: Tacacs server port.
+                    format: int32
+                    maximum: 65535
+                    minimum: 0
+                    type: integer
+                  privLvlAuthorization:
+                    description: Whether to enable TACACS+ privilege level authorization.
+                    type: boolean
+                  vsaServiceRequests:
+                    description: Vendor-specific attribute service requests sent to
+                      the TACACS+ server.
+                    properties:
+                      commandAuthorization:
+                        description: Allows the TACACS+ server to send per-command
+                          CLI authorization rules.
+                        type: boolean
+                      grpcAuthorization:
+                        description: Allows the TACACS+ server to specify which gRPC
+                          operations the user may invoke. Only supported on SR OS.
+                        type: boolean
+                      localProfile:
+                        description: Allows the TACACS+ server to specify which local
+                          profile associated with a NodeGroup the user should use.
+                          Only supported on SR OS.
+                        type: boolean
+                      netconfAuthorization:
+                        description: Allows the TACACS+ server to specify which NETCONF
+                          operations and RPCs the user may invoke.
+                        type: boolean
+                      pathAuthorization:
+                        description: Allows the TACACS+ server to specify which YANG
+                          paths the user can access. Only supported on SR Linux.
+                        type: boolean
+                      serviceAuthorization:
+                        description: Allows the TACACS+ server to specify which services
+                          the user can use. Only supported on SR Linux.
+                        type: boolean
+                    type: object
+                type: object
+              timeoutSeconds:
+                description: Timeout in seconds that the node will wait for a response
+                  from the AAA server before retrying or continuing to the next server
+                  in the group.
+                format: int32
+                maximum: 90
+                minimum: 1
+                type: integer
+              type:
+                description: Select the type of all servers in the ServerGroup. Can
+                  either be Radius or Tacacs.
+                enum:
+                - RADIUS
+                - TACACS
+                type: string
+            required:
+            - routerKind
+            - type
+            type: object
+          status:
+            description: ServerGroupStatus defines the observed state of ServerGroup.
+            properties:
+              health:
+                description: Indicates the health score of the ServerGroup. The health
+                  score of the ServerGroup is determined by the aggregate health score
+                  of all servers in this group on all nodes.
+                format: int32
+                maximum: 100
+                type: integer
+              healthScoreReason:
+                description: Indicates the reason for the health score.
+                type: string
+              lastChange:
+                description: The time when the state of the resource last changed.
+                type: string
+              nodes:
+                description: List of nodes this ServerGroup has been applied to
+                items:
+                  type: string
+                type: array
+              operationalState:
+                description: Operational state of the ServerGroup.  The operational
+                  state of the ServerGroup is determined by monitoring the operational
+                  state of all servers in this group on all nodes.
+                enum:
+                - Up
+                - Down
+                - Degraded
+                - Unknown
+                type: string
+            type: object
+        type: object
+    served: true
+    storage: true
+    subresources:
+      status: {}

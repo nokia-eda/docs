@@ -1,0 +1,159 @@
+apiVersion: core.eda.nokia.com/v1
+kind: Manifest
+metadata:
+  name: microsegmentation
+spec:
+  appInfo:
+    categories:
+      - security
+    documentation: microsegmentation/docs
+  author: Nokia
+  dependencies:
+    - file:
+        path: utils/
+    - file:
+        path: core/pysrc
+    - file:
+        path: common/
+    - file:
+        path: microsegmentation/api
+    - file:
+        path: microsegmentation/intents
+    - file:
+        path: services/api/v2/pysrc
+    - file:
+        path: filters/api/v1/pysrc
+    - file:
+        path: filters/intents/common/filterqoscommon.py
+    - file:
+        path: protocols/api/v2/pysrc
+    - file:
+        path: routingpolicies/api/v1/pysrc
+    - file:
+        path: microsegmentation/api/v1alpha1/pysrc
+    - container:
+        image: registry.eda.dev/microsegmentation/workflows/grouptagpoolsetup:latest
+        name: grouptagpoolsetup
+  description: Micro segmentation
+  group: microsegmentation.eda.nokia.com
+  image: ghcr.io/nokia-eda/apps/microsegmentation:v8.999.0
+  requirements:
+    - appId: services.eda.nokia.com
+      version: v8.999.0
+    - appId: routingpolicies.eda.nokia.com
+      version: v8.999.0
+    - appId: interfaces.eda.nokia.com
+      version: v8.999.0
+    - appId: components.eda.nokia.com
+      version: v8.999.0
+  supportedCoreVersions:
+    - "v7.0"
+  supportedEndpoints:
+    - "srl:26.3.*"
+    - "srl:26.7.*"
+    - "srl:26.10.*"
+  title: Micro Segmentation
+  version: v1alpha1
+  components:
+    - cr:
+        path: microsegmentation/workflows/grouptagpoolsetup/core_v1_flowdefinition.yaml
+    - crd:
+        api:
+          expose: readWrite
+        path: microsegmentation/crds/microsegmentation.eda.nokia.com_grouptagpoolsetups.yaml
+        schema: microsegmentation/openapiv3/eda_oas_microsegmentation.eda.nokia.com_grouptagpoolsetups.json
+        workflow: true
+        namespaced: true
+        ui:
+          name: Group tag pool setup
+    - crd:
+        api:
+          expose: readWrite
+        path: microsegmentation/crds/microsegmentation.eda.nokia.com_grouptags.yaml
+        schema: microsegmentation/openapiv3/eda_oas_microsegmentation.eda.nokia.com_grouptags.json
+        ui:
+          category: Micro segmentation
+          name: Group tags
+          icon: Tag
+    - crd:
+        api:
+          expose: readWrite
+        path: microsegmentation/crds/microsegmentation.eda.nokia.com_associationpolicies.yaml
+        schema: microsegmentation/openapiv3/eda_oas_microsegmentation.eda.nokia.com_associationpolicies.json
+        ui:
+          category: Micro segmentation
+          name: Group tag association policies
+          icon: ProfileAssign
+    - crd:
+        api:
+          expose: readWrite
+        path: microsegmentation/crds/microsegmentation.eda.nokia.com_microsegmentationpolicies.yaml
+        schema: microsegmentation/openapiv3/eda_oas_microsegmentation.eda.nokia.com_microsegmentationpolicies.json
+        ui:
+          category: Micro segmentation
+          name: Micro segmentation policies
+          icon: FilterAdd
+    - cr:
+        path: microsegmentation/resources/group-tag-pool-global.yaml
+    - cr:
+        path: microsegmentation/resources/group-tag-pool-local.yaml
+    - cr:
+        path: microsegmentation/resources/group-tag-no-tag.yaml
+    - script:
+        path: microsegmentation/intents/grouptag/config_intent.py
+        trigger:
+          kind: GroupTag
+        type: config
+    - script:
+        path: microsegmentation/intents/microsegmentationpolicy/config_intent.py
+        trigger:
+          kind: MicroSegmentationPolicy
+        type: config
+    - script:
+        path: microsegmentation/intents/associationpolicy/config_intent.py
+        trigger:
+          kind: AssociationPolicy
+        type: config
+    - crd:
+        api:
+          expose: none
+        path: microsegmentation/crds/microsegmentation.eda.nokia.com_associationpolicystates.yaml
+        schema: microsegmentation/openapiv3/eda_oas_microsegmentation.eda.nokia.com_associationpolicystates.json
+    - crd:
+        api:
+          expose: none
+        path: microsegmentation/crds/microsegmentation.eda.nokia.com_microsegmentationpolicystates.yaml
+        schema: microsegmentation/openapiv3/eda_oas_microsegmentation.eda.nokia.com_microsegmentationpolicystates.json
+    - crd:
+        api:
+          expose: none
+        path: microsegmentation/crds/microsegmentation.eda.nokia.com_grouptagstates.yaml
+        schema: microsegmentation/openapiv3/eda_oas_microsegmentation.eda.nokia.com_grouptagstates.json
+    - script:
+        path: microsegmentation/intents/grouptagstate/state_intent.py
+        trigger:
+          kind: GroupTagState
+        type: state
+    - script:
+        path: microsegmentation/intents/microsegmentationpolicystate/state_intent.py
+        trigger:
+          kind: MicroSegmentationPolicyState
+        type: state
+    - view:
+        path: microsegmentation/ui/grouptag-dashboard.json
+        ui:
+          category: Micro segmentation
+          name: Group tags
+    - view:
+        path: microsegmentation/ui/microsegmentationpolicy-dashboard.json
+        ui:
+          category: Micro segmentation
+          name: Micro segmentation policies
+    - i18n:
+        path: microsegmentation/i18n/en_US.json
+    - dbSchema:
+        schema: microsegmentation/dbschema/openapi/eda_oas_microsegmentation.eda.nokia.com_microsegmentationpolicynetworkinstanceentrystatistics.json
+        table: .namespace.node.normal.microsegmentation_eda_nokia_com.v1alpha1.microsegmentationpolicy.statistics.networkinstance.entry
+    - dbSchema:
+        schema: microsegmentation/dbschema/openapi/eda_oas_microsegmentation.eda.nokia.com_grouptagestaterows.json
+        table: .namespace.node.normal.microsegmentation_eda_nokia_com.v1alpha1.grouptag

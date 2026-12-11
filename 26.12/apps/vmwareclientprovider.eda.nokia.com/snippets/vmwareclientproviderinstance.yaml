@@ -1,0 +1,12 @@
+apiVersion: vmwareclientprovider.eda.nokia.com/v1
+kind: VmwareClientProviderInstance
+metadata:
+  name: vcenter-01
+  namespace: eda-system
+spec:
+  namespace: eda
+  confidenceLevelOffset: 0
+  remoteConnectionDetails:
+    vcsaHost: vcenter.example.com
+    authSecretRef: my-vcenter-creds
+    vcsaTlsVerify: true

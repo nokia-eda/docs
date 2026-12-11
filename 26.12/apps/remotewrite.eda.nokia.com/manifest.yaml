@@ -1,0 +1,94 @@
+apiVersion: core.eda.nokia.com/v1
+kind: Manifest
+metadata:
+  name: remote-write
+spec:
+  group: remotewrite.eda.nokia.com
+  version: v1
+  title: Remote Write
+  description: This application exports metrics to Remote Server adhering to Prometheus Remote-Write Specifications v1.0.
+  image: ghcr.io/nokia-eda/apps/remotewrite:v8.999.0
+  author: Nokia
+  supportedCoreVersions:
+    - "v7.0"
+  appInfo:
+    readme: remotewrite/README.md
+    documentation: remotewrite/docs
+    license: LICENSE
+    screenshots:
+      - remotewrite/assets/screenshot1.png
+      - remotewrite/assets/screenshot2.png
+    categories:
+      - "integrations"
+    settings: remotewrite/settings/openapi/eda_oas_remotewrite.eda.nokia.com_appsettings.json
+  components:
+    - crd:
+        path: remotewrite/crds/remotewrite.eda.nokia.com_destinations.yaml
+        schema: remotewrite/openapiv3/eda_oas_remotewrite.eda.nokia.com_destinations.json
+        namespaced: true
+        api:
+          expose: readWrite
+        ui:
+          category: RemoteWrite
+          name: Destinations
+        kubernetes:
+          exportPolicy: all
+          importPolicy: all
+        conversionScript: remotewrite/api/v1alpha1/pysrc/conversion_v1.py
+    - crd:
+        path: remotewrite/crds/remotewrite.eda.nokia.com_clusterdestinations.yaml
+        schema: remotewrite/openapiv3/eda_oas_remotewrite.eda.nokia.com_clusterdestinations.json
+        namespaced: false
+        api:
+          expose: readWrite
+        ui:
+          category: RemoteWrite
+          name: Cluster destinations
+        kubernetes:
+          exportPolicy: all
+          importPolicy: all
+        conversionScript: remotewrite/api/v1alpha1/pysrc/conversion_v1.py
+    - crd:
+        path: remotewrite/crds/remotewrite.eda.nokia.com_exports.yaml
+        schema: remotewrite/openapiv3/eda_oas_remotewrite.eda.nokia.com_exports.json
+        namespaced: true
+        api:
+          expose: readWrite
+        ui:
+          category: RemoteWrite
+          name: Exporters
+        kubernetes:
+          exportPolicy: all
+          importPolicy: all
+        conversionScript: remotewrite/api/v1alpha1/pysrc/conversion_v1.py
+    - crd:
+        path: remotewrite/crds/remotewrite.eda.nokia.com_clusterexports.yaml
+        schema: remotewrite/openapiv3/eda_oas_remotewrite.eda.nokia.com_clusterexports.json
+        namespaced: false
+        api:
+          expose: readWrite
+        ui:
+          category: RemoteWrite
+          name: Cluster exporters
+        kubernetes:
+          exportPolicy: all
+          importPolicy: all
+        conversionScript: remotewrite/api/v1alpha1/pysrc/conversion_v1.py
+    - cr:
+        path: remotewrite/operators/controller/config/deployment.yaml
+    - cr:
+        path: remotewrite/operators/controller/config/service.yaml
+    - cr:
+        path: remotewrite/manifests/webhooks.yaml
+    - cr:
+        path: remotewrite/alarms/alarms.yaml
+    - i18n:
+        path: remotewrite/i18n/en_US.json
+  dependencies:
+    - container:
+        name: remote-write-controller
+        image: registry.eda.dev/remotewrite/operators/controller:latest
+    - file:
+        path: remotewrite/api/v1alpha1/pysrc
+    - file:
+        path: remotewrite/api
