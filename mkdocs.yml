@@ -12,6 +12,7 @@ nav:
   - Installation:
       - software-install/index.md
       - Preparing for installation: software-install/preparing-for-installation.md
+      - Supported Kubernetes versions: software-install/kubernetes-compatibility.md
       - Air-gapped setup:
           - software-install/air-gapped/index.md
           - Asset bundles: software-install/air-gapped/asset-bundles.md
