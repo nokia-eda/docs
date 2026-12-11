@@ -1,6 +1,6 @@
-# Setting up the EDA virtual machine nodes
+# Setting up the Nokia EDA virtual machine nodes
 
-This section describes how to the prepare the configurations file, generate the configuration files, and deploy the Talos virtual machines.
+This section describes how to prepare the configuration file, generate the configuration files, and deploy the Talos virtual machines.
 
 ## Preparing the EDAADM configuration file
 
@@ -9,6 +9,8 @@ The `edaadm` tool helps with the creation of the necessary machine configuration
 ## EDAADM configuration file fields
 
 The EDAADM configuration file is a YAML file that describes your Talos Kubernetes environment. You can use it to configure the different nodes and the general Kubernetes cluster environment.
+
+> For better readability, hover on the top right corner of the table header and click the "Expand table" icon.
 
 /// html | table
 //// html | th[style='text-align: center;']
@@ -23,18 +25,34 @@ Description
 `version`
 /////
 ///// html | td
-The version of the EDA environment to be deployed.  
-Example: 25.4.1
+The version of the Nokia EDA environment to be deployed.  
+Example: -{{ eda_version }}-
+/////
+////
+
+//// html | tr
+///// html | td[style='white-space: nowrap;']
+`clusterName`
+/////
+///// html | td
+The name of your Nokia EDA environment.  
+Example: `eda-production-cluster`
 /////
 ////
 
 //// html | tr
 ///// html | td
-`clusterName`
+`platform`
 /////
 ///// html | td
-The name of your EDA environment.  
-Example: `eda-production-cluster`
+The Talos platform the nodes are deployed on. Required. `edaadm generate` fails validation when the field is missing or is not a valid Talos platform.
+
+* `nocloud`: KVM (the configuration is delivered in the cloud-init ISO created by `edaadm make-iso`).
+* `vmware`: VMware vSphere (the configuration is delivered in the OVA properties).
+
+The platform selects the Talos installer image written to `machine.install.image` in the generated machine configuration, and it must match the platform of the [VM Talos boot media](../preparing-for-installation.md#download-the-vm-talos-boot-media) the VMs boot from.
+
+Example: `nocloud`
 /////
 ////
 
@@ -61,16 +79,16 @@ Example: `eda-node01`
 ///////
 
 /////// html | tr
-//////// html | td
+//////// html | td[style='white-space: nowrap;']
 `endpoint`
 ////////
 //////// html | td
-The IP address on which the node is reachable for Talos to control. Optional.
+The IP address on which the node is reachable for Talos to control.
 ////////
 ///////
 
 /////// html | tr
-//////// html | td
+//////// html | td[style='white-space: nowrap;']
 `interfaces`
 ////////
 //////// html | td
@@ -100,10 +118,8 @@ A list of interfaces present in the node, each with the following settings:
 
     * `source`: a source interface for the route to apply to. Optional.
 
-* `deviceSelector`: specifies how to select the device associated with this interface.
-    * `busPath`: a PCI buspath that can contain wildcards. Optional.
-
-    * `hardwareAddr`: a MAC address that can contain wildcards. Optional.
+* `deviceSelector`: CEL expression that specifies how to select the device associated with this interface.
+    Example: `'"3a:9a:65:c6:1c:16" == mac(link.permanent_addr)'`
 ////////
 ///////
 
@@ -118,7 +134,7 @@ Identifies the disks available in the node:
 
     Typically `/dev/sda` or `/dev/vda`, depending on the hypervisor platform
 
-* `storage`: Optional disk for use with nodes that are to be part of the storage cluster.
+* `storage`: Optional disk for use with nodes that are to be part of the Rook Ceph storage cluster. Set it on exactly one node (non-production deployments) or on three or more nodes (production deployments). `edaadm generate` fails validation when exactly two nodes define a storage disk. The storage disk can be on any node, control plane or worker.
 ////////
 ///////
 
@@ -143,6 +159,19 @@ The Kubernetes-specific configuration. The following parameters define the Kuber
 
 /////// html | tr
 //////// html | td
+`version`
+////////
+//////// html | td
+Controls the Kubernetes version to be deployed.
+
+Optional. Defaults to the Kubernetes version controlled by the Talos version provided by the `edaadm`. See `edaadm` [Talos Kubernetes version matrix](../index.md#talos-kubernetes) for the matching Kubernetes version.
+
+Example: `1.36.2`
+////////
+///////
+
+/////// html | tr
+//////// html | td
 `stack`
 ////////
 //////// html | td
@@ -154,7 +183,7 @@ Indicates the network stack to support. Values: `ipv4`, `ipv6`, or `dual`.
 
 * For dual-stack deployments, set to `dual`. Only one value can be specified for the VIP (`.k8s.vip.ipv4` or `.k8s.vip.ipv6`) address and the set value will be used to set the Talos Virtual IP (VIP) address.
 
-IPv6 and dual-stack are supported from EDA 25.8.2 onwards.
+IPv6 and dual-stack are supported from Nokia EDA 25.8.2 onwards.
 ////////
 ///////
 
@@ -163,7 +192,7 @@ IPv6 and dual-stack are supported from EDA 25.8.2 onwards.
 `vip`
 ////////
 //////// html | td
-The [Virtual IP (VIP) address](https://www.talos.dev/v1.9/talos-guides/network/vip/) used for Kubernetes API access and the interfaces to which they should be attached in the control plane nodes. Choose the value depending on the IP stack in use:
+The [Virtual IP (VIP) address](https://docs.siderolabs.com/talos/-{{ talos_version }}-/networking/vip) used for Kubernetes API access and the interfaces to which they should be attached in the control plane nodes. Choose the value depending on the IP stack in use:
 
 * `interface`: the interface to which the VIP is attached on the nodes.
 
@@ -181,7 +210,7 @@ The [Virtual IP (VIP) address](https://www.talos.dev/v1.9/talos-guides/network/v
 ///////
 
 /////// html | tr
-//////// html | td
+//////// html | td[style='white-space: nowrap;']
 `primaryNode`
 ////////
 //////// html | td
@@ -238,7 +267,7 @@ Network settings for the nodes:
 * `validSubnets`: the list of IPv4 and/or IPv6 subnets used by the k8s nodes.
     Can be used to force the node convergence in a multi-nic environment to a single or a set of subnets.  
     Also sets the subnet over which etcd should converge, perform heartbeats and leader election.  
-    This property in the adm configuration sets the following talos [machine config properties](https://www.talos.dev/v1.9/introduction/prodnotes/#multihoming-and-etcd):  
+    This property in the adm configuration sets the following talos [machine config properties](https://docs.siderolabs.com/talos/-{{talos_version}}-/networking/multihoming):  
       - `cluster.k8s.etcd.advertisedSubnets`
       - `machine.kubelet.nodeIP.validSubnets`
 
@@ -308,7 +337,7 @@ Example:
     - --iface=eth0
     ```
 
-A common use case is to specify the interface used by flannel when the default route is not set up or the CNI needs to bound to a specific interface due to security or operational reasons.
+A common use case is to specify the interface used by Flannel when the default route is not set up or the CNI needs to be bound to a specific interface due to security or operational reasons.
 ////////
 ///////
 
@@ -359,7 +388,7 @@ A list of DNS servers specified under the following sub-element:
 `certBundle`
 ////////
 //////// html | td
-An optional set of PEM-formatted certificates that need to be trusted; this setting is used for trust external services.
+An optional set of PEM-formatted certificates that need to be trusted; this setting is used to trust external services.
 ////////
 ///////
 
@@ -368,7 +397,7 @@ An optional set of PEM-formatted certificates that need to be trusted; this sett
 `mirror`
 ////////
 //////// html | td
-Only needed for Air-gapped environment, following settings can be set:
+Required only for air-gapped environments. You can set the following settings:
 
 * `name`: The name of the mirror
 * `url`: The URL of the mirror
@@ -396,11 +425,43 @@ Only needed for Air-gapped environment, following settings can be set:
 <!-- k8s descr cell end -->
 ////
 <!-- k8s row end -->
+<!-- logging row start -->
+//// html | tr
+///// html | td
+`logging`
+/////
+<!-- logging descr cell start -->
+///// html | td
+Talos [logging](https://docs.siderolabs.com/talos/-{{ talos_version }}-/configure-your-talos-cluster/logging-and-telemetry/logging#sending-logs) configuration settings:
+
+<!-- logging sub-table start -->
+////// html | table
+
+/////// html | tr
+//////// html | td[style='white-space: nowrap;']
+`destinations`
+////////
+//////// html | td
+A list of logging destinations to which the Talos logs should be sent. Consult the [Talos logging documentation](https://docs.siderolabs.com/talos/-{{ talos_version }}-/configure-your-talos-cluster/logging-and-telemetry/logging#sending-logs) for the supported logging destinations options. Example:
+
+```yaml
+- endpoint: "udp://127.0.0.1:12345/"
+  format: "json_lines"
+- endpoint: "tcp://host:5044/"
+  format: "json_lines"
+```
+
+////////
+///////
+//////
+/////
+////
+<!-- logging row end -->
 ///
 
 ### Example EDAADM configuration file
 
-The following examples show an EDAADM configuration file for a 6-node Kubernetes cluster. For a standard Internet based installation, as well as for an Air-gapped installation. These are the same two files, with only the `mirror` addition on the second tab/file.
+The following examples show an EDAADM configuration file for a 6-node Kubernetes cluster for a standard Internet-based installation, as well as for an air-gapped installation. These are the same two files, with only the `mirror` addition on the second tab/file.
 
 /// tab | Internet based installation
 
@@ -430,6 +491,8 @@ The following examples show an EDAADM configuration file for a 6-node Kubernetes
 
 ///
 
+Save the EDAADM configuration file with a name that is unique for your deployment. The file name used in the examples is `eda-6-node.yaml`.
+
 ## Generating the Talos machine configurations
 
 After creating the EDAADM configuration file, the next step is to generate all the configuration files that are necessary to deploy the Kubernetes environment using Talos.
@@ -437,38 +500,50 @@ After creating the EDAADM configuration file, the next step is to generate all t
 Use the `edaadm` tool to generate the deployment files.
 
 ```bash
-edaadm generate -c eda-input-6-node.yaml
+edaadm generate -c eda-6-node.yaml
 ```
 
 <div class="embed-result">
 ```
-$ edaadm generate -c eda-input-6-node.yaml
-ConfigFile is eda-input-6-node.yaml
+$ edaadm generate -c eda-6-node.yaml
+ →  ConfigFile is eda-6-node.yaml
 ...
-[1/4] Validating Machines
-[1/4] Validated Machines
-[2/4] Validating PrimaryNode
-[2/4] Validated PrimaryNode
-[3/4] Validating Endpoint URL
-[3/4] Validated Endpoint URL
-[4/4] Validating Virtual IP
-[4/4] Validated Virtual IP
-[  OK  ] Spec is validated
-Generating secrets for eda-compute-cluster
-Created eda-compute-cluster/secrets.yaml
+ •  [1/9] Validating Platform
+ ✓  [1/9] Validated Platform
+ •  [2/9] Validating Machines
+ ✓  [2/9] Validated Machines
+ •  [3/9] Validating Machine K8s roles
+ ✓  [3/9] Validated Machine K8s roles
+ •  [4/9] Validating Primary Node
+ ✓  [4/9] Validated Primary Node
+ •  [5/9] Validating Endpoint URL
+ ✓  [5/9] Validated Endpoint URL
+ •  [6/9] Validating K8S Version
+ ✓  [6/9] Validated K8S Version
+ •  [7/9] Validating Stack
+ ✓  [7/9] Validated Stack
+ •  [8/9] Validating Virtual IP
+ ✓  [8/9] Validated Virtual IP
+ •  [9/9] Validating Storage
+ ✓  [9/9] Validated Storage
+ ✓  Spec is validated
+ ↳  Generating secrets for eda-compute-cluster
+ →  Created eda-compute-cluster/secrets.yaml
 generating PKI and tokens
-Created eda-compute-cluster/eda-node01.yaml
-Created eda-compute-cluster/talosconfig.yaml
+ →  Created eda-compute-cluster/eda-node01.yaml
+ →  Created eda-compute-cluster/talosconfig.yaml
 generating PKI and tokens
-Created eda-compute-cluster/eda-node02.yaml
+ →  Created eda-compute-cluster/eda-node02.yaml
 generating PKI and tokens
-Created eda-compute-cluster/eda-node03.yaml
+ →  Created eda-compute-cluster/eda-node03.yaml
 generating PKI and tokens
-Created eda-compute-cluster/eda-node04.yaml
+ →  Created eda-compute-cluster/eda-node04.yaml
 generating PKI and tokens
-Created eda-compute-cluster/eda-node05.yaml
+ →  Created eda-compute-cluster/eda-node05.yaml
 generating PKI and tokens
-Created eda-compute-cluster/eda-node06.yaml
+ →  Created eda-compute-cluster/eda-node06.yaml
+ →  Created eda-compute-cluster/rook-ceph-operator-values.yaml
+ →  Created eda-compute-cluster/rook-ceph-cluster-values.yaml
 ```
 </div>
 
@@ -479,17 +554,32 @@ The configuration files created by the `edaadm` tool are used in the next steps 
 Nokia strongly recommends that you store these files securely and keep a backup.
 ///
 
+The `edaadm generate` command creates the Talos configuration file (`talosconfig.yaml`), among other files. The Talos configuration file contains the client certificate for the Talos API. The lifetime of this certificate is 1 year by default. If you need to change the lifetime of the client's certificate, run the `edaadm generate` command with the `--client-cert-duration` flag:
+
+```bash
+# client certificate lifetime set to 1 hour
+edaadm generate -c <edaadm config file> --client-cert-duration 1h
+
+# client certificate lifetime set to 10 minutes
+edaadm generate -c <edaadm config file> --client-cert-duration 10m
+```
+
 ## Deploying the Talos virtual machines
 
-This section provides the procedures for deploying an EDA node as a virtual machine on KVM or VMware vSphere.
-
-### Creating the VM on bridged networks on KVM
-
-Complete the following steps to deploy an EDA node as a virtual machine on KVM. These steps are executed on the RedHat Enterprise Linux or Rocky Linux hypervisor directly. The steps below assume the deployment of the eda-node01 virtual machine as per the above configuration file. Ensure that you use the correct machine configuration file generated by the `edaadm` tool.
+This section provides the procedures for deploying a Nokia EDA node as a virtual machine on KVM or VMware vSphere.
 
 /// admonition | Note
     type: subtle-note
-This procedure expects two networks to be available on the KVM hypervisors. The OAM network is referred to as br0 and the fabric management network is referred to as br1. Both of these networks are standard Linux bridge networks. If you use only one interface, adapt Step `7` to only use the br0 network only.
+The boot media for these VMs were downloaded while [preparing for installation](../preparing-for-installation.md#download-the-vm-talos-boot-media). `edaadm boot-media prepare` saves them under `boot-media/compute-node/`: `nocloud-amd64.iso` for KVM and `vmware-amd64.ova` for VMware vSphere.
+///
+
+### Creating the VM on bridged networks on KVM
+
+Complete the following steps to deploy a Nokia EDA node as a virtual machine on KVM. These steps are executed directly on the Red Hat Enterprise Linux or Rocky Linux hypervisor. The steps below assume the deployment of the `eda-node01` virtual machine as per the above configuration file. Ensure that you use the correct machine configuration file generated by the `edaadm` tool.
+
+/// admonition | Note
+    type: subtle-note
+This procedure expects two networks to be available on the KVM hypervisors. The OAM network is referred to as `br0` and the fabric management network is referred to as `br1`. Both of these networks are standard Linux bridge networks. If you use only one interface, adapt the `virt-install` command in step 4 to use only the `br0` network.
 ///
 
 /// html | div.steps
@@ -501,62 +591,49 @@ This procedure expects two networks to be available on the KVM hypervisors. The 
     yum install virt-install
     ```
 
-2. Verify that the ISO image downloaded in [Downloading the KVM image](../preparing-for-installation.md#downloading-the-kvm-image) is available on the hypervisor.
-3. Copy the machine configuration file generated for this specific node to a file called user-data.
+2. Verify that the `nocloud-amd64.iso` boot media from [Download the VM Talos boot media](../preparing-for-installation.md#download-the-vm-talos-boot-media) is available on the hypervisor.
+3. Create the cloud-init ISO file for the Nokia EDA nodes.
 
-    ```
-    cp eda-node01-control-plane.yaml user-data 
-    ```
+    Use the `edaadm` tool to generate the cloud-init files for the Nokia EDA nodes using the edaadm configuration file:
 
-4. Create a file called meta-data for the node.
-    Use the appropriate instance-id and local-hostname values.
-
-    ```
-    instance-id: eda-node01 
-    local-hostname: eda-node01 
+    ```bash
+    edaadm make-iso -c eda-6-node.yaml #(1)!
     ```
 
-5. Create a file called `network-config` for the node.
+    1. Where `eda-6-node.yaml` is the name of the EDAADM configuration file for your Nokia EDA deployment.
 
-    The file should have the following content:
+    The `<machine-name>-data.iso`[^1] file(s) will be created in the `<cluster-name>` folder containing the cloud-init information for all Nokia EDA VMs defined in the EDAADM configuration file:
 
-    ```
-    version: 2
-    ```
+    * `meta-data` file containing the instance-id and local-hostname values set to `.machines[*].name`
+    * `network-config` file containing `version: 2` key/value pair. Device types are not specified and will be defined by Talos.
+    * `user-data` file containing the Talos machine configuration file for the corresponding Nokia EDA VM.
 
-6. Create an ISO file containing the newly created files.
-    For ease of use, name the ISO file with the name of the node for which you are creating the ISO.
-
-    ```
-    mkisofs -o eda-node01-data.iso -V cidata -J -r meta-data network-config user-data 
-    ```
-
-7. Create the virtual machine.
-    This step uses both the newly created ISO file and the ISO file downloaded from the Talos Machine Factory.
+4. Create the virtual machine.
+    This step uses both the newly created cloud-init ISO file and the `nocloud-amd64.iso` boot media.
 
     ```
-    virt-install -n eda-node01 \ 
-    --description "Talos 1.9.2 vm for node eda-node01" \ 
-    --noautoconsole --os-type=generic \ 
-    --memory 65536 --vcpus 32 --cpu host \ 
-    --disk eda-node01-rootdisk.qcow2,format=qcow2,bus=virtio,size=100 \ 
-    --disk eda-node01-storagedisk.qcow2,format=qcow2,bus=virtio,size=300 \ 
-    --cdrom nocloud-amd64.iso \ 
-    --disk eda-node01-data.iso,device=cdrom \ 
-    --network bridge=br0,model=virtio \ 
+    virt-install -n eda-node01 \
+    --description "Talos vm for node eda-node01" \
+    --noautoconsole --os-type=generic \
+    --memory 65536 --vcpus 32 --cpu host \
+    --disk eda-node01-rootdisk.qcow2,format=qcow2,bus=virtio,size=100 \
+    --disk eda-node01-storagedisk.qcow2,format=qcow2,bus=virtio,size=300 \
+    --cdrom nocloud-amd64.iso \
+    --disk eda-node01-data.iso,device=cdrom \
+    --network bridge=br0,model=virtio \
     --network bridge=br1,model=virtio
     ```
 
     /// admonition | Note
         type: subtle-note
-    If the node is not a storage node, you can remove the second --disk line.
+    If the node is not a storage node, you can remove the second `--disk` line.
     ///
 
 ///
 
 ### Creating the VM on bridged networks on VMware vSphere
 
-Complete the following steps to deploy an EDA node as a virtual machine on VMware vSphere. The steps below assume the deployment of the eda-node01 virtual machine as per the above configuration file. Ensure that you are using the correct machine configuration file generated by the `edaadm` tool.
+Complete the following steps to deploy a Nokia EDA node as a virtual machine on VMware vSphere. The steps below assume the deployment of the `eda-node01` virtual machine as per the above configuration file. Ensure that you are using the correct machine configuration file generated by the `edaadm` tool.
 
 You can use one of the following methods to deploy the VM on VMware vSphere:
 
@@ -570,7 +647,7 @@ You can use one of the following methods to deploy the VM on VMware vSphere:
 
 /// admonition | Note
     type: subtle-note
-This procedure uses two networks (portgroups) to be available on the ESXi hypervisors. The OAM network is referred to as OAM and the fabric management network is referred to as FABRIC. Both of these networks can be standard PortGroups or distributed PortGroups. If you only use one network, you do not need to create a second interface on the VM.
+This procedure expects two networks (port groups) to be available on the ESXi hypervisors. The OAM network is referred to as OAM and the fabric management network is referred to as FABRIC. Both of these networks can be standard port groups or distributed port groups. If you only use one network, you do not need to create a second interface on the VM.
 ///
 
 /// html | div.steps
@@ -579,7 +656,7 @@ This procedure uses two networks (portgroups) to be available on the ESXi hyperv
 2. Display details about the OVA image.
 
     ```
-    ovftool vmware-amd64.ova 
+    ovftool vmware-amd64.ova
     ```
 
     <div class="embed-result">
@@ -629,20 +706,20 @@ This procedure uses two networks (portgroups) to be available on the ESXi hyperv
     ```
     </div>
 
-3. Create a base64 encoded hash from the Talos machine configuration for the node.
+3. Create a base64-encoded string from the Talos machine configuration for the node.
 
     In this example, the output is stored as an environment variable to make it easy to use in the command to deploy the image using the OVF Tool.
 
     ```
-    export NODECONFIG=$(base64 -i eda-node01-control-plane.yaml)
+    export NODECONFIG=$(base64 -w 0 -i eda-node01.yaml)
     ```
 
 4. Deploy the OVA image using the OVF Tool.
-    For details about command line arguments, see the OVF Tool documentation from the VMware website.
+    For details about command-line arguments, see the OVF Tool documentation from the VMware website.
 
     /// admonition | Note
         type: subtle-note
-    If you prefer using the VMware vCenter UI to create the virtual machines, use the regular method of deploying an OVA/OVF template. In this process, in the Customize template step, when you are prompted to provide the Inline Talos config, you must provide the base64 encoded data from the Talos machine configuration for the node. This very long string that is returned when you execute the base64 -i eda-node01.yaml command. Copy that long string and paste it into the field in the UI, then continue.
+    If you prefer using the VMware vCenter UI to create the virtual machines, use the regular method of deploying an OVA/OVF template. In this process, in the Customize template step, when you are prompted to provide the Inline Talos config, you must provide the base64-encoded data from the Talos machine configuration for the node. Use the string returned by the `base64 -i eda-node01.yaml` command and paste it into the field in the UI.
     ///
 
     ```
@@ -677,12 +754,15 @@ This procedure uses two networks (portgroups) to be available on the ESXi hyperv
     Make the following changes:
 
     * Increase the number of vCPU to 32.
-    * Increase the memory to 64G.
-    * Increase the main disk size to 100G. On boot, Talos automatically extends the file system.
-    * Optionally, if this VM is a storage node, add a new disk with a size of 300G.
-    * Optionally, add a second network interface and connect it to the FABRIC PortGroup.
-    * Enable 100% resource reservation for the CPU, memory and disk.
+    * Increase the memory to 64 GB.
+    * Set the NIC type to E1000 or disable hardware-assisted offloading as recommended in the [Talos documentation](https://docs.siderolabs.com/talos/-{{ talos_version }}-/platform-specific-installations/virtualized-platforms/vmware#validate-the-configuration-files).
+    * Increase the main disk size to 100 GB. On boot, Talos automatically extends the file system.
+    * Optionally, if this VM is a storage node, add a new disk with a size of 300 GB.
+    * Optionally, add a second network interface and connect it to the FABRIC port group.
+    * Enable 100% resource reservation for the CPU, memory, and disk.
 
 6. Power on the virtual machine.
 
 ///
+
+[^1]: For example, `eda-node01-data.iso` for the eda-node01 machine.

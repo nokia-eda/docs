@@ -1,6 +1,6 @@
 # Preparing for installation
 
-## Download the EDA Installation playground
+## Download the Nokia EDA installation playground
 
 Ensure that your Linux installation[^1] environment meets the requirements described in [Installation platform requirements](index.md#installation-platform-requirements).
 
@@ -10,21 +10,21 @@ Clone the playground repository to your tools-system.
 git clone https://github.com/nokia-eda/playground && cd playground 
 ```
 
-### Installing additional tools
+### Installing tools
 
-Download additional tools that can be used during the installation.
+Download the CLI tools that the installation process relies on.
 
 ```bash
 make download-tools
 ```
 
-As a result of this command, the `kind`, `kubectl`, `kpt`, and `yq` utilities will be installed in the `./tools` directory.
+As a result of this command, the `kind`, `edactl`, `kubectl`, `k9s`, `kpt`, `helm` and `yq` utilities will be installed in the `./tools` directory.
 
-### Obtaining the EDA packages
+### Obtaining the Nokia EDA packages
 
-EDA is packaged using the [Kubernetes Package Tool](https://kpt.dev) (kpt). EDA uses this package manager tool to install core EDA components. The installer downloads two kpt packages by downloading their relevant git repositories.
+Nokia EDA is packaged using the [Kubernetes Package Tool](https://kpt.dev) (kpt). Nokia EDA uses this package manager tool to install core Nokia EDA components. The installer downloads two kpt packages by downloading their relevant git repositories.
 
-To obtain the EDA package, enter the following command:
+To obtain the Nokia EDA package, enter the following command:
 
 ```
 make download-pkgs
@@ -32,8 +32,8 @@ make download-pkgs
 
 This command downloads the following git repositories to their respective directories:
 
-* EDA kpt package in the `eda-kpt` directory
-* EDA built-in catalog in the `catalog` directory
+* Nokia EDA kpt package in the `eda-kpt` directory
+* Nokia EDA built-in catalog in the `catalog` directory
 
 ## Download edaadm tools
 
@@ -45,7 +45,7 @@ Clone the EDAADM repository:
 git clone https://github.com/nokia-eda/edaadm && cd edaadm
 ```
 
-The CLI tool that orchestrates the configuration and installation of the EDA platform in a production environment is called `edaadm`. To download `edaadm` run the following command from the root of the `edaadm` repository:
+The CLI tool that orchestrates the configuration and installation of the Nokia EDA platform in a production environment is called `edaadm`. To download `edaadm` and the tools it relies on, run the following commands from the root of the `edaadm` repository:
 
 ```bash
 make -C bundles/ download-tools
@@ -57,67 +57,74 @@ This step downloads[^2] the `edaadm` CLI tool for your architecture in the `./bu
 sudo cp bundles/tools/edaadm* /usr/local/bin/edaadm
 ```
 
-<!-- After downloading the `edaadm` tool, download the tools for kpt. Go to the kpt directory in the `edaadm` repository.
+/// note | Upgrading <code>edaadm</code> tool
+Running the latest version of the `edaadm` tool is recommended. To upgrade the `edaadm` tool, perform `git pull` in the `edaadm` repository to update the local repository to the latest version and execute the `make -C bundles/ download-tools` command to download the latest available `edaadm` binary.
 
-```bash title="relative path assumes you are in the bundles directory"
-cd ../kpt
+This will download the latest `edaadm-<version>` binary to the `./bundles/tools` directory.  Copy it to the `/usr/local/bin` directory to replace the older version of the `edaadm` binary:
+
+```bash title="copying edaadm to /usr/local/bin"
+sudo cp bundles/tools/edaadm* /usr/local/bin/edaadm
+
 ```
 
-And download the tools for the kpt package.
+///
 
-```bash
-make download-tools
-```
+## Download the VM Talos boot media
 
-This step downloads the `kpt` and `kubectl` tools in the `edaadm/kpt/tools` directory. -->
+The Talos boot media is what the VMs boot from. It has the Talos version that the `edaadm` release deploys; see the [Talos Kubernetes version table](index.md#talos-kubernetes).
 
-## Download the Talos machine image
+Run `edaadm boot-media prepare` with the `--platform` flag that matches the environment in which you deploy the VMs. For an air-gapped installation, add the `--is-airgap` flag. That flag also builds the Assets VM boot media, so the media can be transferred with the other assets.
 
-The `edaadm` tool provides you with the URL to download the latest Talos machine image for use with VMware or KVM.
-
-To deploy the Talos Kubernetes environment, download the Talos Machine image based on the environment in which you want to deploy the VMs.
+/// admonition | Platform must match the edaadm configuration file
+    type: subtle-note
+The `--platform` value of `edaadm boot-media prepare` and the [`platform`](deploying-eda/setting-up-the-eda-virtual-machine-nodes.md#edaadm-configuration-file-fields) field of the edaadm configuration file must refer to the same platform.
+///
 
 ### Downloading the KVM image
 
-Use the `edaadm` tool to display the URL from where you can download the latest image for use with KVM for the supported Talos version.
+/// tab | Internet-connected
 
+```bash
+edaadm boot-media prepare --platform nocloud
 ```
-edaadm images --mach-type nocloud
+
+The command saves the boot media to the `boot-media/compute-node` directory, relative to the directory where you run the command. Boot the VMs from the `nocloud-amd64.iso` file.
+
+///
+
+/// tab | Air-gapped
+
+```bash
+edaadm boot-media prepare --platform nocloud --is-airgap
 ```
 
-<div class="embed-result">
-```{.text .no-copy .no-select}
-Schematic ID is :376567988ad370138ad8b2698212367b8edcb69b5fd68c80be1f2ec7d603b4ba
-Asset URLs are:
-https://factory.talos.dev/image/376567988ad370138ad8b2698212367b8edcb69b5fd68c80be1f2ec7d603b4ba/v1.9.2/nocloud-amd64.iso
-https://factory.talos.dev/image/376567988ad370138ad8b2698212367b8edcb69b5fd68c80be1f2ec7d603b4ba/v1.9.2/nocloud-amd64.raw.xz
-```
-</div>
+The command saves the Nokia EDA node boot media to `boot-media/compute-node/` and the Assets VM boot media to `boot-media/asset-host/asset-host-nocloud-amd64.iso`. Run the command from the root of the `edaadm` repository, with Docker running, so the boot media is included in the archive you transfer. [Preparing the boot media](air-gapped/downloading-the-assets.md#preparing-the-boot-media) covers this command in more detail.
 
-Download the `nocloud-amd64.iso` image from the ISO URL, filepath.iso.
-
-You can download using your browser or you can use the curl command.
+///
 
 ### Downloading the VMware OVA image
 
-Use the `edaadm` tool to display the URL from where you can download latest image for use with VMware vSphere for the supported Talos version.
+/// tab | Internet-connected
 
+```bash
+edaadm boot-media prepare --platform vmware
 ```
-edaadm images --mach-type vmware
+
+The command saves the boot media to the `boot-media/compute-node` directory, relative to the directory where you run the command. Boot the VMs from the `vmware-amd64.ova` file.
+
+///
+
+/// tab | Air-gapped
+
+> This command requires Linux kernel version 6 or higher when it embeds the Assets VM image cache.
+
+```bash
+edaadm boot-media prepare --platform vmware --is-airgap
 ```
 
-<div class="embed-result">
-```{.text .no-copy .no-select}
-Schematic ID is :903b2da78f99adef03cbbd4df6714563823f63218508800751560d3bc3557e40
-Asset URLs are:
-https://factory.talos.dev/image/903b2da78f99adef03cbbd4df6714563823f63218508800751560d3bc3557e40/v1.9.2/vmware-amd64.iso
-https://factory.talos.dev/image/903b2da78f99adef03cbbd4df6714563823f63218508800751560d3bc3557e40/v1.9.2/vmware-amd64.ova
-```
-</div>
+The command saves the Nokia EDA node boot media to `boot-media/compute-node/` and the Assets VM boot media to `boot-media/asset-host/asset-host-vmware-amd64.ova`. Run the command from the root of the `edaadm` repository, with Docker running, so the boot media is included in the archive you transfer. [Preparing the boot media](air-gapped/downloading-the-assets.md#preparing-the-boot-media) covers this command in more detail.
 
-Download the `vmware-amd64.ova` image from the OVA URL, filepath.ova.
-
-You can download using your browser or you can use the curl or wget commands. You can also use the URL directly with the ovftool command to deploy the OVA to your VMware vSphere environment.
+///
 
 [^1]: This system might also be referred to as the "tools-system" further in this documentation.
-[^2]: The `edaadm` binary for different platforms can be manually downloaded from https://github.com/nokia-eda/edaadm/releases/.
+[^2]: The `edaadm` binaries for different platforms can be found at https://github.com/nokia-eda/edaadm/releases/.
