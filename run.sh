@@ -105,7 +105,8 @@ function list-versions {
 # build-version builds a current version and names it according to passed argument(s).
 # example usage:
 # build-version 25.4 latest
-# this operation does not push the changes to the remote and only modifies the local repository.
+# locally, this operation only modifies the local repository and does not push the changes to the remote.
+# in CI, it pushes the __versioned-docs__ branch, since the deploy job publishes the remote branch.
 function build-version {
   # if ./site or ./.cache exist, chown them as they may be owned by root
   # as a result of containerized builds
@@ -123,6 +124,10 @@ function build-version {
   git add 404.html
   git diff --cached --quiet || git commit -m "Copy 404 page to root for version $1"
   git checkout ${CUR_BRANCH}
+
+  if [ "${CI}" = "true" ]; then
+    git push origin ${MIKE_BRANCH_NAME}
+  fi
 }
 
 # set the default version in the __versioned-docs__ branch to the specified version.
