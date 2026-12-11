@@ -102,7 +102,7 @@ Upgrading Nokia EDA does not stop or restart your target devices. Network servic
 While Nokia EDA is stopped during the upgrade, it does not receive telemetry from target devices, and you cannot perform operational actions or push configuration changes through Nokia EDA. After the upgrade completes and you [resume NPP interactions](#resuming-npp-interactions), Nokia EDA reconnects to target devices and normal operations resume.
 ///
 
-To set `emulate` mode in bulk, run the script from the [playground](https://github.com/nokia-eda/playground) repo directory on a machine where you have [`kubectl`](../../user-guide/command-line-tools.md#kubectl) configured with the access to your cluster:
+To set `emulate` mode in bulk, run the script from the [playground](https://github.com/nokia-eda/playground) repo directory on a machine where you have [`kubectl`](../../user-guide/using-the-clis.md#kubectl) configured with the access to your cluster:
 
 ```{.shell .no-select}
 make set-npp-mode-emulate
@@ -292,7 +292,7 @@ cd playground && \
 make download-tools
 ```
 
-Identify what Nokia EDA version you are running using [edactl](../../user-guide/command-line-tools.md#edactl):
+Identify what Nokia EDA version you are running using [edactl](../../user-guide/using-the-clis.md#edactl):
 
 ```bash
 edactl cluster

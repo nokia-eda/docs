@@ -27,7 +27,7 @@ Install the CLI tools required for the installation process by running the follo
 make download-tools
 ```
 
-Add the tools to your PATH as explained in the [Command Line Tools](../../user-guide/command-line-tools.md) section.
+Add the tools to your PATH as explained in the [Using the CLIs](../../user-guide/using-the-clis.md) section.
 
 ## macOS prerequisites
 

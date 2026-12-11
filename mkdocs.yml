@@ -14,18 +14,21 @@ nav:
   - Installation:
       - software-install/index.md
       - Preparing for installation: software-install/preparing-for-installation.md
+      - Supported Kubernetes versions: software-install/kubernetes-compatibility.md
       - Air-gapped setup:
           - software-install/air-gapped/index.md
-          - Preparing the Assets VM: software-install/air-gapped/preparing-the-assets-vm.md
-          - Downloading the Assets: software-install/air-gapped/downloading-the-assets.md
-          - Preparing the environment: software-install/air-gapped/preparing-the-air-gapped-environment.md
-          - Deploying the Assets VM: software-install/air-gapped/deploying-the-assets-vm.md
+          - Asset bundles: software-install/air-gapped/asset-bundles.md
+          - Downloading the assets: software-install/air-gapped/downloading-the-assets.md
+          - Hosting assets: software-install/air-gapped/hosting-assets.md
+          - Assets VM: software-install/air-gapped/assets-vm.md
+          - Uploading the assets: software-install/air-gapped/uploading-assets.md
+      - OpenShift: software-install/openshift/index.md
       - Deploying EDA:
           - software-install/deploying-eda/index.md
           - Setting up the EDA nodes: software-install/deploying-eda/setting-up-the-eda-virtual-machine-nodes.md
           - Bootstrap the Talos cluster: software-install/deploying-eda/bootstrap-the-talos-kubernetes-cluster.md
           - Installing the EDA application: software-install/deploying-eda/installing-the-eda-application.md
-      - Software Upgrade:
+      - Software upgrade:
           - software-install/upgrades/index.md
       - Non-production installations:
           - software-install/non-production/index.md
@@ -231,6 +234,7 @@ plugins:
   - privacy:
       assets_exclude:
         - giscus.app/*
+        - test.draw.io/*
         - gitlab.com/*
 
 # Customization
