@@ -47,8 +47,8 @@ These tasks must be completed for both Internet based installations and air-gapp
 2. [Downloading the edaadm tools](preparing-for-installation.md#download-edaadm-tools)  
     This task describes how to download the EDAADM repository and the `edaadm` tool, used for several steps in the installation process.
 
-3. [Download the Talos machine image](preparing-for-installation.md#download-the-talos-machine-image)  
-    This task describes how to download the Talos base image from the official Talos image factory for your environment.
+3. [Download the VM Talos boot media](preparing-for-installation.md#download-the-vm-talos-boot-media)  
+    This task describes how to download the Talos boot media for your environment with `edaadm boot-media prepare`. For an air-gapped installation, the same command with `--is-airgap` also builds the Assets VM boot media.
 
 ///
 
@@ -103,15 +103,16 @@ Several key concepts are used throughout the documentation; following is an over
 *[`edaadm`](preparing-for-installation.md#download-edaadm-tools)*
 : A CLI tool that will be used for several steps in the process:
 
-    * Get the location to download the base Talos image for KVM and VMware environments.
+    * Download the base Talos boot media for the host environments (KVM/VMWare) and for air-gapped installations build the Assets VM boot media.
     * Generate Talos machine configuration files for the deployment of both the Assets VM and the Nokia EDA Kubernetes cluster VMs.
     * Initiate Talos Kubernetes clusters.
+    * Download the assets bundles and upload them to the Assets VM.
+    * Install the shipyard services on the Assets VM.
 
 *`edaadm` git repository*
 : A [publicly available](https://github.com/nokia-eda/edaadm) git repository that contains details and definitions for:
 
     * Assets bundles for air-gapped installations: Nokia EDA assets are defined in different bundles, based on their purpose. The repository provides the bundles and the means to download the content of the bundles from the Internet and then upload them to the deployed Assets VM.
-    * A KPT package to initiate the Assets VM.
 
 *Air-gapped Assets VM*
 : Used in an air-gapped environment, the Assets VM is a Virtual Machine deployed on a KVM or VMware environment. It is a single VM K8s cluster that will run:
@@ -150,17 +151,18 @@ The last minor release of the year happens in December (e.g., `-{{ eda_major_ver
 EDA software consists of the EDA core and the pluggable applications. The core is versioned using the semantic versioning scheme and the following table lists the matching EDA core versions for each release:
 
 | EDA release version | EDA core version |
-|-------------|------------------|
-| 26.8 | v6.0.0 |
-| 26.4 | v5.0.0 |
-| 25.12 | v4.0.0 |
-| 25.8 | v3.0.0 |
-| 25.4 | v2.0.0 |
-| 24.12 | v2.0.0 |
+| ------------------- | ---------------- |
+| 26.12               | v7.0.0           |
+| 26.8                | v6.0.0           |
+| 26.4                | v5.0.0           |
+| 25.12               | v4.0.0           |
+| 25.8                | v3.0.0           |
+| 25.4                | v2.0.0           |
+| 24.12               | v2.0.0           |
 
 EDA applications declare the supported EDA core versions in their manifest file using the `.spec.supportedCoreVersions` field.
 
-The applications themselves are versioned individually using the semantic versioning scheme and do not have a direct relationship to the EDA core version. Individual application versions can be viewed in the EDA Store UI or as git tags in the application's catalog.
+The applications themselves are versioned individually using the semantic versioning scheme and do not have a direct relationship to the EDA core version. Individual application versions can be viewed in the EDA Store UI or in the version index files of the application's catalog.
 
 ### Talos Kubernetes
 
@@ -170,16 +172,28 @@ The following table lists the default Talos and the corresponding Kubernetes ver
 
 | edaadm version | Talos version | Kubernetes version |
 |----------------|---------------|--------------------|
+| [5.0.0][edaadm-gh-5.0.0] | [1.14.6][talos-rel-1.14.6] | [1.37.1][kubernetes-rel-1.37] |
+| [4.1.0][edaadm-gh-4.1.0] | [1.13.6][talos-rel-1.13.6] | [1.36.2][kubernetes-rel-1.36] |
 | [4.0.0][edaadm-gh-4.0.0] | [1.13.6][talos-rel-1.13.6] | [1.36.2][kubernetes-rel-1.36] |
 | [3.3.0][edaadm-gh-3.3.0] | [1.11.5][talos-rel-1.11.5] | [1.34.1][kubernetes-rel-1.34] |
 | [3.2.0][edaadm-gh-3.2.0] | [1.11.5][talos-rel-1.11.5] | [1.34.1][kubernetes-rel-1.34] |
 | [3.1.0][edaadm-gh-3.1.0] | [1.11.5][talos-rel-1.11.5] | [1.34.1][kubernetes-rel-1.34] |
 | [3.0.0][edaadm-gh-3.0.0] | [1.11.5][talos-rel-1.11.5] | [1.34.1][kubernetes-rel-1.34] |
-| [2.0.0][edaadm-gh-2.0.0] | [1.9.2][talos-rel-1.9.2] | 1.32.1 |
+| [2.3.0][edaadm-gh-2.3.0] | [1.9.2][talos-rel-1.9.2] | 1.32.0 |
+| [2.2.0][edaadm-gh-2.2.0] | [1.9.2][talos-rel-1.9.2] | 1.32.0 |
+| [2.1.0][edaadm-gh-2.1.0] | [1.9.2][talos-rel-1.9.2] | 1.32.0 |
+| [2.0.0][edaadm-gh-2.0.0] | [1.9.2][talos-rel-1.9.2] | 1.32.0 |
 | [1.0.0][edaadm-gh-1.0.0] | [1.8.3][talos-rel-1.8.3] | 1.31.2 |
 
 The Kubernetes version denotes the default Kubernetes version that is used by the `edaadm` tool of the given release. The user can choose a different Kubernetes version by specifying setting it in the [`edaadm` configuration file](deploying-eda/setting-up-the-eda-virtual-machine-nodes.md#edaadm-configuration-file-fields).
 
+See [Supported Kubernetes versions](kubernetes-compatibility.md) for the range of Kubernetes versions supported by each Nokia EDA release.
+
+[edaadm-gh-5.0.0]: https://github.com/nokia-eda/edaadm/releases/tag/v5.0.0
+[talos-rel-1.14.6]: https://github.com/siderolabs/talos/releases/tag/v1.14.6
+[kubernetes-rel-1.37]: https://kubernetes.io/releases/1.37/
+
+[edaadm-gh-4.1.0]: https://github.com/nokia-eda/edaadm/releases/tag/v4.1.0
 [edaadm-gh-4.0.0]: https://github.com/nokia-eda/edaadm/releases/tag/v4.0.0
 [talos-rel-1.13.6]: https://github.com/siderolabs/talos/releases/tag/v1.13.6
 [kubernetes-rel-1.36]: https://kubernetes.io/releases/1.36/
@@ -192,6 +206,9 @@ The Kubernetes version denotes the default Kubernetes version that is used by th
 [edaadm-gh-3.0.0]: https://github.com/nokia-eda/edaadm/releases/tag/v3.0.0
 [talos-rel-1.11.5]: https://github.com/siderolabs/talos/releases/tag/v1.11.5
 
+[edaadm-gh-2.3.0]: https://github.com/nokia-eda/edaadm/releases/tag/v2.3.0
+[edaadm-gh-2.2.0]: https://github.com/nokia-eda/edaadm/releases/tag/v2.2.0
+[edaadm-gh-2.1.0]: https://github.com/nokia-eda/edaadm/releases/tag/v2.1.0
 [edaadm-gh-2.0.0]: https://github.com/nokia-eda/edaadm/releases/tag/v2.0.0
 [talos-rel-1.9.2]: https://github.com/siderolabs/talos/releases/tag/v1.9.2
 
@@ -204,7 +221,7 @@ Nokia EDA is deployed as an application on a compatible Kubernetes cluster compr
 
 * One or three Kubernetes master nodes that also function as worker nodes: one, in case a single-VM deployment is used; otherwise three Kubernetes master nodes.
 * Any remaining nodes (in a four or more node deployment) function as worker nodes.
-* One, two or more nodes must also be designated as storage nodes. For redundancy, two is the minimum in a three or more node deployment. These nodes still function as worker (and potentially master) nodes as well. Rook-Ceph is used to create a storage cluster across the nodes indicated as storage nodes.
+* One, or three or more, nodes must also be designated as storage nodes. Two storage nodes is not supported. For redundancy, use three or more storage nodes. These nodes still function as worker (and potentially master) nodes as well. Rook-Ceph is used to create a storage cluster across these nodes indicated as storage nodes.
 * (Optional) An Assets VM which will hold all the resources and files needed in case of an [air-gapped environment](air-gapped/index.md).
 
 ## Networking for Nokia EDA nodes
@@ -277,7 +294,8 @@ Docker must be running and you should be able to run containers
 * `sed` - Used to parse and replace content.
 * `tar` and `zip` - Used to create and unpack bundles and assets for the air-gapped installation process.
 * `edaadm` - Used to generate configuration for Talos and other useful commands to initiate the Talos environments. It can be downloaded from the [`edaadm` repository releases](https://github.com/nokia-eda/edaadm/releases/latest) page.
-* `htpasswd` - (Optional) Used in case a custom username and password is required for the Assets VM web server.
+* `docker` - Used in air-gapped installations to build the Assets VM boot media (`edaadm boot-media prepare`) on the system with Internet access, and to load the `kpt-apply-setters` image on the system that runs the Nokia EDA installation playground. Another container runtime can be selected with the `--container-runtime` flag of `edaadm boot-media prepare`.
+* `htpasswd` - (Optional) Used in case a custom username and password is required for the Assets VM web server or container registry. The registry password must be hashed with bcrypt (`htpasswd -B`).
 * `base64` - (Optional) Used in case a custom username and password is required for the Assets VM web server or git server.
 * `ovftool` - (Optional) Used to deploy the VMs in a VMware vSphere environment. Can be downloaded from the [Broadcom Developer Portal](https://developer.broadcom.com/tools/open-virtualization-format-ovf-tool/latest)
 
