@@ -3,7 +3,7 @@ apiVersion: apiextensions.k8s.io/v1
 kind: CustomResourceDefinition
 metadata:
   annotations:
-    controller-gen.kubebuilder.io/version: v0.21.0
+    controller-gen.kubebuilder.io/version: v0.23.0
   name: ftpservers.management.eda.nokia.com
 spec:
   group: management.eda.nokia.com
@@ -42,6 +42,20 @@ spec:
               enabled:
                 description: Enable the FTP server.
                 type: boolean
+              listeningInterface:
+                description: Interface whose IP address the server listens on. If
+                  none is specified, the node's default behavior is used. Only supported
+                  on SR Linux.
+                type: string
+              listeningInterfaceKind:
+                description: Kind of interface whose IP address the server listens
+                  on. Only supported on SR Linux.
+                enum:
+                - IRBInterface
+                - RoutedInterface
+                - DefaultInterface
+                - SystemInterface
+                type: string
               router:
                 description: Router to associate the server with.
                 type: string

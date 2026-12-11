@@ -3,7 +3,7 @@ apiVersion: apiextensions.k8s.io/v1
 kind: CustomResourceDefinition
 metadata:
   annotations:
-    controller-gen.kubebuilder.io/version: v0.21.0
+    controller-gen.kubebuilder.io/version: v0.23.0
   name: fabrictopologies.fabrics.eda.nokia.com
 spec:
   group: fabrics.eda.nokia.com
@@ -37,6 +37,8 @@ spec:
           metadata:
             type: object
           spec:
+            description: The Fabric Topology workflow allows you to create a data-center
+              fabric network topology.
             properties:
               checks:
                 description: Configure dry run mode and prompts for topology operations.
@@ -60,7 +62,9 @@ spec:
                     type: array
                 type: object
               edgeLinkTemplates:
-                description: Edge link templates used in the topology.
+                description: |-
+                  Edge link templates defined in the topology.
+                  The templates contain a set of edge link parameters and are referenced in the edge link groups of a pod template.
                 items:
                   properties:
                     annotations:
@@ -79,6 +83,12 @@ spec:
                             properties:
                               channels:
                                 description: The number of breakout channels to create
+                                format: int32
+                                maximum: 8
+                                minimum: 1
+                                type: integer
+                              lanes:
+                                description: The number of lanes per parent port
                                 format: int32
                                 maximum: 8
                                 minimum: 1
@@ -104,6 +114,12 @@ spec:
                             properties:
                               channels:
                                 description: The number of breakout channels to create
+                                format: int32
+                                maximum: 8
+                                minimum: 1
+                                type: integer
+                              lanes:
+                                description: The number of lanes per parent port
                                 format: int32
                                 maximum: 8
                                 minimum: 1
@@ -135,7 +151,10 @@ spec:
                       - Dot1q
                       type: string
                     interfacesInLAG:
-                      description: Number of interfaces in the edge LAG link.
+                      description: |-
+                        Number of interfaces in the edge link LocalLAG bundle.
+                        InterfacesInLAG=4 defines a LocalLAG bundle with 4 member interfaces.
+                        Defaults to 1 when zero or omitted.
                       format: int32
                       maximum: 65535
                       type: integer
@@ -148,16 +167,21 @@ spec:
                     name:
                       description: |-
                         topologiesv1.TopoLinkTemplate `json:",inline"`
-                        The name of the TopoLinkTemplate.
+                        The name of the edge link template.
                       type: string
                     nodesInLAG:
-                      description: Number of nodes in the edge link.
+                      description: |-
+                        The number of topology nodes that participate in each ESLAG bundle.
+                        NodesInLAG parameter controls how many leaf nodes each workload is multihomed to. With nodesInLAG=2, every workload connects to a pair of leaves.
+                        Defaults to 2 when zero or omitted. The number of nodes selected by the edge link group
+                        must be divisible by nodesInLAG.
                       format: int32
                       maximum: 65535
                       type: integer
                     type:
                       default: Edge
-                      description: Specify the type of edge link.
+                      description: The type of the edge link. Defaults to Edge when
+                        omitted.
                       enum:
                       - ESLAG
                       - Edge
@@ -172,7 +196,9 @@ spec:
                 - name
                 x-kubernetes-list-type: map
               interSwitchLinkTemplates:
-                description: Inter-switch link templates used in the topology.
+                description: |-
+                  Inter-switch link templates defined in the topology.
+                  The templates contain a set of inter-switch link parameters and are referenced in the inter-switch link groups of a pod template.
                 items:
                   description: |-
                     ISLTemplate defines a template for inter-switch link groups, extending the upstream
@@ -201,6 +227,12 @@ spec:
                                 maximum: 8
                                 minimum: 1
                                 type: integer
+                              lanes:
+                                description: The number of lanes per parent port
+                                format: int32
+                                maximum: 8
+                                minimum: 1
+                                type: integer
                               speed:
                                 description: Speed of each breakout channel
                                 enum:
@@ -226,6 +258,12 @@ spec:
                                 maximum: 8
                                 minimum: 1
                                 type: integer
+                              lanes:
+                                description: The number of lanes per parent port
+                                format: int32
+                                maximum: 8
+                                minimum: 1
+                                type: integer
                               speed:
                                 description: Speed of each breakout channel
                                 enum:
@@ -247,18 +285,17 @@ spec:
                     encapType:
                       default: "Null"
                       description: Enable or disable VLAN tagging on Interfaces created
-                        by the TopoLink.
+                        by the TopoLink created from this template.
                       enum:
                       - "Null"
                       - Dot1q
                       type: string
                     interfacesInLAG:
                       description: |-
-                        InterfacesInLAG, when greater than zero, enables LocalLAG mode.
-                        Each ISL group using this template emits LAG bundles where every bundle
-                        has InterfacesInLAG member interfaces between the local and remote node pair.
-                        InterfacesPerNodePair on the ISL group then controls how many bundles are
-                        created per node pair (default 1).
+                        InterfacesInLAG, when greater than zero, defines the number of inter-switch link interfaces in a LocalLAG bundle.
+                        Each ISL group in a pod template using this link template emits LAG bundles where every bundle
+                        has InterfacesInLAG number of member interfaces between the local and remote node pair.
+                        When zero or omitted, no LAG is created and the group emits plain point-to-point links.
                       format: int32
                       maximum: 65535
                       type: integer
@@ -270,15 +307,15 @@ spec:
                       type: object
                       x-kubernetes-preserve-unknown-fields: true
                     name:
-                      description: The name of the ISLTemplate.
+                      description: The name of the inter-switch link template.
                       type: string
                     speed:
                       description: Speed of the link (e.g. 100G).
                       type: string
                     type:
                       default: InterSwitch
-                      description: Type of the TopoLink (e.g. interSwitch). Defaults
-                        to interSwitch when omitted.
+                      description: 'Deprecated: Type of the TopoLink (e.g. interSwitch).
+                        Defaults to interSwitch when omitted.'
                       type: string
                   required:
                   - name
@@ -288,7 +325,9 @@ spec:
                 - name
                 x-kubernetes-list-type: map
               nodeTemplates:
-                description: Node templates used in the topology.
+                description: |-
+                  Node templates defined in the topology.
+                  The templates contain a set of node parameters and are referenced in the node groups of a pod template.
                 items:
                   properties:
                     annotations:
@@ -388,7 +427,7 @@ spec:
                             description: ID of the satellite node.
                             type: string
                           macAddress:
-                            description: ' MAC Address of the satellite node.'
+                            description: MAC Address of the satellite node.
                             type: string
                           platform:
                             description: Platform of the satellite node.
@@ -443,7 +482,8 @@ spec:
                   ReplaceAll - first removes all existing topology resources and then creates new ones based on the provided specifications.
                   Delete - deletes the resources matched by name.
                   DeleteAll - deletes all topology resources found in the namespace.
-                  One of create, replace, replaceAll, reconcile, delete, deleteAll.
+                  Reconcile - reconciles the topology resources based on the provided specifications.
+                  One of Reconcile, Create, Replace, ReplaceAll, Delete, DeleteAll.
                 enum:
                 - Create
                 - Replace
@@ -453,7 +493,10 @@ spec:
                 - Reconcile
                 type: string
               podTemplates:
-                description: Pod templates used in the topology.
+                description: |-
+                  Pod templates defined in the topology.
+                  The templates define the composition of a pod - its node groups, inter-switch link groups, and edge link groups.
+                  The pod templates are referenced in the pods of the topology.
                 items:
                   properties:
                     edgeLinkGroups:
@@ -469,8 +512,10 @@ spec:
                             type: object
                             x-kubernetes-preserve-unknown-fields: true
                           count:
-                            description: Number of endpoints to connect to the edge
-                              link group.
+                            description: |-
+                              Number of links to create per selected node.
+                              For an ESLAG template, the number of multihomed interfaces per group of nodesInLAG nodes.
+                              When zero or omitted, no links are created.
                             format: int64
                             type: integer
                           interfaceName:
@@ -797,7 +842,9 @@ spec:
                 - name
                 x-kubernetes-list-type: map
               pods:
-                description: Pods defining the topology structure.
+                description: |-
+                  Pods define the fabric topology layout by instantiating the pod templates.
+                  Pods reference the pod templates and optionally define pod-specific variables.
                 items:
                   description: PodSpec defines a pod instance referencing a pod template.
                   properties:

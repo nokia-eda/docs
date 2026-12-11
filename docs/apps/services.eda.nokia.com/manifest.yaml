@@ -8,7 +8,7 @@ spec:
   title: Services
   description: |
     This application provides EVPN services for various Network Operating Systems.
-  image: ghcr.io/nokia-eda/apps/services:v7.0.0
+  image: ghcr.io/nokia-eda/apps/services:v8.999.0
   gitReference: 1da44402c90fbeba1161ccb8ea3350ef0353843d
   gitPathPrefix: /
   author: Nokia
@@ -22,25 +22,34 @@ spec:
     - "srl:25.7.*"
     - "srl:25.10.*"
     - "srl:26.3.*"
+    - "srl:26.7.*"
+    - "srl:26.10.*"
     - "sros:24.10.r4+"
     - "sros:25.3.r2+"
     - "sros:25.7.*"
     - "sros:25.10.*"
     - "sros:26.3.*"
-    - "eos:4.33.2f:beta"
+    - "sros:26.7.*"
+    - "sros:26.10.*"
+    - "eos:4.36.2f:beta"
+    - "cumulus:5.16.5:beta"
     - "nxos:10.5.2:alpha"
   supportedCoreVersions:
-    - "v6.0"
+    - "v7.0"
   components:
     - crd:
         path: services/crds/services.eda.nokia.com_vlans.yaml
         schema: services/openapiv3/eda_oas_services.eda.nokia.com_vlans.json
         ui:
-          category: Virtual Networks
+          category: Virtual networks
           name: VLANs
           icon: LogicalObject
+          dashlets: services/ui/vlans_summary.json
         api:
           expose: readWrite
+        kubernetes:
+          exportPolicy: all # needed for connect controllers
+          importPolicy: spec # needed for connect controllers
         conversionScript: services/intents/vlan/conversion_v2.py
     - crd:
         path: services/crds/services.eda.nokia.com_vlanstates.yaml
@@ -51,9 +60,10 @@ spec:
         path: services/crds/services.eda.nokia.com_virtualnetworks.yaml
         schema: services/openapiv3/eda_oas_services.eda.nokia.com_virtualnetworks.json
         ui:
-          category: Virtual Networks
-          name: Virtual Networks
+          category: Virtual networks
+          name: Virtual networks
           icon: Service
+          dashlets: services/ui/vnets_summary.json
         api:
           expose: readWrite
         conversionScript: services/intents/virtualnetwork/conversion_v2.py
@@ -66,11 +76,15 @@ spec:
         path: services/crds/services.eda.nokia.com_routers.yaml
         schema: services/openapiv3/eda_oas_services.eda.nokia.com_routers.json
         ui:
-          category: Virtual Networks
+          category: Virtual networks
           name: Routers
           icon: RouterCircle
+          dashlets: services/ui/routers_summary.json
         api:
           expose: readWrite
+        kubernetes:
+          exportPolicy: all # needed for connect controllers
+          importPolicy: spec # needed for connect controllers
         conversionScript: services/intents/router/conversion_v2.py
     - crd:
         path: services/crds/services.eda.nokia.com_routerstates.yaml
@@ -87,11 +101,13 @@ spec:
         path: services/crds/services.eda.nokia.com_bridgedomains.yaml
         schema: services/openapiv3/eda_oas_services.eda.nokia.com_bridgedomains.json
         ui:
-          category: Virtual Networks
-          name: Bridge Domains
+          category: Virtual networks
+          name: Bridge domains
           icon: Intranet
+          dashlets: services/ui/bridgedomains_summary.json
         kubernetes:
           exportPolicy: all # needed for connect controllers
+          importPolicy: spec # needed for connect controllers
         api:
           expose: readWrite
         conversionScript: services/intents/bridgedomain/conversion_v2.py
@@ -110,9 +126,10 @@ spec:
         path: services/crds/services.eda.nokia.com_bridgeinterfaces.yaml
         schema: services/openapiv3/eda_oas_services.eda.nokia.com_bridgeinterfaces.json
         ui:
-          category: Virtual Networks
-          name: Bridge Interfaces
+          category: Virtual networks
+          name: Bridge interfaces
           icon: Interface
+          dashlets: services/ui/bridgeinterfaces_summary.json
         api:
           expose: readWrite
         conversionScript: services/intents/bridgeinterface/conversion_v2.py
@@ -125,9 +142,10 @@ spec:
         path: services/crds/services.eda.nokia.com_routedinterfaces.yaml
         schema: services/openapiv3/eda_oas_services.eda.nokia.com_routedinterfaces.json
         ui:
-          category: Virtual Networks
-          name: Routed Interfaces
+          category: Virtual networks
+          name: Routed interfaces
           icon: DestinationSubnet
+          dashlets: services/ui/routedinterfaces_summary.json
         api:
           expose: readWrite
         conversionScript: services/intents/routedinterface/conversion_v2.py
@@ -140,11 +158,15 @@ spec:
         path: services/crds/services.eda.nokia.com_irbinterfaces.yaml
         schema: services/openapiv3/eda_oas_services.eda.nokia.com_irbinterfaces.json
         ui:
-          category: Virtual Networks
-          name: IRB Interfaces
+          category: Virtual networks
+          name: IRB interfaces
           icon: ArrowInOut
+          dashlets: services/ui/irbinterfaces_summary.json
         api:
           expose: readWrite
+        kubernetes:
+          exportPolicy: all # needed for connect controllers
+          importPolicy: spec # needed for connect controllers
         conversionScript: services/intents/irbinterface/conversion_v2.py
     - crd:
         path: services/crds/services.eda.nokia.com_irbinterfacestates.yaml
@@ -156,7 +178,7 @@ spec:
         schema: services/openapiv3/eda_oas_services.eda.nokia.com_dhcprelays.json
         ui:
           category: DHCP
-          name: DHCP Relay
+          name: DHCP relay
           icon: IcmpPing
         api:
           expose: readWrite
@@ -260,29 +282,23 @@ spec:
     - view:
         path: services/ui/vlan-dashboard.json
         ui:
-          category: Virtual Networks
+          category: Virtual networks
           name: VLANs
     - view:
         path: services/ui/router-dashboard.json
         ui:
-          category: Virtual Networks
+          category: Virtual networks
           name: Routers
     - view:
         path: services/ui/vnet-dashboard.json
         ui:
-          category: Virtual Networks
-          name: Virtual Networks
+          category: Virtual networks
+          name: Virtual networks
     - view:
         path: services/ui/bridgedomain-dashboard.json
         ui:
-          category: Virtual Networks
-          name: Bridge Domains
-    - view:
-        path: services/ui/networksclientprovider-dashboard.json
-        ui:
-          category: Client Providers
-          name: Discovered Networks Endpoints
-          icon: EndPoint
+          category: Virtual networks
+          name: Bridge domains
     - cr:
         path: services/workflows/edgeping/core_v1_flowdefinition.yaml
     - crd:
@@ -297,7 +313,7 @@ spec:
             - netops
         conversionScript: services/intents/edgeping/conversion_v2.py
         ui:
-          name: Edge Ping
+          name: Edge ping
           category: Troubleshooting
     - cr:
         path: services/alarms/alarms.yaml
@@ -309,18 +325,20 @@ spec:
         path: services/crds/services.eda.nokia.com_routerinterconnects.yaml
         schema: services/openapiv3/eda_oas_services.eda.nokia.com_routerinterconnects.json
         ui:
-          category: Virtual Networks
-          name: Router Interconnect
+          category: Virtual networks
+          name: Router interconnect
           icon: ConnectionExternal
+          dashlets: services/ui/routerinterconnects_summary.json
     - crd:
         api:
           expose: readWrite
         path: services/crds/services.eda.nokia.com_bridgedomaininterconnects.yaml
         schema: services/openapiv3/eda_oas_services.eda.nokia.com_bridgedomaininterconnects.json
         ui:
-          category: Virtual Networks
-          name: Bridge Domain Interconnect
+          category: Virtual networks
+          name: Bridge domain interconnect
           icon: ConnectionLt2P
+          dashlets: services/ui/bridgedomaininterconnects_summary.json
     - script:
         path: services/intents/bridgedomaininterconnect/config_intent.py
         trigger:
@@ -351,48 +369,27 @@ spec:
         trigger:
           kind: RouterInterconnectState
         type: state
-    - cr:
-        path: services/operators/networksclientprovider/config/cluster-role.yaml
-    - crd:
-        path: services/crds/services.eda.nokia.com_networksclientproviderinstances.yaml
-        namespaced: false
-        schema: services/openapiv3/eda_oas_services.eda.nokia.com_networksclientproviderinstances.json
-        ui:
-          category: Client Providers
-          name: Networks Client Providers
-          panel: system_administration
-          icon: ConnectionInternal
-        api:
-          expose: readWrite
-        kubernetes:
-          exportPolicy: all
-          importPolicy: all
-    - cr:
-        path: services/crs/networks-client-table.yaml
-    - cr:
-        path: services/crs/networks-client-provider.yaml
-    - script:
-        path: services/intents/networksclientproviderinstance/config_intent.py
-        trigger:
-          kind: NetworksClientProviderInstance
-        type: config
+    - i18n:
+        path: services/i18n/en_US.json
   dependencies:
     - file:
         path: services/intents
     - file:
         path: services/api
     - file:
+        path: services/ui
+    - file:
         path: common/
     - file:
         path: utils/
+    - file:
+        path: core/pysrc
     - file:
         path: filters/api/v1/pysrc
     - file:
         path: filters/intents/common/filterqoscommon.py
     - file:
         path: filters/intents/common/filterutils.py
-    - file:
-        path: filters/intents/common/imports.py
     - file:
         path: protocols/api/v1/pysrc
     - file:
@@ -438,11 +435,7 @@ spec:
     - file:
         path: qos/intents/common/common.py
     - file:
-        path: qos/intents/common/imports.py
-    - file:
         path: interfaces/api/v1/pysrc
-    - file:
-        path: interfaces/intents/common/imports.py
     - file:
         path: interfaces/intents/common/utils.py
     - file:
@@ -454,19 +447,16 @@ spec:
     - container:
         image: registry.eda.dev/services/workflows/edgeping:latest
         name: edgeping
-    - container:
-        image: registry.eda.dev/services/operators/networksclientprovider:latest
-        name: networksclientprovider
   requirements:
     - appId: protocols.eda.nokia.com
-      version: v7.0.0
+      version: v8.999.0
     - appId: routingpolicies.eda.nokia.com
-      version: v7.0.0
+      version: v8.999.0
     - appId: interfaces.eda.nokia.com
-      version: v7.0.0
+      version: v8.999.0
     - appId: qos.eda.nokia.com
-      version: v7.0.0
+      version: v8.999.0
     - appId: security.eda.nokia.com
-      version: v7.0.0
+      version: v8.999.0
     - appId: filters.eda.nokia.com
-      version: v7.0.0
+      version: v8.999.0

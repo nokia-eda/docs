@@ -1,0 +1,91 @@
+apiVersion: core.eda.nokia.com/v1
+kind: Manifest
+metadata:
+  name: servicenow
+spec:
+  group: snow.eda.nokia.com
+  version: v1alpha1
+  title: ServiceNow
+  description: This application creates ServiceNow incidents based on alarms from the network.
+  image: ghcr.io/nokia-eda/apps/snow:v8.999.0
+  author: Nokia
+  supportedCoreVersions:
+    - "v7.0"
+  appInfo:
+    documentation: servicenow/docs
+    categories:
+      - "integrations"
+    settings: servicenow/settings/openapi/eda_oas_snow.eda.nokia.com_appsettings.json
+  components:
+    - crd:
+        path: servicenow/crds/snow.eda.nokia.com_incidents.yaml
+        schema: servicenow/openapiv3/eda_oas_snow.eda.nokia.com_incidents.json
+        namespaced: true
+        api:
+          expose: readWrite
+        ui:
+          category: ServiceNow
+          name: Incident
+        kubernetes:
+          exportPolicy: all
+          importPolicy: all
+    - crd:
+        path: servicenow/crds/snow.eda.nokia.com_instances.yaml
+        schema: servicenow/openapiv3/eda_oas_snow.eda.nokia.com_instances.json
+        namespaced: true
+        api:
+          expose: readWrite
+        ui:
+          category: ServiceNow
+          name: Instance
+        kubernetes:
+          exportPolicy: all
+          importPolicy: all
+    - crd:
+        path: servicenow/crds/snow.eda.nokia.com_clusterincidents.yaml
+        schema: servicenow/openapiv3/eda_oas_snow.eda.nokia.com_clusterincidents.json
+        namespaced: false
+        api:
+          expose: readWrite
+        ui:
+          category: ServiceNow
+          name: Cluster incident
+        kubernetes:
+          exportPolicy: all
+          importPolicy: all
+    - crd:
+        path: servicenow/crds/snow.eda.nokia.com_clusterinstances.yaml
+        schema: servicenow/openapiv3/eda_oas_snow.eda.nokia.com_clusterinstances.json
+        namespaced: false
+        api:
+          expose: readWrite
+        ui:
+          category: ServiceNow
+          name: Cluster instance
+        kubernetes:
+          exportPolicy: all
+          importPolicy: all
+    - crd:
+        path: servicenow/crds/snow.eda.nokia.com_createincidents.yaml
+        schema: servicenow/openapiv3/eda_oas_snow.eda.nokia.com_createincidents.json
+        namespaced: false
+        workflow: true
+        api:
+          expose: readWrite
+        ui:
+          name: Create ServiceNow incident
+    - cr:
+        path: servicenow/workflows/create-incident/core_v1_flowdefinition.yaml
+    - cr:
+        path: servicenow/operators/controller/config/deployment.yaml
+    - i18n:
+        path: servicenow/i18n/en_US.json
+  dependencies:
+    - container:
+        name: servicenow-controller
+        image: registry.eda.dev/servicenow/operators/controller:latest
+    - container:
+        name: create-incident
+        image: registry.eda.dev/servicenow/workflows/create-incident:latest
+    - file:
+        path: servicenow/api

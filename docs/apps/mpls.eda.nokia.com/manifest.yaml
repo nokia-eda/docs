@@ -12,6 +12,8 @@ spec:
     - file:
         path: utils/
     - file:
+        path: core/pysrc
+    - file:
         path: common/
     - file:
         path: routing/api/v1/pysrc
@@ -27,9 +29,9 @@ spec:
         path: mpls/api/v1alpha1/pysrc
   description: MPLS
   group: mpls.eda.nokia.com
-  image: ghcr.io/nokia-eda/apps/mpls:v7.0.0
+  image: ghcr.io/nokia-eda/apps/mpls:v8.999.0
   supportedCoreVersions:
-    - "v6.0"
+    - "v7.0"
   title: MPLS
   version: v1alpha1
   components:
@@ -40,7 +42,7 @@ spec:
         schema: mpls/openapiv3/eda_oas_mpls.eda.nokia.com_defaultldprouters.json
         ui:
           category: MPLS
-          name: Default LDP Routers
+          name: Default LDP routers
           icon: Router
     - crd:
         path: mpls/crds/mpls.eda.nokia.com_ldprouterstates.yaml
@@ -59,7 +61,7 @@ spec:
         schema: mpls/openapiv3/eda_oas_mpls.eda.nokia.com_defaultldpinterfaces.json
         ui:
           category: MPLS
-          name: Default LDP Interfaces
+          name: Default LDP interfaces
           icon: Interface
     - crd:
         path: mpls/crds/mpls.eda.nokia.com_ldpinterfacestates.yaml
@@ -73,7 +75,7 @@ spec:
         schema: mpls/openapiv3/eda_oas_mpls.eda.nokia.com_labelblocks.json
         ui:
           category: MPLS
-          name: Label Blocks
+          name: Label blocks
           icon: Label
     - crd:
         api:
@@ -119,16 +121,21 @@ spec:
           kind: LabelBlockDeployment
     - cr:
         path: mpls/alarms/alarms.yaml
+    - i18n:
+        path: mpls/i18n/en_US.json
   supportedEndpoints:
     - "srl:24.10.*"
     - "srl:25.3.*"
     - "srl:25.7.*"
     - "srl:25.10.*"
     - "srl:26.3.*"
+    - "srl:26.7.*"
+    - "srl:26.10.*"
     - "sros:24.10.r4+"
     - "sros:25.3.r2+"
     - "sros:25.7.*"
     - "sros:25.10.*"
     - "sros:26.3.*"
-    - "eos:4.33.2f:beta"
+    - "sros:26.7.*"
+    - "sros:26.10.*"
     - "nxos:10.5.2:alpha"

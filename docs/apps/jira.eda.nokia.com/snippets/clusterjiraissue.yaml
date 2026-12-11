@@ -1,0 +1,23 @@
+apiVersion: jira.eda.nokia.com/v1alpha1
+kind: ClusterJiraIssue
+metadata:
+  name: interface-down
+  namespace: eda
+spec:
+  enabled: true
+  instance: acme-jira
+  project: NETOPS
+  issueType: Bug
+  trigger:
+    alarm:
+      namespaces:
+        - eda
+      include:
+        - InterfaceDown
+  issue:
+    summary: '{{ .type }} on {{ .resource }}'
+    description: '{{ .description }}'
+  resolve:
+    autoResolve: true
+    action: Transition
+    state: Done

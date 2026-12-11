@@ -3,7 +3,7 @@ apiVersion: apiextensions.k8s.io/v1
 kind: CustomResourceDefinition
 metadata:
   annotations:
-    controller-gen.kubebuilder.io/version: v0.21.0
+    controller-gen.kubebuilder.io/version: v0.23.0
   name: microsegmentationpolicystates.microsegmentation.eda.nokia.com
 spec:
   group: microsegmentation.eda.nokia.com
@@ -139,32 +139,81 @@ spec:
                           the resolved state for one GroupTag in one scope.
                         properties:
                           nodes:
-                            description: Nodes holds per-node state (router and bridge
-                              domain names) in this scope.
+                            description: 'Nodes holds per-node state in this scope:
+                              routerInstances and bridgeDomainInstances, each entry
+                              mapping a name to its configuredName on the node.'
                             items:
                               description: 'MicroSegmentationPolicyGroupTagScopeNodeState
-                                is the resolved state for one node: nodeName, routers,
-                                bridgeDomains (names).'
+                                is the resolved state for one node: nodeName, routerInstances,
+                                bridgeDomainInstances.'
                               properties:
-                                bridgeDomains:
-                                  description: BridgeDomains holds the bridge domain
-                                    name(s) on this node where the policy is applied.
+                                bridgeDomainInstances:
+                                  description: 'BridgeDomainInstances holds the bridge
+                                    domain network-instances on this node: the bridge
+                                    domain name and the network-instance name configured
+                                    on the node.'
                                   items:
-                                    type: string
+                                    description: MicroSegmentationPolicyNetworkInstanceState
+                                      maps a router or bridge domain name to the network-instance
+                                      name used on the node.
+                                    properties:
+                                      configuredName:
+                                        description: ConfiguredName is the network-instance
+                                          name configured on the node. When absent,
+                                          Name is the network-instance name.
+                                        type: string
+                                      name:
+                                        description: Name is the router or bridge
+                                          domain name.
+                                        type: string
+                                    required:
+                                    - name
+                                    type: object
                                   type: array
+                                  x-kubernetes-list-map-keys:
+                                  - name
+                                  x-kubernetes-list-type: map
                                 nodeName:
                                   description: NodeName is the node name.
                                   type: string
-                                routers:
-                                  description: Routers holds the router name(s) on
-                                    this node where the policy is applied.
+                                routerInstances:
+                                  description: 'RouterInstances holds the router network-instances
+                                    on this node: the router name and the network-instance
+                                    name configured on the node.'
                                   items:
-                                    type: string
+                                    description: MicroSegmentationPolicyNetworkInstanceState
+                                      maps a router or bridge domain name to the network-instance
+                                      name used on the node.
+                                    properties:
+                                      configuredName:
+                                        description: ConfiguredName is the network-instance
+                                          name configured on the node. When absent,
+                                          Name is the network-instance name.
+                                        type: string
+                                      name:
+                                        description: Name is the router or bridge
+                                          domain name.
+                                        type: string
+                                    required:
+                                    - name
+                                    type: object
                                   type: array
+                                  x-kubernetes-list-map-keys:
+                                  - name
+                                  x-kubernetes-list-type: map
                               required:
                               - nodeName
                               type: object
                             type: array
+                          scopeKind:
+                            description: 'ScopeKind identifies the kind of service
+                              scope: a VirtualNetwork, or a standalone BridgeDomain
+                              or Router.'
+                            enum:
+                            - VirtualNetwork
+                            - BridgeDomain
+                            - Router
+                            type: string
                           scopeName:
                             description: ScopeName identifies the service scope (e.g.
                               vnet1, vnet2).
@@ -173,7 +222,13 @@ spec:
                             description: Tag is the GroupTagID assigned for this scope.
                             format: int64
                             type: integer
+                          virtualNetwork:
+                            description: VirtualNetwork is the Virtual Network the
+                              scope belongs to. Absent when the routers and bridge
+                              domains in the scope were created manually.
+                            type: string
                         required:
+                        - scopeKind
                         - scopeName
                         - tag
                         type: object

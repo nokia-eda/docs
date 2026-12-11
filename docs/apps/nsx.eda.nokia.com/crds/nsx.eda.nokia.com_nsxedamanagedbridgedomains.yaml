@@ -1,0 +1,84 @@
+---
+apiVersion: apiextensions.k8s.io/v1
+kind: CustomResourceDefinition
+metadata:
+  annotations:
+    controller-gen.kubebuilder.io/version: v0.23.0
+  name: nsxedamanagedbridgedomains.nsx.eda.nokia.com
+spec:
+  group: nsx.eda.nokia.com
+  names:
+    kind: NSXEDAManagedBridgeDomain
+    listKind: NSXEDAManagedBridgeDomainList
+    plural: nsxedamanagedbridgedomains
+    singular: nsxedamanagedbridgedomain
+  scope: Namespaced
+  versions:
+  - name: v2
+    schema:
+      openAPIV3Schema:
+        description: NSXEDAManagedBridgeDomain is the Schema for the nsxedamanagedbridgedomains
+          API
+        properties:
+          apiVersion:
+            description: |-
+              APIVersion defines the versioned schema of this representation of an object.
+              Servers should convert recognized schemas to the latest internal value, and
+              may reject unrecognized values.
+              More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources
+            type: string
+          kind:
+            description: |-
+              Kind is a string value representing the REST resource this object represents.
+              Servers may infer this from the endpoint the client submits requests to.
+              Cannot be updated.
+              In CamelCase.
+              More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
+            type: string
+          metadata:
+            type: object
+          spec:
+            description: NSXEDAManagedBridgeDomainSpec defines the desired state of
+              NSXEDAManagedBridgeDomain
+            properties:
+              bridgeDomainName:
+                description: The name of the Eda BridgeDomain.
+                type: string
+              overlayTransportZoneID:
+                description: The ID of the overlay Transport Zone on whose overlay
+                  segments are managed by the BridgeDomain.
+                type: string
+              pluginName:
+                description: The name of the ConnectPlugin managing the NSX app.
+                type: string
+              segmentType:
+                description: The type of NSX network defined by the BridgeDomain.
+                enum:
+                - Overlay
+                - Vlan
+                type: string
+              vlanSegmentID:
+                description: The ID of the vlan segment managed by the BridgeDomain.
+                type: string
+            required:
+            - bridgeDomainName
+            - pluginName
+            - segmentType
+            type: object
+          status:
+            description: NSXEDAManagedBridgeDomainStatus defines the observed state
+              of NSXEDAManagedBridgeDomain
+            properties:
+              errorMessage:
+                type: string
+              operationalStatus:
+                description: Indicates the current operational state of the BridgeDomain
+                type: string
+            required:
+            - operationalStatus
+            type: object
+        type: object
+    served: true
+    storage: true
+    subresources:
+      status: {}

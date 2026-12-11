@@ -5,12 +5,18 @@ metadata:
 spec:
   appInfo:
     categories:
-      - networking
+      - system
     documentation: logging/docs
   author: Nokia
   dependencies:
     - file:
+        path: routing/api/v1/pysrc
+    - file:
+        path: interfaces/api/v1/pysrc
+    - file:
         path: utils/
+    - file:
+        path: core/pysrc
     - file:
         path: common/
     - file:
@@ -21,24 +27,28 @@ spec:
         path: logging/intents
     - file:
         path: services/api/v2/pysrc
-  description: Sample description
+  description: This application retrieves, filters, and stores log messages on network nodes, forwarding filtered output to local storage or remote syslog destinations.
   group: logging.eda.nokia.com
-  image: ghcr.io/nokia-eda/apps/logging:v7.0.0
+  image: ghcr.io/nokia-eda/apps/logging:v8.999.0
   supportedCoreVersions:
-    - "v6.0"
+    - "v7.0"
   supportedEndpoints:
     - "srl:24.10.*"
     - "srl:25.3.*"
     - "srl:25.7.*"
     - "srl:25.10.*"
     - "srl:26.3.*"
+    - "srl:26.7.*"
+    - "srl:26.10.*"
     - "sros:24.10.r4+"
     - "sros:25.3.r2+"
     - "sros:25.7.*"
     - "sros:25.10.*"
     - "sros:26.3.*"
-    - "eos:4.33.2f:beta"
-    - "nxos:10.5.2:alpha"
+    - "sros:26.7.*"
+    - "sros:26.10.*"
+    - "eos:4.36.2f:beta"
+    - "cumulus:5.16.5:beta"
   title: Logging
   version: v1alpha1
   components:
@@ -51,6 +61,11 @@ spec:
           category: Logging
           name: Destinations
           icon: ConnectionExternal
+    - script:
+        path: logging/intents/destination/destination_intent.py
+        trigger:
+          kind: Destination
+        type: config
     - crd:
         api:
           expose: readWrite
@@ -89,3 +104,5 @@ spec:
         trigger:
           kind: LogState
         type: state
+    - i18n:
+        path: logging/i18n/en_US.json

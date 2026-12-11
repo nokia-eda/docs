@@ -23,9 +23,9 @@ The application provides the following components:
 <div class="grid" markdown>
 <div markdown>
 
-* [`DefaultLDPInterface`](./resources/defaultldpinterface.md)
-* [`DefaultRouter`](./resources/defaultldprouter.md)
-* [`LabelBlock`](./resources/labelblock.md)
+* [`DefaultLDPInterface`](resources/defaultldpinterface.md)
+* [`DefaultRouter`](resources/defaultldprouter.md)
+* [`LabelBlock`](resources/labelblock.md)
 
 </div>
 </div>

@@ -20,7 +20,9 @@ The workflow accepts one or more `groupTagPoolSegments` and supports segment typ
 
 During validation and dry-run, the workflow enforces platform limits and rejects invalid layouts:
 
-* D2/D3-capable deployments use an allocatable range of `[1,127]`.
+* D2/D3-capable deployments (SRL 26.7 and later) use an allocatable range of `[1,255]`.
+* Legacy D2/D3 deployments (SRL before 26.7), when `has7220IxrD2D3Legacy` is enabled, use `[1,127]`.
+* `has7220IxrD2D3Legacy` requires `has7220IxrD2D3`; a spec that enables Legacy without D2/D3 is rejected.
 * D4/D5-only deployments use an allocatable range of `[1,16383]`.
 * Group Tag ID `0` remains reserved for no-group-tag and is not allocatable.
 * Overlapping segments are rejected.

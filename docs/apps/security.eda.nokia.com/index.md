@@ -23,7 +23,7 @@ The application provides the following components:
 <div class="grid" markdown>
 <div markdown>
 
-* [`KeyChain`](./resources/keychain.md)
+* [`KeyChain`](resources/keychain.md)
 
 </div>
 </div>

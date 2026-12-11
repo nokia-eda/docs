@@ -10,30 +10,28 @@ icon: auto-crd
 
 # Fabric Topology
 
--{{% import 'icons.html' as icons %}}-
+-{% import 'icons.html' as icons %}-
 
--{{ category(resource_name_plural) }}- → -{{ icons.circle(letter=resource_name_acronym, text=resource_name_plural_title) }}-
+-{ category(resource_name_plural) }- → -{ icons.circle(letter=resource_name_acronym, text=resource_name_plural_title) }-
 
-/// admonition
+/// admonition | Documentation coming soon!
     type: info
 
-Coming soon!
 ///
-
 <!-- ## Dependencies
 
 ..
 
 ## Referenced resources
 
-.. -->
+..
 
 ## Examples
 
 /// tab | YAML
 
 ```yaml
--{{ include_snippet(resource_name) }}-
+-{ include_snippet(resource_name) }-
 ```
 
 ///
@@ -42,14 +40,14 @@ Coming soon!
 
 ```bash
 cat << 'EOF' | kubectl apply -f -
--{{ include_snippet(resource_name) }}-
+-{ include_snippet(resource_name) }-
 EOF
 ```
 
-///
+/// -->
 
 ## Custom Resource Definition
 
-To browse the Custom Resource Definition go to [crd.eda.dev](https://crd.eda.dev/-{{ resource_name_plural }}-.-{{ app_group }}-/-{{ app_api_version }}-).
+To browse the Custom Resource Definition go to [crd.eda.dev](https://crd.eda.dev/-{ resource_name_plural }-.-{ app_group }-/-{ app_api_version }-).
 
--{{ crd_viewer(crd_path, collapsed=False) }}-
+-{ crd_viewer(crd_path, collapsed=False) }-

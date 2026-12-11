@@ -12,34 +12,31 @@
 [//]: # (Note: you should fill in the hyperlink to your published manifest in your public catalog)
 [manifest]: https://docs.eda.dev/
 
+This application provides functionality relating to hardware components for various Network Operating Systems. It discovers hardware components and their properties, publishing these in a normalized format, and performing any alarming as necessary.
+
 /// admonition | Documentation coming soon!
     type: info
 
 ///
-<!-- The application provides the following components:
+
+The application provides the following components:
 
 /// tab | Resources
 
 <div class="grid" markdown>
 <div markdown>
 
-* Resource 1
-
-</div>
-<div markdown>
-
-* Resource 2
+* [`Chassis`](resources/chassis.md)
+* [`Component`](resources/component.md)
+* [`ControlModule`](resources/controlmodule.md)
+* [`FabricModule`](resources/fabricmodule.md)
+* [`Fan`](resources/fan.md)
+* [`InterfaceModule`](resources/interfacemodule.md)
+* [`Monitor`](resources/monitor.md)
+* [`PowerSupply`](resources/powersupply.md)
+* [`Reboot`](resources/reboot.md)
+* [`ReplaceNode`](resources/replacenode.md)
 
 </div>
 </div>
 ///
-
-/// tab | Workflows
-<div class="grid" markdown>
-<div markdown>
-
-* Workflow 1
-
-</div>
-</div>
-/// -->

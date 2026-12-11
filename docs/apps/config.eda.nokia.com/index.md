@@ -30,7 +30,7 @@ The application provides the following components:
 <div class="grid" markdown>
 <div markdown>
 
-* [`Configlet`](./resources/configlet.md)
+* [`Configlet`](resources/configlet.md)
 
 </div>
 </div>
@@ -43,10 +43,10 @@ Not every configuration parameter in every version of each supported operating s
 
 Although we continuously improve the developer experience, writing an application may seem daunting. It may also be excessive when only one configuration setting needs to change.
 
-This is where the [`Configlet`](./resources/configlet.md) comes in: it allows the operator to specify which configuration options need to be pushed to which nodes, providing a quick and EDA-managed abstraction that encompasses your network's needs.
+This is where the [`Configlet`](resources/configlet.md) comes in: it allows the operator to specify which configuration options need to be pushed to which nodes, providing a quick and EDA-managed abstraction that encompasses your network's needs.
 
 /// admonition
     type: warning
 
-Do not rely on deviations (manual changes through the CLI) for short- or long-lived workarounds. Instead, convert each deviation into a [`Configlet`](./resources/configlet.md) to track it and ensure that it is retained when a node reboots.
+Do not rely on deviations (manual changes through the CLI) for short- or long-lived workarounds. Instead, convert each deviation into a [`Configlet`](resources/configlet.md) to track it and ensure that it is retained when a node reboots.
 ///

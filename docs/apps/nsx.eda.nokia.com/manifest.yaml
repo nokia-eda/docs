@@ -1,0 +1,77 @@
+apiVersion: core.eda.nokia.com/v1
+kind: Manifest
+metadata:
+  name: nsx
+spec:
+  title: NSX Plugin Operator
+  description: A plugin integrating VMware NSX with Cloud Connect
+  appInfo:
+    categories:
+      - "Cloud Connect"
+      - "integrations"
+    documentation: nsx/docs
+  group: nsx.eda.nokia.com
+  version: v2
+  author: Nokia
+  image: ghcr.io/nokia-eda/apps/nsx:v8.999.0
+  supportedCoreVersions:
+    - "v7.0"
+  requirements:
+    - appId: vmware.eda.nokia.com
+      version: "v8.999.0"
+  components:
+    - crd:
+        api:
+          expose: readWrite
+        path: nsx/crds/nsx.eda.nokia.com_nsxplugininstances.yaml
+        schema: nsx/openapiv3/eda_oas_nsx.eda.nokia.com_nsxplugininstances.json
+        namespaced: false
+        ui:
+          category: Connect
+          name: NSX plugins
+          panel: system_administration
+          icon: ConnectionInternal
+        kubernetes:
+          exportPolicy: all
+          importPolicy: all
+        conversionScript: nsx/intents/nsxplugininstance/conversion_v2.py
+    - cr:
+        path: nsx/alarms/alarms.yaml
+    - script:
+        path: nsx/intents/nsxplugininstance/config_intent.py
+        trigger:
+          kind: NSXPluginInstance
+        type: config
+    - crd:
+        api:
+          expose: readWrite
+        kubernetes:
+          exportPolicy: all
+          importPolicy: all
+        path: nsx/crds/nsx.eda.nokia.com_nsxedamanagedbridgedomains.yaml
+        schema: nsx/openapiv3/eda_oas_nsx.eda.nokia.com_nsxedamanagedbridgedomains.json
+        ui:
+          category: Connect
+          name: NSX EDA managed bridge domains
+          panel: system_administration
+          icon: ResyncAction
+    - cr:
+        path: nsx/crs/cluster-role.yaml
+    - i18n:
+        path: nsx/i18n/en_US.json
+  dependencies:
+    - file:
+        path: utils
+    - file:
+        path: core/pysrc
+    - file:
+        path: common
+    - file:
+        path: nsx/intents
+    - file:
+        path: nsx/api
+    - file:
+        path: nsx/alarms/pysrc
+    - container:
+        name: nsx-plugin-container
+        image: registry.eda.dev/nsx/operators/eda-connect-nsx-plugin-controller:latest

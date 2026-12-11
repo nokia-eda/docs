@@ -3,7 +3,7 @@ apiVersion: apiextensions.k8s.io/v1
 kind: CustomResourceDefinition
 metadata:
   annotations:
-    controller-gen.kubebuilder.io/version: v0.21.0
+    controller-gen.kubebuilder.io/version: v0.23.0
   name: vlans.services.eda.nokia.com
 spec:
   group: services.eda.nokia.com
@@ -82,7 +82,10 @@ spec:
                       type: string
                     type: array
                   qosPolicy:
-                    description: List of QoS Egress policy references to use at egress.
+                    description: |-
+                      List of QoS Egress policy references to use at egress.
+                      Users are advised to configure QoS policies with only rewrite, classifier, or
+                      policer-related settings that apply to the sub-interface.
                     items:
                       type: string
                     type: array
@@ -96,7 +99,10 @@ spec:
                       type: string
                     type: array
                   qosPolicy:
-                    description: List of QoS Ingress policy references to use at ingress.
+                    description: |-
+                      List of QoS Ingress policy references to use at ingress.
+                      Users are advised to configure QoS policies with only rewrite, classifier, or
+                      policer-related settings that apply to the sub-interface.
                     items:
                       type: string
                     type: array
@@ -147,8 +153,10 @@ spec:
                           type: string
                         type: array
                       qosPolicy:
-                        description: List of QoS Egress policy references to use at
-                          egress.
+                        description: |-
+                          List of QoS Egress policy references to use at egress.
+                          Users are advised to configure QoS policies with only rewrite, classifier, or
+                          policer-related settings that apply to the sub-interface.
                         items:
                           type: string
                         type: array
@@ -163,8 +171,10 @@ spec:
                           type: string
                         type: array
                       qosPolicy:
-                        description: List of QoS Ingress policy references to use
-                          at ingress.
+                        description: |-
+                          List of QoS Ingress policy references to use at ingress.
+                          Users are advised to configure QoS policies with only rewrite, classifier, or
+                          policer-related settings that apply to the sub-interface.
                         items:
                           type: string
                         type: array
@@ -389,7 +399,10 @@ spec:
                     type: array
                     x-kubernetes-list-type: set
                   qosPolicies:
-                    description: List of QoS Egress policy references to use at egress.
+                    description: |-
+                      List of QoS Egress policy references to use at egress.
+                      Users are advised to configure QoS policies with only rewrite, classifier, or
+                      policer-related settings that apply to the sub-interface.
                     items:
                       type: string
                     type: array
@@ -405,7 +418,10 @@ spec:
                     type: array
                     x-kubernetes-list-type: set
                   qosPolicies:
-                    description: List of QoS Ingress policy references to use at ingress.
+                    description: |-
+                      List of QoS Ingress policy references to use at ingress.
+                      Users are advised to configure QoS policies with only rewrite, classifier, or
+                      policer-related settings that apply to the sub-interface.
                     items:
                       type: string
                     type: array
@@ -459,8 +475,10 @@ spec:
                         type: array
                         x-kubernetes-list-type: set
                       qosPolicies:
-                        description: List of QoS Egress policy references to use at
-                          egress.
+                        description: |-
+                          List of QoS Egress policy references to use at egress.
+                          Users are advised to configure QoS policies with only rewrite, classifier, or
+                          policer-related settings that apply to the sub-interface.
                         items:
                           type: string
                         type: array
@@ -477,8 +495,10 @@ spec:
                         type: array
                         x-kubernetes-list-type: set
                       qosPolicies:
-                        description: List of QoS Ingress policy references to use
-                          at ingress.
+                        description: |-
+                          List of QoS Ingress policy references to use at ingress.
+                          Users are advised to configure QoS policies with only rewrite, classifier, or
+                          policer-related settings that apply to the sub-interface.
                         items:
                           type: string
                         type: array

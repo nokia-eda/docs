@@ -7,11 +7,11 @@ spec:
   version: v1alpha1
   title: GitHub
   description: Creates GitHub workflows and issues.
-  image: ghcr.io/nokia-eda/apps/github:v7.0.0
+  image: ghcr.io/nokia-eda/apps/github:v8.999.0
   author: Nokia
   gitPathPrefix: /
   supportedCoreVersions:
-    - "v6.0"
+    - "v7.0"
   appInfo:
     readme: github/README.md
     documentation: github/docs/
@@ -42,7 +42,7 @@ spec:
           expose: readWrite
         ui:
           category: GitHub
-          name: Cluster Instance
+          name: Cluster instance
         kubernetes:
           exportPolicy: all
           importPolicy: all
@@ -66,7 +66,7 @@ spec:
           expose: readWrite
         ui:
           category: GitHub
-          name: Cluster Action
+          name: Cluster action
         kubernetes:
           exportPolicy: all
           importPolicy: all
@@ -90,7 +90,7 @@ spec:
           expose: readWrite
         ui:
           category: GitHub
-          name: Cluster Issue
+          name: Cluster issue
         kubernetes:
           exportPolicy: all
           importPolicy: all
@@ -102,7 +102,7 @@ spec:
         api:
           expose: readWrite
         ui:
-          name: Create Github Issue
+          name: Create github issue
     - crd:
         path: github/crds/github.eda.nokia.com_rungithubworkflows.yaml
         schema: github/openapiv3/eda_oas_github.eda.nokia.com_rungithubworkflows.json
@@ -111,15 +111,19 @@ spec:
         api:
           expose: readWrite
         ui:
-          name: Run Github Workflow
+          name: Run github workflow
+    - cr:
+        path: github/operators/controller/config/service.yaml
     - cr:
         path: github/manifests/webhooks.yaml
     - cr:
-        path: github/manifests/deployment.yaml
+        path: github/operators/controller/config/deployment.yaml
     - cr:
         path: github/workflows/create-github-issue/core_v1_flowdefinition.yaml
     - cr:
         path: github/workflows/run-github-workflow/core_v1_flowdefinition.yaml
+    - i18n:
+        path: github/i18n/en_US.json
   dependencies:
     - container:
         name: github-controller

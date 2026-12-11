@@ -1,0 +1,88 @@
+apiVersion: core.eda.nokia.com/v1
+kind: Manifest
+metadata:
+  name: otlp-exporter
+spec:
+  group: otlp.eda.nokia.com
+  version: v1alpha1
+  title: OTLP Exporter
+  description: Publish EDA metrics to an OpenTelemetry receiver.
+  image: ghcr.io/nokia-eda/apps/otlp:v8.999.0
+  author: Nokia
+  gitPathPrefix: /
+  supportedCoreVersions:
+    - "v7.0"
+  appInfo:
+    readme: otlpexporter/README.md
+    documentation: otlpexporter/docs
+    license: LICENSE
+    screenshots:
+      - otlpexporter/assets/logo.png
+    categories:
+      - "integrations"
+    settings: otlpexporter/settings/openapi/eda_oas_otlp.eda.nokia.com_appsettings.json
+  components:
+    - crd:
+        path: otlpexporter/crds/otlp.eda.nokia.com_metricexports.yaml
+        schema: otlpexporter/openapiv3/eda_oas_otlp.eda.nokia.com_metricexports.json
+        namespaced: true
+        api:
+          expose: readWrite
+        ui:
+          category: OpenTelemetry
+          name: Metric export
+        kubernetes:
+          exportPolicy: all
+          importPolicy: all
+    - crd:
+        path: otlpexporter/crds/otlp.eda.nokia.com_clustermetricexports.yaml
+        schema: otlpexporter/openapiv3/eda_oas_otlp.eda.nokia.com_clustermetricexports.json
+        namespaced: false
+        api:
+          expose: readWrite
+        ui:
+          category: OpenTelemetry
+          name: Cluster metric export
+        kubernetes:
+          exportPolicy: all
+          importPolicy: all
+    - crd:
+        path: otlpexporter/crds/otlp.eda.nokia.com_receivers.yaml
+        schema: otlpexporter/openapiv3/eda_oas_otlp.eda.nokia.com_receivers.json
+        namespaced: true
+        api:
+          expose: readWrite
+        ui:
+          category: OpenTelemetry
+          name: Receiver
+        kubernetes:
+          exportPolicy: all
+          importPolicy: all
+    - crd:
+        path: otlpexporter/crds/otlp.eda.nokia.com_clusterreceivers.yaml
+        schema: otlpexporter/openapiv3/eda_oas_otlp.eda.nokia.com_clusterreceivers.json
+        namespaced: false
+        api:
+          expose: readWrite
+        ui:
+          category: OpenTelemetry
+          name: Cluster receiver
+        kubernetes:
+          exportPolicy: all
+          importPolicy: all
+    - cr:
+        path: otlpexporter/operators/controller/config/service.yaml
+    - cr:
+        path: otlpexporter/manifests/webhooks.yaml
+    - cr:
+        path: otlpexporter/operators/controller/config/deployment.yaml
+    - cr:
+        path: otlpexporter/alarms/alarms.yaml
+    - i18n:
+        path: otlpexporter/i18n/en_US.json
+  dependencies:
+    - container:
+        name: otlp-exporter-controller
+        image: registry.eda.dev/otlpexporter/operators/controller:latest
+    - file:
+        path: otlpexporter/api

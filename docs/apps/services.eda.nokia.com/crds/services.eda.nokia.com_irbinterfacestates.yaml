@@ -3,7 +3,7 @@ apiVersion: apiextensions.k8s.io/v1
 kind: CustomResourceDefinition
 metadata:
   annotations:
-    controller-gen.kubebuilder.io/version: v0.21.0
+    controller-gen.kubebuilder.io/version: v0.23.0
   name: irbinterfacestates.services.eda.nokia.com
 spec:
   group: services.eda.nokia.com
@@ -139,10 +139,16 @@ spec:
               bfdEnabled:
                 type: boolean
               bridgeDomain:
-                description: Router the IRBInterface is attached to
+                description: BridgeDomain the IRBInterface is attached to.
                 type: string
               bridgeDomainConfiguredName:
                 type: string
+              defaultRouters:
+                description: DefaultRouters the IRBInterface is attached to.
+                items:
+                  type: string
+                type: array
+                x-kubernetes-list-type: set
               interfaces:
                 items:
                   properties:
@@ -197,14 +203,16 @@ spec:
                   type: object
                 type: array
               router:
-                description: Router the IRBInterface is attached to
+                description: Router the IRBInterface is attached to. Empty when attached
+                  to DefaultRouters.
                 type: string
               routerConfiguredName:
+                description: On-box network-instance or VRF name the IRBInterface
+                  is attached to.
                 type: string
             required:
             - bridgeDomain
             - bridgeDomainConfiguredName
-            - router
             - routerConfiguredName
             type: object
           status:

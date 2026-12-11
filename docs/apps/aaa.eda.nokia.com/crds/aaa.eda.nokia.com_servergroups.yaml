@@ -3,7 +3,7 @@ apiVersion: apiextensions.k8s.io/v1
 kind: CustomResourceDefinition
 metadata:
   annotations:
-    controller-gen.kubebuilder.io/version: v0.21.0
+    controller-gen.kubebuilder.io/version: v0.23.0
   name: servergroups.aaa.eda.nokia.com
 spec:
   group: aaa.eda.nokia.com
@@ -95,11 +95,28 @@ spec:
                     minimum: 1
                     type: integer
                 type: object
+              router:
+                description: Name of the Router custom resource used to reach the
+                  AAA servers.
+                type: string
               routerKind:
                 description: Kind of the router used to reach the AAA servers.
                 enum:
                 - DefaultRouter
                 - ManagementRouter
+                - Router
+                type: string
+              sourceInterface:
+                description: Interface to use as the source of AAA traffic. If none
+                  is specified, the node's default behavior is used.
+                type: string
+              sourceInterfaceKind:
+                description: Kind of interface to use as the source of AAA traffic.
+                enum:
+                - IRBInterface
+                - RoutedInterface
+                - DefaultInterface
+                - SystemInterface
                 type: string
               tacacs:
                 description: TACACS+ parameters.
@@ -114,6 +131,36 @@ spec:
                   privLvlAuthorization:
                     description: Whether to enable TACACS+ privilege level authorization.
                     type: boolean
+                  vsaServiceRequests:
+                    description: Vendor-specific attribute service requests sent to
+                      the TACACS+ server.
+                    properties:
+                      commandAuthorization:
+                        description: Allows the TACACS+ server to send per-command
+                          CLI authorization rules.
+                        type: boolean
+                      grpcAuthorization:
+                        description: Allows the TACACS+ server to specify which gRPC
+                          operations the user may invoke. Only supported on SR OS.
+                        type: boolean
+                      localProfile:
+                        description: Allows the TACACS+ server to specify which local
+                          profile associated with a NodeGroup the user should use.
+                          Only supported on SR OS.
+                        type: boolean
+                      netconfAuthorization:
+                        description: Allows the TACACS+ server to specify which NETCONF
+                          operations and RPCs the user may invoke.
+                        type: boolean
+                      pathAuthorization:
+                        description: Allows the TACACS+ server to specify which YANG
+                          paths the user can access. Only supported on SR Linux.
+                        type: boolean
+                      serviceAuthorization:
+                        description: Allows the TACACS+ server to specify which services
+                          the user can use. Only supported on SR Linux.
+                        type: boolean
+                    type: object
                 type: object
               timeoutSeconds:
                 description: Timeout in seconds that the node will wait for a response

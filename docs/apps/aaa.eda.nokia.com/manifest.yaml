@@ -10,7 +10,7 @@ spec:
     This application provides functionality relating to authentication, authorization, and accounting.
 
     It allows the deployment of users, groups, and AAA policy, performing any alarming as necessary.
-  image: ghcr.io/nokia-eda/apps/aaa:v7.0.0
+  image: ghcr.io/nokia-eda/apps/aaa:v8.999.0
   gitReference: 1da44402c90fbeba1161ccb8ea3350ef0353843d
   gitPathPrefix: /
   author: nokia
@@ -20,15 +20,20 @@ spec:
     - "srl:25.7.*"
     - "srl:25.10.*"
     - "srl:26.3.*"
+    - "srl:26.7.*"
+    - "srl:26.10.*"
     - "sros:24.10.r4+"
     - "sros:25.3.r2+"
     - "sros:25.7.*"
     - "sros:25.10.*"
     - "sros:26.3.*"
-    - "eos:4.33.2f:beta"
-    - "nxos:10.5.2:alpha"
+    - "sros:26.7.*"
+    - "sros:26.10.*"
+    - "eos:4.36.2f:beta"
+    - "cumulus:5.16.5:beta"
+    - "junos:26.2r1:alpha"
   supportedCoreVersions:
-    - "v6.0"
+    - "v7.0"
   appInfo:
     categories:
       - "system"
@@ -50,7 +55,7 @@ spec:
         schema: aaa/openapiv3/eda_oas_aaa.eda.nokia.com_nodegroups.json
         ui:
           category: AAA
-          name: Node User Groups
+          name: Node user groups
           icon: AdminSettings
           # panel: system_administration
         api:
@@ -91,7 +96,7 @@ spec:
         schema: aaa/openapiv3/eda_oas_aaa.eda.nokia.com_servergroups.json
         ui:
           category: AAA
-          name: Server Groups
+          name: Server groups
           icon: DatabaseAuthentication
     - script:
         path: aaa/intents/servergroup/servergroup_intent.py
@@ -115,7 +120,7 @@ spec:
         schema: aaa/openapiv3/eda_oas_aaa.eda.nokia.com_authenticationpolicies.json
         ui:
           category: AAA
-          name: Authentication Policies
+          name: Authentication policies
           icon: Security
     - script:
         path: aaa/intents/authenticationpolicy/authenticationpolicy_intent.py
@@ -141,7 +146,7 @@ spec:
         schema: aaa/openapiv3/eda_oas_aaa.eda.nokia.com_accountingpolicies.json
         ui:
           category: AAA
-          name: Accounting Policies
+          name: Accounting policies
           icon: Security
     - script:
         path: aaa/intents/accountingpolicy/accountingpolicy_intent.py
@@ -158,6 +163,8 @@ spec:
         trigger:
           kind: AccountingPolicyState
         type: state
+    - i18n:
+        path: aaa/i18n/en_US.json
   dependencies:
     - file:
         path: common/
@@ -181,3 +188,7 @@ spec:
         path: routing/api/v1/pysrc
     - file:
         path: bootstrap/api/v1/pysrc
+    - file:
+        path: management/utils
+    - file:
+        path: services/api/v2/pysrc

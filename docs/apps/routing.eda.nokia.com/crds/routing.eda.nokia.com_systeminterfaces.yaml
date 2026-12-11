@@ -3,7 +3,7 @@ apiVersion: apiextensions.k8s.io/v1
 kind: CustomResourceDefinition
 metadata:
   annotations:
-    controller-gen.kubebuilder.io/version: v0.21.0
+    controller-gen.kubebuilder.io/version: v0.23.0
   name: systeminterfaces.routing.eda.nokia.com
 spec:
   group: routing.eda.nokia.com
@@ -98,6 +98,14 @@ spec:
                     maximum: 255
                     minimum: 2
                     type: integer
+                  type:
+                    description: BFD session type for platforms that support explicit
+                      configuration. [SROS only]
+                    enum:
+                    - Auto
+                    - CPM
+                    - FP
+                    type: string
                 required:
                 - enabled
                 type: object
@@ -110,9 +118,55 @@ spec:
               ipv4Address:
                 description: IPv4 address in ip/mask form, e.g., 192.168.0.1/32.
                 type: string
+              ipv4Parameters:
+                description: IPv4 parameters that are not applicable to IPv6.
+                properties:
+                  icmp:
+                    description: IPv4 ICMP generation on the interface. [SROS only]
+                    properties:
+                      maskReply:
+                        description: Allow responses to ICMP address-mask requests
+                          on the interface. [SROS only]
+                        type: boolean
+                      redirects:
+                        description: Generate ICMP redirect messages on the interface.
+                          [SROS only]
+                        type: boolean
+                      unreachables:
+                        description: Generate ICMP destination unreachable messages
+                          on the interface. [SROS only]
+                        type: boolean
+                    type: object
+                type: object
               ipv6Address:
                 description: IPv6 address in ip/mask form, e.g., fc00::1/128.
                 type: string
+              ipv6Parameters:
+                description: IPv6 parameters that are not applicable to IPv4.
+                properties:
+                  icmp:
+                    description: ICMPv6 generation on the interface. [SROS only]
+                    properties:
+                      redirects:
+                        description: Generate ICMPv6 redirect messages on the interface.
+                          [SROS only]
+                        type: boolean
+                      unreachables:
+                        description: Generate ICMPv6 destination unreachable messages
+                          on the interface. [SROS only]
+                        type: boolean
+                    type: object
+                type: object
+              qos:
+                description: QoS parameters for the interface.
+                properties:
+                  dscpMarkingState:
+                    description: DSCP trust of the interface. [SROS only]
+                    enum:
+                    - Trusted
+                    - Untrusted
+                    type: string
+                type: object
             required:
             - defaultRouter
             type: object

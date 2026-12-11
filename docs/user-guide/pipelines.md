@@ -893,7 +893,7 @@ Each resource in `resources` context includes the following fields:
 | --- | --- |
 | `gvk` | Group, version, and kind of the resource. |
 | `operation` | One of `create`1, `update`, `apply`, `delete`, or `patch` (lowercase). |
-| `forEach` | Optional. Up to three ordered bindings (see [forEach](#foreach-for-transaction-resources)). |
+| `forEach` | Optional. Up to three ordered bindings (see [forEach](#foreach-bindings-for-transaction-resources)). |
 | `metadata` | `name` (required, non-empty string). Optional `labels` and `annotations` as string maps. Do not supply `namespace`, even empty or null. Whole-metadata expressions and other metadata keys are rejected, except as noted for `patch`/`delete`. |
 | `spec` | Required for `create`, `update`, and `apply`; mutually exclusive with `patch`. |
 | `patch` | Required for `patch`. Non-empty array of RFC 6902-style operations (`op`, `path`, `value` where required). Mutually exclusive with `spec`. |

@@ -8,7 +8,7 @@ spec:
   title: Security
   description: |
     This application provides resources related to security for various Network Operating Systems.
-  image: ghcr.io/nokia-eda/apps/security:v7.0.0
+  image: ghcr.io/nokia-eda/apps/security:v8.999.0
   gitReference: 1da44402c90fbeba1161ccb8ea3350ef0353843d
   gitPathPrefix: /
   author: Nokia
@@ -16,21 +16,24 @@ spec:
     documentation: security/docs
     categories:
       - "system"
+      - "security"
   supportedEndpoints:
     - "srl:24.10.*"
     - "srl:25.3.*"
     - "srl:25.7.*"
     - "srl:25.10.*"
     - "srl:26.3.*"
+    - "srl:26.7.*"
+    - "srl:26.10.*"
     - "sros:24.10.r4+"
     - "sros:25.3.r2+"
     - "sros:25.7.*"
     - "sros:25.10.*"
     - "sros:26.3.*"
-    - "eos:4.33.2f:beta"
-    - "nxos:10.5.2:alpha"
+    - "sros:26.7.*"
+    - "sros:26.10.*"
   supportedCoreVersions:
-    - "v6.0"
+    - "v7.0"
   components:
     - crd:
         path: security/crds/security.eda.nokia.com_keychains.yaml
@@ -47,7 +50,7 @@ spec:
         schema: security/openapiv3/eda_oas_security.eda.nokia.com_keychaindeployments.json
         ui:
           category: Secrets
-          name: Keychain Deployments
+          name: Keychain deployments
           icon: Deploy
         api:
           expose: readWrite
@@ -62,6 +65,8 @@ spec:
         type: config
         trigger:
           kind: KeychainDeployment
+    - i18n:
+        path: security/i18n/en_US.json
   dependencies:
     - file:
         path: security/intents
@@ -72,7 +77,9 @@ spec:
     - file:
         path: utils/
     - file:
+        path: core/pysrc
+    - file:
         path: security/api/v1/pysrc
   requirements:
     - appId: interfaces.eda.nokia.com
-      version: v7.0.0
+      version: v8.999.0

@@ -33,6 +33,15 @@ Breakouts can be configured on one or more nodes, using the `nodeSelectors` or `
 Breakouts are supported on the following operating systems:
 
 - SR Linux
+- Arista EOS
+
+### Arista EOS
+
+On EOS the `Breakout` resource creates one interface profile, named from the resource, whose only command is the per-channel speed. It also creates each lane interface with only a reference to that profile. A fixed-box parent `ethernet-0-3` is cage `Ethernet3`.
+
+The speed command is `<speed>-<lanes>`. `speed` is the CR speed (`400G` → `400g`). `lanes` is `8 / channels`, because one cage has 8 lanes: `channels: 2` is `400g-4` on `Ethernet3/1` and `Ethernet3/5`, and `channels: 4` is `200g-2` on `/1`, `/3`, `/5`, and `/7`.
+
+Description, MTU, and admin state are not part of the profile. Add them with an `Interface` resource or a topology link on those lane interfaces.
 
 ### SR OS
 

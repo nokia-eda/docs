@@ -3,7 +3,7 @@ apiVersion: apiextensions.k8s.io/v1
 kind: CustomResourceDefinition
 metadata:
   annotations:
-    controller-gen.kubebuilder.io/version: v0.21.0
+    controller-gen.kubebuilder.io/version: v0.23.0
   name: snmpservers.management.eda.nokia.com
 spec:
   group: management.eda.nokia.com
@@ -40,7 +40,6 @@ spec:
             description: SNMPServerSpec defines the desired state of SNMPServer
             properties:
               accessPermission:
-                default: Read
                 description: Access level for clients connecting to this SNMP server.
                 enum:
                 - Read
@@ -87,6 +86,20 @@ spec:
               enabled:
                 description: Enable the SNMP server.
                 type: boolean
+              listeningInterface:
+                description: Interface whose IP address the server listens on. If
+                  none is specified, the node's default behavior is used. Only supported
+                  on SR Linux.
+                type: string
+              listeningInterfaceKind:
+                description: Kind of interface whose IP address the server listens
+                  on. Only supported on SR Linux.
+                enum:
+                - IRBInterface
+                - RoutedInterface
+                - DefaultInterface
+                - SystemInterface
+                type: string
               maxPacketSizeBytes:
                 description: Maximum SNMP packet size in bytes. Supported on SR OS
                   only.

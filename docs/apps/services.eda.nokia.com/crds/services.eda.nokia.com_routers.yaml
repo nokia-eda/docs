@@ -3,7 +3,7 @@ apiVersion: apiextensions.k8s.io/v1
 kind: CustomResourceDefinition
 metadata:
   annotations:
-    controller-gen.kubebuilder.io/version: v0.21.0
+    controller-gen.kubebuilder.io/version: v0.23.0
   name: routers.services.eda.nokia.com
 spec:
   group: services.eda.nokia.com
@@ -690,6 +690,26 @@ spec:
               configuredName:
                 description: The name of the Router to configure on the device.
                 type: string
+              deployment:
+                description: Additional deployment configuration. Can be used to configure
+                  the deployment of the Router on the Nodes without attaching any
+                  interfaces to it.
+                properties:
+                  nodeSelectors:
+                    description: Label selector to select nodes on which to additionally
+                      deploy the Router. Treated as a Union of the Nodes and NodeSelectors.
+                    items:
+                      type: string
+                    type: array
+                    x-kubernetes-list-type: set
+                  nodes:
+                    description: List of nodes on which to additionally deploy the
+                      Router. Treated as a Union of the Nodes and NodeSelectors.
+                    items:
+                      type: string
+                    type: array
+                    x-kubernetes-list-type: set
+                type: object
               description:
                 description: The description of the Router.
                 type: string
@@ -774,6 +794,14 @@ spec:
                 default: evi-pool
                 description: Reference to EVI pool for auto-allocation.
                 type: string
+              exportPolicies:
+                description: Reference to Policy CRs that will be used to export routes.
+                  Can be used instead of ExportTarget.
+                items:
+                  type: string
+                maxItems: 5
+                minItems: 1
+                type: array
               exportTarget:
                 description: Export route target in 'target:N:N' format, if not specified,
                   the default value taken as "target:1:<evi>".
@@ -798,14 +826,38 @@ spec:
                       Applicable only to SR Linux, ignored for unsupported platforms.
                     type: boolean
                 type: object
+              importPolicies:
+                description: Reference to Policy CRs that will be used to import routes.
+                  Can be used instead of ImportTarget.
+                items:
+                  type: string
+                maxItems: 5
+                minItems: 1
+                type: array
               importTarget:
                 description: Import route target in 'target:N:N' format, if not specified,
                   the default value taken as "target:1:<evi>".
                 pattern: ^target.*$
                 type: string
+              l3NeighborSync:
+                description: Enables EVPN ARP/ND synchronization for Routed Interfaces
+                  on this Router.
+                properties:
+                  enabled:
+                    default: true
+                    description: Enable EVPN ARP/ND synchronization on this Router.
+                    type: boolean
+                  retentionTimerSeconds:
+                    description: How long a synchronized ARP/ND entry is retained
+                      after its MAC/IP route is withdrawn. Omitted leaves the node
+                      default.
+                    format: int32
+                    type: integer
+                type: object
               nodeSelectors:
                 description: Node selectors for deployment constraints.  If Nodes
-                  are selected, the Router will only be deployed on the Nodes selected,
+                  are selected, the Router will only be deployed on the selected Nodes
+                  that also have an IRB or RoutedInterface referencing this Router,
                   if left blank it will be deployed on all Nodes for which there are
                   IRB or RoutedInterfaces referencing this Router.
                 items:

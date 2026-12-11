@@ -130,6 +130,8 @@ The `columns` include filter does not have this side effect: it only hides colum
 
 Each entry in `apiObjects` can include `labelSelector` to restrict which objects are exported.
 
+In the EDA form, label keys and values are completed from instances of the Group and Kind on that same row. Completions stay off until both are set. The preview of matching objects uses the namespace of the `TPIFilter` itself.
+
 Selectors follow Kubernetes label selector syntax and semantics:
 
 - Multiple entries in `labelSelector` are combined with **OR**
@@ -158,15 +160,14 @@ Beyond the four `apiObjects`-level mechanisms above, the `TPIFilter` spec expose
 | `spec.namespace` | workflow namespace | Overrides the source namespace for data collection. The `TPIExport` workflow itself, the `TPIFilter`, and the `TPIStorage` always live in the workflow namespace; this field lets the filter pull objects from a different namespace. |
 | `spec.includeResources` | `true` | When `false`, only a blank TPI template is produced (no object rows). |
 | `spec.includeChildResources` | `false` | Include derived/child resources in the export (e.g. a `BridgeDomain` automatically derived from a `VirtualNetwork`). |
-| `spec.hideEmptyColumns` | `false` | Post-process the sheet to hide optional columns that are empty across all exported objects. Hidden columns remain in the workbook and can be revealed in a spreadsheet editor. |
+| `spec.hideEmptyColumns` | `false` | Post-process the sheet to hide optional columns that are empty across all exported objects. Hidden columns remain in the workbook and can be revealed in the spreadsheet editor. |
 | `spec.debug.disableStyling` | `false` | Troubleshooting only -- disable comments, styling, data validation, and conditional formatting in the generated TPI. |
 
-/// admonition | Hide Empty Columns
-    type: tip
+/// tip | Hide Empty Columns
+
 The *Hide Empty Columns* option comes in handy when exporting a running configuration. Columns for optional fields that have no data across all exported objects are hidden automatically. The resulting TPI is compact and focused on the fields that are actually in use, while still being complete. Hidden columns can be revealed in the spreadsheet editor at any time (select all columns → right-click → *Unhide*).
 
 This is particularly useful as a starting point: export with column hiding, inspect the active fields, then refine your `TPIFilter` to permanently exclude the fields you do not need.
-
 ///
 
 ## Admission webhook
@@ -212,6 +213,6 @@ EOF
 
 ## Custom Resource Definition
 
-To browse the Custom Resource Definition go to [crd.eda.dev](https://crd.eda.dev/-{{ resource_name_plural }}-.-{{ app_group }}-/-{{ app_api_version }}-).
+To browse the Custom Resource Definition, go to [crd.eda.dev](https://crd.eda.dev/-{{ resource_name_plural }}-.-{{ app_group }}-/-{{ app_api_version }}-).
 
 -{{ crd_viewer(crd_path, collapsed=False) }}-

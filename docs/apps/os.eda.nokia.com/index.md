@@ -22,7 +22,7 @@ The application provides the following components:
 <div class="grid" markdown>
 <div markdown>
 
-* [`DeployImage`](./resources/deployimage.md)
+* [`DeployImage`](resources/deployimage.md)
 
 </div>
 </div>

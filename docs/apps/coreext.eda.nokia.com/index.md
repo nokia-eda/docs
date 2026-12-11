@@ -22,7 +22,7 @@ The application provides the following components:
 <div class="grid" markdown>
 <div markdown>
 
-* [`PlatformBackup`](./resources/platformbackup.md)
+* [`PlatformBackup`](resources/platformbackup.md)
 
 </div>
 </div>

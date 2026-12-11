@@ -1,0 +1,11 @@
+apiVersion: jira.eda.nokia.com/v1alpha1
+kind: ClusterJiraInstance
+metadata:
+  name: acme-jira
+  namespace: eda
+spec:
+  url: https://acme.atlassian.net/rest/api/3
+  auth:
+    type: Basic
+    secretRef:
+      name: acme-jira-creds

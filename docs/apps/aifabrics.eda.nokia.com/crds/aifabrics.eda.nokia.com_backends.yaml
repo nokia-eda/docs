@@ -3,7 +3,7 @@ apiVersion: apiextensions.k8s.io/v1
 kind: CustomResourceDefinition
 metadata:
   annotations:
-    controller-gen.kubebuilder.io/version: v0.21.0
+    controller-gen.kubebuilder.io/version: v0.23.0
   name: backends.aifabrics.eda.nokia.com
 spec:
   group: aifabrics.eda.nokia.com
@@ -110,6 +110,14 @@ spec:
                 maxLength: 253
                 minLength: 1
                 type: string
+              bfdIntervalMs:
+                default: 100
+                description: BFD Interval (in milliseconds) for the underlay routing
+                  configuration. `0` means BFD is disabled.
+                format: int32
+                maximum: 10000
+                minimum: 0
+                type: integer
               dynamicLoadBalancing:
                 description: Dynamic Load Balancing configuration for the Backend.
                   This configuration enables dynamic load balancing for the entire
@@ -215,12 +223,52 @@ spec:
                 default: {}
                 description: Set of properties to configure the RoCEv2 QoS.
                 properties:
+                  bestEffort:
+                    description: Buffer configuration for the best-effort egress queue
+                      (unicast-0).
+                    properties:
+                      committedBurstSizeBytes:
+                        description: Committed burst size in bytes.
+                        format: int64
+                        maximum: 268435456
+                        minimum: 0
+                        type: integer
+                      maximumBurstSizeBytes:
+                        default: 1024000
+                        description: Maximum amount of shared buffer memory available
+                          to the queue in bytes.
+                        format: int64
+                        maximum: 268435456
+                        minimum: 0
+                        type: integer
+                    type: object
+                  controlQueue:
+                    description: Buffer configuration for the control/CNP egress queue
+                      (unicast-6).
+                    properties:
+                      committedBurstSizeBytes:
+                        description: Committed burst size in bytes.
+                        format: int64
+                        maximum: 268435456
+                        minimum: 0
+                        type: integer
+                      maximumBurstSizeBytes:
+                        default: 1024000
+                        description: Maximum amount of shared buffer memory available
+                          to the queue in bytes.
+                        format: int64
+                        maximum: 268435456
+                        minimum: 0
+                        type: integer
+                    type: object
                   ecnMaxDropProbabilityPercent:
                     default: 100
                     description: If the queue depth is between min and max threshold
                       then this the probability with which packets are dropped or
                       marked.
                     format: int32
+                    maximum: 100
+                    minimum: 0
                     type: integer
                   ecnSlopeMaxThresholdPercent:
                     default: 80
@@ -229,6 +277,8 @@ spec:
                       max value, all packets are dropped (or marked if ECN is enabled).
                       Mutually exclusive with min-threshold and max-threshold.
                     format: int32
+                    maximum: 100
+                    minimum: 0
                     type: integer
                   ecnSlopeMinThresholdPercent:
                     default: 5
@@ -237,7 +287,21 @@ spec:
                       min, all packets are admitted to the queue. Mutually exclusive
                       with min-threshold and max-threshold.
                     format: int32
+                    maximum: 100
+                    minimum: 0
                     type: integer
+                  ingressPFC:
+                    description: Buffer configuration for the ingress PFC queue (pfc-3).
+                    properties:
+                      maximumBurstSizeBytes:
+                        default: 1024000
+                        description: Maximum amount of shared buffer memory available
+                          to the ingress PFC queue in bytes.
+                        format: int64
+                        maximum: 268435456
+                        minimum: 0
+                        type: integer
+                    type: object
                   pfcDeadlockDetectionTimerMs:
                     default: 750
                     description: Number of milliseconds during which outgoing interface
@@ -254,10 +318,17 @@ spec:
                     maximum: 1500
                     minimum: 100
                     type: integer
+                  queueCommittedBurstSizeBytes:
+                    description: Committed burst size in bytes for the lossless RoCE
+                      data egress queue (unicast-3).
+                    format: int64
+                    maximum: 268435456
+                    minimum: 0
+                    type: integer
                   queueMaximumBurstSizeBytes:
                     default: 1024000
                     description: Maximum amount of shared buffer memory available
-                      to the queue in bytes.
+                      to the lossless RoCE data egress queue (unicast-3) in bytes.
                     format: int64
                     maximum: 268435456
                     minimum: 0
@@ -349,8 +420,8 @@ spec:
                       x-kubernetes-list-type: set
                     stripeID:
                       description: Unique ID for a stripe
-                      format: int64
-                      maximum: 256
+                      format: int32
+                      maximum: 255
                       minimum: 0
                       type: integer
                     systemPoolIPv4:
@@ -404,10 +475,7 @@ spec:
             description: BackendStatus defines the observed state of Backend
             properties:
               health:
-                description: Indicates the health score of the Fabric.  The health
-                  score of the Fabric is determined by the aggregate health score
-                  of the resources emitted by the Fabric such as ISL, DefaultRouteReflectors
-                  etc.
+                description: Indicates the health score of the Backend.
                 format: int32
                 maximum: 100
                 minimum: 0
@@ -423,9 +491,10 @@ spec:
                 minLength: 1
                 type: string
               operationalState:
-                description: 'Operational state of the Fabric.  The operational state
-                  of the fabric is determined by monitoring the operational state
-                  of the following resources (if applicable): DefaultRouters, ISLs.'
+                description: 'Operational state of the Backend.  The operational state
+                  of the Backend is determined by monitoring the operational state
+                  of the following resources: the stripe and stripe connector Fabrics,
+                  the GPU isolation group Routers and the GPU-facing RoutedInterfaces.'
                 enum:
                 - Up
                 - Down
@@ -443,7 +512,7 @@ spec:
                     minLength: 1
                     type: string
                   stripeConnectorNodes:
-                    description: List of stripe connector nodes in the Stripe.
+                    description: List of nodes in the stripe connector.
                     items:
                       properties:
                         node:

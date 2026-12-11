@@ -3,7 +3,7 @@ apiVersion: apiextensions.k8s.io/v1
 kind: CustomResourceDefinition
 metadata:
   annotations:
-    controller-gen.kubebuilder.io/version: v0.21.0
+    controller-gen.kubebuilder.io/version: v0.23.0
   name: sources.logging.eda.nokia.com
 spec:
   group: logging.eda.nokia.com
@@ -148,6 +148,123 @@ spec:
                   extensions:
                     description: Used to define more granular and OS-specific subsystems.
                     properties:
+                      eosExtensions:
+                        description: EOS-specific subsystem selector. Extensions are
+                          limited to one operating system per Source.
+                        items:
+                          enum:
+                          - All
+                          - AAA
+                          - Accounting
+                          - ACL
+                          - Agent
+                          - ALE
+                          - ARP
+                          - BFD
+                          - BGP
+                          - BMP
+                          - Capacity
+                          - CAPI
+                          - Classification
+                          - Clear
+                          - CVX
+                          - DataPlane
+                          - DHCP
+                          - DMF
+                          - Dot1x
+                          - Dot1xHTTP
+                          - DSCP
+                          - EnvMon
+                          - ETH
+                          - EventMon
+                          - Extension
+                          - FHRP
+                          - Flow
+                          - FlowTracking
+                          - Forwarding
+                          - FRU
+                          - FWK
+                          - GMP
+                          - Hardware
+                          - Health
+                          - HTTPService
+                          - IGMP
+                          - IGMPSnooping
+                          - InfluxTelemetry
+                          - INT
+                          - Intf
+                          - IP6Routing
+                          - IPRIB
+                          - IRA
+                          - ISIS
+                          - KernelFIB
+                          - LACP
+                          - LAG
+                          - Launcher
+                          - LDP
+                          - License
+                          - LineProto
+                          - LLDP
+                          - LogMgr
+                          - Loopback
+                          - LoopProtect
+                          - MCS
+                          - Mirroring
+                          - MKA
+                          - MLAG
+                          - MLDSnooping
+                          - Mmode
+                          - MonitorSecurity
+                          - Mroute
+                          - MRP
+                          - MSDP
+                          - MSRP
+                          - MSSPolicyMonitor
+                          - MVRP
+                          - NAT
+                          - OpenConfig
+                          - OpenFlow
+                          - OSPF
+                          - OSPF3
+                          - Package
+                          - PFC
+                          - PIMBSR
+                          - PortSecurity
+                          - PostcardTelemetry
+                          - Pseudowire
+                          - PTP
+                          - PwrMgmt
+                          - QoS
+                          - QueueMonitor
+                          - Radius
+                          - Redundancy
+                          - RIB
+                          - Routing
+                          - Security
+                          - ServerMonitor
+                          - ServerProbe
+                          - SFE
+                          - SpanTree
+                          - SSO
+                          - StageMgr
+                          - Sys
+                          - Sysdb
+                          - TapAgg
+                          - TCP
+                          - TrafficPolicy
+                          - Transceiver
+                          - Tunnel
+                          - TunnelIntf
+                          - VLAN
+                          - VMTracerSess
+                          - VMwareVI
+                          - VMwareVS
+                          - VRF
+                          - VRRP
+                          - VXLAN
+                          - ZTP
+                          type: string
+                        type: array
                       srlExtensions:
                         description: SR Linux-specific subsystem selector. Extensions
                           are limited to one operating system per Source.

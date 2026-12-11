@@ -3,7 +3,7 @@ apiVersion: apiextensions.k8s.io/v1
 kind: CustomResourceDefinition
 metadata:
   annotations:
-    controller-gen.kubebuilder.io/version: v0.21.0
+    controller-gen.kubebuilder.io/version: v0.23.0
   name: defaultroutereflectorclients.protocols.eda.nokia.com
 spec:
   group: protocols.eda.nokia.com
@@ -611,9 +611,144 @@ spec:
                 - DefaultInterface
                 - SystemInterface
                 type: string
+              ipv4LabeledUnicast:
+                description: Parameters relating to the IPv4 labeled unicast AFI/SAFI.
+                properties:
+                  addPaths:
+                    description: BGP add-paths (RFC 7911) for this address family.
+                      Setting sendMax or sendUsed enables advertising multiple paths
+                      per NLRI.
+                    properties:
+                      receive:
+                        description: Negotiate receiving multiple path advertisements
+                          for a single NLRI from a peer.
+                        type: boolean
+                      sendMax:
+                        description: Advertise up to this many best paths per NLRI.
+                          Implies send. Mutually exclusive with sendUsed.
+                        format: int32
+                        maximum: 16
+                        minimum: 1
+                        type: integer
+                      sendUsed:
+                        description: Advertise the used (forwarding/ECMP) paths for
+                          each NLRI instead of N best paths. Implies send. Mutually
+                          exclusive with sendMax.
+                        type: boolean
+                    type: object
+                    x-kubernetes-validations:
+                    - message: sendMax and sendUsed are mutually exclusive
+                      rule: '!(has(self.sendMax) && has(self.sendUsed) && self.sendUsed)'
+                  advertiseIPv6NextHops:
+                    description: Enables advertisement of IPv4 labeled unicast routes
+                      with IPv6 next-hops to peers.
+                    type: boolean
+                  enabled:
+                    description: Enables the IPv4 labeled unicast AFI/SAFI.
+                    type: boolean
+                  exportPolicies:
+                    description: Reference to a Policy resource for route exports
+                      for this address family.
+                    items:
+                      type: string
+                    maxItems: 5
+                    minItems: 1
+                    type: array
+                  importPolicies:
+                    description: Reference to a Policy resource for route imports
+                      for this address family.
+                    items:
+                      type: string
+                    maxItems: 5
+                    minItems: 1
+                    type: array
+                  prefixLimit:
+                    description: Prefix Limit parameters for the IPv4 labeled unicast
+                      AFI/SAFI.
+                    properties:
+                      prefixLimitAccepted:
+                        description: Configuration of the maximum number of prefixes
+                          that can be accepted from a BGP peer.
+                        properties:
+                          logOnly:
+                            description: Defines the action to take when the maximum
+                              number of prefixes is exceeded. Session is reset if
+                              set to false, otherwise only a warning is logged.
+                            type: boolean
+                          maxReceivedRoutes:
+                            description: Maximum number of prefixes allowed to be
+                              received from the neighbor, counting only accepted routes.
+                            format: int64
+                            minimum: 1
+                            type: integer
+                          warningThresholdPercent:
+                            description: A percentage of the maximum number of prefixes
+                              that can be accepted before a warning is logged.
+                            format: int32
+                            maximum: 100
+                            minimum: 1
+                            type: integer
+                        type: object
+                      prefixLimitReceived:
+                        description: Configuration of the maximum number of prefixes
+                          that can be received from a BGP peer.
+                        properties:
+                          logOnly:
+                            description: Defines the action to take when the maximum
+                              number of prefixes is exceeded. Session is reset if
+                              set to false, otherwise only a warning is logged.
+                            type: boolean
+                          maxReceivedRoutes:
+                            description: Maximum number of prefixes allowed to be
+                              received from the neighbor, counting all routes (accepted
+                              and rejected by import policies).
+                            format: int64
+                            minimum: 1
+                            type: integer
+                          warningThresholdPercent:
+                            description: A percentage of the maximum number of prefixes
+                              that can be received before a warning is logged.
+                            format: int32
+                            maximum: 100
+                            minimum: 1
+                            type: integer
+                        type: object
+                    type: object
+                  receiveIPv6NextHops:
+                    description: Enables the advertisement of the RFC 5549 capability
+                      to receive IPv4 labeled unicast routes with IPv6 next-hops.
+                    type: boolean
+                required:
+                - enabled
+                type: object
               ipv4Unicast:
                 description: Parameters relating to the IPv4 unicast AFI/SAFI.
                 properties:
+                  addPaths:
+                    description: BGP add-paths (RFC 7911) for this address family.
+                      Setting sendMax or sendUsed enables advertising multiple paths
+                      per NLRI.
+                    properties:
+                      receive:
+                        description: Negotiate receiving multiple path advertisements
+                          for a single NLRI from a peer.
+                        type: boolean
+                      sendMax:
+                        description: Advertise up to this many best paths per NLRI.
+                          Implies send. Mutually exclusive with sendUsed.
+                        format: int32
+                        maximum: 16
+                        minimum: 1
+                        type: integer
+                      sendUsed:
+                        description: Advertise the used (forwarding/ECMP) paths for
+                          each NLRI instead of N best paths. Implies send. Mutually
+                          exclusive with sendMax.
+                        type: boolean
+                    type: object
+                    x-kubernetes-validations:
+                    - message: sendMax and sendUsed are mutually exclusive
+                      rule: '!(has(self.sendMax) && has(self.sendUsed) && self.sendUsed)'
                   advertiseIPv6NextHops:
                     description: Enables advertisement of IPv4 Unicast routes with
                       IPv6 next-hops to peers.
@@ -694,9 +829,136 @@ spec:
                       to receive IPv4 routes with IPv6 next-hops.
                     type: boolean
                 type: object
+              ipv6LabeledUnicast:
+                description: Parameters relating to the IPv6 labeled unicast AFI/SAFI.
+                properties:
+                  addPaths:
+                    description: BGP add-paths (RFC 7911) for this address family.
+                      Setting sendMax or sendUsed enables advertising multiple paths
+                      per NLRI.
+                    properties:
+                      receive:
+                        description: Negotiate receiving multiple path advertisements
+                          for a single NLRI from a peer.
+                        type: boolean
+                      sendMax:
+                        description: Advertise up to this many best paths per NLRI.
+                          Implies send. Mutually exclusive with sendUsed.
+                        format: int32
+                        maximum: 16
+                        minimum: 1
+                        type: integer
+                      sendUsed:
+                        description: Advertise the used (forwarding/ECMP) paths for
+                          each NLRI instead of N best paths. Implies send. Mutually
+                          exclusive with sendMax.
+                        type: boolean
+                    type: object
+                    x-kubernetes-validations:
+                    - message: sendMax and sendUsed are mutually exclusive
+                      rule: '!(has(self.sendMax) && has(self.sendUsed) && self.sendUsed)'
+                  enabled:
+                    description: Enables the IPv6 labeled unicast AFI/SAFI.
+                    type: boolean
+                  exportPolicies:
+                    description: Reference to a Policy resource for route exports
+                      for this address family.
+                    items:
+                      type: string
+                    maxItems: 5
+                    minItems: 1
+                    type: array
+                  importPolicies:
+                    description: Reference to a Policy resource for route imports
+                      for this address family.
+                    items:
+                      type: string
+                    maxItems: 5
+                    minItems: 1
+                    type: array
+                  prefixLimit:
+                    description: Prefix Limit parameters for the IPv6 labeled unicast
+                      AFI/SAFI.
+                    properties:
+                      prefixLimitAccepted:
+                        description: Configuration of the maximum number of prefixes
+                          that can be accepted from a BGP peer.
+                        properties:
+                          logOnly:
+                            description: Defines the action to take when the maximum
+                              number of prefixes is exceeded. Session is reset if
+                              set to false, otherwise only a warning is logged.
+                            type: boolean
+                          maxReceivedRoutes:
+                            description: Maximum number of prefixes allowed to be
+                              received from the neighbor, counting only accepted routes.
+                            format: int64
+                            minimum: 1
+                            type: integer
+                          warningThresholdPercent:
+                            description: A percentage of the maximum number of prefixes
+                              that can be accepted before a warning is logged.
+                            format: int32
+                            maximum: 100
+                            minimum: 1
+                            type: integer
+                        type: object
+                      prefixLimitReceived:
+                        description: Configuration of the maximum number of prefixes
+                          that can be received from a BGP peer.
+                        properties:
+                          logOnly:
+                            description: Defines the action to take when the maximum
+                              number of prefixes is exceeded. Session is reset if
+                              set to false, otherwise only a warning is logged.
+                            type: boolean
+                          maxReceivedRoutes:
+                            description: Maximum number of prefixes allowed to be
+                              received from the neighbor, counting all routes (accepted
+                              and rejected by import policies).
+                            format: int64
+                            minimum: 1
+                            type: integer
+                          warningThresholdPercent:
+                            description: A percentage of the maximum number of prefixes
+                              that can be received before a warning is logged.
+                            format: int32
+                            maximum: 100
+                            minimum: 1
+                            type: integer
+                        type: object
+                    type: object
+                required:
+                - enabled
+                type: object
               ipv6Unicast:
                 description: Parameters relating to the IPv6 unicast AFI/SAFI.
                 properties:
+                  addPaths:
+                    description: BGP add-paths (RFC 7911) for this address family.
+                      Setting sendMax or sendUsed enables advertising multiple paths
+                      per NLRI.
+                    properties:
+                      receive:
+                        description: Negotiate receiving multiple path advertisements
+                          for a single NLRI from a peer.
+                        type: boolean
+                      sendMax:
+                        description: Advertise up to this many best paths per NLRI.
+                          Implies send. Mutually exclusive with sendUsed.
+                        format: int32
+                        maximum: 16
+                        minimum: 1
+                        type: integer
+                      sendUsed:
+                        description: Advertise the used (forwarding/ECMP) paths for
+                          each NLRI instead of N best paths. Implies send. Mutually
+                          exclusive with sendMax.
+                        type: boolean
+                    type: object
+                    x-kubernetes-validations:
+                    - message: sendMax and sendUsed are mutually exclusive
+                      rule: '!(has(self.sendMax) && has(self.sendUsed) && self.sendUsed)'
                   enabled:
                     description: Enables the IPv6 unicast AFISAFI
                     type: boolean
@@ -776,6 +1038,31 @@ spec:
               l2VPNEVPN:
                 description: Parameters relating to the EVPN AFI/SAFI.
                 properties:
+                  addPaths:
+                    description: BGP add-paths (RFC 7911) for this address family.
+                      Setting sendMax or sendUsed enables advertising multiple paths
+                      per NLRI.
+                    properties:
+                      receive:
+                        description: Negotiate receiving multiple path advertisements
+                          for a single NLRI from a peer.
+                        type: boolean
+                      sendMax:
+                        description: Advertise up to this many best paths per NLRI.
+                          Implies send. Mutually exclusive with sendUsed.
+                        format: int32
+                        maximum: 16
+                        minimum: 1
+                        type: integer
+                      sendUsed:
+                        description: Advertise the used (forwarding/ECMP) paths for
+                          each NLRI instead of N best paths. Implies send. Mutually
+                          exclusive with sendMax.
+                        type: boolean
+                    type: object
+                    x-kubernetes-validations:
+                    - message: sendMax and sendUsed are mutually exclusive
+                      rule: '!(has(self.sendMax) && has(self.sendUsed) && self.sendUsed)'
                   advertiseIPv6NextHops:
                     description: Enables advertisement of EVPN routes with IPv6 next-hops
                       to peers.
@@ -990,6 +1277,31 @@ spec:
               vpnIPv4Unicast:
                 description: Parameters related to the VPN IPv4 Unicast AFI/SAFI.
                 properties:
+                  addPaths:
+                    description: BGP add-paths (RFC 7911) for this address family.
+                      Setting sendMax or sendUsed enables advertising multiple paths
+                      per NLRI.
+                    properties:
+                      receive:
+                        description: Negotiate receiving multiple path advertisements
+                          for a single NLRI from a peer.
+                        type: boolean
+                      sendMax:
+                        description: Advertise up to this many best paths per NLRI.
+                          Implies send. Mutually exclusive with sendUsed.
+                        format: int32
+                        maximum: 16
+                        minimum: 1
+                        type: integer
+                      sendUsed:
+                        description: Advertise the used (forwarding/ECMP) paths for
+                          each NLRI instead of N best paths. Implies send. Mutually
+                          exclusive with sendMax.
+                        type: boolean
+                    type: object
+                    x-kubernetes-validations:
+                    - message: sendMax and sendUsed are mutually exclusive
+                      rule: '!(has(self.sendMax) && has(self.sendUsed) && self.sendUsed)'
                   advertiseIPv6NextHops:
                     description: Enables advertisement of VPN IPv4 routes with IPv6
                       next-hops to peers.
@@ -1075,6 +1387,31 @@ spec:
               vpnIPv6Unicast:
                 description: Parameters related to the VPN IPv6 Unicast AFI/SAFI.
                 properties:
+                  addPaths:
+                    description: BGP add-paths (RFC 7911) for this address family.
+                      Setting sendMax or sendUsed enables advertising multiple paths
+                      per NLRI.
+                    properties:
+                      receive:
+                        description: Negotiate receiving multiple path advertisements
+                          for a single NLRI from a peer.
+                        type: boolean
+                      sendMax:
+                        description: Advertise up to this many best paths per NLRI.
+                          Implies send. Mutually exclusive with sendUsed.
+                        format: int32
+                        maximum: 16
+                        minimum: 1
+                        type: integer
+                      sendUsed:
+                        description: Advertise the used (forwarding/ECMP) paths for
+                          each NLRI instead of N best paths. Implies send. Mutually
+                          exclusive with sendMax.
+                        type: boolean
+                    type: object
+                    x-kubernetes-validations:
+                    - message: sendMax and sendUsed are mutually exclusive
+                      rule: '!(has(self.sendMax) && has(self.sendUsed) && self.sendUsed)'
                   enabled:
                     description: Enables the VPN IPv6 Unicast AFI/SAFI.
                     type: boolean

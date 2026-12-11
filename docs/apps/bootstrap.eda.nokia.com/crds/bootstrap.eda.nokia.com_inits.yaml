@@ -3,7 +3,7 @@ apiVersion: apiextensions.k8s.io/v1
 kind: CustomResourceDefinition
 metadata:
   annotations:
-    controller-gen.kubebuilder.io/version: v0.21.0
+    controller-gen.kubebuilder.io/version: v0.23.0
   name: inits.bootstrap.eda.nokia.com
 spec:
   group: bootstrap.eda.nokia.com
@@ -48,8 +48,24 @@ spec:
                   Allows setting DHCP clients or static IPs as well as
                   the IP MTU.
                 properties:
+                  filters:
+                    description: Optional list of filters to apply to the management
+                      interface. Supported only on SR Linux, ignored for other platforms.
+                    properties:
+                      egress:
+                        description: Egress filter for the management interface.
+                        maxLength: 253
+                        minLength: 1
+                        type: string
+                      ingress:
+                        description: Ingress filter for the management interface.
+                        maxLength: 253
+                        minLength: 1
+                        type: string
+                    type: object
                   interface:
-                    description: Mgmt interface selector
+                    description: Mgmt interface selector. Supported only on SR Linux,
+                      ignored for other platforms.
                     properties:
                       interfaceSelectors:
                         description: Management interface selector
@@ -62,6 +78,14 @@ spec:
                         description: Subinterface index
                         format: int32
                         maximum: 65535
+                        minimum: 0
+                        type: integer
+                      vlanID:
+                        description: Optional VLAN ID (dot1q tag) for the inband management
+                          interface. Untagged if not specified.
+                        format: int32
+                        maximum: 4094
+                        minimum: 1
                         type: integer
                     required:
                     - interfaceSelectors

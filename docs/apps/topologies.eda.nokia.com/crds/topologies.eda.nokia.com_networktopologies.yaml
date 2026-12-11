@@ -3,7 +3,7 @@ apiVersion: apiextensions.k8s.io/v1
 kind: CustomResourceDefinition
 metadata:
   annotations:
-    controller-gen.kubebuilder.io/version: v0.21.0
+    controller-gen.kubebuilder.io/version: v0.23.0
   name: networktopologies.topologies.eda.nokia.com
 spec:
   group: topologies.eda.nokia.com
@@ -104,6 +104,12 @@ spec:
                                 maximum: 8
                                 minimum: 1
                                 type: integer
+                              lanes:
+                                description: The number of lanes per parent port
+                                format: int32
+                                maximum: 8
+                                minimum: 1
+                                type: integer
                               speed:
                                 description: Speed of each breakout channel
                                 enum:
@@ -125,6 +131,12 @@ spec:
                             properties:
                               channels:
                                 description: The number of breakout channels to create
+                                format: int32
+                                maximum: 8
+                                minimum: 1
+                                type: integer
+                              lanes:
+                                description: The number of lanes per parent port
                                 format: int32
                                 maximum: 8
                                 minimum: 1
@@ -410,7 +422,7 @@ spec:
                             description: ID of the satellite node.
                             type: string
                           macAddress:
-                            description: ' MAC Address of the satellite node.'
+                            description: MAC Address of the satellite node.
                             type: string
                           platform:
                             description: Platform of the satellite node.
@@ -540,13 +552,18 @@ spec:
                             \  still occurs.  If no IP address is present, we also
                             run in emulate mode.\n\"monitor\"\n   indicates that state
                             will be collectd but config will not be pushed to a endpoint.
-                            NPP validation still occurs."
+                            NPP validation still occurs.\n\"force\"\n   behaves as
+                            \"normal\", except that changes are accepted and committed
+                            even when the endpoint is unreachable.\n   The change
+                            is pushed once the endpoint returns, and the transaction
+                            reports a warning rather than failing."
                           enum:
                           - normal
                           - maintenance
                           - "null"
                           - emulate
                           - monitor
+                          - force
                           type: string
                       type: object
                     onboarded:
@@ -623,7 +640,7 @@ spec:
                             description: ID of the satellite node.
                             type: string
                           macAddress:
-                            description: ' MAC Address of the satellite node.'
+                            description: MAC Address of the satellite node.
                             type: string
                           platform:
                             description: Platform of the satellite node.
@@ -1537,7 +1554,7 @@ spec:
                             description: ID of the satellite node.
                             type: string
                           macAddress:
-                            description: ' MAC Address of the satellite node.'
+                            description: MAC Address of the satellite node.
                             type: string
                           platform:
                             description: Platform of the satellite node.
@@ -1667,13 +1684,18 @@ spec:
                             \  still occurs.  If no IP address is present, we also
                             run in emulate mode.\n\"monitor\"\n   indicates that state
                             will be collectd but config will not be pushed to a endpoint.
-                            NPP validation still occurs."
+                            NPP validation still occurs.\n\"force\"\n   behaves as
+                            \"normal\", except that changes are accepted and committed
+                            even when the endpoint is unreachable.\n   The change
+                            is pushed once the endpoint returns, and the transaction
+                            reports a warning rather than failing."
                           enum:
                           - normal
                           - maintenance
                           - "null"
                           - emulate
                           - monitor
+                          - force
                           type: string
                       type: object
                     onBoarded:
@@ -1750,7 +1772,7 @@ spec:
                             description: ID of the satellite node.
                             type: string
                           macAddress:
-                            description: ' MAC Address of the satellite node.'
+                            description: MAC Address of the satellite node.
                             type: string
                           platform:
                             description: Platform of the satellite node.

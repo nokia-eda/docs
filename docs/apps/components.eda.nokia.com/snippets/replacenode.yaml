@@ -1,0 +1,13 @@
+apiVersion: components.eda.nokia.com/v2
+kind: ReplaceNode
+metadata:
+  name: replace-leaf-1
+  namespace: eda
+spec:
+  node: leaf-1
+  serialNumber: SN-NEW
+  drains:
+    waitSeconds: 60
+  checks:
+    interfaceSelectors:
+      - eda.nokia.com/role=interSwitch

@@ -3,7 +3,7 @@ apiVersion: apiextensions.k8s.io/v1
 kind: CustomResourceDefinition
 metadata:
   annotations:
-    controller-gen.kubebuilder.io/version: v0.21.0
+    controller-gen.kubebuilder.io/version: v0.23.0
   name: grpcservers.management.eda.nokia.com
 spec:
   group: management.eda.nokia.com
@@ -53,6 +53,20 @@ spec:
               insecure:
                 description: Allow insecure (non-TLS) connections to the gRPC server.
                 type: boolean
+              listeningInterface:
+                description: Interface whose IP address the server listens on. If
+                  none is specified, the node's default behavior is used. Only supported
+                  on SR Linux.
+                type: string
+              listeningInterfaceKind:
+                description: Kind of interface whose IP address the server listens
+                  on. Only supported on SR Linux.
+                enum:
+                - IRBInterface
+                - RoutedInterface
+                - DefaultInterface
+                - SystemInterface
+                type: string
               maxConcurrentStreams:
                 description: Maximum number of concurrent streams for the gRPC server.
                 format: int32

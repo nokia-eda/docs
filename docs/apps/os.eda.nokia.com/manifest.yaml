@@ -19,7 +19,7 @@ spec:
         schema: operatingsystem/openapiv3/eda_oas_os.eda.nokia.com_deployimages.json
         workflow: true
         ui:
-          name: Deploy Image
+          name: Deploy image
           category: Maintenance
         conversionScript: operatingsystem/intents/deployimage/conversion_v1.py
     - crd:
@@ -29,7 +29,7 @@ spec:
         path: operatingsystem/crds/os.eda.nokia.com_loadimages.yaml
         schema: operatingsystem/openapiv3/eda_oas_os.eda.nokia.com_loadimages.json
         ui:
-          name: Load Image
+          name: Load image
           category: Maintenance
         workflow: true
     - cr:
@@ -53,13 +53,15 @@ spec:
         path: operatingsystem/crds/os.eda.nokia.com_deployimagepipelines.yaml
         schema: operatingsystem/openapiv3/eda_oas_os.eda.nokia.com_deployimagepipelines.json
         ui:
-          name: Deploy Image Pipelines
+          name: Deploy image pipeline
           category: Maintenance
         workflow: true
     - cr:
         path: operatingsystem/workflows/deployimagepipeline/core_v1_flowdefinition.yaml
     - cr:
         path: operatingsystem/pipelines/deployimage.yaml
+    - i18n:
+        path: operatingsystem/i18n/en_US.json
   dependencies:
     - file:
         path: operatingsystem/api
@@ -67,6 +69,8 @@ spec:
         path: operatingsystem/api/v1/pysrc
     - file:
         path: utils/
+    - file:
+        path: core/pysrc
     - container:
         image: registry.eda.dev/operatingsystem/workflows/ztp:latest
         name: ztp
@@ -84,9 +88,9 @@ spec:
   gitPathPrefix: /
   gitReference: 1da44402c90fbeba1161ccb8ea3350ef0353843d
   group: os.eda.nokia.com
-  image: ghcr.io/nokia-eda/apps/os:v7.0.0
+  image: ghcr.io/nokia-eda/apps/os:v8.999.0
   supportedCoreVersions:
-    - "v6.0"
+    - "v7.0"
   supportedEndpoints:
     - "srl:24.10.*"
     - "srl:25.3.*"

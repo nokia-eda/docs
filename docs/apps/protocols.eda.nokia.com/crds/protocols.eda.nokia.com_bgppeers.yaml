@@ -3,7 +3,7 @@ apiVersion: apiextensions.k8s.io/v1
 kind: CustomResourceDefinition
 metadata:
   annotations:
-    controller-gen.kubebuilder.io/version: v0.21.0
+    controller-gen.kubebuilder.io/version: v0.23.0
   name: bgppeers.protocols.eda.nokia.com
 spec:
   group: protocols.eda.nokia.com
@@ -799,6 +799,7 @@ spec:
                 description: Local Preference attribute added to received routes from
                   the BGP peers, also sets local preference for generated routes.
                 format: int64
+                maximum: 4294967295
                 minimum: 0
                 type: integer
               multiHopMaxHop:

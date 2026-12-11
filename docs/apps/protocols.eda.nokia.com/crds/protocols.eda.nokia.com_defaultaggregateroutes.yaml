@@ -3,7 +3,7 @@ apiVersion: apiextensions.k8s.io/v1
 kind: CustomResourceDefinition
 metadata:
   annotations:
-    controller-gen.kubebuilder.io/version: v0.21.0
+    controller-gen.kubebuilder.io/version: v0.23.0
   name: defaultaggregateroutes.protocols.eda.nokia.com
 spec:
   group: protocols.eda.nokia.com
@@ -125,6 +125,7 @@ spec:
                 type: integer
               aggregatorIP:
                 description: Specifies the aggregator's IP address.
+                pattern: ^((([0-9]|[1-9][0-9]|1[0-9]{2}|2[0-4][0-9]|25[0-5])\.){3}([0-9]|[1-9][0-9]|1[0-9]{2}|2[0-4][0-9]|25[0-5]))$
                 type: string
               defaultRouter:
                 description: Reference to a Default Router on which to configure the

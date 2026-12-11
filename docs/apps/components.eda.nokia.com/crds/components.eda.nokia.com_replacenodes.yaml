@@ -1,0 +1,207 @@
+---
+apiVersion: apiextensions.k8s.io/v1
+kind: CustomResourceDefinition
+metadata:
+  annotations:
+    controller-gen.kubebuilder.io/version: v0.23.0
+  name: replacenodes.components.eda.nokia.com
+spec:
+  group: components.eda.nokia.com
+  names:
+    kind: ReplaceNode
+    listKind: ReplaceNodeList
+    plural: replacenodes
+    singular: replacenode
+  scope: Namespaced
+  versions:
+  - name: v2
+    schema:
+      openAPIV3Schema:
+        description: ReplaceNode is the Schema for the replacenodes API
+        properties:
+          apiVersion:
+            description: |-
+              APIVersion defines the versioned schema of this representation of an object.
+              Servers should convert recognized schemas to the latest internal value, and
+              may reject unrecognized values.
+              More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources
+            type: string
+          kind:
+            description: |-
+              Kind is a string value representing the REST resource this object represents.
+              Servers may infer this from the endpoint the client submits requests to.
+              Cannot be updated.
+              In CamelCase.
+              More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
+            type: string
+          metadata:
+            type: object
+          spec:
+            description: ReplaceNodeSpec defines the desired state of ReplaceNode
+            properties:
+              checks:
+                default: {}
+                description: Configure pre and post checks.
+                properties:
+                  checks:
+                    default:
+                    - Interface
+                    - InterfaceLLDP
+                    - DefaultProtocols
+                    - PingISL
+                    - PingSystem
+                    description: |-
+                      Checks to run before (pre) and after (post) any image changes.
+                      If none are specified, a default set of checks will be run.
+                    items:
+                      enum:
+                      - Interface
+                      - InterfaceLLDP
+                      - DefaultProtocols
+                      - PingISL
+                      - PingSystem
+                      type: string
+                    type: array
+                  force:
+                    default: false
+                    description: Ignore result of pre and post checks, do not prompt
+                      on failure.
+                    type: boolean
+                  interfaceSelectors:
+                    default:
+                    - eda.nokia.com/role=interSwitch
+                    description: InterfaceSelector label to select the interfaces
+                      to check.
+                    items:
+                      type: string
+                    type: array
+                    x-kubernetes-list-type: set
+                  skip:
+                    default: false
+                    description: Do not run any checks pre or post replace node change.
+                    type: boolean
+                type: object
+              drains:
+                default: {}
+                description: Configure drains to gracefully drain traffic away from
+                  the node before replacing it.
+                properties:
+                  skip:
+                    default: false
+                    description: Do not run any drain operations. Node will be replaced
+                      without attempting to gracefully drain it.
+                    type: boolean
+                  waitSeconds:
+                    default: 60
+                    description: |-
+                      Seconds to wait after the drain has been initiated.
+                      This is used to allow time for any traffic to drain away from the node.
+                    format: int32
+                    maximum: 300
+                    minimum: 0
+                    type: integer
+                type: object
+              macAddress:
+                description: |-
+                  MAC address, to be updated on the TopoNode resource, before the node is physically replaced.
+                  Typically the chassis MAC address, optionally sent by a node in DHCP requests.
+                type: string
+              node:
+                description: Node to replace.
+                type: string
+              prompts:
+                default: {}
+                description: |-
+                  Control when to prompt the user for input.
+                  If any pre or post checks fail, the user will be prompted for input, but this may be used to prompt even if they're successful.
+                properties:
+                  prompts:
+                    default:
+                    - AfterReplace
+                    description: Prompts the user to confirm wether to proceed with
+                      replacing the node.
+                    items:
+                      enum:
+                      - AfterPreChecks
+                      - AfterDrains
+                      - AfterReplace
+                      - AfterPostChecks
+                      type: string
+                    type: array
+                  skip:
+                    default: false
+                    description: Skip all user prompts and execute without any user
+                      interaction.
+                    type: boolean
+                type: object
+              serialNumber:
+                description: Serial number, to be updated on the TopoNode resource,
+                  before the node is physically replaced.
+                type: string
+            required:
+            - node
+            type: object
+          status:
+            description: ReplaceNodeStatus defines the observed state of ReplaceNode
+            properties:
+              checks:
+                description: The checks that were run.
+                items:
+                  description: ReplaceNodeStatus defines the observed state of ReplaceNode
+                  properties:
+                    check:
+                      description: The check that was run.
+                      enum:
+                      - Interface
+                      - InterfaceLLDP
+                      - DefaultProtocols
+                      - PingISL
+                      - PingSystem
+                      type: string
+                    error:
+                      description: The error message of the check.
+                      type: string
+                    success:
+                      description: Whether the check was successful.
+                      type: boolean
+                    type:
+                      description: The type of the check.
+                      enum:
+                      - PreCheck
+                      - PostCheck
+                      type: string
+                  type: object
+                type: array
+              error:
+                description: Error is the error message of the replace node operation.
+                type: string
+              nodeDrainedTime:
+                description: The time when the node was drained.
+                format: date-time
+                type: string
+              nodeUndrainedTime:
+                description: The time when the node was undrained.
+                format: date-time
+                type: string
+              oldMacAddress:
+                description: The old MAC address of the node.
+                type: string
+              oldSerialNumber:
+                description: The old serial number of the node.
+                type: string
+              result:
+                description: |-
+                  Result is the overall result of the replace node operation.
+                  It can be one of the following values:
+                  - "Success": The node was successfully replaced.
+                  - "Failed": The node was not successfully replaced.
+                enum:
+                - Success
+                - Failed
+                type: string
+            type: object
+        type: object
+    served: true
+    storage: true
+    subresources:
+      status: {}

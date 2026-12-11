@@ -1,0 +1,77 @@
+apiVersion: core.eda.nokia.com/v1
+kind: Manifest
+metadata:
+  name: jira
+spec:
+  group: jira.eda.nokia.com
+  version: v1alpha1
+  title: Jira
+  description: Creates and maintains Jira issues from EDA alarms and state queries.
+  image: ghcr.io/nokia-eda/apps/jira:v8.999.0
+  author: Nokia
+  gitPathPrefix: /
+  supportedCoreVersions:
+    - "v7.0"
+  appInfo:
+    readme: jira/README.md
+    documentation: jira/docs/
+    categories:
+      - "integrations"
+    settings: jira/settings/openapi/eda_oas_jira.eda.nokia.com_appsettings.json
+  components:
+    - crd:
+        path: jira/crds/jira.eda.nokia.com_jirainstances.yaml
+        schema: jira/openapiv3/eda_oas_jira.eda.nokia.com_jirainstances.json
+        namespaced: true
+        api:
+          expose: readWrite
+        ui:
+          category: Jira
+          name: Instance
+        kubernetes:
+          exportPolicy: all
+          importPolicy: all
+    - crd:
+        path: jira/crds/jira.eda.nokia.com_clusterjirainstances.yaml
+        schema: jira/openapiv3/eda_oas_jira.eda.nokia.com_clusterjirainstances.json
+        namespaced: false
+        api:
+          expose: readWrite
+        ui:
+          category: Jira
+          name: Cluster instance
+        kubernetes:
+          exportPolicy: all
+          importPolicy: all
+    - crd:
+        path: jira/crds/jira.eda.nokia.com_jiraissues.yaml
+        schema: jira/openapiv3/eda_oas_jira.eda.nokia.com_jiraissues.json
+        namespaced: true
+        api:
+          expose: readWrite
+        ui:
+          category: Jira
+          name: Issue
+        kubernetes:
+          exportPolicy: all
+          importPolicy: all
+    - crd:
+        path: jira/crds/jira.eda.nokia.com_clusterjiraissues.yaml
+        schema: jira/openapiv3/eda_oas_jira.eda.nokia.com_clusterjiraissues.json
+        namespaced: false
+        api:
+          expose: readWrite
+        ui:
+          category: Jira
+          name: Cluster issue
+        kubernetes:
+          exportPolicy: all
+          importPolicy: all
+    - cr:
+        path: jira/operators/controller/config/deployment.yaml
+  dependencies:
+    - container:
+        name: jira-controller
+        image: registry.eda.dev/jira/operators/controller:latest
+    - file:
+        path: jira/api

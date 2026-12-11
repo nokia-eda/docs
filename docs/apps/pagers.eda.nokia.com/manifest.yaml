@@ -1,0 +1,64 @@
+apiVersion: core.eda.nokia.com/v1
+kind: Manifest
+metadata:
+  name: pagerduty
+spec:
+  group: pagers.eda.nokia.com
+  version: v1alpha1
+  title: Pager Duty
+  description: This application creates PagerDuty incidents based on alarms from the network.
+  image: ghcr.io/nokia-eda/apps/pagers:v8.999.0
+  author: Nokia
+  gitPathPrefix: /
+  supportedCoreVersions:
+    - "v7.0"
+  appInfo:
+    readme: pagerduty/docs/README.md
+    documentation: pagerduty/docs
+    license: pagerduty/docs/LICENSE.md
+    screenshots:
+      - pagerduty/assets/screenshot1.png
+    categories:
+      - "integrations"
+    settings: pagerduty/settings/openapi/eda_oas_pagers.eda.nokia.com_appsettings.json
+  components:
+    - crd:
+        path: pagerduty/crds/pagers.eda.nokia.com_pagers.yaml
+        schema: pagerduty/openapiv3/eda_oas_pagers.eda.nokia.com_pagers.json
+        namespaced: true
+        api:
+          expose: readWrite
+        ui:
+          category: PagerDuty
+          name: Pagers
+        kubernetes:
+          exportPolicy: all
+          importPolicy: all
+    - crd:
+        path: pagerduty/crds/pagers.eda.nokia.com_clusterpagers.yaml
+        schema: pagerduty/openapiv3/eda_oas_pagers.eda.nokia.com_clusterpagers.json
+        namespaced: false
+        api:
+          expose: readWrite
+        ui:
+          category: PagerDuty
+          name: Cluster pagers
+        kubernetes:
+          exportPolicy: all
+          importPolicy: all
+    - cr:
+        path: pagerduty/operators/controller/config/service.yaml
+    - cr:
+        path: pagerduty/manifests/webhooks.yaml
+    - cr:
+        path: pagerduty/operators/controller/config/deployment.yaml
+    - cr:
+        path: pagerduty/alarms/alarms.yaml
+    - i18n:
+        path: pagerduty/i18n/en_US.json
+  dependencies:
+    - container:
+        name: pagerduty-controller
+        image: registry.eda.dev/pagerduty/operators/controller:latest
+    - file:
+        path: pagerduty/api

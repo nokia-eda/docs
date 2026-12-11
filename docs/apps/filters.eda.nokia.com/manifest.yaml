@@ -8,7 +8,7 @@ spec:
   title: Filters
   description: |
     This application provides resources relating to filtering for various Network Operating Systems.
-  image: ghcr.io/nokia-eda/apps/filters:v7.0.0
+  image: ghcr.io/nokia-eda/apps/filters:v8.999.0
   gitReference: 1da44402c90fbeba1161ccb8ea3350ef0353843d
   gitPathPrefix: /
   author: Nokia
@@ -22,15 +22,19 @@ spec:
     - "srl:25.7.*"
     - "srl:25.10.*"
     - "srl:26.3.*"
+    - "srl:26.7.*"
+    - "srl:26.10.*"
     - "sros:24.10.r4+"
     - "sros:25.3.r2+"
     - "sros:25.7.*"
     - "sros:25.10.*"
     - "sros:26.3.*"
-    - "eos:4.33.2f:beta"
+    - "sros:26.7.*"
+    - "sros:26.10.*"
+    - "eos:4.36.2f:beta"
     - "nxos:10.5.2:alpha"
   supportedCoreVersions:
-    - "v6.0"
+    - "v7.0"
   components:
     - crd:
         path: filters/crds/filters.eda.nokia.com_filters.yaml
@@ -47,7 +51,7 @@ spec:
         schema: filters/openapiv3/eda_oas_filters.eda.nokia.com_controlplanefilters.json
         ui:
           category: Filters
-          name: Control Plane Filters
+          name: Control plane filters
           icon: FilterAuto
         api:
           expose: readWrite
@@ -108,7 +112,7 @@ spec:
         schema: filters/openapiv3/eda_oas_filters.eda.nokia.com_prefixsets.json
         ui:
           category: Filters
-          name: Prefix Sets
+          name: Prefix sets
           icon: Ipoe
     - crd:
         path: filters/crds/filters.eda.nokia.com_prefixsetdeployments.yaml
@@ -123,11 +127,15 @@ spec:
         trigger:
           kind: PrefixSetDeployment
         type: config
+    - i18n:
+        path: filters/i18n/en_US.json
   dependencies:
     - file:
         path: common/
     - file:
         path: utils/
+    - file:
+        path: core/pysrc
     - file:
         path: filters/intents
     - file:

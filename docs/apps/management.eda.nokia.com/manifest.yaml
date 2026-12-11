@@ -10,9 +10,9 @@ spec:
   author: nokia
   description: This application provides resources to various management plane entities, such as gRPC, HTTP, FTP and SSH servers.
   group: management.eda.nokia.com
-  image: ghcr.io/nokia-eda/apps/management:v7.0.0
+  image: ghcr.io/nokia-eda/apps/management:v8.999.0
   supportedCoreVersions:
-    - "v6.0"
+    - "v7.0"
   title: Management
   version: v1
   components:
@@ -23,7 +23,7 @@ spec:
         schema: management/openapiv3/eda_oas_management.eda.nokia.com_grpcservers.json
         ui:
           category: Management
-          name: gRPC Servers
+          name: gRPC servers
           icon: FunctionControlPoint
         conversionScript: management/intents/grpcserver/conversion_v1.py
     - crd:
@@ -33,7 +33,7 @@ spec:
         schema: management/openapiv3/eda_oas_management.eda.nokia.com_httpservers.json
         ui:
           category: Management
-          name: HTTP Servers
+          name: HTTP servers
           icon: Http
         conversionScript: management/intents/httpserver/conversion_v1.py
     - crd:
@@ -43,7 +43,7 @@ spec:
         schema: management/openapiv3/eda_oas_management.eda.nokia.com_ftpservers.json
         ui:
           category: Management
-          name: FTP Servers
+          name: FTP servers
           icon: FileCopy
         conversionScript: management/intents/ftpserver/conversion_v1.py
     - crd:
@@ -53,7 +53,7 @@ spec:
         schema: management/openapiv3/eda_oas_management.eda.nokia.com_sshservers.json
         ui:
           category: Management
-          name: SSH Servers
+          name: SSH servers
           icon: TerminalAction
         conversionScript: management/intents/sshserver/conversion_v1.py
     - crd:
@@ -128,7 +128,7 @@ spec:
         schema: management/openapiv3/eda_oas_management.eda.nokia.com_snmpservers.json
         ui:
           category: Management
-          name: SNMP Servers
+          name: SNMP servers
           icon: Protocol
     - script:
         path: management/intents/snmpserver/snmpserver_intent.py
@@ -145,13 +145,15 @@ spec:
         trigger:
           kind: SNMPServerState
         type: state
+    - i18n:
+        path: management/i18n/en_US.json
   requirements:
     - appId: routing.eda.nokia.com
-      version: v7.0.0
+      version: v8.999.0
     - appId: services.eda.nokia.com
-      version: v7.0.0
+      version: v8.999.0
     - appId: bootstrap.eda.nokia.com
-      version: v7.0.0
+      version: v8.999.0
   dependencies:
     - file:
         path: management/intents
@@ -175,16 +177,21 @@ spec:
         path: aaa/api/v1/pysrc
     - file:
         path: management/api
+    - file:
+        path: interfaces/api/v1/pysrc
   supportedEndpoints:
     - "srl:24.10.*"
     - "srl:25.3.*"
     - "srl:25.7.*"
     - "srl:25.10.*"
     - "srl:26.3.*"
+    - "srl:26.7.*"
+    - "srl:26.10.*"
     - "sros:24.10.r4+"
     - "sros:25.3.r2+"
     - "sros:25.7.*"
     - "sros:25.10.*"
     - "sros:26.3.*"
-    - "eos:4.33.2f:beta"
-    - "nxos:10.5.2:alpha"
+    - "sros:26.7.*"
+    - "sros:26.10.*"
+    - "cumulus:5.16.5:alpha"

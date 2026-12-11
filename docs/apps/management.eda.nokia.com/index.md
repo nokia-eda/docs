@@ -14,11 +14,11 @@
 
 The management application provides resources to configure target nodes as servers for various protocols:
 
-- [FTP](./resources/ftpserver.md) for file access
-- [SSH](./resources/sshserver.md) for remote access
-- [HTTP](./resources/httpserver.md) for remote management (JSON-RPC)
-- [gRPC](./resources/grpcserver.md) for remote management (GRPC)
-- [SNMP](./resources/snmpserver.md) for remote management (SNMP)
+- [FTP](resources/ftpserver.md) for file access
+- [SSH](resources/sshserver.md) for remote access
+- [HTTP](resources/httpserver.md) for remote management (JSON-RPC)
+- [gRPC](resources/grpcserver.md) for remote management (GRPC)
+- [SNMP](resources/snmpserver.md) for remote management (SNMP)
 
 The application provides the following components:
 
@@ -27,11 +27,11 @@ The application provides the following components:
 <div class="grid" markdown>
 <div markdown>
 
-* [`FTPServer`](./resources/ftpserver.md)
-* [`GRPCServer`](./resources/grpcserver.md)
-* [`HTTPServer`](./resources/httpserver.md)
-* [`SSHServer`](./resources/sshserver.md)
-* [`SNMPServer`](./resources/snmpserver.md)
+* [`FTPServer`](resources/ftpserver.md)
+* [`GRPCServer`](resources/grpcserver.md)
+* [`HTTPServer`](resources/httpserver.md)
+* [`SSHServer`](resources/sshserver.md)
+* [`SNMPServer`](resources/snmpserver.md)
 
 </div>
 </div>

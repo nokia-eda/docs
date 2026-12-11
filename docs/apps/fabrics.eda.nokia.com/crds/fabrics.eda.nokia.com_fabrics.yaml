@@ -3,7 +3,7 @@ apiVersion: apiextensions.k8s.io/v1
 kind: CustomResourceDefinition
 metadata:
   annotations:
-    controller-gen.kubebuilder.io/version: v0.21.0
+    controller-gen.kubebuilder.io/version: v0.23.0
   name: fabrics.fabrics.eda.nokia.com
 spec:
   group: fabrics.eda.nokia.com
@@ -67,6 +67,104 @@ spec:
                       type: string
                     type: array
                     x-kubernetes-list-type: set
+                  protocolSettings:
+                    description: Additional protocol settings for Borderleafs, such
+                      as BGP policies, that take precedence over the global Fabric
+                      level settings.
+                    properties:
+                      ebgp:
+                        description: EBGP settings that take precedence over the global
+                          Fabric level settings.
+                        properties:
+                          evpn:
+                            description: EVPN address family policies. If not specified,
+                              the Fabric-level address family policies apply.
+                            properties:
+                              exportPolicies:
+                                description: Export policies for this address family.
+                                  If not specified, the protocol export policies will
+                                  be used.
+                                items:
+                                  type: string
+                                maxItems: 5
+                                minItems: 1
+                                type: array
+                              importPolicies:
+                                description: Import policies for this address family.
+                                  If not specified, the protocol import policies will
+                                  be used.
+                                items:
+                                  type: string
+                                maxItems: 5
+                                minItems: 1
+                                type: array
+                            type: object
+                          exportPolicies:
+                            description: Export policies for EBGP route advertisements
+                              on this Fabric level. If not specified, the global Fabric
+                              level policies will be used.
+                            items:
+                              type: string
+                            maxItems: 5
+                            minItems: 1
+                            type: array
+                          importPolicies:
+                            description: Import policies for EBGP route import on
+                              this Fabric level. If not specified, the global Fabric
+                              level policies will be used.
+                            items:
+                              type: string
+                            maxItems: 5
+                            minItems: 1
+                            type: array
+                          ipv4:
+                            description: IPv4 address family policies. If not specified,
+                              the Fabric-level address family policies apply.
+                            properties:
+                              exportPolicies:
+                                description: Export policies for this address family.
+                                  If not specified, the protocol export policies will
+                                  be used.
+                                items:
+                                  type: string
+                                maxItems: 5
+                                minItems: 1
+                                type: array
+                              importPolicies:
+                                description: Import policies for this address family.
+                                  If not specified, the protocol import policies will
+                                  be used.
+                                items:
+                                  type: string
+                                maxItems: 5
+                                minItems: 1
+                                type: array
+                            type: object
+                          ipv6:
+                            description: IPv6 address family policies. If not specified,
+                              the Fabric-level address family policies apply.
+                            properties:
+                              exportPolicies:
+                                description: Export policies for this address family.
+                                  If not specified, the protocol export policies will
+                                  be used.
+                                items:
+                                  type: string
+                                maxItems: 5
+                                minItems: 1
+                                type: array
+                              importPolicies:
+                                description: Import policies for this address family.
+                                  If not specified, the protocol import policies will
+                                  be used.
+                                items:
+                                  type: string
+                                maxItems: 5
+                                minItems: 1
+                                type: array
+                            type: object
+                        type: object
+                    type: object
                   routeLeaking:
                     description: Route leaking controlled by routing policies in and
                       out of the DefaultRouters on each node.  If specified under
@@ -178,6 +276,104 @@ spec:
                       type: string
                     type: array
                     x-kubernetes-list-type: set
+                  protocolSettings:
+                    description: Additional protocol settings for Leaf nodes, such
+                      as BGP policies, that take precedence over the global Fabric
+                      level settings.
+                    properties:
+                      ebgp:
+                        description: EBGP settings that take precedence over the global
+                          Fabric level settings.
+                        properties:
+                          evpn:
+                            description: EVPN address family policies. If not specified,
+                              the Fabric-level address family policies apply.
+                            properties:
+                              exportPolicies:
+                                description: Export policies for this address family.
+                                  If not specified, the protocol export policies will
+                                  be used.
+                                items:
+                                  type: string
+                                maxItems: 5
+                                minItems: 1
+                                type: array
+                              importPolicies:
+                                description: Import policies for this address family.
+                                  If not specified, the protocol import policies will
+                                  be used.
+                                items:
+                                  type: string
+                                maxItems: 5
+                                minItems: 1
+                                type: array
+                            type: object
+                          exportPolicies:
+                            description: Export policies for EBGP route advertisements
+                              on this Fabric level. If not specified, the global Fabric
+                              level policies will be used.
+                            items:
+                              type: string
+                            maxItems: 5
+                            minItems: 1
+                            type: array
+                          importPolicies:
+                            description: Import policies for EBGP route import on
+                              this Fabric level. If not specified, the global Fabric
+                              level policies will be used.
+                            items:
+                              type: string
+                            maxItems: 5
+                            minItems: 1
+                            type: array
+                          ipv4:
+                            description: IPv4 address family policies. If not specified,
+                              the Fabric-level address family policies apply.
+                            properties:
+                              exportPolicies:
+                                description: Export policies for this address family.
+                                  If not specified, the protocol export policies will
+                                  be used.
+                                items:
+                                  type: string
+                                maxItems: 5
+                                minItems: 1
+                                type: array
+                              importPolicies:
+                                description: Import policies for this address family.
+                                  If not specified, the protocol import policies will
+                                  be used.
+                                items:
+                                  type: string
+                                maxItems: 5
+                                minItems: 1
+                                type: array
+                            type: object
+                          ipv6:
+                            description: IPv6 address family policies. If not specified,
+                              the Fabric-level address family policies apply.
+                            properties:
+                              exportPolicies:
+                                description: Export policies for this address family.
+                                  If not specified, the protocol export policies will
+                                  be used.
+                                items:
+                                  type: string
+                                maxItems: 5
+                                minItems: 1
+                                type: array
+                              importPolicies:
+                                description: Import policies for this address family.
+                                  If not specified, the protocol import policies will
+                                  be used.
+                                items:
+                                  type: string
+                                maxItems: 5
+                                minItems: 1
+                                type: array
+                            type: object
+                        type: object
+                    type: object
                   routeLeaking:
                     description: Route leaking controlled by routing policies in and
                       out of the DefaultRouters on each node.  If specified under
@@ -295,6 +491,29 @@ spec:
                         description: Sets the cluster ID used by DefaultRouteReflectors,
                           when protocol is set to IBGP providing a clusterID is required.
                         type: string
+                      evpn:
+                        description: EVPN address family policies. If not specified,
+                          the protocol import and export policies apply.
+                        properties:
+                          exportPolicies:
+                            description: Export policies for this address family.
+                              If not specified, the protocol export policies will
+                              be used.
+                            items:
+                              type: string
+                            maxItems: 5
+                            minItems: 1
+                            type: array
+                          importPolicies:
+                            description: Import policies for this address family.
+                              If not specified, the protocol import policies will
+                              be used.
+                            items:
+                              type: string
+                            maxItems: 5
+                            minItems: 1
+                            type: array
+                        type: object
                       exportPolicies:
                         description: Reference to a Policy, when left empty or not
                           specified the Fabric will automatically generate a policy
@@ -313,6 +532,98 @@ spec:
                         description: Keychain to be used for authentication when overlay
                           protocol is IBGP, ignored otherwise
                         type: string
+                      routeReflector:
+                        description: IBGP settings for route reflector nodes that
+                          take precedence over the global overlay policies.
+                        properties:
+                          evpn:
+                            description: EVPN address family policies. If not specified,
+                              the Fabric-level address family policies apply.
+                            properties:
+                              exportPolicies:
+                                description: Export policies for this address family.
+                                  If not specified, the protocol export policies will
+                                  be used.
+                                items:
+                                  type: string
+                                maxItems: 5
+                                minItems: 1
+                                type: array
+                              importPolicies:
+                                description: Import policies for this address family.
+                                  If not specified, the protocol import policies will
+                                  be used.
+                                items:
+                                  type: string
+                                maxItems: 5
+                                minItems: 1
+                                type: array
+                            type: object
+                          exportPolicies:
+                            description: Export policies for IBGP route advertisements
+                              on this Fabric level. If not specified, the global Fabric
+                              level policies will be used.
+                            items:
+                              type: string
+                            maxItems: 5
+                            minItems: 1
+                            type: array
+                          importPolicies:
+                            description: Import policies for IBGP route import on
+                              this Fabric level. If not specified, the global Fabric
+                              level policies will be used.
+                            items:
+                              type: string
+                            maxItems: 5
+                            minItems: 1
+                            type: array
+                        type: object
+                      routeReflectorClient:
+                        description: IBGP settings for route reflector client nodes
+                          that take precedence over the global overlay policies.
+                        properties:
+                          evpn:
+                            description: EVPN address family policies. If not specified,
+                              the Fabric-level address family policies apply.
+                            properties:
+                              exportPolicies:
+                                description: Export policies for this address family.
+                                  If not specified, the protocol export policies will
+                                  be used.
+                                items:
+                                  type: string
+                                maxItems: 5
+                                minItems: 1
+                                type: array
+                              importPolicies:
+                                description: Import policies for this address family.
+                                  If not specified, the protocol import policies will
+                                  be used.
+                                items:
+                                  type: string
+                                maxItems: 5
+                                minItems: 1
+                                type: array
+                            type: object
+                          exportPolicies:
+                            description: Export policies for IBGP route advertisements
+                              on this Fabric level. If not specified, the global Fabric
+                              level policies will be used.
+                            items:
+                              type: string
+                            maxItems: 5
+                            minItems: 1
+                            type: array
+                          importPolicies:
+                            description: Import policies for IBGP route import on
+                              this Fabric level. If not specified, the global Fabric
+                              level policies will be used.
+                            items:
+                              type: string
+                            maxItems: 5
+                            minItems: 1
+                            type: array
+                        type: object
                       rrClientNodeSelectors:
                         description: Label selector used to select Toponodes to configure
                           as DefaultRouteReflectorClients, these are typically Leaf
@@ -411,6 +722,104 @@ spec:
                       as an underlay protocol. This reference will take precedence
                       over the spec.underlayProtocol.asnPool.
                     type: string
+                  protocolSettings:
+                    description: Additional protocol settings for Spines, such as
+                      BGP policies, that take precedence over the global Fabric level
+                      settings.
+                    properties:
+                      ebgp:
+                        description: EBGP settings that take precedence over the global
+                          Fabric level settings.
+                        properties:
+                          evpn:
+                            description: EVPN address family policies. If not specified,
+                              the Fabric-level address family policies apply.
+                            properties:
+                              exportPolicies:
+                                description: Export policies for this address family.
+                                  If not specified, the protocol export policies will
+                                  be used.
+                                items:
+                                  type: string
+                                maxItems: 5
+                                minItems: 1
+                                type: array
+                              importPolicies:
+                                description: Import policies for this address family.
+                                  If not specified, the protocol import policies will
+                                  be used.
+                                items:
+                                  type: string
+                                maxItems: 5
+                                minItems: 1
+                                type: array
+                            type: object
+                          exportPolicies:
+                            description: Export policies for EBGP route advertisements
+                              on this Fabric level. If not specified, the global Fabric
+                              level policies will be used.
+                            items:
+                              type: string
+                            maxItems: 5
+                            minItems: 1
+                            type: array
+                          importPolicies:
+                            description: Import policies for EBGP route import on
+                              this Fabric level. If not specified, the global Fabric
+                              level policies will be used.
+                            items:
+                              type: string
+                            maxItems: 5
+                            minItems: 1
+                            type: array
+                          ipv4:
+                            description: IPv4 address family policies. If not specified,
+                              the Fabric-level address family policies apply.
+                            properties:
+                              exportPolicies:
+                                description: Export policies for this address family.
+                                  If not specified, the protocol export policies will
+                                  be used.
+                                items:
+                                  type: string
+                                maxItems: 5
+                                minItems: 1
+                                type: array
+                              importPolicies:
+                                description: Import policies for this address family.
+                                  If not specified, the protocol import policies will
+                                  be used.
+                                items:
+                                  type: string
+                                maxItems: 5
+                                minItems: 1
+                                type: array
+                            type: object
+                          ipv6:
+                            description: IPv6 address family policies. If not specified,
+                              the Fabric-level address family policies apply.
+                            properties:
+                              exportPolicies:
+                                description: Export policies for this address family.
+                                  If not specified, the protocol export policies will
+                                  be used.
+                                items:
+                                  type: string
+                                maxItems: 5
+                                minItems: 1
+                                type: array
+                              importPolicies:
+                                description: Import policies for this address family.
+                                  If not specified, the protocol import policies will
+                                  be used.
+                                items:
+                                  type: string
+                                maxItems: 5
+                                minItems: 1
+                                type: array
+                            type: object
+                        type: object
+                    type: object
                   routeLeaking:
                     description: Route leaking controlled by routing policies in and
                       out of the DefaultRouters on each node.  If specified under
@@ -459,6 +868,104 @@ spec:
                       as an underlay protocol. This reference will take precedence
                       over the spec.underlayProtocol.asnPool.
                     type: string
+                  protocolSettings:
+                    description: Additional protocol settings for Superspines, such
+                      as BGP policies, that take precedence over the global Fabric
+                      level settings.
+                    properties:
+                      ebgp:
+                        description: EBGP settings that take precedence over the global
+                          Fabric level settings.
+                        properties:
+                          evpn:
+                            description: EVPN address family policies. If not specified,
+                              the Fabric-level address family policies apply.
+                            properties:
+                              exportPolicies:
+                                description: Export policies for this address family.
+                                  If not specified, the protocol export policies will
+                                  be used.
+                                items:
+                                  type: string
+                                maxItems: 5
+                                minItems: 1
+                                type: array
+                              importPolicies:
+                                description: Import policies for this address family.
+                                  If not specified, the protocol import policies will
+                                  be used.
+                                items:
+                                  type: string
+                                maxItems: 5
+                                minItems: 1
+                                type: array
+                            type: object
+                          exportPolicies:
+                            description: Export policies for EBGP route advertisements
+                              on this Fabric level. If not specified, the global Fabric
+                              level policies will be used.
+                            items:
+                              type: string
+                            maxItems: 5
+                            minItems: 1
+                            type: array
+                          importPolicies:
+                            description: Import policies for EBGP route import on
+                              this Fabric level. If not specified, the global Fabric
+                              level policies will be used.
+                            items:
+                              type: string
+                            maxItems: 5
+                            minItems: 1
+                            type: array
+                          ipv4:
+                            description: IPv4 address family policies. If not specified,
+                              the Fabric-level address family policies apply.
+                            properties:
+                              exportPolicies:
+                                description: Export policies for this address family.
+                                  If not specified, the protocol export policies will
+                                  be used.
+                                items:
+                                  type: string
+                                maxItems: 5
+                                minItems: 1
+                                type: array
+                              importPolicies:
+                                description: Import policies for this address family.
+                                  If not specified, the protocol import policies will
+                                  be used.
+                                items:
+                                  type: string
+                                maxItems: 5
+                                minItems: 1
+                                type: array
+                            type: object
+                          ipv6:
+                            description: IPv6 address family policies. If not specified,
+                              the Fabric-level address family policies apply.
+                            properties:
+                              exportPolicies:
+                                description: Export policies for this address family.
+                                  If not specified, the protocol export policies will
+                                  be used.
+                                items:
+                                  type: string
+                                maxItems: 5
+                                minItems: 1
+                                type: array
+                              importPolicies:
+                                description: Import policies for this address family.
+                                  If not specified, the protocol import policies will
+                                  be used.
+                                items:
+                                  type: string
+                                maxItems: 5
+                                minItems: 1
+                                type: array
+                            type: object
+                        type: object
+                    type: object
                   routeLeaking:
                     description: Route leaking controlled by routing policies in and
                       out of the DefaultRouters on each node.  If specified under
@@ -574,6 +1081,29 @@ spec:
                           is configured as an underlay protocol. If specified under
                           the Leaf/Spine/Superspine/Borderleaf those will take precedence.
                         type: string
+                      evpn:
+                        description: EVPN address family policies. If not specified,
+                          the protocol import and export policies apply.
+                        properties:
+                          exportPolicies:
+                            description: Export policies for this address family.
+                              If not specified, the protocol export policies will
+                              be used.
+                            items:
+                              type: string
+                            maxItems: 5
+                            minItems: 1
+                            type: array
+                          importPolicies:
+                            description: Import policies for this address family.
+                              If not specified, the protocol import policies will
+                              be used.
+                            items:
+                              type: string
+                            maxItems: 5
+                            minItems: 1
+                            type: array
+                        type: object
                       exportPolicies:
                         description: Reference to a Policy, when left empty or not
                           specified the Fabric will automatically generate a policy
@@ -588,6 +1118,52 @@ spec:
                         items:
                           type: string
                         type: array
+                      ipv4:
+                        description: IPv4 address family policies. If not specified,
+                          the protocol import and export policies apply.
+                        properties:
+                          exportPolicies:
+                            description: Export policies for this address family.
+                              If not specified, the protocol export policies will
+                              be used.
+                            items:
+                              type: string
+                            maxItems: 5
+                            minItems: 1
+                            type: array
+                          importPolicies:
+                            description: Import policies for this address family.
+                              If not specified, the protocol import policies will
+                              be used.
+                            items:
+                              type: string
+                            maxItems: 5
+                            minItems: 1
+                            type: array
+                        type: object
+                      ipv6:
+                        description: IPv6 address family policies. If not specified,
+                          the protocol import and export policies apply.
+                        properties:
+                          exportPolicies:
+                            description: Export policies for this address family.
+                              If not specified, the protocol export policies will
+                              be used.
+                            items:
+                              type: string
+                            maxItems: 5
+                            minItems: 1
+                            type: array
+                          importPolicies:
+                            description: Import policies for this address family.
+                              If not specified, the protocol import policies will
+                              be used.
+                            items:
+                              type: string
+                            maxItems: 5
+                            minItems: 1
+                            type: array
+                        type: object
                       keychain:
                         description: Keychain to be used for authentication
                         type: string

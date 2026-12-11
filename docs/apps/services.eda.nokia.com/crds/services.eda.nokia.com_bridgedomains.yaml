@@ -3,7 +3,7 @@ apiVersion: apiextensions.k8s.io/v1
 kind: CustomResourceDefinition
 metadata:
   annotations:
-    controller-gen.kubebuilder.io/version: v0.21.0
+    controller-gen.kubebuilder.io/version: v0.23.0
   name: bridgedomains.services.eda.nokia.com
 spec:
   group: services.eda.nokia.com
@@ -373,6 +373,27 @@ spec:
               configuredName:
                 description: The name of the BridgeDomain to configure on the device.
                 type: string
+              deployment:
+                description: Additional deployment configuration. Can be used to configure
+                  the deployment of the BridgeDomain on the Nodes without attaching
+                  any interfaces to it.
+                properties:
+                  nodeSelectors:
+                    description: Label selector to select nodes on which to additionally
+                      deploy the BridgeDomain. Treated as a Union of the Nodes and
+                      NodeSelectors.
+                    items:
+                      type: string
+                    type: array
+                    x-kubernetes-list-type: set
+                  nodes:
+                    description: List of nodes on which to additionally deploy the
+                      BridgeDomain. Treated as a Union of the Nodes and NodeSelectors.
+                    items:
+                      type: string
+                    type: array
+                    x-kubernetes-list-type: set
+                type: object
               description:
                 description: The description of the BridgeDomain.
                 type: string
@@ -440,11 +461,27 @@ spec:
                 description: Reference to an EVI pool to use for allocations if EVI
                   is left blank.
                 type: string
+              exportPolicies:
+                description: Reference to Policy CRs that will be used to export routes.
+                  Can be used instead of ExportTarget.
+                items:
+                  type: string
+                maxItems: 5
+                minItems: 1
+                type: array
               exportTarget:
                 description: Export route target in 'target:N:N' format, if not specified,
                   the default value taken as "target:1:<evi>".
                 pattern: ^target.*$
                 type: string
+              importPolicies:
+                description: Reference to Policy CRs that will be used to import routes.
+                  Can be used instead of ImportTarget.
+                items:
+                  type: string
+                maxItems: 5
+                minItems: 1
+                type: array
               importTarget:
                 description: Import route target in 'target:N:N' format, if not specified,
                   the default value taken as "target:1:<evi>".

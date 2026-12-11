@@ -7,7 +7,7 @@ spec:
   version: v1
   title: Site Information
   description: "This application provides resources describing the environment at a given site. \n\nThis includes managing DNS, host and domain names, banners and MOTD messages, and other site-specific information.\n"
-  image: ghcr.io/nokia-eda/apps/siteinfo:v7.0.0
+  image: ghcr.io/nokia-eda/apps/siteinfo:v8.999.0
   author: Nokia
   gitReference: 1da44402c90fbeba1161ccb8ea3350ef0353843d
   gitPathPrefix: /
@@ -17,15 +17,19 @@ spec:
     - "srl:25.7.*"
     - "srl:25.10.*"
     - "srl:26.3.*"
+    - "srl:26.7.*"
+    - "srl:26.10.*"
     - "sros:24.10.r4+"
     - "sros:25.3.r2+"
     - "sros:25.7.*"
     - "sros:25.10.*"
     - "sros:26.3.*"
-    - "eos:4.33.2f:beta"
-    - "nxos:10.5.2:alpha"
+    - "sros:26.7.*"
+    - "sros:26.10.*"
+    - "eos:4.36.2f:beta"
+    - "cumulus:5.16.5:beta"
   supportedCoreVersions:
-    - "v6.0"
+    - "v7.0"
   appInfo:
     documentation: siteinfo/docs
     categories:
@@ -61,7 +65,7 @@ spec:
         path: siteinfo/crds/siteinfo.eda.nokia.com_defaultmtus.yaml
         schema: siteinfo/openapiv3/eda_oas_siteinfo.eda.nokia.com_defaultmtus.json
         ui:
-          category: Site Profiles
+          category: Site profiles
           name: Default MTU
           icon: Port
         conversionScript: siteinfo/intents/defaultmtu/conversion_v1.py
@@ -76,8 +80,8 @@ spec:
         path: siteinfo/crds/siteinfo.eda.nokia.com_systemloadbalancers.yaml
         schema: siteinfo/openapiv3/eda_oas_siteinfo.eda.nokia.com_systemloadbalancers.json
         ui:
-          category: Site Profiles
-          name: Load Balancing
+          category: Site profiles
+          name: Load balancing
           icon: Traffic
         conversionScript: siteinfo/intents/systemloadbalancer/conversion_v1.py
     - crd:
@@ -103,7 +107,7 @@ spec:
         schema: siteinfo/openapiv3/eda_oas_siteinfo.eda.nokia.com_dnsclients.json
         ui:
           category: Management
-          name: DNS Clients
+          name: DNS clients
           icon: FindCircle
     - script:
         path: siteinfo/intents/dnsclient/dnsclient_intent.py
@@ -120,6 +124,8 @@ spec:
         trigger:
           kind: DNSClientState
         type: state
+    - i18n:
+        path: siteinfo/i18n/en_US.json
   dependencies:
     - file:
         path: siteinfo/intents
@@ -129,6 +135,8 @@ spec:
         path: common/
     - file:
         path: utils/
+    - file:
+        path: core/pysrc
     - file:
         path: routing/api/v1/pysrc
     - file:

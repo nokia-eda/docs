@@ -8,16 +8,10 @@ spec:
   title: NATS Importer
   author: Nokia
   description: Import data into EDB from NATS servers
-  image: ghcr.io/nokia-eda/apps/natsimporter:v7.0.0
+  image: ghcr.io/nokia-eda/apps/natsimporter:v8.999.0
   gitPathPrefix: /
-  supportedEndpoints:
-    - "srl:0.0.0"
-    - "srl:23.7.1"
-    - "srl:23.10.*"
-    - "srl:24.*"
-    - "sros:23.7.r1"
   supportedCoreVersions:
-    - "v6.0"
+    - "v7.0"
   appInfo:
     readme: natsimporter/README.md
     documentation: natsimporter/docs
@@ -48,14 +42,18 @@ spec:
           expose: readWrite
         ui:
           category: NATS
-          name: Cluster Subscriber
+          name: Cluster subscriber
         kubernetes:
           exportPolicy: all
           importPolicy: all
     - cr:
+        path: natsimporter/operators/controller/config/service.yaml
+    - cr:
         path: natsimporter/manifests/webhook.yaml
     - cr:
-        path: natsimporter/manifests/deployment.yaml
+        path: natsimporter/operators/controller/config/deployment.yaml
+    - i18n:
+        path: natsimporter/i18n/en_US.json
   dependencies:
     - container:
         name: natsimportercontroller

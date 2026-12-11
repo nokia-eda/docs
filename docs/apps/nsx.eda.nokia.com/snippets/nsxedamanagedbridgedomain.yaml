@@ -1,0 +1,10 @@
+apiVersion: nsx.eda.nokia.com/v2
+kind: NSXEDAManagedBridgeDomain
+metadata:
+  name: nsx-overlay-bd
+  namespace: eda-system
+spec:
+  bridgeDomainName: prod-bd
+  pluginName: nsx-plugin-1
+  segmentType: Overlay
+  overlayTransportZoneID: "a1b2c3d4-e5f6-7890-abcd-ef1234567890"

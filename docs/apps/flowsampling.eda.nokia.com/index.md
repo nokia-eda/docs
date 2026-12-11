@@ -23,7 +23,7 @@ The application provides the following components:
 <div class="grid" markdown>
 <div markdown>
 
-* [`SFlow`](./resources/sflow.md)
+* [`SFlow`](resources/sflow.md)
 
 </div>
 </div>

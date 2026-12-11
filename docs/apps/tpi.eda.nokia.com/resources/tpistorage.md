@@ -27,6 +27,10 @@ TPI currently supports only `HTTP(S)`. TPI uses **GET** to download files, **PUT
 | Success | Response status code **must be `200`** | Any **2xx** status is accepted | Any HTTP response counts as reachable, except `401`/`403`, since those indicate authentication failures |
 | Failure | Any non-`200` status is treated as an error | Any status **outside 2xx** is treated as an error | Network or transport errors, or HTTP codes `401`/`403` |
 
+### Port
+
+`spec.http.port` is optional. When omitted, TPI uses **80** for plain HTTP and **443** when `spec.http.https` is set. Set the field when the server listens on a non-default port.
+
 ### Root path
 
 The full path of a workbook is the `spec.rootPath` joined with the `spec.path` from the [`TPI`](./tpi.md) or [`TPIExport`](./tpiexport.md) workflow. The root path can contain forward slashes as allowed by the CRD. The full path must resolve to a single file object on the storage server. The directory on the storage server that backs `spec.rootPath` must **exist** and be **writable** by the process that serves **PUT** (for example, `nginx` under its configured user/group). Otherwise exports can fail with `500`.
@@ -37,7 +41,7 @@ The full path of a workbook is the `spec.rootPath` joined with the `spec.path` f
 
 ### HTTP Basic
 
-For HTTP Basic authentication, use a Kubernetes [Basic authentication Secret](https://kubernetes.io/docs/concepts/configuration/secret/#basic-authentication-secret) in the **same namespace** as the `TPIStorage`, and set `spec.http.basicAuthSecret` to that Secret’s name. **The EDA UI does not create this Secret** — create it in the cluster yourself (for example with `kubectl`, `oc`, GitOps, or a manifest).
+For HTTP Basic authentication, use a Kubernetes [Basic authentication Secret](https://kubernetes.io/docs/concepts/configuration/secret/#basic-authentication-secret) in the **same namespace** as the `TPIStorage`, and set `spec.http.basicAuthSecret` to that Secret's name. **The EDA UI does not create this Secret** -- create it in the cluster yourself (for example with `kubectl`, `oc`, GitOps, or a manifest).
 
 **Example** for creating the Secret with `kubectl`:
 
@@ -53,7 +57,7 @@ If `basicAuthSecret` is unset, the client sends **no** `Authorization` header. I
 
 ### Mutual TLS (mTLS)
 
-For **mTLS** (TLS client authentication over HTTPS), reference a Kubernetes `Secret` in the **same namespace** as the `TPIStorage` from `spec.http.https.clientTlsSecret`. Enable `spec.http.https` on the `TPIStorage`. **The EDA UI does not create this Secret** — create it yourself (for example `kubectl`, `oc`, GitOps, or a manifest).
+For **mTLS** (TLS client authentication over HTTPS), reference a Kubernetes `Secret` in the **same namespace** as the `TPIStorage` from `spec.http.https.clientTlsSecret`. Enable `spec.http.https` on the `TPIStorage`. **The EDA UI does not create this Secret** -- create it yourself (for example `kubectl`, `oc`, GitOps, or a manifest).
 
 TPI requires the same `data` layout as a [TLS Secret](https://kubernetes.io/docs/concepts/configuration/secret/#tls-secrets): `tls.crt`, `tls.key`, and optional `ca.crt`. That matches `kubectl create secret tls` and typical [cert-manager](https://cert-manager.io/docs/usage/certificate/) `Certificate`-backed Secrets. When `ca.crt` is set, PEM-encoded CA certificate(s) are merged into the pool used to verify the server certificate (in addition to the system trust store), unless `spec.http.https.skipVerify` is true.
 
@@ -112,6 +116,6 @@ EOF
 
 ## Custom Resource Definition
 
-To browse the Custom Resource Definition go to [crd.eda.dev](https://crd.eda.dev/-{{ resource_name_plural }}-.-{{ app_group }}-/-{{ app_api_version }}-).
+To browse the Custom Resource Definition, go to [crd.eda.dev](https://crd.eda.dev/-{{ resource_name_plural }}-.-{{ app_group }}-/-{{ app_api_version }}-).
 
 -{{ crd_viewer(crd_path, collapsed=False) }}-

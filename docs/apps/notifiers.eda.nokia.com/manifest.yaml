@@ -8,10 +8,10 @@ spec:
   title: Notifier
   author: Nokia
   description: Notifies users using external providers
-  image: ghcr.io/nokia-eda/apps/notifiers:v7.0.0
+  image: ghcr.io/nokia-eda/apps/notifiers:v8.999.0
   gitPathPrefix: /
   supportedCoreVersions:
-    - "v6.0"
+    - "v7.0"
   appInfo:
     readme: notifier/docs/README.md
     documentation: notifier/docs
@@ -54,7 +54,7 @@ spec:
           expose: readWrite
         ui:
           category: Notifier
-          name: Cluster Notifier
+          name: Cluster notifier
         kubernetes:
           exportPolicy: all
           importPolicy: spec
@@ -66,16 +66,20 @@ spec:
           expose: readWrite
         ui:
           category: Notifier
-          name: Cluster Provider
+          name: Cluster provider
         kubernetes:
           exportPolicy: all
           importPolicy: spec
     - cr:
+        path: notifier/operators/controller/config/service.yaml
+    - cr:
         path: notifier/manifests/webhooks.yaml
     - cr:
-        path: notifier/manifests/deployment.yaml
+        path: notifier/operators/controller/config/deployment.yaml
     - cr:
         path: notifier/alarms/alarms.yaml
+    - i18n:
+        path: notifier/i18n/en_US.json
   dependencies:
     - container:
         name: notifier-controller

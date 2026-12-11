@@ -59,17 +59,18 @@ The `MicroSegmentationPolicy` can be applied to one or more services by setting 
 Use the **Micro Segmentation Policies** dashboards for operational visibility.
 
 * **Policy Entry Counters** — per-entry match statistics for policies with `collectStats` enabled on a policy entry
-* **Node Platform Status** — platform configuration and health for nodes running micro segmentation policies, including LPM source lookup mode, chassis reboot status, and IP LPM route utilization. Useful for:
+* **Node Platform Status** — platform configuration and health for nodes running micro segmentation policies, including LPM source lookup mode, chassis reboot and datapath restart status, and IP LPM route utilization. The platform columns are normalized across SR Linux platform families, so the same view covers 7220 IXR-D2/D3 and 7220 IXR-D4. Useful for:
     * verifying the impact on LPM scale before enabling LPM source lookup, using `ip-lpm-routes` utilization
-    * checking whether LPM source lookup mode is enabled and whether a chassis reboot is required
+    * checking whether LPM source lookup mode is enabled and whether a chassis reboot or a datapath restart is required
 
 ## Alarms
 
-Micro segmentation can raise the following alarm when a node needs to be rebooted in order for the complate microsegmentation configuration to take effect (typically typically to enable LPM source lookup). The alarm is defined by the Components application but is triggered by group-based-policy platform configuration on SR Linux nodes. 
+Micro segmentation can raise the following alarms when a node needs to be rebooted or its datapath restarted in order for the complete microsegmentation configuration to take effect. Both alarms are defined by the Components application and are triggered by platform resource-management state on SR Linux nodes.
 
 | Alarm | Severity | Triggered when | Cleared when |
 | ----- | -------- | -------------- | ------------ |
-| `NodeRebootRequired` | warning | Node level micro segmentation settings require a chassis reboot to take effect, typically when LPM source lookup mode is required | The node is rebooted and the platform setting is active or the configuration is no longer required. (`chassis-reboot-required` is no longer true) |
+| `NodeRebootRequired` | warning | Node level micro segmentation settings require a chassis reboot to take effect, typically when LPM source lookup mode is required on 7220 IXR-D2/D3 | The node is rebooted and the platform setting is active or the configuration is no longer required. (`chassis-reboot-required` is no longer true under `group-based-policy`, or under `unified-forwarding-resources` on platforms that cannot restart the datapath) |
+| `DatapathRestartRequired` | warning | Node level micro segmentation settings require a datapath restart to take effect, typically after `unified-forwarding-resources` `td4-mode` is configured on 7220 IXR-D4 | The datapath is restarted and the platform setting is active or the configuration is no longer required. (`unified-forwarding-resources` `xdp-restart-required` is no longer true) |
 
 Use the **Node Platform Status** [dashboard](#dashboards) or the Alarms view to find affected nodes.
 
@@ -85,6 +86,14 @@ Use the **Node Platform Status** [dashboard](#dashboards) or the Alarms view to 
     type: warning
 
 If an SR Linux device is deployed in a role that requires the source tag to be derived from the lookup of the source IP address in the Longest Prefix Match (LPM) table, the device will automatically be configured to operate in LPM source lookup mode (`platform.resource-management.group-based-policy.lpm-source-lookup`). Changing this setting requires a chassis reboot. EDA raises a **Node Reboot Required** alarm on the affected node. See [Alarms](#alarms) and [Node Platform Status](#dashboards).
+///
+
+/// admonition | 7220 IXR-D4 uses a different platform setting
+    type: info
+
+7220 IXR-D4 nodes (SR Linux 26.10 and later) do not have the `lpm-source-lookup` setting. For policies applied to a Router, EDA instead configures `platform.resource-management.unified-forwarding-resources.td4-mode` with the value `2`. Changing this setting requires a datapath restart (`tools system app-management application xdp_lc_1 restart`), not a chassis reboot. EDA raises a **Datapath Restart Required** alarm on the affected node. The platform setting for MAC-VRF policies (`mac-lookup`) is the same on all platforms.
+
+The same configuration is selected for 7220 IXR-D5 nodes, but SR Linux does not support it on that platform yet, so the node rejects the configuration. Microsegmentation policies that target a Router on a 7220 IXR-D5 node fail until SR Linux adds support.
 ///
 
 ## Dependencies
