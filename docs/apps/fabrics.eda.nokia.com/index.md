@@ -41,7 +41,7 @@ The application provides the following components:
 
 ## Fabric topologies
 
-The Fabric application supports highly flexible deployment models, enabling you to tailor the configuration of your data center fabric to suit different architectural needs. You can deploy a single instance of a [`Fabric`](./resources/fabric.md) resource to manage the entire data center, incorporating all network nodes, or you can opt to divide your data center into multiple, smaller [`Fabric`](./resources/fabric.md) instances.
+The Fabric application supports highly flexible deployment models, enabling you to tailor the configuration of your data center fabric to suit different architectural needs. You can deploy a single instance of a [`Fabric`](resources/fabric.md) resource to manage the entire data center, incorporating all network nodes, or you can opt to divide your data center into multiple, smaller [`Fabric`](resources/fabric.md) instances.
 
 
 /// admonition | Deployment model example
@@ -50,7 +50,7 @@ The Fabric application supports highly flexible deployment models, enabling you 
 For example, you might deploy one Fabric instance to manage the superspine and borderleaf layers while deploying separate Fabric instances for each pod within the data center. This modular approach allows for more granular control. This can be taken to the extreme where each layer of a data center fabric could be its own instance of a Fabric. The choice is yours!
 ///
 
-A [`Fabric`](resources/fabric.md) is a collection of network nodes that are interconnected using Inter-Switch Links or [`ISLs`](resources/isl.md). Inter-Switch links are point-to-point links, where each endpoint is a node in the fabric. Edge links that have only one endpoint attached to the [`Fabric`](./resources/fabric.md) are modeled through the `Link` resource.
+A [`Fabric`](resources/fabric.md) is a collection of network nodes that are interconnected using Inter-Switch Links or [`ISLs`](resources/isl.md). Inter-Switch links are point-to-point links, where each endpoint is a node in the fabric. Edge links that have only one endpoint attached to the [`Fabric`](resources/fabric.md) are modeled through the `Link` resource.
 
 Clos fabrics are designed to scale with deployment size, ranging from very small to very large networks.
 

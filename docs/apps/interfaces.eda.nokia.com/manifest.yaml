@@ -10,7 +10,7 @@ spec:
     This application provides interface configuration and state for various Network Operating Systems.
 
     It also supports alarming driven by interface operational state and the population of a normalized table to support queries across supported endpoints.
-  image: ghcr.io/nokia-eda/apps/interfaces:v7.0.0
+  image: ghcr.io/nokia-eda/apps/interfaces:v8.999.0
   author: Nokia
   gitReference: 1da44402c90fbeba1161ccb8ea3350ef0353843d
   gitPathPrefix: /
@@ -20,19 +20,24 @@ spec:
     - "srl:25.7.*"
     - "srl:25.10.*"
     - "srl:26.3.*"
+    - "srl:26.7.*"
+    - "srl:26.10.*"
     - "sros:24.10.r4+"
     - "sros:25.3.r2+"
     - "sros:25.7.*"
     - "sros:25.10.*"
     - "sros:26.3.*"
-    - "eos:4.33.2f:beta"
+    - "sros:26.7.*"
+    - "sros:26.10.*"
+    - "eos:4.36.2f:beta"
+    - "cumulus:5.16.5:beta"
+    - "junos:26.2r1:alpha"
     - "nxos:10.5.2:alpha"
   supportedCoreVersions:
-    - "v6.0"
+    - "v7.0"
   appInfo:
     categories:
       - "networking"
-      - "monitoring"
     documentation: interfaces/docs
   components:
     - crd:
@@ -44,8 +49,10 @@ spec:
           category: Topology
           name: Interfaces
           icon: LinkAggregation
+          dashlets: interfaces/ui/interfaces_summary.json
         kubernetes:
           exportPolicy: all # needed for connect controllers
+          importPolicy: spec # needed for connect controllers
         conversionScript: interfaces/intents/interface/conversion_v1.py
     - crd:
         path: interfaces/crds/interfaces.eda.nokia.com_breakouts.yaml
@@ -87,8 +94,11 @@ spec:
         path: interfaces/crds/interfaces.eda.nokia.com_checkinterfacess.yaml
         schema: interfaces/openapiv3/eda_oas_interfaces.eda.nokia.com_checkinterfacess.json
         workflow: true
+        ai:
+          matchTags:
+            - netops
         ui:
-          name: Check Interfaces
+          name: Check interfaces
           category: Troubleshooting
         conversionScript: interfaces/intents/checkinterfaces/conversion_v1.py
     - cr:
@@ -102,6 +112,8 @@ spec:
         path: interfaces/crds/interfaces.eda.nokia.com_analyzealarms.yaml
         schema: interfaces/openapiv3/eda_oas_interfaces.eda.nokia.com_analyzealarms.json
         workflow: true
+    - i18n:
+        path: interfaces/i18n/en_US.json
   dependencies:
     - file:
         path: interfaces/intents
@@ -113,6 +125,8 @@ spec:
         path: interfaces/alarms/pysrc
     - file:
         path: interfaces/api
+    - file:
+        path: interfaces/ui
     - file:
         path: interfaces/api/v1/pysrc
     - file:

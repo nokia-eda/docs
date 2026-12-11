@@ -12,12 +12,12 @@
 [//]: # (Note: you should fill in the hyperlink to your published manifest in your public catalog)
 [manifest]: https://docs.eda.dev/
 
-[Routing policies](./resources/policy.md) are ordered lists of rules (known as policy statements) that filter and/or modify routes, and can be applied in two directions:
+[Routing policies](resources/policy.md) are ordered lists of rules (known as policy statements) that filter and/or modify routes, and can be applied in two directions:
 
-- An import [Policy](./resources/policy.md) to accept, reject, or modify routes received from a BGP, IS-IS, or OSPF neighbor.
-- An export [Policy](./resources/policy.md) to send, block, or modify routes advertised to a BGP, IS-IS, or OSPF neighbor.
+- An import [Policy](resources/policy.md) to accept, reject, or modify routes received from a BGP, IS-IS, or OSPF neighbor.
+- An export [Policy](resources/policy.md) to send, block, or modify routes advertised to a BGP, IS-IS, or OSPF neighbor.
 
-In addition, [Policies](./resources/policy.md) can be used to control which routes are [leaked](#route-leaking) across virtual network instances.
+In addition, [Policies](resources/policy.md) can be used to control which routes are [leaked](#route-leaking) across virtual network instances.
 
 The application provides the following components:
 
@@ -26,11 +26,11 @@ The application provides the following components:
 <div class="grid" markdown>
 <div markdown>
 
-* [`ASPathSet`](./resources/aspathset.md)
-* [`CommunitySet`](./resources/communityset.md)
-* [`Policy`](./resources/policy.md)
-* [`PrefixSet`](./resources/prefixset.md)
-* [`TagSet`](./resources/tagset.md)
+* [`ASPathSet`](resources/aspathset.md)
+* [`CommunitySet`](resources/communityset.md)
+* [`Policy`](resources/policy.md)
+* [`PrefixSet`](resources/prefixset.md)
+* [`TagSet`](resources/tagset.md)
 
 </div>
 </div>
@@ -38,12 +38,12 @@ The application provides the following components:
 
 ## Policy statements
 
-Every statement, which is one rule of a [Policy](./resources/policy.md), has two components: match criteria to determine which routes the rule applies to, and an action determining what to do with routes that match the rule. The following resources are used in the match criteria and/or action of a policy statement:
+Every statement, which is one rule of a [Policy](resources/policy.md), has two components: match criteria to determine which routes the rule applies to, and an action determining what to do with routes that match the rule. The following resources are used in the match criteria and/or action of a policy statement:
 
-- [PrefixSets](./resources/prefixset.md) are used exclusively in match criteria, and allow matching based on the subnet of a route.
-- [ASPathSets](./resources/aspathset.md) are used exclusively in match criteria, and allow matching based on the AS path of a BGP route.
-- [CommunitySets](./resources/communityset.md) are used in match criteria to allow matching based on the (extended) communities of a BGP route, as well as in actions to add, remove, or replace the route's (extended) communities.
-- [TagSets](./resources/tagset.md) are used in match criteria to allow matching based on the internal tag assigned to a route, as well as in actions to set a route's internal tag.
+- [PrefixSets](resources/prefixset.md) are used exclusively in match criteria, and allow matching based on the subnet of a route.
+- [ASPathSets](resources/aspathset.md) are used exclusively in match criteria, and allow matching based on the AS path of a BGP route.
+- [CommunitySets](resources/communityset.md) are used in match criteria to allow matching based on the (extended) communities of a BGP route, as well as in actions to add, remove, or replace the route's (extended) communities.
+- [TagSets](resources/tagset.md) are used in match criteria to allow matching based on the internal tag assigned to a route, as well as in actions to set a route's internal tag.
 
 /// details | The difference between tags and communities
     type: note
@@ -82,4 +82,4 @@ Virtualized networking services are used to isolate traffic, ensuring that there
 
 Sometimes, however, exceptions must be made. For example, system administrators may require connectivity to the servers in both the lab and production networks. In this example, routes to the system administrators' VPN subnet must be leaked into both the lab and production routers. In the opposite direction, routes to the compute hosts' management subnets must be leaked into the management network.
 
-[Routing policies](./resources/policy.md) may be used to control which routes are leaked into and out of virtualized [Router](-{{ ref_app_doc('services', 'router') }}-) services.
+[Routing policies](resources/policy.md) may be used to control which routes are leaked into and out of virtualized [Router](-{{ ref_app_doc('services', 'router') }}-) services.

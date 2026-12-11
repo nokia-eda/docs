@@ -7,11 +7,11 @@ spec:
   version: v1alpha1
   title: Gitlab
   description: Creates Gitlab pipelines and issues.
-  image: ghcr.io/nokia-eda/apps/gitlab:v7.0.0
+  image: ghcr.io/nokia-eda/apps/gitlab:v8.999.0
   author: Nokia
   gitPathPrefix: /
   supportedCoreVersions:
-    - "v6.0"
+    - "v7.0"
   appInfo:
     readme: gitlab/README.md
     documentation: gitlab/docs/
@@ -42,7 +42,7 @@ spec:
           expose: readWrite
         ui:
           category: Gitlab
-          name: Cluster Instance
+          name: Cluster instance
         kubernetes:
           exportPolicy: all
           importPolicy: all
@@ -66,7 +66,7 @@ spec:
           expose: readWrite
         ui:
           category: Gitlab
-          name: Cluster Pipeline
+          name: Cluster pipeline
         kubernetes:
           exportPolicy: all
           importPolicy: all
@@ -90,7 +90,7 @@ spec:
           expose: readWrite
         ui:
           category: Gitlab
-          name: Cluster Issue
+          name: Cluster issue
         kubernetes:
           exportPolicy: all
           importPolicy: all
@@ -102,7 +102,7 @@ spec:
         api:
           expose: readWrite
         ui:
-          name: Create Gitlab Issue
+          name: Create gitlab issue
     - crd:
         path: gitlab/crds/gitlab.eda.nokia.com_rungitlabpipelines.yaml
         schema: gitlab/openapiv3/eda_oas_gitlab.eda.nokia.com_rungitlabpipelines.json
@@ -111,15 +111,19 @@ spec:
         api:
           expose: readWrite
         ui:
-          name: Run Gitlab Pipeline
+          name: Run gitlab pipeline
+    - cr:
+        path: gitlab/operators/controller/config/service.yaml
     - cr:
         path: gitlab/manifests/webhooks.yaml
     - cr:
-        path: gitlab/manifests/deployment.yaml
+        path: gitlab/operators/controller/config/deployment.yaml
     - cr:
         path: gitlab/workflows/create-gitlab-issue/core_v1_flowdefinition.yaml
     - cr:
         path: gitlab/workflows/run-gitlab-pipeline/core_v1_flowdefinition.yaml
+    - i18n:
+        path: gitlab/i18n/en_US.json
   dependencies:
     - container:
         name: gitlab-controller

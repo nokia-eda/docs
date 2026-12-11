@@ -8,7 +8,7 @@ spec:
   title: Timing
   description: |
     This application provides underlay timing resources for various Network Operating Systems.
-  image: ghcr.io/nokia-eda/apps/timing:v7.0.0
+  image: ghcr.io/nokia-eda/apps/timing:v8.999.0
   gitReference: 1da44402c90fbeba1161ccb8ea3350ef0353843d
   gitPathPrefix: /
   author: Nokia
@@ -22,22 +22,28 @@ spec:
     - "srl:25.7.*"
     - "srl:25.10.*"
     - "srl:26.3.*"
+    - "srl:26.7.*"
+    - "srl:26.10.*"
     - "sros:24.10.r4+"
     - "sros:25.3.r2+"
     - "sros:25.7.*"
     - "sros:25.10.*"
     - "sros:26.3.*"
-    - "eos:4.33.2f:beta"
+    - "sros:26.7.*"
+    - "sros:26.10.*"
+    - "eos:4.36.2f:beta"
+    - "cumulus:5.16.5:beta"
+    - "junos:26.2r1:beta"
     - "nxos:10.5.2:alpha"
   supportedCoreVersions:
-    - "v6.0"
+    - "v7.0"
   components:
     - crd:
         path: timing/crds/timing.eda.nokia.com_ntpclients.yaml
         schema: timing/openapiv3/eda_oas_timing.eda.nokia.com_ntpclients.json
         ui:
           category: Management
-          name: NTP Clients
+          name: NTP clients
           icon: TimeLtr
         api:
           expose: readWrite
@@ -48,6 +54,8 @@ spec:
         api:
           expose: none
         conversionScript: timing/intents/ntpclientstate/conversion_v1.py
+    - cr:
+        path: timing/alarms/alarms.yaml
     - script:
         path: timing/intents/ntpclient/ntpclient_intent.py
         type: config
@@ -65,13 +73,25 @@ spec:
         schema: timing/openapiv3/eda_oas_timing.eda.nokia.com_timezones.json
         ui:
           category: Timing
-          name: Time Zones
+          name: Time zones
           icon: TimeHistory
     - script:
         path: timing/intents/timezone/timezone_intent.py
         type: config
         trigger:
           kind: TimeZone
+    - crd:
+        api:
+          expose: readWrite
+        path: timing/crds/timing.eda.nokia.com_timezonestates.yaml
+        schema: timing/openapiv3/eda_oas_timing.eda.nokia.com_timezonestates.json
+    - script:
+        path: timing/intents/timezonestate/timezonestate_intent.py
+        trigger:
+          kind: TimeZoneState
+        type: state
+    - i18n:
+        path: timing/i18n/en_US.json
   dependencies:
     - file:
         path: timing/intents
@@ -82,6 +102,8 @@ spec:
     - file:
         path: utils/
     - file:
+        path: core/pysrc
+    - file:
         path: routing/api/v1/pysrc
     - file:
         path: services/api/v2/pysrc
@@ -91,12 +113,14 @@ spec:
         path: interfaces/api/v1/pysrc
     - file:
         path: timing/api/v1/pysrc
+    - file:
+        path: timing/alarms/pysrc
   requirements:
     - appId: interfaces.eda.nokia.com
-      version: v7.0.0
+      version: v8.999.0
     - appId: routing.eda.nokia.com
-      version: v7.0.0
+      version: v8.999.0
     - appId: services.eda.nokia.com
-      version: v7.0.0
+      version: v8.999.0
     - appId: bootstrap.eda.nokia.com
-      version: v7.0.0
+      version: v8.999.0

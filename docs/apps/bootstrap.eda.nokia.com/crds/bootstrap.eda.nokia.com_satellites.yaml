@@ -3,7 +3,7 @@ apiVersion: apiextensions.k8s.io/v1
 kind: CustomResourceDefinition
 metadata:
   annotations:
-    controller-gen.kubebuilder.io/version: v0.21.0
+    controller-gen.kubebuilder.io/version: v0.23.0
   name: satellites.bootstrap.eda.nokia.com
 spec:
   group: bootstrap.eda.nokia.com
@@ -65,7 +65,7 @@ spec:
                 description: ID of the satellite node.
                 type: string
               macAddress:
-                description: ' MAC Address of the satellite node.'
+                description: MAC Address of the satellite node.
                 type: string
               portTemplate:
                 description: Port template to be used for the satellite node.

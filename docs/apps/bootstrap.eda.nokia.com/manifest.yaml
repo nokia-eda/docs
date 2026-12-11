@@ -10,13 +10,13 @@ spec:
     This application provides device bootstrap for various Network Operating Systems.
 
     It generates initial device configuration for Zero Touch Provisioning (ZTP).
-  image: ghcr.io/nokia-eda/apps/bootstrap:v7.0.0
+  image: ghcr.io/nokia-eda/apps/bootstrap:v8.999.0
   gitReference: 1da44402c90fbeba1161ccb8ea3350ef0353843d
   gitPathPrefix: /
   author: Nokia
   appInfo:
     categories:
-      - "core"
+      - "system"
     documentation: bootstrap/docs
   supportedEndpoints:
     - "srl:24.10.*"
@@ -24,21 +24,27 @@ spec:
     - "srl:25.7.*"
     - "srl:25.10.*"
     - "srl:26.3.*"
+    - "srl:26.7.*"
+    - "srl:26.10.*"
     - "sros:24.10.r4+"
     - "sros:25.3.r2+"
     - "sros:25.7.*"
     - "sros:25.10.*"
     - "sros:26.3.*"
-    - "eos:4.33.2f:beta"
+    - "sros:26.7.*"
+    - "sros:26.10.*"
+    - "eos:4.36.2f:beta"
+    - "cumulus:5.16.5:beta"
+    - "junos:26.2r1:alpha"
     - "nxos:10.5.2:alpha"
   supportedCoreVersions:
-    - "v6.0"
+    - "v7.0"
   components:
     - crd:
         path: bootstrap/crds/bootstrap.eda.nokia.com_inits.yaml
         schema: bootstrap/openapiv3/eda_oas_bootstrap.eda.nokia.com_inits.json
         ui:
-          category: Node Onboarding
+          category: Node onboarding
           name: Bootstrap
           icon: Bulk
           panel: system_administration
@@ -49,8 +55,8 @@ spec:
         path: bootstrap/crds/bootstrap.eda.nokia.com_managementrouters.yaml
         schema: bootstrap/openapiv3/eda_oas_bootstrap.eda.nokia.com_managementrouters.json
         ui:
-          category: Node Onboarding
-          name: Management Routers
+          category: Node onboarding
+          name: Management routers
           icon: IcmpPing
         api:
           expose: readWrite
@@ -88,7 +94,7 @@ spec:
         schema: bootstrap/openapiv3/eda_oas_bootstrap.eda.nokia.com_rotatecertificates.json
         workflow: true
         ui:
-          name: Rotate Certificates
+          name: Rotate certificates
           category: Maintenance
         conversionScript: bootstrap/intents/rotatecertificate/conversion_v1.py
     - crd:
@@ -110,11 +116,13 @@ spec:
         trigger:
           kind: SatelliteState
         type: state
+    - i18n:
+        path: bootstrap/i18n/en_US.json
   requirements:
     - appId: aaa.eda.nokia.com
-      version: v7.0.0
+      version: v8.999.0
     - appId: interfaces.eda.nokia.com
-      version: v7.0.0
+      version: v8.999.0
   dependencies:
     - file:
         path: bootstrap/intents
@@ -123,13 +131,25 @@ spec:
     - file:
         path: utils/
     - file:
+        path: core/pysrc
+    - file:
         path: bootstrap/api
     - file:
         path: aaa/api/v1/pysrc
     - file:
+        path: aaa/intents/nodeuser
+    - file:
         path: interfaces/api/v1/pysrc
     - file:
+        path: routing/api/v1/pysrc
+    - file:
+        path: filters/api/v1/pysrc
+    - file:
+        path: filters/intents/common
+    - file:
         path: bootstrap/api/v1/pysrc
+    - file:
+        path: management/utils
     - container:
         image: registry.eda.dev/bootstrap/workflows/rotatecertificate:latest
         name: rotatecertificate

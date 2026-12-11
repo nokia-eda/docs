@@ -8,7 +8,7 @@ spec:
   title: AIFabrics
   description: |
     This application provides automation resources relating to datacenter AI fabrics.
-  image: ghcr.io/nokia-eda/apps/aifabrics:v7.0.0
+  image: ghcr.io/nokia-eda/apps/aifabrics:v8.999.0
   gitReference: 1da44402c90fbeba1161ccb8ea3350ef0353843d
   gitPathPrefix: /
   author: Nokia
@@ -22,23 +22,19 @@ spec:
     - "srl:25.7.*"
     - "srl:25.10.*"
     - "srl:26.3.*"
-    - "sros:24.10.r4+"
-    - "sros:25.3.r2+"
-    - "sros:25.7.*"
-    - "sros:25.10.*"
-    - "sros:26.3.*"
-    - "eos:4.33.2f:beta"
-    - "nxos:10.5.2:alpha"
+    - "srl:26.7.*"
+    - "srl:26.10.*"
   supportedCoreVersions:
-    - "v6.0"
+    - "v7.0"
   components:
     - crd:
         path: aifabrics/crds/aifabrics.eda.nokia.com_backends.yaml
         schema: aifabrics/openapiv3/eda_oas_aifabrics.eda.nokia.com_backends.json
         ui:
           category: Fabrics
-          name: AI Backends
+          name: AI backends
           icon: AiIcon
+          dashlets: aifabrics/ui/backends_summary.json
         api:
           expose: readWrite
         conversionScript: aifabrics/intents/backend/conversion_v1.py
@@ -62,7 +58,9 @@ spec:
         path: aifabrics/ui/aifabric-dashboard.json
         ui:
           category: Fabrics
-          name: AI Backends
+          name: AI backends
+    - i18n:
+        path: aifabrics/i18n/en_US.json
   dependencies:
     - file:
         path: aifabrics/intents
@@ -74,6 +72,8 @@ spec:
         path: common/
     - file:
         path: utils/
+    - file:
+        path: core/pysrc
     - file:
         path: protocols/api/v2/pysrc
     - file:
@@ -90,16 +90,18 @@ spec:
         path: aifabrics/api
     - file:
         path: aifabrics/api/v1/pysrc
+    - file:
+        path: aifabrics/ui
   requirements:
     - appId: fabrics.eda.nokia.com
-      version: v7.0.0
+      version: v8.999.0
     - appId: protocols.eda.nokia.com
-      version: v7.0.0
+      version: v8.999.0
     - appId: qos.eda.nokia.com
-      version: v7.0.0
+      version: v8.999.0
     - appId: services.eda.nokia.com
-      version: v7.0.0
+      version: v8.999.0
     - appId: routingpolicies.eda.nokia.com
-      version: v7.0.0
+      version: v8.999.0
     - appId: interfaces.eda.nokia.com
-      version: v7.0.0
+      version: v8.999.0

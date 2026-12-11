@@ -12,7 +12,12 @@
 [//]: # (Note: you should fill in the hyperlink to your published manifest in your public catalog)
 [manifest]: https://docs.eda.dev/
 
-This is where the description of your app starts.
+Publish EDA alarms or any EDB object to a NATS cluster.
+
+/// admonition | Documentation coming soon!
+    type: info
+
+///
 
 The application provides the following components:
 
@@ -21,22 +26,10 @@ The application provides the following components:
 <div class="grid" markdown>
 <div markdown>
 
-* Resource 1
-
-</div>
-<div markdown>
-
-* Resource 2
-
-</div>
-</div>
-///
-
-/// tab | Workflows
-<div class="grid" markdown>
-<div markdown>
-
-* Workflow 1
+* [`ClusterExport`](resources/clusterexport.md)
+* [`ClusterPublisher`](resources/clusterpublisher.md)
+* [`Export`](resources/export.md)
+* [`Publisher`](resources/publisher.md)
 
 </div>
 </div>

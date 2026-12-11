@@ -6,11 +6,13 @@ spec:
   appInfo:
     documentation: support/docs
     categories:
-      - networking
+      - system
   author: nokia
   dependencies:
     - file:
         path: utils/
+    - file:
+        path: core/pysrc
     - file:
         path: support/api
     - file:
@@ -20,9 +22,9 @@ spec:
         name: locator
   description: This application provides resources that can be used to identify and troubleshoot targets.
   group: support.eda.nokia.com
-  image: ghcr.io/nokia-eda/apps/support:v7.0.0
+  image: ghcr.io/nokia-eda/apps/support:v8.999.0
   supportedCoreVersions:
-    - "v6.0"
+    - "v7.0"
   title: Support
   version: v1
   components:
@@ -42,6 +44,8 @@ spec:
         conversionScript: support/intents/locator/conversion_v1.py
     - cr:
         path: support/workflows/locator/core_v1_flowdefinition.yaml
+    - i18n:
+        path: support/i18n/en_US.json
   supportedEndpoints:
     - "srl:24.10.*"
     - "srl:25.3.*"

@@ -3,7 +3,7 @@ apiVersion: apiextensions.k8s.io/v1
 kind: CustomResourceDefinition
 metadata:
   annotations:
-    controller-gen.kubebuilder.io/version: v0.21.0
+    controller-gen.kubebuilder.io/version: v0.23.0
   name: destinations.logging.eda.nokia.com
 spec:
   group: logging.eda.nokia.com
@@ -71,13 +71,13 @@ spec:
                   rolloverSizeMegabytes:
                     description: File size, in megabytes, at which the current log
                       file is closed and a new one is started. Only supported on SR
-                      Linux.
+                      Linux and EOS.
                     format: int64
                     minimum: 1
                     type: integer
                   rotationLimit:
                     description: Number of rolled-over log files to keep before the
-                      oldest is discarded.
+                      oldest is discarded. Only supported on SR Linux and SR OS.
                     format: int64
                     minimum: 1
                     type: integer
@@ -88,7 +88,12 @@ spec:
                   address:
                     description: 'Address of the syslog server: an IPv4 address, IPv6
                       address, or DNS name (FQDN).'
+                    maxLength: 253
                     type: string
+                    x-kubernetes-validations:
+                    - message: must be a valid IPv4/IPv6 address or FQDN
+                      rule: isIP(self) || (self.matches(r'^([a-zA-Z0-9]([a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?\.)+[a-zA-Z0-9]([a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?$')
+                        && self.matches(r'\.[a-zA-Z0-9-]*[a-zA-Z][a-zA-Z0-9-]*$'))
                   protocol:
                     default: UDP
                     description: Transport protocol used to send syslog messages.
@@ -113,6 +118,19 @@ spec:
                     - DefaultRouter
                     - ManagementRouter
                     - Router
+                    type: string
+                  sourceInterface:
+                    description: Interface to use as the source of syslog traffic.
+                      If none is specified, the node's default behavior is used.
+                    type: string
+                  sourceInterfaceKind:
+                    description: Kind of interface to use as the source of syslog
+                      traffic.
+                    enum:
+                    - IRBInterface
+                    - RoutedInterface
+                    - DefaultInterface
+                    - SystemInterface
                     type: string
                   tlsProfile:
                     description: Name of the TLS profile used when syslog is sent

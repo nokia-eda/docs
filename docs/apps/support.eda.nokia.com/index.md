@@ -22,7 +22,7 @@ The application provides the following components:
 <div class="grid" markdown>
 <div markdown>
 
-* [`Locator`](./resources/locator.md)
+* [`Locator`](resources/locator.md)
 
 </div>
 </div>

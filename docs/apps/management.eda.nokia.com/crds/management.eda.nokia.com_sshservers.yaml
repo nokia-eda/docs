@@ -3,7 +3,7 @@ apiVersion: apiextensions.k8s.io/v1
 kind: CustomResourceDefinition
 metadata:
   annotations:
-    controller-gen.kubebuilder.io/version: v0.21.0
+    controller-gen.kubebuilder.io/version: v0.23.0
   name: sshservers.management.eda.nokia.com
 spec:
   group: management.eda.nokia.com
@@ -39,13 +39,92 @@ spec:
           spec:
             description: SSHServerSpec defines the desired state of SSHServer
             properties:
+              algorithms:
+                description: SSH cryptographic algorithm settings.
+                properties:
+                  enabledCiphers:
+                    description: Ciphers enabled for the SSH server. Leave empty to
+                      use the node's default cipher selection.
+                    items:
+                      enum:
+                      - aes256-gcm
+                      - aes128-gcm
+                      - chacha20-poly1305
+                      - aes256-ctr
+                      - aes192-ctr
+                      - aes128-ctr
+                      - aes256-cbc
+                      - aes192-cbc
+                      - aes128-cbc
+                      - 3des-cbc
+                      type: string
+                    type: array
+                  enabledKeyExchangeAlgorithms:
+                    description: Key exchange algorithms enabled for the SSH server.
+                      Leave empty to use the node's default key exchange algorithm
+                      selection.
+                    items:
+                      enum:
+                      - mlkem768x25519-sha256
+                      - sntrup761x25519-sha512
+                      - curve25519-sha256
+                      - ecdh-sha2-nistp521
+                      - ecdh-sha2-nistp384
+                      - ecdh-sha2-nistp256
+                      - diffie-hellman-group18-sha512
+                      - diffie-hellman-group16-sha512
+                      - diffie-hellman-group14-sha256
+                      - diffie-hellman-group-exchange-sha256
+                      - diffie-hellman-group14-sha1
+                      - diffie-hellman-group-exchange-sha1
+                      - diffie-hellman-group1-sha1
+                      type: string
+                    type: array
+                  enabledMACAlgorithms:
+                    description: MAC algorithms enabled for the SSH server. Leave
+                      empty to use the node's default MAC algorithm selection.
+                    items:
+                      enum:
+                      - hmac-sha2-512-etm
+                      - hmac-sha2-256-etm
+                      - umac-128-etm
+                      - hmac-sha2-512
+                      - hmac-sha2-256
+                      - umac-128
+                      - hmac-sha1-etm
+                      - hmac-sha1
+                      - hmac-sha1-96-etm
+                      - hmac-sha1-96
+                      - umac-64-etm
+                      - umac-64
+                      - hmac-md5-etm
+                      - hmac-md5
+                      - hmac-md5-96-etm
+                      - hmac-md5-96
+                      type: string
+                    type: array
+                type: object
               enablePasswordAuthentication:
-                description: Enable password authentication for the SSH server. If
-                  disabled, only key-based authentication will be allowed.
+                description: Enable or disable password authentication for the SSH
+                  server.
                 type: boolean
               enabled:
                 description: Enable the SSH server.
                 type: boolean
+              listeningInterface:
+                description: Interface whose IP address the server listens on. If
+                  none is specified, the node's default behavior is used. Only supported
+                  on SR Linux.
+                type: string
+              listeningInterfaceKind:
+                description: Kind of interface whose IP address the server listens
+                  on. Only supported on SR Linux.
+                enum:
+                - IRBInterface
+                - RoutedInterface
+                - DefaultInterface
+                - SystemInterface
+                type: string
               port:
                 description: Port for the SSH server to listen on.
                 format: int32

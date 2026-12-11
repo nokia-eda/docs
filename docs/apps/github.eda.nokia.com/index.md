@@ -12,7 +12,12 @@
 [//]: # (Note: you should fill in the hyperlink to your published manifest in your public catalog)
 [manifest]: https://docs.eda.dev/
 
-This is where the description of your app starts.
+Creates GitHub workflows and issues.
+
+/// admonition | Documentation coming soon!
+    type: info
+
+///
 
 The application provides the following components:
 
@@ -21,22 +26,14 @@ The application provides the following components:
 <div class="grid" markdown>
 <div markdown>
 
-* Resource 1
-
-</div>
-<div markdown>
-
-* Resource 2
-
-</div>
-</div>
-///
-
-/// tab | Workflows
-<div class="grid" markdown>
-<div markdown>
-
-* Workflow 1
+* [`ClusterGitHubAction`](resources/clustergithubaction.md)
+* [`ClusterGitHubInstance`](resources/clustergithubinstance.md)
+* [`ClusterGitHubIssue`](resources/clustergithubissue.md)
+* [`CreateGithubIssue`](resources/creategithubissue.md)
+* [`GitHubAction`](resources/githubaction.md)
+* [`GitHubInstance`](resources/githubinstance.md)
+* [`GitHubIssue`](resources/githubissue.md)
+* [`RunGithubWorkflow`](resources/rungithubworkflow.md)
 
 </div>
 </div>

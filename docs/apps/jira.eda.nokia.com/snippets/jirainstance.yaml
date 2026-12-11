@@ -1,0 +1,15 @@
+apiVersion: jira.eda.nokia.com/v1alpha1
+kind: JiraInstance
+metadata:
+  name: acme-jira
+  namespace: eda
+spec:
+  url: https://acme.atlassian.net/rest/api/3
+  auth:
+    type: Basic
+    secretRef:
+      name: acme-jira-creds
+  timeout: 10s
+  retryCount: 3
+  retryInterval: 5s
+  checkInterval: 1m

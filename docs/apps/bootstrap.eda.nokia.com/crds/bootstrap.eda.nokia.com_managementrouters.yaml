@@ -3,7 +3,7 @@ apiVersion: apiextensions.k8s.io/v1
 kind: CustomResourceDefinition
 metadata:
   annotations:
-    controller-gen.kubebuilder.io/version: v0.21.0
+    controller-gen.kubebuilder.io/version: v0.23.0
   name: managementrouters.bootstrap.eda.nokia.com
 spec:
   group: bootstrap.eda.nokia.com
@@ -39,6 +39,40 @@ spec:
           spec:
             description: ManagementRouterSpec defines the desired state of ManagementRouter
             properties:
+              interface:
+                description: |-
+                  Optional management interface selector. When set, binds the selected interface to the management
+                  network instance. At least one interface label selector must be provided. The resolved interface
+                  is bound to the management VRF as a subinterface.
+                properties:
+                  interfaceSelectors:
+                    description: Management interface selector
+                    items:
+                      type: string
+                    minItems: 1
+                    type: array
+                    x-kubernetes-list-type: set
+                  subinterfaceIndex:
+                    description: Subinterface index
+                    format: int32
+                    maximum: 65535
+                    minimum: 0
+                    type: integer
+                  vlanID:
+                    description: Optional VLAN ID (dot1q tag) for the inband management
+                      interface. Untagged if not specified.
+                    format: int32
+                    maximum: 4094
+                    minimum: 1
+                    type: integer
+                required:
+                - interfaceSelectors
+                type: object
+              ipMTU:
+                description: Set the management interface IP MTU.
+                format: int32
+                maximum: 65535
+                type: integer
               nodeSelectors:
                 description: Selects TopoNodes on which to configure the management
                   VRF. When left empty, all TopoNodes are selected.

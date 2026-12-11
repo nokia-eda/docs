@@ -8,4 +8,4 @@ For more information, see the OpenStack Client Provider app documentation:
 * [Overview and supported versions](../../../../apps/openstackclientprovider.eda.nokia.com/index.md)
 * [Usage](../../../../apps/openstackclientprovider.eda.nokia.com/resources/openstackclientproviderinstance.md#usage)
 * [`OpenStackClientProviderInstance` reference](../../../../apps/openstackclientprovider.eda.nokia.com/resources/openstackclientproviderinstance.md)
-* [Client Table contract](../../../../apps/openstackclientprovider.eda.nokia.com/client-table.md)
+* [Client Table records](../../../../apps/openstackclientprovider.eda.nokia.com/resources/openstackclientproviderinstance.md#client-table-records)

@@ -5,7 +5,7 @@ metadata:
 spec:
   appInfo:
     categories:
-      - monitoring
+      - system
     documentation: components/docs
   author: nokia
   components:
@@ -61,6 +61,10 @@ spec:
         path: components/crds/components.eda.nokia.com_volumeoverlays.yaml
         schema: components/openapiv3/eda_oas_components.eda.nokia.com_volumeoverlays.json
         conversionScript: components/intents/volumeoverlay/conversion_v2.py
+    - crd:
+        namespaced: false
+        path: components/crds/components.eda.nokia.com_healthoverlays.yaml
+        schema: components/openapiv3/eda_oas_components.eda.nokia.com_healthoverlays.json
     - script:
         path: components/intents/cpuoverlay/cpu_overlay_intent.py
         trigger:
@@ -75,6 +79,11 @@ spec:
         path: components/intents/volumeoverlay/volume_overlay_intent.py
         trigger:
           kind: VolumeOverlay
+        type: state
+    - script:
+        path: components/intents/healthoverlay/health_overlay_intent.py
+        trigger:
+          kind: HealthOverlay
         type: state
     - crd:
         api:
@@ -146,6 +155,8 @@ spec:
         path: components/resources/memory_overlay.yaml
     - cr:
         path: components/resources/volume_overlay.yaml
+    - cr:
+        path: components/resources/health_overlay.yaml
     - crd:
         api:
           expose: read
@@ -165,7 +176,7 @@ spec:
         schema: components/openapiv3/eda_oas_components.eda.nokia.com_controlmodules.json
         ui:
           category: Components
-          name: Control Modules
+          name: Control modules
           icon: Cpu
         conversionScript: components/intents/controlmodule/conversion_v2.py
     - crd:
@@ -176,7 +187,7 @@ spec:
         schema: components/openapiv3/eda_oas_components.eda.nokia.com_interfacemodules.json
         ui:
           category: Components
-          name: Interface Modules
+          name: Interface modules
           icon: LinkAggregationGroupMultiple
         conversionScript: components/intents/interfacemodule/conversion_v2.py
     - crd:
@@ -187,7 +198,7 @@ spec:
         schema: components/openapiv3/eda_oas_components.eda.nokia.com_fabricmodules.json
         ui:
           category: Components
-          name: Fabric Modules
+          name: Fabric modules
           icon: Hub
         conversionScript: components/intents/fabricmodule/conversion_v2.py
     - crd:
@@ -198,7 +209,7 @@ spec:
         schema: components/openapiv3/eda_oas_components.eda.nokia.com_powersupplies.json
         ui:
           category: Components
-          name: Power Supplies
+          name: Power supplies
           icon: PowerSupply
         conversionScript: components/intents/powersupply/conversion_v2.py
     - crd:
@@ -221,16 +232,33 @@ spec:
         path: components/crds/components.eda.nokia.com_reboots.yaml
         schema: components/openapiv3/eda_oas_components.eda.nokia.com_reboots.json
         ui:
-          name: Reboot Node
+          name: Reboot node
           category: Maintenance
         workflow: true
     - cr:
         path: components/workflows/rebootnode/core_v1_flowdefinition.yaml
+    - crd:
+        api:
+          expose: readWrite
+        path: components/crds/components.eda.nokia.com_replacenodes.yaml
+        schema: components/openapiv3/eda_oas_components.eda.nokia.com_replacenodes.json
+        ui:
+          name: Replace node
+        workflow: true
+    - cr:
+        path: components/workflows/replacenode/core_v1_flowdefinition.yaml
+    - i18n:
+        path: components/i18n/en_US.json
+    - dbSchema:
+        schema: components/openapiv3/eda_oas_components.eda.nokia.com_namespacenodenormalcomponents_eda_nokia_comv2microsegmentationresources.json
+        table: .namespace.node.normal.components_eda_nokia_com.v2.microsegmentationresources
   dependencies:
     - file:
         path: common/
     - file:
         path: utils/
+    - file:
+        path: core/pysrc
     - file:
         path: components/intents
     - file:
@@ -250,6 +278,9 @@ spec:
     - container:
         image: registry.eda.dev/components/workflows/rebootnode:latest
         name: rebootnode
+    - container:
+        image: registry.eda.dev/components/workflows/replacenode:latest
+        name: replacenode
   description: |
     This application provides functionality relating to hardware components for various Network Operating Systems.
 
@@ -257,21 +288,25 @@ spec:
   gitPathPrefix: /
   gitReference: 1da44402c90fbeba1161ccb8ea3350ef0353843d
   group: components.eda.nokia.com
-  image: ghcr.io/nokia-eda/apps/components:v7.0.0
+  image: ghcr.io/nokia-eda/apps/components:v8.999.0
   supportedCoreVersions:
-    - "v6.0"
+    - "v7.0"
   supportedEndpoints:
     - "srl:24.10.*"
     - "srl:25.3.*"
     - "srl:25.7.*"
     - "srl:25.10.*"
     - "srl:26.3.*"
+    - "srl:26.7.*"
+    - "srl:26.10.*"
     - "sros:24.10.r4+"
     - "sros:25.3.r2+"
     - "sros:25.7.*"
     - "sros:25.10.*"
     - "sros:26.3.*"
-    - "eos:4.33.2f:beta"
-    - "nxos:10.5.2:alpha"
+    - "sros:26.7.*"
+    - "sros:26.10.*"
+    - "eos:4.36.2f:alpha"
+    - "cumulus:5.16.5:alpha"
   title: Components
   version: v2

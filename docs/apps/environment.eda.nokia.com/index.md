@@ -23,8 +23,8 @@ The application provides the following components:
 <div class="grid" markdown>
 <div markdown>
 
-* [`CLIPlugin`](./resources/cliplugin.md)
-* [`SetupEnv`](./resources/setupenv.md)
+* [`CLIPlugin`](resources/cliplugin.md)
+* [`SetupEnv`](resources/setupenv.md)
 
 </div>
 </div>

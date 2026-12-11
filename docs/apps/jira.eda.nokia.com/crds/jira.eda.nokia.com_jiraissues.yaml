@@ -1,0 +1,258 @@
+---
+apiVersion: apiextensions.k8s.io/v1
+kind: CustomResourceDefinition
+metadata:
+  annotations:
+    controller-gen.kubebuilder.io/version: v0.23.0
+  name: jiraissues.jira.eda.nokia.com
+spec:
+  group: jira.eda.nokia.com
+  names:
+    kind: JiraIssue
+    listKind: JiraIssueList
+    plural: jiraissues
+    singular: jiraissue
+  scope: Namespaced
+  versions:
+  - additionalPrinterColumns:
+    - jsonPath: .spec.instance
+      name: Instance
+      type: string
+    - jsonPath: .spec.project
+      name: Project
+      type: string
+    - jsonPath: .spec.enabled
+      name: Enabled
+      type: boolean
+    name: v1alpha1
+    schema:
+      openAPIV3Schema:
+        description: |-
+          JiraIssue is the Schema for the jiraissues API.
+          A JiraIssue watches alarms or an EDB query and creates, comments on, and resolves Jira issues.
+        properties:
+          apiVersion:
+            description: |-
+              APIVersion defines the versioned schema of this representation of an object.
+              Servers should convert recognized schemas to the latest internal value, and
+              may reject unrecognized values.
+              More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources
+            type: string
+          kind:
+            description: |-
+              Kind is a string value representing the REST resource this object represents.
+              Servers may infer this from the endpoint the client submits requests to.
+              Cannot be updated.
+              In CamelCase.
+              More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
+            type: string
+          metadata:
+            type: object
+          spec:
+            description: spec defines the desired state of JiraIssue
+            properties:
+              enabled:
+                default: true
+                description: When false, streams stop and existing Jira issues are
+                  left unchanged.
+                type: boolean
+              instance:
+                description: JiraInstance in this namespace.
+                minLength: 1
+                type: string
+              issue:
+                description: Content written into the Jira issue.
+                properties:
+                  assignee:
+                    description: |-
+                      Jira account id, email address, display name or username. Omit to leave the issue unassigned.
+                      Only an exact, case-insensitive match is assigned; a partial name is never guessed. If the user
+                      is not found or is ambiguous, the issue is still created unassigned and a warning is logged.
+                      The assignee is applied only when the issue is created: an issue created unassigned because of
+                      a typo stays unassigned after the resource is corrected, because later events only comment.
+                    type: string
+                  components:
+                    description: Jira component names.
+                    items:
+                      type: string
+                    type: array
+                  customFields:
+                    description: Custom fields keyed by Jira field id. Ids must be
+                      unique.
+                    items:
+                      description: CustomField is a Jira field id and a Go template
+                        value.
+                      properties:
+                        id:
+                          description: Jira field id, for example customfield_10120.
+                            Not the UI name.
+                          maxLength: 128
+                          minLength: 1
+                          type: string
+                        value:
+                          description: Go template rendered into the field value.
+                            JSON text is sent as JSON.
+                          type: string
+                      required:
+                      - id
+                      type: object
+                    maxItems: 100
+                    type: array
+                    x-kubernetes-validations:
+                    - message: customFields ids must be unique
+                      rule: self.all(a, self.exists_one(b, b.id == a.id))
+                  description:
+                    description: Go template for the Jira description. Rendered as
+                      Atlassian Document Format.
+                    type: string
+                  labels:
+                    description: |-
+                      Labels added next to the correlation label. The correlation label is unique per generator
+                      and alarm, so each generator keeps its own Jira issue per alarm and project.
+                    items:
+                      type: string
+                    type: array
+                  summary:
+                    description: Go template for the Jira summary. Rendered text is
+                      truncated to 255 characters.
+                    minLength: 1
+                    type: string
+                required:
+                - summary
+                type: object
+              issueType:
+                default: Task
+                description: Jira issue type name.
+                type: string
+              project:
+                description: Jira project key.
+                minLength: 1
+                type: string
+              reopen:
+                description: When to reopen a Jira issue that a person already closed.
+                properties:
+                  duration:
+                    description: How long after close a matching issue may be reopened.
+                      Zero never reopens.
+                    maxLength: 32
+                    type: string
+                  state:
+                    description: Status to transition into when reopening, for example
+                      To Do.
+                    type: string
+                type: object
+                x-kubernetes-validations:
+                - message: reopen state is required when duration is set
+                  rule: '!has(self.duration) || duration(self.duration) <= duration(''0s'')
+                    || (has(self.state) && size(self.state.trim()) > 0)'
+                - message: reopen duration must not be negative
+                  rule: '!has(self.duration) || duration(self.duration) >= duration(''0s'')'
+              resolve:
+                description: What to do when the alarm or query clears.
+                properties:
+                  action:
+                    default: Transition
+                    description: Transition moves the issue to State. Delete removes
+                      the issue.
+                    enum:
+                    - Transition
+                    - Delete
+                    type: string
+                  autoResolve:
+                    default: true
+                    description: |-
+                      Automatically resolve the Jira issue when the alarm or query clears.
+                      Typed Go clients cannot send false: omitempty drops it and the default
+                      true applies. Use YAML or an unstructured client to set false.
+                    type: boolean
+                  comment:
+                    description: |-
+                      Optional Go template comment added when resolving. Empty adds no comment. If the template fails
+                      to render or Jira rejects the comment, the comment is skipped with a warning and the issue is
+                      still transitioned.
+                    type: string
+                  state:
+                    description: Destination status name when Action is Transition,
+                      for example Done.
+                    type: string
+                type: object
+                x-kubernetes-validations:
+                - message: resolve state is required when autoResolve is true and
+                    action is Transition
+                  rule: (has(self.autoResolve) && !self.autoResolve) || (has(self.action)
+                    && self.action == 'Delete') || (has(self.state) && size(self.state)
+                    > 0)
+              trigger:
+                description: Alarm and query sources.
+                properties:
+                  alarm:
+                    description: Alarm trigger.
+                    properties:
+                      exclude:
+                        description: |-
+                          Alarm types to ignore, matching the alarm type field.
+                          Include and exclude together mean include AND NOT exclude.
+                        items:
+                          minLength: 1
+                          pattern: ^[^"\\]+$
+                          type: string
+                        type: array
+                      include:
+                        description: Alarm types to listen to, matching the alarm
+                          type field.
+                        items:
+                          minLength: 1
+                          pattern: ^[^"\\]+$
+                          type: string
+                        type: array
+                    type: object
+                    x-kubernetes-validations:
+                    - message: alarm trigger requires include or exclude
+                      rule: (has(self.include) && size(self.include) > 0) || (has(self.exclude)
+                        && size(self.exclude) > 0)
+                  query:
+                    description: Query trigger.
+                    properties:
+                      fields:
+                        description: Fields from the subscribe results that templates
+                          can use.
+                        items:
+                          minLength: 1
+                          type: string
+                        type: array
+                      table:
+                        description: EDB table to subscribe to, for example .namespace.node.srl.interface.
+                        minLength: 1
+                        type: string
+                      where:
+                        description: Where clause for the subscribe request. Enclosing
+                          parentheses are optional.
+                        type: string
+                    required:
+                    - table
+                    type: object
+                type: object
+                x-kubernetes-validations:
+                - message: either alarm trigger or query trigger is required
+                  rule: has(self.alarm) || has(self.query)
+            required:
+            - instance
+            - issue
+            - project
+            - trigger
+            type: object
+          status:
+            description: status defines the observed state of JiraIssue
+            properties:
+              error:
+                description: Error from the last attempt to start the generator. Empty
+                  when it is running.
+                type: string
+            type: object
+        required:
+        - spec
+        type: object
+    served: true
+    storage: true
+    subresources:
+      status: {}

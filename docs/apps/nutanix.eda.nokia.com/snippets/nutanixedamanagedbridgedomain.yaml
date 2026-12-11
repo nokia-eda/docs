@@ -1,0 +1,10 @@
+apiVersion: nutanix.eda.nokia.com/v2
+kind: NutanixEDAManagedBridgeDomain
+metadata:
+  name: prod-subnet-bd
+  namespace: eda-system
+spec:
+  bridgeDomainName: my-bd-name
+  pluginName: my-plugin-name
+  subnetId: "a1b2c3d4-e5f6-7890-abcd-ef1234567890"
+  managementType: EDA Managed

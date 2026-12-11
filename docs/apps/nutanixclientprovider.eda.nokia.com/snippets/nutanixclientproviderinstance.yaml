@@ -1,0 +1,12 @@
+apiVersion: nutanixclientprovider.eda.nokia.com/v1
+kind: NutanixClientProviderInstance
+metadata:
+  name: prism-central-01
+  namespace: eda-system
+spec:
+  namespace: eda
+  confidenceLevelOffset: 0
+  authSecretRef: my-prism-central-creds
+  prismCentralHost: https://prism-central.example:9440
+  prismCentralPollIntervalSeconds: 30
+  prismCentralTlsVerify: true

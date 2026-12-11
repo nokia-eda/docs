@@ -3,7 +3,7 @@ apiVersion: apiextensions.k8s.io/v1
 kind: CustomResourceDefinition
 metadata:
   annotations:
-    controller-gen.kubebuilder.io/version: v0.19.0
+    controller-gen.kubebuilder.io/version: v0.23.0
   name: tpistorages.tpi.eda.nokia.com
 spec:
   group: tpi.eda.nokia.com
@@ -14,7 +14,20 @@ spec:
     singular: tpistorage
   scope: Namespaced
   versions:
-  - name: v1
+  - additionalPrinterColumns:
+    - jsonPath: .status.reachable
+      name: Reachable
+      type: boolean
+    - jsonPath: .spec.rootPath
+      name: Root Path
+      type: string
+    - jsonPath: .spec.http.hostname
+      name: Hostname
+      type: string
+    - jsonPath: .metadata.creationTimestamp
+      name: Age
+      type: date
+    name: v1
     schema:
       openAPIV3Schema:
         description: TPIStorage is the Schema for the tpistorages API
@@ -78,8 +91,9 @@ spec:
                         type: boolean
                     type: object
                   port:
-                    default: 80
-                    description: Port on the HTTP server to connect to
+                    description: |-
+                      Port on the HTTP server to connect to. When omitted, TPI uses 80 for
+                      HTTP and 443 when spec.http.https is set.
                     maximum: 65535
                     minimum: 1
                     type: integer

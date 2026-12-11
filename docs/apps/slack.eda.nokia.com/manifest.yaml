@@ -1,0 +1,62 @@
+apiVersion: core.eda.nokia.com/v1
+kind: Manifest
+metadata:
+  name: slack
+spec:
+  group: slack.eda.nokia.com
+  version: v1alpha1
+  title: Slack
+  author: nokia
+  description: Slack integration for EDA notifications and slash commands
+  image: ghcr.io/nokia-eda/apps/slack:v8.999.0
+  supportedCoreVersions:
+    - "v7.0"
+  appInfo:
+    categories:
+      - integrations
+    documentation: slack/docs
+    settings: slack/settings/openapi/eda_oas_slack.eda.nokia.com_appsettings.json
+  components:
+    - crd:
+        api:
+          expose: readWrite
+        path: slack/crds/slack.eda.nokia.com_bots.yaml
+        schema: slack/openapiv3/eda_oas_slack.eda.nokia.com_bots.json
+        ui:
+          category: Slack
+          name: Bots
+        kubernetes:
+          exportPolicy: all
+          importPolicy: all
+    - crd:
+        api:
+          expose: readWrite
+        path: slack/crds/slack.eda.nokia.com_slashcommands.yaml
+        schema: slack/openapiv3/eda_oas_slack.eda.nokia.com_slashcommands.json
+        ui:
+          category: Slack
+          name: Slash commands
+        kubernetes:
+          exportPolicy: all
+          importPolicy: all
+    - crd:
+        api:
+          expose: readWrite
+        path: slack/crds/slack.eda.nokia.com_notifications.yaml
+        schema: slack/openapiv3/eda_oas_slack.eda.nokia.com_notifications.json
+        ui:
+          category: Slack
+          name: Notifications
+        kubernetes:
+          exportPolicy: all
+          importPolicy: all
+    - cr:
+        path: slack/operators/controller/config/deployment.yaml
+    - i18n:
+        path: slack/i18n/en_US.json
+  dependencies:
+    - container:
+        image: registry.eda.dev/slack/operators/controller:latest
+        name: slack-controller
+    - file:
+        path: slack/api

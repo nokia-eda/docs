@@ -21,11 +21,11 @@ The application provides the following components:
 <div class="grid" markdown>
 <div markdown>
 
-* [`DefaultRouter`](./resources/defaultrouter.md)
-* [`DefaultInterface`](./resources/defaultinterface.md)
-* [`SystemInterface`](./resources/systeminterface.md)
+* [`DefaultRouter`](resources/defaultrouter.md)
+* [`DefaultInterface`](resources/defaultinterface.md)
+* [`SystemInterface`](resources/systeminterface.md)
 
-* [`Drain`](./resources/drain.md)
+* [`Drain`](resources/drain.md)
 
 </div>
 </div>
@@ -35,10 +35,10 @@ The application provides the following components:
 <div class="grid" markdown>
 <div markdown>
 
-* [`AttachmentLookup`](./resources/attachmentlookup.md)
-* [`RouteLookup`](./resources/routelookup.md)
-* [`RouteTrace`](./resources/routetrace.md)
-* [`SystemPing`](./resources/systemping.md)
+* [`AttachmentLookup`](resources/attachmentlookup.md)
+* [`RouteLookup`](resources/routelookup.md)
+* [`RouteTrace`](resources/routetrace.md)
+* [`SystemPing`](resources/systemping.md)
 
 </div>
 </div>
@@ -49,7 +49,7 @@ Reachability information in a typical datacenter can be divided into two categor
 - **Underlay:** reachability information for the network elements in the datacenter
 - **Overlay:** EVPN routes with reachability information on the hosts that are connected to virtual networking services
 
-This is a very generalizing definition, and is frequently too conservative. For example, one can have an in-band virtual management network for the switches and/or computes, which is subsequently leaked into the [default router](./resources/defaultrouter.md).
+This is a very generalizing definition, and is frequently too conservative. For example, one can have an in-band virtual management network for the switches and/or computes, which is subsequently leaked into the [default router](resources/defaultrouter.md).
 
 
 ## Overlay and Underlay concepts
@@ -116,10 +116,10 @@ The two most common transport protocols are Multiprotocol Label Switching (MPLS)
 
 When the documentation refers to overlay routing, it is synonymous with data plane traffic within a service: it enables client traffic to go from one point in the datacenter to another, ensuring that the traffic remains isolated to the virtual bridge domain or virtual router. If EVPN is used, these service tunnels are identified by their EVPN Instance ID (EVI) and underlying transport tunnel. 
 
-EVPN routes act as traffic rules and are created by networking equipment. They are communicated through the [underlay](#underlay-routing) MP-BGP sessions in the [`DefaultRouter`](./resources/defaultrouter.md). 
+EVPN routes act as traffic rules and are created by networking equipment. They are communicated through the [underlay](#underlay-routing) MP-BGP sessions in the [`DefaultRouter`](resources/defaultrouter.md). 
 
 ### Underlay routing
 
-When the documentation refers to underlay routing, it is synonymous with control plane traffic in the [`DefaultRouter`](./resources/defaultrouter.md) of the switches: it enables the network elements to communicate with each other using the BGP, OSPF, or IS-IS routing protocol to find the optimal path through the network. These protocols exchange [system IP addresses](./resources/systeminterface.md) that will be used to establish the MP-BGP sessions that exchange [overlay](#overlay-routing) routes.
+When the documentation refers to underlay routing, it is synonymous with control plane traffic in the [`DefaultRouter`](resources/defaultrouter.md) of the switches: it enables the network elements to communicate with each other using the BGP, OSPF, or IS-IS routing protocol to find the optimal path through the network. These protocols exchange [system IP addresses](resources/systeminterface.md) that will be used to establish the MP-BGP sessions that exchange [overlay](#overlay-routing) routes.
 
 Think of the underlay as highways that interconnect cities, and overlay routing as the traffic rules that everyone must follow: these rules determine which packets can take which exits and which lane they must follow once they exit the highway.

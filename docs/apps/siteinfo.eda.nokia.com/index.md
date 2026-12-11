@@ -23,10 +23,10 @@ The application provides the following components:
 <div class="grid" markdown>
 <div markdown>
 
-* [`Banner`](./resources/banner.md)
-* [`DefaultMTU`](./resources/defaultmtu.md)
-* [`DNSClient`](./resources/dnsclient.md)
-* [`SystemLoadBalancer`](./resources/systemloadbalancer.md)
+* [`Banner`](resources/banner.md)
+* [`DefaultMTU`](resources/defaultmtu.md)
+* [`DNSClient`](resources/dnsclient.md)
+* [`SystemLoadBalancer`](resources/systemloadbalancer.md)
 
 </div>
 </div>

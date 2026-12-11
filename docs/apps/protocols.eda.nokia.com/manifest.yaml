@@ -8,7 +8,7 @@ spec:
   title: Protocols
   description: |
     This application provides resources related to routing protocols for various Network Operating Systems.
-  image: ghcr.io/nokia-eda/apps/protocols:v7.0.0
+  image: ghcr.io/nokia-eda/apps/protocols:v8.999.0
   gitReference: 1da44402c90fbeba1161ccb8ea3350ef0353843d
   gitPathPrefix: /
   author: Nokia
@@ -22,44 +22,50 @@ spec:
     - "srl:25.7.*"
     - "srl:25.10.*"
     - "srl:26.3.*"
+    - "srl:26.7.*"
+    - "srl:26.10.*"
     - "sros:24.10.r4+"
     - "sros:25.3.r2+"
     - "sros:25.7.*"
     - "sros:25.10.*"
     - "sros:26.3.*"
-    - "eos:4.33.2f:beta"
+    - "sros:26.7.*"
+    - "sros:26.10.*"
+    - "eos:4.36.2f:beta"
+    - "cumulus:5.16.5:beta"
+    - "junos:26.2r1:alpha"
     - "nxos:10.5.2:alpha"
-    - "junos:26.2.*"
   supportedCoreVersions:
-    - "v6.0"
+    - "v7.0"
   components:
     - view:
         path: protocols/ui/defaultbgppeer_dashboard.json
         ui:
-          category: Underlay Routing
-          name: Default BGP Peers
+          category: Underlay routing
+          name: Default BGP peers
     - view:
         path: protocols/ui/defaultbgpgroup_dashboard.json
         ui:
-          category: Underlay Routing
-          name: Default BGP Groups
+          category: Underlay routing
+          name: Default BGP groups
     - view:
         path: protocols/ui/defaultroutereflector_dashboard.json
         ui:
-          category: Underlay Routing
-          name: Default Route Reflectors
+          category: Underlay routing
+          name: Default route reflectors
     - view:
         path: protocols/ui/defaultroutereflectorclient_dashboard.json
         ui:
-          category: Underlay Routing
-          name: Default Route Reflector Clients
+          category: Underlay routing
+          name: Default route reflector clients
     - crd:
         path: protocols/crds/protocols.eda.nokia.com_defaultbgpgroups.yaml
         schema: protocols/openapiv3/eda_oas_protocols.eda.nokia.com_defaultbgpgroups.json
         ui:
-          category: Underlay Routing
-          name: Default BGP Groups
+          category: Underlay routing
+          name: Default BGP groups
           icon: LogicalObjectGroup
+          dashlets: protocols/ui/defaultbgpgroups_summary.json
         api:
           expose: readWrite
         conversionScript: protocols/intents/defaultbgpgroup/conversion_v2.py
@@ -73,9 +79,10 @@ spec:
         path: protocols/crds/protocols.eda.nokia.com_defaultbgppeers.yaml
         schema: protocols/openapiv3/eda_oas_protocols.eda.nokia.com_defaultbgppeers.json
         ui:
-          category: Underlay Routing
-          name: Default BGP Peers
+          category: Underlay routing
+          name: Default BGP peers
           icon: Protocol
+          dashlets: protocols/ui/defaultbgppeers_summary.json
         api:
           expose: readWrite
         conversionScript: protocols/intents/defaultbgppeer/conversion_v2.py
@@ -83,9 +90,10 @@ spec:
         path: protocols/crds/protocols.eda.nokia.com_defaultstaticroutes.yaml
         schema: protocols/openapiv3/eda_oas_protocols.eda.nokia.com_defaultstaticroutes.json
         ui:
-          category: Underlay Routing
-          name: Default Static Routes
+          category: Underlay routing
+          name: Default static routes
           icon: RoutesManaged
+          dashlets: protocols/ui/defaultstaticroutes_summary.json
         api:
           expose: readWrite
         conversionScript: protocols/intents/defaultstaticroute/conversion_v2.py
@@ -93,8 +101,8 @@ spec:
         path: protocols/crds/protocols.eda.nokia.com_defaultaggregateroutes.yaml
         schema: protocols/openapiv3/eda_oas_protocols.eda.nokia.com_defaultaggregateroutes.json
         ui:
-          category: Underlay Routing
-          name: Default Aggregate Routes
+          category: Underlay routing
+          name: Default aggregate routes
           icon: GroupCircle
         api:
           expose: readWrite
@@ -103,9 +111,10 @@ spec:
         path: protocols/crds/protocols.eda.nokia.com_defaultroutereflectors.yaml
         schema: protocols/openapiv3/eda_oas_protocols.eda.nokia.com_defaultroutereflectors.json
         ui:
-          category: Underlay Routing
-          name: Default Route Reflectors
+          category: Underlay routing
+          name: Default route reflectors
           icon: PathSingleVirtual
+          dashlets: protocols/ui/defaultroutereflectors_summary.json
         api:
           expose: readWrite
         conversionScript: protocols/intents/defaultroutereflector/conversion_v2.py
@@ -113,9 +122,10 @@ spec:
         path: protocols/crds/protocols.eda.nokia.com_defaultroutereflectorclients.yaml
         schema: protocols/openapiv3/eda_oas_protocols.eda.nokia.com_defaultroutereflectorclients.json
         ui:
-          category: Underlay Routing
-          name: Default Route Reflector Clients
+          category: Underlay routing
+          name: Default route reflector clients
           icon: Protocol
+          dashlets: protocols/ui/defaultroutereflectorclients_summary.json
         api:
           expose: readWrite
         conversionScript: protocols/intents/defaultroutereflectorclient/conversion_v2.py
@@ -123,9 +133,10 @@ spec:
         path: protocols/crds/protocols.eda.nokia.com_bgpgroups.yaml
         schema: protocols/openapiv3/eda_oas_protocols.eda.nokia.com_bgpgroups.json
         ui:
-          category: Virtual Networks
-          name: BGP Groups
+          category: Virtual networks
+          name: BGP groups
           icon: LogicalObjectGroup
+          dashlets: protocols/ui/bgpgroups_summary.json
         api:
           expose: readWrite
         conversionScript: protocols/intents/bgpgroup/conversion_v2.py
@@ -145,9 +156,10 @@ spec:
         path: protocols/crds/protocols.eda.nokia.com_bgppeers.yaml
         schema: protocols/openapiv3/eda_oas_protocols.eda.nokia.com_bgppeers.json
         ui:
-          category: Virtual Networks
-          name: BGP Peers
+          category: Virtual networks
+          name: BGP peers
           icon: Protocol
+          dashlets: protocols/ui/bgppeers_summary.json
         api:
           expose: readWrite
         conversionScript: protocols/intents/bgppeer/conversion_v2.py
@@ -155,9 +167,10 @@ spec:
         path: protocols/crds/protocols.eda.nokia.com_staticroutes.yaml
         schema: protocols/openapiv3/eda_oas_protocols.eda.nokia.com_staticroutes.json
         ui:
-          category: Virtual Networks
-          name: Static Routes
+          category: Virtual networks
+          name: Static routes
           icon: RoutesManaged
+          dashlets: protocols/ui/staticroutes_summary.json
         api:
           expose: readWrite
         conversionScript: protocols/intents/staticroute/conversion_v2.py
@@ -165,8 +178,8 @@ spec:
         path: protocols/crds/protocols.eda.nokia.com_aggregateroutes.yaml
         schema: protocols/openapiv3/eda_oas_protocols.eda.nokia.com_aggregateroutes.json
         ui:
-          category: Virtual Networks
-          name: Aggregate Routes
+          category: Virtual networks
+          name: Aggregate routes
           icon: GroupCircle
         api:
           expose: readWrite
@@ -181,9 +194,10 @@ spec:
         path: protocols/crds/protocols.eda.nokia.com_routereflectors.yaml
         schema: protocols/openapiv3/eda_oas_protocols.eda.nokia.com_routereflectors.json
         ui:
-          category: Virtual Networks
-          name: Route Reflectors
+          category: Virtual networks
+          name: Route reflectors
           icon: PathSingleVirtual
+          dashlets: protocols/ui/routereflectors_summary.json
         api:
           expose: readWrite
         conversionScript: protocols/intents/routereflector/conversion_v2.py
@@ -191,9 +205,10 @@ spec:
         path: protocols/crds/protocols.eda.nokia.com_routereflectorclients.yaml
         schema: protocols/openapiv3/eda_oas_protocols.eda.nokia.com_routereflectorclients.json
         ui:
-          category: Virtual Networks
-          name: Route Reflector Clients
+          category: Virtual networks
+          name: Route reflector clients
           icon: Protocol
+          dashlets: protocols/ui/routereflectorclients_summary.json
         api:
           expose: readWrite
         conversionScript: protocols/intents/routereflectorclient/conversion_v2.py
@@ -215,9 +230,10 @@ spec:
         path: protocols/crds/protocols.eda.nokia.com_defaultospfinstances.yaml
         schema: protocols/openapiv3/eda_oas_protocols.eda.nokia.com_defaultospfinstances.json
         ui:
-          category: Underlay Routing
-          name: Default OSPF Instances
+          category: Underlay routing
+          name: Default OSPF instances
           icon: Path
+          dashlets: protocols/ui/defaultospfinstances_summary.json
         conversionScript: protocols/intents/defaultospfinstance/conversion_v2.py
     - crd:
         api:
@@ -231,8 +247,8 @@ spec:
         path: protocols/crds/protocols.eda.nokia.com_defaultospfareas.yaml
         schema: protocols/openapiv3/eda_oas_protocols.eda.nokia.com_defaultospfareas.json
         ui:
-          category: Underlay Routing
-          name: Default OSPF Areas
+          category: Underlay routing
+          name: Default OSPF areas
           icon: Network
         conversionScript: protocols/intents/defaultospfarea/conversion_v2.py
     - crd:
@@ -247,9 +263,10 @@ spec:
         path: protocols/crds/protocols.eda.nokia.com_defaultospfinterfaces.yaml
         schema: protocols/openapiv3/eda_oas_protocols.eda.nokia.com_defaultospfinterfaces.json
         ui:
-          category: Underlay Routing
-          name: Default OSPF Interfaces
+          category: Underlay routing
+          name: Default OSPF interfaces
           icon: Interface
+          dashlets: protocols/ui/defaultospfinterfaces_summary.json
         conversionScript: protocols/intents/defaultospfinterface/conversion_v2.py
     - crd:
         api:
@@ -257,9 +274,10 @@ spec:
         path: protocols/crds/protocols.eda.nokia.com_ospfinstances.yaml
         schema: protocols/openapiv3/eda_oas_protocols.eda.nokia.com_ospfinstances.json
         ui:
-          category: Virtual Networks
-          name: OSPF Instances
+          category: Virtual networks
+          name: OSPF instances
           icon: Path
+          dashlets: protocols/ui/ospfinstances_summary.json
         conversionScript: protocols/intents/ospfinstance/conversion_v2.py
     - crd:
         api:
@@ -273,8 +291,8 @@ spec:
         path: protocols/crds/protocols.eda.nokia.com_ospfareas.yaml
         schema: protocols/openapiv3/eda_oas_protocols.eda.nokia.com_ospfareas.json
         ui:
-          category: Virtual Networks
-          name: OSPF Areas
+          category: Virtual networks
+          name: OSPF areas
           icon: Network
         conversionScript: protocols/intents/ospfarea/conversion_v2.py
     - crd:
@@ -289,9 +307,10 @@ spec:
         path: protocols/crds/protocols.eda.nokia.com_ospfinterfaces.yaml
         schema: protocols/openapiv3/eda_oas_protocols.eda.nokia.com_ospfinterfaces.json
         ui:
-          category: Virtual Networks
-          name: OSPF Interfaces
+          category: Virtual networks
+          name: OSPF interfaces
           icon: Interface
+          dashlets: protocols/ui/ospfinterfaces_summary.json
         conversionScript: protocols/intents/ospfinterface/conversion_v2.py
     - crd:
         path: protocols/crds/protocols.eda.nokia.com_ospfareastates.yaml
@@ -536,18 +555,20 @@ spec:
         path: protocols/crds/protocols.eda.nokia.com_isisinstances.yaml
         schema: protocols/openapiv3/eda_oas_protocols.eda.nokia.com_isisinstances.json
         ui:
-          category: Virtual Networks
-          name: ISIS Instances
+          category: Virtual networks
+          name: ISIS instances
           icon: Path
+          dashlets: protocols/ui/isisinstances_summary.json
     - crd:
         api:
           expose: readWrite
         path: protocols/crds/protocols.eda.nokia.com_defaultisisinstances.yaml
         schema: protocols/openapiv3/eda_oas_protocols.eda.nokia.com_defaultisisinstances.json
         ui:
-          category: Underlay Routing
-          name: Default ISIS Instances
+          category: Underlay routing
+          name: Default ISIS instances
           icon: Path
+          dashlets: protocols/ui/defaultisisinstances_summary.json
     - crd:
         api:
           expose: none
@@ -564,18 +585,20 @@ spec:
         path: protocols/crds/protocols.eda.nokia.com_isisinterfaces.yaml
         schema: protocols/openapiv3/eda_oas_protocols.eda.nokia.com_isisinterfaces.json
         ui:
-          category: Virtual Networks
-          name: ISIS Interfaces
+          category: Virtual networks
+          name: ISIS interfaces
           icon: Interface
+          dashlets: protocols/ui/isisinterfaces_summary.json
     - crd:
         api:
           expose: readWrite
         path: protocols/crds/protocols.eda.nokia.com_defaultisisinterfaces.yaml
         schema: protocols/openapiv3/eda_oas_protocols.eda.nokia.com_defaultisisinterfaces.json
         ui:
-          category: Underlay Routing
-          name: Default ISIS Interfaces
+          category: Underlay routing
+          name: Default ISIS interfaces
           icon: Interface
+          dashlets: protocols/ui/defaultisisinterfaces_summary.json
     - crd:
         path: protocols/crds/protocols.eda.nokia.com_isisinstancestates.yaml
         schema: protocols/openapiv3/eda_oas_protocols.eda.nokia.com_isisinstancestates.json
@@ -586,6 +609,8 @@ spec:
         schema: protocols/openapiv3/eda_oas_protocols.eda.nokia.com_isisinterfacestates.json
         api:
           expose: none
+    - i18n:
+        path: protocols/i18n/en_US.json
   dependencies:
     - file:
         path: protocols/intents
@@ -594,11 +619,15 @@ spec:
     - file:
         path: utils/
     - file:
+        path: core/pysrc
+    - file:
         path: interfaces/api/v1/pysrc
     - file:
         path: routing/api/v1/pysrc
     - file:
         path: routing/intents/defaultinterface/common.py
+    - file:
+        path: routing/intents/common/interfacecommon.py
     - file:
         path: mpls/api/v1alpha1/pysrc
     - file:
@@ -621,10 +650,12 @@ spec:
         name: checkdefaultbgppeers
     - file:
         path: protocols/api
+    - file:
+        path: protocols/ui
   requirements:
     - appId: interfaces.eda.nokia.com
-      version: v7.0.0
+      version: v8.999.0
     - appId: routing.eda.nokia.com
-      version: v7.0.0
+      version: v8.999.0
     - appId: security.eda.nokia.com
-      version: v7.0.0
+      version: v8.999.0

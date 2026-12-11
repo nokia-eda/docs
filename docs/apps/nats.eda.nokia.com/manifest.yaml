@@ -7,11 +7,11 @@ spec:
   version: v1
   title: NATS Exporter
   description: Publish EDA alarms or any EDB object to a NATS cluster.
-  image: ghcr.io/nokia-eda/apps/nats:v7.0.0
+  image: ghcr.io/nokia-eda/apps/nats:v8.999.0
   author: Nokia
   gitPathPrefix: /
   supportedCoreVersions:
-    - "v6.0"
+    - "v7.0"
   appInfo:
     readme: natsexporter/README.md
     documentation: natsexporter/docs/
@@ -43,7 +43,7 @@ spec:
           expose: readWrite
         ui:
           category: NATS
-          name: Cluster Export
+          name: Cluster export
         kubernetes:
           exportPolicy: all
           importPolicy: all
@@ -69,17 +69,21 @@ spec:
           expose: readWrite
         ui:
           category: NATS
-          name: Cluster Publisher
+          name: Cluster publisher
         kubernetes:
           exportPolicy: all
           importPolicy: all
         conversionScript: natsexporter/api/v1alpha1/pysrc/conversion_v1.py
     - cr:
+        path: natsexporter/operators/controller/config/service.yaml
+    - cr:
         path: natsexporter/manifests/webhook.yaml
     - cr:
-        path: natsexporter/manifests/deployment.yaml
+        path: natsexporter/operators/controller/config/deployment.yaml
     - cr:
         path: natsexporter/alarms/alarms.yaml
+    - i18n:
+        path: natsexporter/i18n/en_US.json
   dependencies:
     - container:
         name: natsexporter-controller

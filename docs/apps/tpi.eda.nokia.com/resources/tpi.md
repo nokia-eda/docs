@@ -27,7 +27,8 @@ The first sheet in the workbook is named `METADATA` and contains workbook-level 
 | `namespace` | Target Kubernetes namespace | Yes |
 | `eda-instance` | Fully qualified domain name of the EDA cluster | No |
 | `eda-version` | EDA release version | No |
-| `tpi-app-version` | TPI application version used when the workbook was exported | No |
+| `eda-transaction-description` | Optional EDA transaction description used on import. Always empty on export. | No |
+| `tpi-app-version` | App Store installed TPI version at export (`appstore.eda.nokia.com/version-value` on Manifest `tpi.eda.nokia.com`). Empty if undiscovered. | No |
 | `export-timestamp` | ISO 8601 timestamp when the TPI was exported | No |
 | `tpifilter-name` | Name of the TPIFilter resource used during export | No |
 | `tpifilter-spec` | JSON serialization of the TPIFilter `spec` used during export | No |
@@ -37,7 +38,9 @@ The first sheet in the workbook is named `METADATA` and contains workbook-level 
 
 /// note
 
-Non-required properties are ignored during TPI import. On export they are always written, but a value may be empty when the source is absent (for example, `tpifilter-name`/`tpifilter-spec` when no `TPIFilter` is configured, or `eda-instance`/`eda-version` when they cannot be discovered).
+**On export**, every property is always written, but a value may be empty when the source is absent (for example, `tpifilter-name`/`tpifilter-spec` when no `TPIFilter` is configured, or `eda-instance`/`eda-version`/`tpi-app-version` when they cannot be discovered).
+
+**On import**, `eda-transaction-description` is used as the EDA transaction description when set; other non-required properties are ignored.
 ///
 
 /// note
@@ -60,19 +63,25 @@ Excel caps worksheet tab names at 31 characters. When an exported name would exc
 |-----------|----------|-------------|
 | `plural` | Always | The API resource plural used by the schema (e.g., `virtualnetworks`) |
 | `apigroup` | When the plural is shared | The API group string up to but not including the first `.`; if the group contains no `.`, the full API group is used. For example `core` from `core.eda.nokia.com`, `anomalies` from `anomalies.eda.nokia.com` |
-| `~n` | Rare | If the assembled `plural[-apigroup]` name (after any 31-character trimming) is already taken by another sheet, `~2`, `~3`, … are tried in order until the tab name is unique. This can happen for two distinct kinds that share the same plural **and** the same `apigroup` (e.g. two API groups whose first dotted segment is identical). |
+| `~n` | Rare | If the assembled `plural[-apigroup]` name (after any 31-character trimming) is already taken by another sheet, `~2`, `~3`, … are tried in order until the tab name is unique. This can happen for two distinct kinds that share the same plural **and** the same `apigroup` (e.g. two API groups whose first dotted segment is identical). The same suffix is used when one kind is split across tabs because it would exceed 1,000,000 data rows (see below). |
 
 **Examples:**
 
 - `virtualnetworks` -- single resource type, no conflicts
 - `mtus-anomalies` and `mtus-interfaces` -- MTU types from `anomalies.eda.nokia.com` and from `interfaces.eda.nokia.com`
-- `policydeployments-routingpolici` — plural **`policydeployments`** is unchanged; only the segment after the hyphen (from an API group such as **`routingpolicies.…`**) is shortened so the tab stays within 31 characters.
-- `policydeployments-routingpoli~2` — same full plural again; when another sheet already uses `policydeployments-routingpolici`, the segment after the hyphen is shortened a bit further to leave room for `~2`, `~3`, … so the two tabs stay distinct.
+- `policydeployments-routingpolici` -- plural **`policydeployments`** is unchanged; only the segment after the hyphen (from an API group such as **`routingpolicies.…`**) is shortened so the tab stays within 31 characters.
+- `policydeployments-routingpoli~2` -- same full plural again; when another sheet already uses `policydeployments-routingpolici`, the segment after the hyphen is shortened a bit further to leave room for `~2`, `~3`, … so the two tabs stay distinct.
 
 /// note
 
-Sheet names are indicative. Authoritative data is stored within the first few rows of the sheet itself.
+Sheet names are indicative. Authoritative data is stored within the first few rows of the sheet itself. Continuation tabs from a row-limit split repeat the same `Kind (apigroup)` title.
 ///
+
+### Sheets larger than 1,000,000 data rows
+
+Excel worksheets cannot hold an unbounded number of rows. The header block (title, description, and column headers) is not counted. On a sheet whose header is 8 rows, row 9 is data row 1. When writing a kind would pass 1,000,000 data rows, **TPIExport** continues that kind on another tab (`~2`, `~3`, …), each capped at 1,000,000 data rows.
+
+The split keeps each resource on one tab. A resource that fits on an empty tab but not on the current one starts the next tab. Export stops when one resource's own rows exceed the cap, so no tab is written past 1,000,000 data rows. Import reads each tab of the kind back into its resources.
 
 ### Sheet layout
 
@@ -116,11 +125,7 @@ Row N+1 contains the spreadsheet column letters (A, B, …, Z, AA, AB, …) as f
 
 See [Cell styling](#cell-styling) for more detail.
 
-**Cell comments**: Every leaf field header cell contains a comment with:
-
-- Type information (e.g., `Type: string`, `Type: integer`)
-- Allowed values for enum fields (e.g., `Allowed values: [enable, disable]`)
-- Field description from the schema
+**Cell comments**: Every leaf field header cell contains a comment. See [Cell comments](#cell-comments).
 
 #### Common columns
 
@@ -129,10 +134,10 @@ The first 5 columns are present on every resource sheet:
 | Column | Required | Purpose |
 |--------|----------|---------|
 | `action` | No | Delta operation: `add`, `update`, `delete`, or empty to skip |
-| `name` | Yes | Resource name (`metadata.name`) |
+| `name` | Yes | Resource name (`metadata.name`); see Kubernetes [name constraints and conventions](https://kubernetes.io/docs/concepts/overview/working-with-objects/names/) |
 | `context` | Yes | JSON path indicating where this row's data belongs |
-| `labels[]` | No | Kubernetes labels in `key=value` format |
-| `annotations[]` | No | Kubernetes annotations in `key=value` format |
+| `labels[]` | No | Kubernetes labels in `key=value` format; see Kubernetes [label key and value constraints](https://kubernetes.io/docs/concepts/overview/working-with-objects/labels/) |
+| `annotations[]` | No | Kubernetes annotations in `key=value` format; see Kubernetes [annotation key and value constraints](https://kubernetes.io/docs/concepts/overview/working-with-objects/annotations/) |
 
 **Escaping in labels/annotations**: No escaping is required in labels or annotations:
 The `=` character separates key from value. As neither labels nor annotations can contain the character `=` in a key name, the first occurrence of `=` is considered to be the separator between key and value, while all subsequent `=` characters are literals in the value.
@@ -160,7 +165,7 @@ The data itself uses a projection model tracking the context each row's content 
 
 /// note
 
-The columns forming primary keys vary depending on the context.
+The columns forming primary keys vary depending on the context. A context may define several primary key columns (a **compound key**); rows for nested contexts also repeat every ancestor context's primary keys.
 ///
 
 ### Problem statement
@@ -186,11 +191,71 @@ Every data row has a `context` cell. Its value is a dot-separated path that poin
 | `.spec.irbInterfaces`                   | An entry in the IRB interfaces list |
 | `.spec.irbInterfaces.spec.ipAddresses`  | An IP address inside a specific IRB interface |
 
-The context dropdown in the spreadsheet shows all valid context values for the sheet's resource type, so you do not need to construct these paths by hand.
+The context drop-down in the spreadsheet shows all valid context values for the sheet's resource type, so you do not need to construct these paths by hand.
+
+#### How contexts are derived
+
+/// warning | You do not author the context list yourself
+
+The context drop-down is built automatically from the resource JSON schema when the sheet is exported. TPI walks the schema and emits one context per array boundary.
+///
+
+/// note | Rule
+
+Every **array** in the schema — whether it holds objects or primitive values — creates one context. The context path is that array's JSON path with `[]` removed. Scalar fields and nested objects that are not arrays belong to the context of their enclosing list entry.
+///
+
+Additional conventions:
+
+- The **root** context is always `.` (the object's `name` and other top-level fields that are not inside an array).
+- **`labels`** and **`annotations`** always get their own contexts (`.labels` and `.annotations`), even though they sit outside `spec`.
+- **`.status`** subtrees produce contexts too, but their columns are read-only (shown for visibility). Import ignores any row whose context targets `.status`.
+
+**Example — nested object arrays**
+
+Take a simplified schema fragment:
+
+```yaml
+spec:
+  items:              # array of objects
+    - id: string      # unique key
+      subitems:       # nested array inside each item
+        - sid: string
+```
+
+TPI derives these contexts for the sheet:
+
+| Derived context | What the row edits |
+|-----------------|--------------------|
+| `.` | The object itself |
+| `.labels` / `.annotations` | Kubernetes metadata lists |
+| `.spec.items` | One element of the `items` array |
+| `.spec.items.subitems` | One element inside a parent's `subitems` list |
+
+The `subitems` array lives under each `items[]` element, so its context is `.spec.items.subitems` — the parent segment (`.spec.items`) is part of the path, not a separate top-level list.
+
+**Example — VirtualNetwork**
+
+The same rule applied to a `VirtualNetwork` schema yields the familiar paths:
+
+| Array in schema | Derived context |
+|-----------------|-----------------|
+| _(root object — no array)_ | `.` |
+| `spec.bridgeDomains[]` | `.spec.bridgeDomains` |
+| `spec.irbInterfaces[]` | `.spec.irbInterfaces` |
+| `spec.irbInterfaces[].spec.ipAddresses[]` | `.spec.irbInterfaces.spec.ipAddresses` |
+| `spec.routers[]` | `.spec.routers` |
+| `spec.routers[].spec.bgp.ipAliasNexthops[]` | `.spec.routers.spec.bgp.ipAliasNexthops` |
+
+Because `ipAliasNexthops` is its own array, nexthop fields belong on a `.spec.routers.spec.bgp.ipAliasNexthops` row — not on a `.spec.routers` row. See [Columns to fill for a given context](#columns-to-fill-for-a-given-context) for the matching constraint when filling rows.
 
 #### Primary keys
 
 When a list contains entries that themselves have nested lists, the TPI needs a way to know *which* parent entry a deeper row belongs to. It does this through **primary keys**.
+
+A context may define **one or more** primary key columns. When several columns are primary keys for the same context, they form a **compound key**: the combination of all values together identifies a unique entry at that level. Two rows with the same context must differ in at least one primary key column to represent different entries.
+
+Primary keys are also **cumulative across the context hierarchy**. Any row that targets a nested context must repeat the primary key values of every ancestor context — not only those of its immediate parent. By definition, an entry's full primary key includes all primary keys from the root (`.`) down to its own context.
 
 Consider a VirtualNetwork with two IRB interfaces, each having its own IP addresses. The spreadsheet might look like:
 
@@ -201,11 +266,11 @@ Consider a VirtualNetwork with two IRB interfaces, each having its own IP addres
 |        | vnet-1 | .spec.irbInterfaces                    | irb-2                |                           |     |
 |        | vnet-1 | .spec.irbInterfaces.spec.ipAddresses   | irb-2                | 10.0.1.1/24               |     |
 
-The two IP-address rows both target `.spec.irbInterfaces.spec.ipAddresses`, but they belong to different IRB interfaces. The TPI matches them to the correct parent by comparing the **primary key** column (`irbInterfaces[].name`): the row with `irb-1` in that column is attached to IRB interface `irb-1`, and `irb-2` to `irb-2`.
+The two IP-address rows both target `.spec.irbInterfaces.spec.ipAddresses`, but they belong to different IRB interfaces. The TPI matches them to the correct parent by comparing **all** primary key columns: both rows share the same `name` (`vnet-1`, the root context's primary key), and differ in `irbInterfaces[].name` (`irb-1` vs `irb-2`).
 
-**Rule of thumb:** when you add a row for a deeply nested list, always fill in the primary key columns of every parent list so the TPI knows where to place it.
+**Rule of thumb:** when you add a row for a deeply nested list, always fill in every primary key column — for the current context and for each ancestor context — so the TPI knows where to place it.
 
-**Primary keys contain values**, not objects! Required object properties thus add all their own inner required values as primary keys.
+**Primary keys contain values**, not objects. When the schema has no explicit unique-key marker, required nested objects are expanded layer by layer until a set of required leaf values is found; those leaf values become the compound primary key for that context.
 
 **Row order does not matter**. Rows are associated based on matching primary key values and context paths, not their position in the spreadsheet.
 
@@ -213,17 +278,22 @@ The two IP-address rows both target `.spec.irbInterfaces.spec.ipAddresses`, but 
 
 Primary keys are derived automatically from the schema. The TPI picks the identifying columns using the following priority:
 
-1. **Unique-key fields** -- fields the schema marks as unique identifiers (typically a `name` column). If present, these are always preferred.
-2. **Required leaf fields** -- if there is no explicit unique-key marker, all required simple fields (strings, numbers, booleans) at that list level become primary keys.
+1. **Unique-key fields** -- fields the schema marks as unique identifiers (typically a `name` column). If present, these are always preferred. When several fields at the same level carry this marker, all of them form the compound primary key.
+2. **Required leaf fields** -- if there is no explicit unique-key marker, all required simple fields (strings, numbers, booleans) at that list level together form the compound primary key.
 3. **Deeper required fields** -- if the required fields at the top level are all nested objects, the TPI looks one level deeper and applies the same rules.
 
 Only leaf values can become primary keys. Even if a schema marks an array or object with `ui-unique-key`, that field is ignored for PK selection because TPI primary-key cells must contain scalar values.
 
-In practice, most lists have a `name` field marked as unique key, making it the natural primary key.
+In practice, most lists have a single `name` field marked as unique key, making it the sole primary key column. Schemas that identify entries by multiple fields (for example, two required strings with no `name`) produce compound keys instead.
 
 Occasionally a list has nested sub-lists but no natural primary key. When this happens the TPI adds a virtual column called `_id`. You will see it in the spreadsheet as an integer column (0, 1, 2, ...) that distinguishes entries. Fill it in consistently so nested rows can find their parent. The `_id` column is for TPI bookkeeping only and is not sent to the cluster.
 
 If a list does not have descendant sub-lists, TPI may not need to inject `_id` because there is no deeper child context that must be matched back to parent rows.
+
+/// note | For administrators
+
+If a list's automatically-derived primary key turns out to be unreliable (for example, a field that looks required and unique but is actually reused across entries), it can be overridden per resource type through the TPI config, without a TPI upgrade.
+///
 
 ### Example
 
@@ -235,16 +305,13 @@ A `VirtualNetwork` sheet showing multiple contexts:
 - **Row 16**: Context `.labels` adds labels to the `VirtualNetwork`. Note the `key=value` syntax.
 - **Rows 17-18**: Context `.spec.bridgeDomains` adds two entries to the bridgeDomains array; `name=ipvrf1-vnet` links to the parent `VirtualNetwork` (i.e., this is the primary key for context `.`).
 - **Row 19**: Context `.spec.irbInterfaces` adds an IRB interface to the same `VirtualNetwork`.
-- **Rows 20-23**: Context `.spec.irbInterfaces.spec.ipAddresses` adds four IP addresses to the IRB interface; `irbInterfaces[].name` identifies which interface, and `name` which `VirtualNetwork`, i.e., these are primary keys of the parent context and must match across both contexts. Note that this IRB interface thus must be explicitly present in the object as well (Row 19 here, although order does not matter). It is not possible to implicitly create a parent context from the primary keys of a child.
+- **Rows 20-23**: Context `.spec.irbInterfaces.spec.ipAddresses` adds four IP addresses to the IRB interface. The row's compound primary key spans both contexts: `name` identifies the `VirtualNetwork` (root context) and `irbInterfaces[].name` identifies the IRB interface (parent context). Both values must match across rows that belong to the same interface. Note that this IRB interface thus must be explicitly present in the object as well (Row 19 here, although order does not matter). It is not possible to implicitly create a parent context from the primary keys of a child.
 - **Row 24**: Context `.spec.routers` adds a router entry with BGP configuration to the `VirtualNetwork`.
 - **Row 25**: Context `.spec.routers` adds a router entry with BGP configuration to **another** `VirtualNetwork`, as the `name` differs.
 
 ### Context path syntax
 
-- Paths use dot notation: `.spec.bridgeDomains`
-- Array markers `[]` are stripped from context values
-- Root level uses `.` as the context
-- A cell's value applies to the context if its schema path (with `[]` removed) starts with the context path
+Context paths use dot notation and are derived as described in [How contexts are derived](#how-contexts-are-derived). When matching a cell to a context, a cell's value applies to the context if its schema path (with `[]` removed) starts with the context path.
 
 ### Columns to fill for a given context
 
@@ -261,18 +328,16 @@ When the context targets a nested list (e.g. `.spec.irbInterfaces.spec.ipAddress
 - **Fill in:** the parent primary key(s) so the TPI can locate the correct parent, plus the columns for the nested list itself
 - **Leave empty:** columns for unrelated lists and non-primary-key columns of the parent
 
+Because every array defines its own context, a row's values must also not cross into a *child* array's context — even when that array is nested inside an object. For example, if the context is `.spec.routers`, you cannot set `spec.routers.spec.bgp.ipAliasNexthops.nextHop`, because `ipAliasNexthops` is a nested array with its own context.
+
 ### Common mistakes
 
 | Error | Cause |
 |---------|-------|
 | *missing context* | The `context` cell is empty. Every data row needs a context. |
-| *missing primary key* | A primary key column is empty for a row that targets a nested list. Fill in the parent's identifying column(s). |
+| *missing primary key* | A primary key column is empty for a row that targets a nested list. Fill in the parent's identifying column(s). The error lists discovered keys and the missing field. |
 | *non-primary key is set outside of the selected context* | A value is set in a column that does not belong to the chosen context and is not a primary key. Clear the cell or change the context. |
-| *no existing object matches all provided primary keys* | The primary key values in a nested row do not match any parent row. Check for typos in the key columns. |
-
-### Array boundary rule
-
-Every array -- whether it contains objects or primitive values (strings, integers, …) -- defines its own context. Values in a row must not cross into a child array's context. For example, if context is `.spec.routers`, you cannot set `spec.routers.spec.bgp.ipAliasNexthops.nextHop` because `ipAliasNexthops` is a nested array requiring its own context.
+| *no existing object matches all provided primary keys* | The primary key values in a nested row do not match any parent row. Check for typos in the key columns. The error lists discovered and unmatched keys. |
 
 ## Conditional formatting
 
@@ -319,7 +384,11 @@ Type validation (e.g., text in an integer field) cannot be performed via conditi
 
 ## Type validation
 
-Where possible, there are data-validation rules that help to fill the TPI correctly (e.g., dropdown lists for enumerated values). However, these are not exhaustive and cannot cover all schema constraints.
+Where possible, there are data-validation rules that help to fill the TPI correctly (e.g., drop-down lists for enumerated values, min/max on integers, length on strings, and schema patterns on strings). However, these are not exhaustive and cannot cover all schema constraints.
+
+A string column with a schema `pattern` uses a custom rule. Excel with `REGEXTEST` (current Microsoft 365 and recent desktop Excel) rejects a value that does not match that pattern. The pattern text is stored on a hidden sheet, and the column is formatted as text so values such as `49.0001.0000.0000.0002` stay as entered. LibreOffice Calc and Excel without `REGEXTEST` accept the cell. The workbook opens without a `#NAME?` error, and those clients do not enforce the pattern. Import and EDA still check it. Columns under `.status` are not checked in the workbook. `ignorePattern` in the `tpi-config` ConfigMap disables the Excel check for listed columns; the shipped ConfigMap has no such entries.
+
+When a value fails a numeric or length rule, Excel shows a Stop alert whose message names the constraint (for example `Please enter an integer between 10 and 100.`). That phrasing matches the input prompt and the column-header comment. A pattern mismatch shows `Please enter a value that matches the pattern for this column.` The column comment and the input prompt still include the pattern text.
 
 Conditional formatting rules cannot validate cell values against schema types (e.g., detecting text in an integer column).
 
@@ -337,8 +406,9 @@ This implies that for a TPI to be valid, it must be processed by the `TPIImport`
 
 Every column header for a leaf field has a comment (hover over the header to see it) containing:
 
-- The field type and allowed values
-- Min/max or length constraints when applicable
+- The field type or allowed values, each with a `(required)` or `(optional)` suffix (e.g., `Type: string (required)`, `Allowed values: [enable, disable] (optional)`)
+- Min/max or length constraints when applicable (for example `between 10 and 100`, `length ≥ 5`)
+- The schema pattern when the field has one (for example `Pattern: ^[a-z]+$`)
 - The field description from the schema
 
 If a field is marked read-only in the schema, the visible header text includes ` (read-only)`.
@@ -375,9 +445,16 @@ Cells with constrained values offer drop-down menus:
 
   ![Boolean drop-down](../media/helper-dropdown-boolean.png)
 
+/// note | A spurious dialog on the column-letter row
+
+To let a row inserted directly above the first data row inherit these drop-downs, the validation ranges start one row higher than the data -- on the column-letter/filter row (row N+1 in the [sheet layout](#sheet-layout)) rather than on the first data row. That cell holds a column letter instead of a valid value, so double-clicking it and moving away -- even without editing -- makes Excel re-check the letter and raise an `Invalid` dialog. It is harmless: dismiss it with **Cancel** or **Esc**.
+
+![Spurious validation dialog on the column-letter row](../media/dropdown-spurious-dialog.png)
+///
+
 ### Input prompts
 
-When you select a cell in a validated column, a prompt appears with the field name, type, constraints (min/max, length), and description. This is a quick reference without leaving the spreadsheet.
+When you select a cell in a validated column, a prompt appears with the field name, type, constraints (for example `between 10 and 100`, `length ≥ 5`, or `Pattern: ^[a-z]+$`), and description. This is a quick reference without leaving the spreadsheet. The same constraint phrase appears in the column-header comment and in the error alert if the value is rejected.
 
 ![Input prompt on cell selection](../media/helper-input-prompt.png)
 
@@ -438,6 +515,6 @@ EOF
 
 ## Custom Resource Definition
 
-To browse the Custom Resource Definition go to [crd.eda.dev](https://crd.eda.dev/-{{ resource_name_plural }}-.-{{ app_group }}-/-{{ app_api_version }}-).
+To browse the Custom Resource Definition, go to [crd.eda.dev](https://crd.eda.dev/-{{ resource_name_plural }}-.-{{ app_group }}-/-{{ app_api_version }}-).
 
 -{{ crd_viewer(crd_path, collapsed=False) }}-

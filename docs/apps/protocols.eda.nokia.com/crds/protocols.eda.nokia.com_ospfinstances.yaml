@@ -3,7 +3,7 @@ apiVersion: apiextensions.k8s.io/v1
 kind: CustomResourceDefinition
 metadata:
   annotations:
-    controller-gen.kubebuilder.io/version: v0.21.0
+    controller-gen.kubebuilder.io/version: v0.23.0
   name: ospfinstances.protocols.eda.nokia.com
 spec:
   group: protocols.eda.nokia.com
@@ -217,7 +217,7 @@ spec:
             properties:
               addressFamily:
                 description: Selects an address family for OSPFv3. It is mandatory
-                  to specify at least one address family when OSPFv3 is selected.
+                  to specify an address family when OSPFv3 is selected.
                 enum:
                 - IPv4Unicast
                 - IPv6Unicast

@@ -23,10 +23,10 @@ The application provides the following components:
 
 <div class="grid" markdown>
 
-* [`Export`](./resources/export.md)
-* [`ClusterExport`](./resources/clusterexport.md)
-* [`Server`](./resources/server.md)
-* [`ClusterServer`](./resources/clusterserver.md)
+* [`Export`](resources/export.md)
+* [`ClusterExport`](resources/clusterexport.md)
+* [`Server`](resources/server.md)
+* [`ClusterServer`](resources/clusterserver.md)
 
 </div>
 ///

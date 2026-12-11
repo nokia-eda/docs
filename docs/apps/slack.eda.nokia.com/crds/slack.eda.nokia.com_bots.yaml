@@ -1,0 +1,181 @@
+---
+apiVersion: apiextensions.k8s.io/v1
+kind: CustomResourceDefinition
+metadata:
+  annotations:
+    controller-gen.kubebuilder.io/version: v0.23.0
+  name: bots.slack.eda.nokia.com
+spec:
+  group: slack.eda.nokia.com
+  names:
+    kind: Bot
+    listKind: BotList
+    plural: bots
+    shortNames:
+    - bot
+    singular: bot
+  scope: Namespaced
+  versions:
+  - additionalPrinterColumns:
+    - jsonPath: .status.connected
+      name: Connected
+      type: boolean
+    - jsonPath: .spec.workspaceID
+      name: Workspace
+      type: string
+    - jsonPath: .status.workspaceName
+      name: WorkspaceName
+      priority: 1
+      type: string
+    - jsonPath: .status.botUserID
+      name: BotUser
+      priority: 1
+      type: string
+    - jsonPath: .metadata.creationTimestamp
+      name: Age
+      type: date
+    name: v1alpha1
+    schema:
+      openAPIV3Schema:
+        description: Bot is the Schema for the bots API
+        properties:
+          apiVersion:
+            description: |-
+              APIVersion defines the versioned schema of this representation of an object.
+              Servers should convert recognized schemas to the latest internal value, and
+              may reject unrecognized values.
+              More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources
+            type: string
+          kind:
+            description: |-
+              Kind is a string value representing the REST resource this object represents.
+              Servers may infer this from the endpoint the client submits requests to.
+              Cannot be updated.
+              In CamelCase.
+              More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
+            type: string
+          metadata:
+            type: object
+          spec:
+            description: |-
+              BotSpec defines the desired state of Bot.
+
+              A Bot is bound to exactly one Slack workspace. To target multiple
+              workspaces, create one Bot CR per workspace.
+            properties:
+              allowDMs:
+                default: false
+                description: Allow direct messages from users.
+                type: boolean
+              allowedChannels:
+                description: |-
+                  Channels in the workspace this bot is allowed to read messages from
+                  and post into.
+                items:
+                  type: string
+                type: array
+              appTokenRef:
+                description: |-
+                  Reference to the Kubernetes Secret holding the app-level token
+                  (xapp-...) used for Socket Mode connections.
+                properties:
+                  key:
+                    description: Key inside the Secret holding the value.
+                    type: string
+                  name:
+                    description: Name of the Secret.
+                    type: string
+                required:
+                - key
+                - name
+                type: object
+              autoJoinChannels:
+                description: Channels the bot should attempt to join on connect.
+                items:
+                  type: string
+                type: array
+              botTokenRef:
+                description: Reference to the Kubernetes Secret holding the bot token
+                  (xoxb-...).
+                properties:
+                  key:
+                    description: Key inside the Secret holding the value.
+                    type: string
+                  name:
+                    description: Name of the Secret.
+                    type: string
+                required:
+                - key
+                - name
+                type: object
+              connection:
+                description: Connection settings for receiving Slack events.
+                properties:
+                  mode:
+                    default: socket
+                    description: Mode selects socket (default) or http event delivery.
+                    enum:
+                    - socket
+                    - http
+                    type: string
+                type: object
+              signingSecretRef:
+                description: |-
+                  Reference to the Kubernetes Secret holding the signing secret.
+                  Required when connection.mode is http.
+                properties:
+                  key:
+                    description: Key inside the Secret holding the value.
+                    type: string
+                  name:
+                    description: Name of the Secret.
+                    type: string
+                required:
+                - key
+                - name
+                type: object
+              workspaceDescription:
+                description: Free-form description of the workspace, shown in the
+                  UI.
+                type: string
+              workspaceID:
+                description: Slack workspace (team) ID this bot is bound to.
+                type: string
+            required:
+            - allowedChannels
+            - appTokenRef
+            - botTokenRef
+            - workspaceID
+            type: object
+          status:
+            description: BotStatus defines the observed state of Bot.
+            properties:
+              appID:
+                description: AppID is the Slack app ID.
+                type: string
+              botUserID:
+                description: BotUserID is the Slack user ID of the bot account.
+                type: string
+              connected:
+                description: Connected status of the bot.
+                type: boolean
+              error:
+                description: Error message from the last connection or runtime failure.
+                type: string
+              lastEventAt:
+                description: LastEventAt is the timestamp of the last processed Slack
+                  event.
+                format: date-time
+                type: string
+              workspaceName:
+                description: WorkspaceName resolved from .spec.workspaceID at connect
+                  time.
+                type: string
+            required:
+            - connected
+            type: object
+        type: object
+    served: true
+    storage: true
+    subresources:
+      status: {}

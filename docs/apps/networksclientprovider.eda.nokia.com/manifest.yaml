@@ -1,0 +1,92 @@
+apiVersion: core.eda.nokia.com/v1
+kind: Manifest
+metadata:
+  name: networksclientprovider
+spec:
+  group: networksclientprovider.eda.nokia.com
+  version: v1
+  title: Networks Client Provider
+  description: |
+    Discovers fabric-attached endpoints and maintains the networks ClientTable.
+  image: ghcr.io/nokia-eda/apps/networksclientprovider:v8.999.0
+  gitPathPrefix: /
+  author: Nokia
+  appInfo:
+    readme: networksclientprovider/README.md
+    documentation: networksclientprovider/docs
+    license: docs/LICENSE.md
+    categories:
+      - "client discovery"
+      - "networking"
+  supportedEndpoints:
+    - "srl:24.10.*"
+    - "srl:25.3.*"
+    - "srl:25.7.*"
+    - "srl:25.10.*"
+    - "srl:26.3.*"
+    - "srl:26.7.*"
+    - "srl:26.10.*"
+    - "sros:24.10.r4+"
+    - "sros:25.3.r2+"
+    - "sros:25.7.*"
+    - "sros:25.10.*"
+    - "sros:26.3.*"
+    - "sros:26.7.*"
+    - "sros:26.10.*"
+    - "eos:4.36.2f:beta"
+    - "cumulus:5.16.5:beta"
+  supportedCoreVersions:
+    - "v7.0"
+  components:
+    - view:
+        path: networksclientprovider/ui/networksclientprovider-dashboard.json
+        ui:
+          category: Client providers
+          name: Discovered networks endpoints
+          icon: EndPoint
+    - cr:
+        path: networksclientprovider/operators/controller/config/cluster-role.yaml
+    - crd:
+        path: networksclientprovider/crds/networksclientprovider.eda.nokia.com_networksclientproviderinstances.yaml
+        namespaced: false
+        schema: networksclientprovider/openapiv3/eda_oas_networksclientprovider.eda.nokia.com_networksclientproviderinstances.json
+        ui:
+          category: Client providers
+          name: Networks client providers
+          panel: system_administration
+          icon: ConnectionInternal
+        api:
+          expose: readWrite
+        kubernetes:
+          exportPolicy: all
+          importPolicy: all
+    - script:
+        path: networksclientprovider/intents/networksclientproviderinstance/config_intent.py
+        trigger:
+          kind: NetworksClientProviderInstance
+        type: config
+    - i18n:
+        path: networksclientprovider/i18n/en_US.json
+    - cr:
+        path: networksclientprovider/resources/generated/clienttables/networks_client_table.yaml
+    - cr:
+        path: networksclientprovider/resources/generated/clientproviders/networks_client_provider.yaml
+    - cr:
+        path: networksclientprovider/resources/generated/clientproviders/lldp_client_provider.yaml
+  requirements:
+    - appId: services.eda.nokia.com
+      version: v8.999.0
+  dependencies:
+    - file:
+        path: utils/
+    - file:
+        path: core/pysrc
+    - file:
+        path: common/
+    - file:
+        path: networksclientprovider/api
+    - file:
+        path: networksclientprovider/intents
+    - container:
+        image: registry.eda.dev/networksclientprovider/operators/controller:latest
+        name: networksclientprovider

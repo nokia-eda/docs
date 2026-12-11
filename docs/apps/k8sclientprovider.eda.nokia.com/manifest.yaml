@@ -1,0 +1,65 @@
+apiVersion: core.eda.nokia.com/v1
+kind: Manifest
+metadata:
+  name: k8s-client-provider
+spec:
+  appInfo:
+    categories:
+      - "client discovery"
+      - "Cloud Connect"
+      - "integrations"
+    documentation: k8sclientprovider/docs
+  author: nokia
+  dependencies:
+    - file:
+        path: utils
+    - file:
+        path: core/pysrc
+    - file:
+        path: common
+    - container:
+        image: registry.eda.dev/k8sclientprovider/operators/controller:latest
+        name: k8s-client-provider-container
+    - file:
+        path: k8sclientprovider/api
+    - file:
+        path: k8sclientprovider/intents
+  description: >-
+    The K8s Client Provider discovers pods and nodes on a remote Kubernetes cluster and publishes workload and hypervisor entries into the networks Client Table.
+  group: k8sclientprovider.eda.nokia.com
+  image: ghcr.io/nokia-eda/apps/k8sclientprovider:v8.999.0
+  supportedCoreVersions:
+    - "v7.0"
+  title: K8s Client Provider
+  version: v1
+  components:
+    - crd:
+        api:
+          expose: readWrite
+        path: k8sclientprovider/crds/k8sclientprovider.eda.nokia.com_k8sclientproviderinstances.yaml
+        schema: k8sclientprovider/openapiv3/eda_oas_k8sclientprovider.eda.nokia.com_k8sclientproviderinstances.json
+        namespaced: false
+        ui:
+          category: Client providers
+          name: K8s client providers
+          panel: system_administration
+          icon: ConnectionInternal
+        kubernetes:
+          exportPolicy: all
+          importPolicy: all
+    - cr:
+        path: k8sclientprovider/operators/controller/config/rbac/cluster_role.yaml
+    - script:
+        path: k8sclientprovider/intents/k8sclientproviderinstance/config_intent.py
+        trigger:
+          kind: K8sClientProviderInstance
+        type: config
+    - i18n:
+        path: k8sclientprovider/i18n/en_US.json
+    - cr:
+        path: k8sclientprovider/resources/generated/clientproviders/k8s_hypervisor_client_provider.yaml
+    - cr:
+        path: k8sclientprovider/resources/generated/clientproviders/k8s_workload_client_provider.yaml
+  requirements:
+    - appId: networksclientprovider.eda.nokia.com
+      version: "v8.999.0"

@@ -8,7 +8,7 @@ spec:
   title: Routing Policies
   description: |
     This application provides routing policies for various Network Operating Systems.
-  image: ghcr.io/nokia-eda/apps/routingpolicies:v7.0.0
+  image: ghcr.io/nokia-eda/apps/routingpolicies:v8.999.0
   gitReference: 1da44402c90fbeba1161ccb8ea3350ef0353843d
   gitPathPrefix: /
   author: Nokia
@@ -22,22 +22,27 @@ spec:
     - "srl:25.7.*"
     - "srl:25.10.*"
     - "srl:26.3.*"
+    - "srl:26.7.*"
+    - "srl:26.10.*"
     - "sros:24.10.r4+"
     - "sros:25.3.r2+"
     - "sros:25.7.*"
     - "sros:25.10.*"
     - "sros:26.3.*"
-    - "junos:26.2.*"
-    - "eos:4.33.2f:beta"
+    - "sros:26.7.*"
+    - "sros:26.10.*"
+    - "eos:4.36.2f:beta"
+    - "cumulus:5.16.5:beta"
+    - "junos:26.2r1:alpha"
     - "nxos:10.5.2:alpha"
   supportedCoreVersions:
-    - "v6.0"
+    - "v7.0"
   components:
     - crd:
         path: routingpolicies/crds/routingpolicies.eda.nokia.com_policys.yaml
         schema: routingpolicies/openapiv3/eda_oas_routingpolicies.eda.nokia.com_policys.json
         ui:
-          category: Routing Policies
+          category: Routing policies
           name: Policies
           icon: Policy
         api:
@@ -53,8 +58,8 @@ spec:
         path: routingpolicies/crds/routingpolicies.eda.nokia.com_prefixsets.yaml
         schema: routingpolicies/openapiv3/eda_oas_routingpolicies.eda.nokia.com_prefixsets.json
         ui:
-          category: Routing Policies
-          name: Prefix Sets
+          category: Routing policies
+          name: Prefix sets
           icon: Ipoe
         api:
           expose: readWrite
@@ -69,8 +74,8 @@ spec:
         path: routingpolicies/crds/routingpolicies.eda.nokia.com_communitysets.yaml
         schema: routingpolicies/openapiv3/eda_oas_routingpolicies.eda.nokia.com_communitysets.json
         ui:
-          category: Routing Policies
-          name: Community Sets
+          category: Routing policies
+          name: Community sets
           icon: PathSingleVirtual
         api:
           expose: readWrite
@@ -137,8 +142,8 @@ spec:
         path: routingpolicies/crds/routingpolicies.eda.nokia.com_aspathsets.yaml
         schema: routingpolicies/openapiv3/eda_oas_routingpolicies.eda.nokia.com_aspathsets.json
         ui:
-          category: Routing Policies
-          name: AS Path Sets
+          category: Routing policies
+          name: AS path sets
           icon: Path
         conversionScript: routingpolicies/intents/aspathset/conversion_v1.py
     - crd:
@@ -153,8 +158,8 @@ spec:
         path: routingpolicies/crds/routingpolicies.eda.nokia.com_tagsets.yaml
         schema: routingpolicies/openapiv3/eda_oas_routingpolicies.eda.nokia.com_tagsets.json
         ui:
-          category: Routing Policies
-          name: Tag Sets
+          category: Routing policies
+          name: Tag sets
           icon: Tag
         conversionScript: routingpolicies/intents/tagset/conversion_v1.py
     - crd:
@@ -163,6 +168,8 @@ spec:
         path: routingpolicies/crds/routingpolicies.eda.nokia.com_tagsetdeployments.yaml
         schema: routingpolicies/openapiv3/eda_oas_routingpolicies.eda.nokia.com_tagsetdeployments.json
         conversionScript: routingpolicies/intents/tagsetdeployment/conversion_v1.py
+    - i18n:
+        path: routingpolicies/i18n/en_US.json
   dependencies:
     - file:
         path: routingpolicies/intents
@@ -172,5 +179,7 @@ spec:
         path: common/
     - file:
         path: utils/
+    - file:
+        path: core/pysrc
     - file:
         path: routingpolicies/api/v1/pysrc

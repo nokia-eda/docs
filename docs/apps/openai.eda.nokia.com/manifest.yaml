@@ -11,9 +11,9 @@ spec:
   author: nokia
   description: This application installs the OpenAI Provider.
   group: openai.eda.nokia.com
-  image: ghcr.io/nokia-eda/apps/openai:v7.0.0
+  image: ghcr.io/nokia-eda/apps/openai:v8.999.0
   supportedCoreVersions:
-    - "v6.0"
+    - "v7.0"
   title: OpenAI
   version: v1
   components:
@@ -21,3 +21,5 @@ spec:
         path: openai/resources/openai.yaml
     - cr:
         path: openai/resources/openai-embeddings.yaml
+    - i18n:
+        path: openai/i18n/en_US.json

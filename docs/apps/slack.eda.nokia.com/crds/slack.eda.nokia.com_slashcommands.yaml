@@ -1,0 +1,238 @@
+---
+apiVersion: apiextensions.k8s.io/v1
+kind: CustomResourceDefinition
+metadata:
+  annotations:
+    controller-gen.kubebuilder.io/version: v0.23.0
+  name: slashcommands.slack.eda.nokia.com
+spec:
+  group: slack.eda.nokia.com
+  names:
+    kind: SlashCommand
+    listKind: SlashCommandList
+    plural: slashcommands
+    shortNames:
+    - cmd
+    singular: slashcommand
+  scope: Namespaced
+  versions:
+  - additionalPrinterColumns:
+    - jsonPath: .status.registered
+      name: Ready
+      type: boolean
+    - jsonPath: .spec.botRef
+      name: Bot
+      type: string
+    - jsonPath: .status.error
+      name: Error
+      priority: 1
+      type: string
+    - jsonPath: .status.lastRegistered
+      name: Registered
+      priority: 1
+      type: date
+    - jsonPath: .metadata.creationTimestamp
+      name: Age
+      type: date
+    name: v1alpha1
+    schema:
+      openAPIV3Schema:
+        description: SlashCommand is the Schema for the slashcommands API
+        properties:
+          apiVersion:
+            description: |-
+              APIVersion defines the versioned schema of this representation of an object.
+              Servers should convert recognized schemas to the latest internal value, and
+              may reject unrecognized values.
+              More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources
+            type: string
+          kind:
+            description: |-
+              Kind is a string value representing the REST resource this object represents.
+              Servers may infer this from the endpoint the client submits requests to.
+              Cannot be updated.
+              In CamelCase.
+              More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
+            type: string
+          metadata:
+            type: object
+          spec:
+            description: SlashCommandSpec defines the desired state of SlashCommand.
+            properties:
+              allowedUserGroups:
+                description: Slack user group IDs allowed to invoke the command.
+                items:
+                  type: string
+                type: array
+              allowedUsers:
+                description: Slack user IDs allowed to invoke the command.
+                items:
+                  type: string
+                type: array
+              botRef:
+                description: Bot this command will be registered through.
+                type: string
+              description:
+                description: User-facing description shown in the Slack client.
+                type: string
+              ephemeral:
+                description: Send the command response as ephemeral (only visible
+                  to the invoker) by default.
+                type: boolean
+              inputMode:
+                default: text
+                description: InputMode selects text (default) or modal input collection.
+                enum:
+                - text
+                - modal
+                type: string
+              options:
+                description: Command options (arguments) presented to the user.
+                items:
+                  description: CommandOption is a single argument to a slash command.
+                  properties:
+                    choices:
+                      description: Pre-defined choices presented to the user.
+                      items:
+                        description: Choice is a selectable value for a CommandOption.
+                        properties:
+                          name:
+                            description: Display name of the choice.
+                            type: string
+                          value:
+                            description: Underlying value of the choice.
+                            type: string
+                        required:
+                        - name
+                        - value
+                        type: object
+                      type: array
+                    description:
+                      description: Option description shown to the user.
+                      type: string
+                    max:
+                      description: Maximum value (integer/number options).
+                      format: int64
+                      type: integer
+                    min:
+                      description: Minimum value (integer/number options).
+                      format: int64
+                      type: integer
+                    name:
+                      description: Option name (lowercased, no spaces).
+                      pattern: ^[a-z0-9_-]+$
+                      type: string
+                    required:
+                      description: Whether the option is required.
+                      type: boolean
+                    type:
+                      description: Slack option type.
+                      enum:
+                      - string
+                      - integer
+                      - number
+                      - boolean
+                      - user
+                      - channel
+                      type: string
+                  required:
+                  - name
+                  - type
+                  type: object
+                type: array
+              provider:
+                description: Provider that implements the command.
+                properties:
+                  eql:
+                    description: Run an EQL query and return its result.
+                    properties:
+                      eql:
+                        description: EQL query string.
+                        type: string
+                    required:
+                    - eql
+                    type: object
+                  http:
+                    description: Call an HTTP endpoint.
+                    properties:
+                      body:
+                        description: Request body (Go template, evaluated against
+                          the command invocation arguments).
+                        type: string
+                      headers:
+                        additionalProperties:
+                          type: string
+                        description: Request headers.
+                        type: object
+                      method:
+                        description: HTTP method.
+                        enum:
+                        - GET
+                        - POST
+                        - PUT
+                        - PATCH
+                        - DELETE
+                        type: string
+                      timeout:
+                        description: Per-request timeout.
+                        type: string
+                      url:
+                        description: Target URL.
+                        type: string
+                    required:
+                    - method
+                    - url
+                    type: object
+                  workflow:
+                    description: Trigger an EDA workflow.
+                    properties:
+                      workflow:
+                        description: Reference to the workflow to trigger.
+                        type: string
+                    required:
+                    - workflow
+                    type: object
+                type: object
+                x-kubernetes-validations:
+                - message: spec.provider must set exactly one of eql, http, or workflow
+                  rule: '[has(self.eql), has(self.http), has(self.workflow)].filter(x,
+                    x).size() == 1'
+              usageHint:
+                description: Short hint shown after the command name in the Slack
+                  UI.
+                type: string
+            required:
+            - botRef
+            - description
+            - provider
+            type: object
+          status:
+            description: SlashCommandStatus defines the observed state of SlashCommand.
+            properties:
+              commandID:
+                description: CommandID returned by Slack at registration time.
+                type: string
+              error:
+                description: Error is set when the last registration attempt failed.
+                type: string
+              lastRegistered:
+                description: LastRegistered is the time the command was last successfully
+                  registered or updated.
+                format: date-time
+                type: string
+              registered:
+                description: Registered is true when the command is currently registered
+                  with Slack.
+                type: boolean
+            required:
+            - registered
+            type: object
+        type: object
+        x-kubernetes-validations:
+        - message: metadata.name is reserved for a built-in /eda subcommand
+          rule: '!(self.metadata.name in [''eql'', ''nql'', ''alarms-summary'', ''info'',
+            ''help''])'
+    served: true
+    storage: true
+    subresources:
+      status: {}

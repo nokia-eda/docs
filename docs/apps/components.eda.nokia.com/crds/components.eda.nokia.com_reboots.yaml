@@ -3,7 +3,7 @@ apiVersion: apiextensions.k8s.io/v1
 kind: CustomResourceDefinition
 metadata:
   annotations:
-    controller-gen.kubebuilder.io/version: v0.21.0
+    controller-gen.kubebuilder.io/version: v0.23.0
   name: reboots.components.eda.nokia.com
 spec:
   group: components.eda.nokia.com
@@ -98,8 +98,8 @@ spec:
                   force:
                     default: false
                     description: |-
-                      Force the reboot, bypassing any softchecks on the node.
-                      For example: unsaved configuration between running and startup config.
+                      Force the reboot, bypassing node soft checks such as unsaved configuration.
+                      Arista EOS cold reboots always enable force because EOS requires it.
                     type: boolean
                   ignoreInterfaceModuleRecover:
                     default: false
@@ -121,11 +121,11 @@ spec:
                     default: 600
                     description: |-
                       Seconds to wait for node to come back online after reboot.
-                      Minimum value is 60 seconds (1 minute), maximum value is 3600 seconds (1 hour).
+                      Minimum value is 60 seconds (1 minute), maximum value is 14400 seconds (4 hours).
                       The default value is 600 seconds (10 minutes).
-                      SR OS nodes in NPP maintenance mode use 1800 seconds when unset or set to default value of 600 seconds.
+                      SR OS nodes in NPP maintenance mode use 3600 seconds when unset or set to default value of 600 seconds.
                     format: int32
-                    maximum: 3600
+                    maximum: 14400
                     minimum: 60
                     type: integer
                 type: object

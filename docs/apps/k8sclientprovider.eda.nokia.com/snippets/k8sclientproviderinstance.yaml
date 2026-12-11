@@ -1,0 +1,14 @@
+apiVersion: k8sclientprovider.eda.nokia.com/v1
+kind: K8sClientProviderInstance
+metadata:
+  name: test-k8scp
+  namespace: eda-system
+spec:
+  namespace: eda
+  confidenceLevelOffset: 0
+  logLevel: info
+  resyncIntervalSeconds: 30
+  remoteConnectionDetails:
+    clusterURI: https://kubernetes.example:6443
+    authSecretRef: my-k8s-creds
+    tlsVerify: true

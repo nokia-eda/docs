@@ -23,7 +23,7 @@ The application provides the following components:
 <div class="grid" markdown>
 <div markdown>
 
-* [`Mirror`](./resources/mirror.md)
+* [`Mirror`](resources/mirror.md)
 
 </div>
 </div>
@@ -33,8 +33,8 @@ The application provides the following components:
 <div class="grid" markdown>
 <div markdown>
 
-* [`Ping`](./resources/ping.md)
-* [`TechSupport`](./resources/techsupport.md)
+* [`Ping`](resources/ping.md)
+* [`TechSupport`](resources/techsupport.md)
 
 </div>
 </div>

@@ -10,7 +10,7 @@ spec:
     This application provides workflows for environment configuration.
 
     It deploys CLI plugins and environment files to targets.
-  image: ghcr.io/nokia-eda/apps/environment:v7.0.0
+  image: ghcr.io/nokia-eda/apps/environment:v8.999.0
   gitReference: 1da44402c90fbeba1161ccb8ea3350ef0353843d
   author: Nokia
   supportedEndpoints:
@@ -27,11 +27,11 @@ spec:
     - "eos:4.33.2f:beta"
     - "nxos:10.5.2:alpha"
   supportedCoreVersions:
-    - "v6.0"
+    - "v7.0"
   appInfo:
     documentation: environment/docs
     categories:
-      - "core"
+      - "system"
   components:
     - cr:
         path: environment/workflows/cliplugin/core_v1_flowdefinition.yaml
@@ -45,7 +45,7 @@ spec:
         schema: environment/openapiv3/eda_oas_environment.eda.nokia.com_setupenvs.json
         workflow: true
         ui:
-          name: Push Environment
+          name: Push environment
           category: Maintenance
         conversionScript: environment/intents/setupenv/conversion_v1.py
     - crd:
@@ -56,9 +56,11 @@ spec:
         schema: environment/openapiv3/eda_oas_environment.eda.nokia.com_cliplugins.json
         workflow: true
         ui:
-          name: Push CLI Plugin
+          name: Push CLI plugin
           category: Maintenance
         conversionScript: environment/intents/cliplugin/conversion_v1.py
+    - i18n:
+        path: environment/i18n/en_US.json
   dependencies:
     - file:
         path: environment/api
@@ -66,6 +68,8 @@ spec:
         path: environment/api/v1/pysrc
     - file:
         path: utils/
+    - file:
+        path: core/pysrc
     - container:
         image: registry.eda.dev/environment/workflows/env:latest
         name: env

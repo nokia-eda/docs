@@ -14,9 +14,9 @@ icon: auto-crd
 
 -{{ category(resource_name_plural) }}- → -{{ icons.circle(letter=resource_name_acronym, text=resource_name_plural_title) }}-
 
-A `Source` determines which log messages a node stores or sends to a [`Destination`](./destination.md). It acts as a filter that selects messages based on the originating process, severity, content, or a combination of these criteria.
+A `Source` determines which log messages a node stores or sends to a [`Destination`](./destination.md) resource. It acts as a filter that selects messages based on the originating process, severity, content, or a combination of these criteria.
 
-The deployment of a `Source` is driven by a [`Log`](./log.md), which determines the nodes that the `Source` will be configured on.
+A [`Log`](./log.md) resource deploys a `Source` to the nodes that are specified in the [`Log`](./log.md).
 
 ## Severities
 
@@ -57,12 +57,27 @@ SR Linux follows the syslog naming conventions for severity levels.
 | ------------------------ | ------------ | --------------- |
 | critical                 | 0            | Emergency       |
 | critical                 | 1            | Alert           |
-| critical                 | 2            | Critical        |
-| major                    | 3            | Error           |
+| major                    | 2            | Critical        |
+| minor                    | 3            | Error           |
 | warning                  | 4            | Warning         |
-| minor                    | 5            | Notice          |
+| cleared / indeterminate  | 5            | Notice          |
 | cleared / indeterminate  | 6            | Informational   |
 | N/A                      | 7            | Debug           |
+
+///
+
+/// tab | Arista EOS
+
+| EOS threshold keyword | Syslog Level | Syslog Severity |
+| --------------------- | ------------ | --------------- |
+| emergencies           | 0            | Emergency       |
+| alerts                | 1            | Alert           |
+| critical              | 2            | Critical        |
+| errors                | 3            | Error           |
+| warnings              | 4            | Warning         |
+| notifications         | 5            | Notice          |
+| informational         | 6            | Informational   |
+| debugging             | 7            | Debug           |
 
 ///
 
@@ -330,9 +345,21 @@ If the selected subsystems **do not** translate into any subsystems on a particu
 
 ### OS-specific subsystems
 
-Not all generic subsystems translate to a subsystem on every operating system. Similarly, not every subsystem on an operating system is linked to a generic subsystem. 
+Not all generic subsystems translate to a subsystem on every operating system. Similarly, not every subsystem on an operating system is linked to a generic subsystem.
 
-Subsystem extensions allow the user to choose from all subsystems that are available on an operating system. This provides the greatest level of flexibility, but prevents the `Source` from being deployed across multiple operating systems.
+Subsystem extensions allow choosing from all subsystems that are available on an operating system. This provides the greatest level of flexibility, but prevents the `Source` from being deployed across multiple operating systems.
+
+## OS-specific implementation notes
+
+### Arista EOS
+
+Facilities and message filtering are not supported.
+
+Severity on EOS is a minimum threshold: the chosen level and all more critical levels match. The `Exact` severity operator is not supported.
+
+EDA maps subsystems to EOS logging agents (`logging level <agent> <severity>`). Generic subsystems apply where a mapping exists. Use EOS-specific subsystem extensions for agent names (as shown under `show logging` on the device).
+
+EOS does not bind this filter to an individual [`Destination`](./destination.md). A [`Log`](./log.md) still selects `Source` and [`Destination`](./destination.md) resources together, but on EOS every deployed `Source` logs to every deployed [`Destination`](./destination.md). A [`Log`](./log.md) resource still needs to be configured to ensure the `Source` is deployed on the selected nodes.
 
 ## Dependencies
 

@@ -71,6 +71,26 @@ Use the **Group Tags** dashboards to monitor tag allocation and scope usage.
     * identifying inconsistencies, such as `GroupTags` that are not referenced in any `MicroSegmentationPolicy`
     * reviewing all resources associated with a `GroupTag`, including bridge interfaces, routed interfaces, IRB interfaces, VLANs, and static routes
 
+## Emit community set (`communitySet`)
+
+When `spec.communitySet` is `true`, EDA creates a [`CommunitySet`](-{{ ref_app_doc('routingpolicies', 'communityset') }}-) each time a "Group Tag ID" is allocated for the `GroupTag` in a scope, that is, when an [`AssociationPolicy`](./associationpolicy.md) or [`MicroSegmentationPolicy`](./microsegmentationpolicy.md) uses the `GroupTag` in that scope. Each set is an **Extended** community set with a single member `gbp-tag:0:<tag>`, where `<tag>` is the "Group Tag ID" allocated in that scope.
+
+The `CommunitySet` is named `grouptag-<scopeName>-<groupTagName>`, and the same name is used on the node. For a local `GroupTag` the scope name is the service scope, such as the Virtual Network name. A global `GroupTag` has one ID across all scopes, so its scope name is `global`. For example, a global `GroupTag` `dns-servers` with ID 11 produces:
+
+```yaml
+apiVersion: routingpolicies.eda.nokia.com/v1
+kind: CommunitySet
+metadata:
+  name: grouptag-global-dns-servers
+spec:
+  type: Extended
+  matchSetOptions: All
+  members:
+    - gbp-tag:0:11
+```
+
+The emitted `CommunitySet` inherits the `GroupTag` labels and can be referenced from a [`Policy`](-{{ ref_app_doc('routingpolicies', 'policy') }}-). It is removed when no policy uses the `GroupTag` in that scope anymore, or when `communitySet` is set to `false`.
+
 ## Dependencies
 
 The `IndexAllocationPool` resources named `group-tag-pool-global` and `group-tag-pool-local` are required in order for a "Group Tag ID" to be allocated for the `GroupTag`. They are created during namespace bootstrapping or can be created manually.

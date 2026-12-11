@@ -8,9 +8,9 @@ spec:
   title: Discord
   author: nokia
   description: Sample description
-  image: ghcr.io/nokia-eda/apps/discord:v7.0.0
+  image: ghcr.io/nokia-eda/apps/discord:v8.999.0
   supportedCoreVersions:
-    - "v6.0"
+    - "v7.0"
   appInfo:
     categories:
       - integrations
@@ -25,6 +25,9 @@ spec:
         ui:
           category: Discord
           name: Bots
+        kubernetes:
+          exportPolicy: all
+          importPolicy: all
     - crd:
         api:
           expose: readWrite
@@ -32,7 +35,10 @@ spec:
         schema: discord/openapiv3/eda_oas_discord.eda.nokia.com_slashcommands.json
         ui:
           category: Discord
-          name: Slash Commands
+          name: Slash commands
+        kubernetes:
+          exportPolicy: all
+          importPolicy: all
     - crd:
         api:
           expose: readWrite
@@ -41,8 +47,13 @@ spec:
         ui:
           category: Discord
           name: Notifications
+        kubernetes:
+          exportPolicy: all
+          importPolicy: all
     - cr:
-        path: discord/manifests/deployment.yaml
+        path: discord/operators/controller/config/deployment.yaml
+    - i18n:
+        path: discord/i18n/en_US.json
   dependencies:
     - container:
         image: registry.eda.dev/discord/operators/controller:latest

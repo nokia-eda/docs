@@ -1,0 +1,7 @@
+apiVersion: networksclientprovider.eda.nokia.com/v1
+kind: NetworksClientProviderInstance
+metadata:
+  name: fabric-endpoint-discovery
+  namespace: eda-system
+spec:
+  namespace: eda

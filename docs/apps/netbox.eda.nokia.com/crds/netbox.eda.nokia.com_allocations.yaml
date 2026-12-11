@@ -3,7 +3,7 @@ apiVersion: apiextensions.k8s.io/v1
 kind: CustomResourceDefinition
 metadata:
   annotations:
-    controller-gen.kubebuilder.io/version: v0.21.0
+    controller-gen.kubebuilder.io/version: v0.23.0
   name: allocations.netbox.eda.nokia.com
 spec:
   group: netbox.eda.nokia.com
@@ -75,6 +75,23 @@ spec:
           status:
             description: AllocationStatus defines the observed state of Allocation
             properties:
+              conflicts:
+                items:
+                  description: AllocationConflict describes one publish allocation
+                    object rejected by external NetBox.
+                  properties:
+                    object:
+                      description: Object is the rejected bare IP address or prefix
+                        CIDR.
+                      type: string
+                    reason:
+                      description: Reason is the rejection message from external NetBox.
+                      type: string
+                  required:
+                  - object
+                  - reason
+                  type: object
+                type: array
               lastEvent:
                 type: string
               lastEventStatus:

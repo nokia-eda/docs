@@ -1,0 +1,138 @@
+---
+apiVersion: apiextensions.k8s.io/v1
+kind: CustomResourceDefinition
+metadata:
+  annotations:
+    controller-gen.kubebuilder.io/version: v0.23.0
+  name: clusterjirainstances.jira.eda.nokia.com
+spec:
+  group: jira.eda.nokia.com
+  names:
+    kind: ClusterJiraInstance
+    listKind: ClusterJiraInstanceList
+    plural: clusterjirainstances
+    singular: clusterjirainstance
+  scope: Namespaced
+  versions:
+  - additionalPrinterColumns:
+    - jsonPath: .status.connected
+      name: Connected
+      type: boolean
+    - jsonPath: .status.error
+      name: Error
+      type: string
+    - jsonPath: .status.lastChecked
+      name: Last Checked
+      type: date
+    name: v1alpha1
+    schema:
+      openAPIV3Schema:
+        description: ClusterJiraInstance is the Schema for the clusterjirainstances
+          API.
+        properties:
+          apiVersion:
+            description: |-
+              APIVersion defines the versioned schema of this representation of an object.
+              Servers should convert recognized schemas to the latest internal value, and
+              may reject unrecognized values.
+              More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources
+            type: string
+          kind:
+            description: |-
+              Kind is a string value representing the REST resource this object represents.
+              Servers may infer this from the endpoint the client submits requests to.
+              Cannot be updated.
+              In CamelCase.
+              More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
+            type: string
+          metadata:
+            type: object
+          spec:
+            description: spec defines the desired state of ClusterJiraInstance
+            properties:
+              auth:
+                description: Basic authentication using a Secret with email and token
+                  keys.
+                properties:
+                  secretRef:
+                    description: Reference to the Secret containing email and token.
+                    properties:
+                      name:
+                        description: Secret name containing the email and token keys.
+                        minLength: 1
+                        type: string
+                    required:
+                    - name
+                    type: object
+                  type:
+                    default: Basic
+                    description: Authentication type. Only Basic is supported.
+                    enum:
+                    - Basic
+                    type: string
+                required:
+                - secretRef
+                type: object
+              checkInterval:
+                default: 1m
+                description: Heartbeat interval against the Jira API.
+                maxLength: 32
+                type: string
+                x-kubernetes-validations:
+                - message: checkInterval must be greater than zero
+                  rule: duration(self) > duration('0s')
+              retryCount:
+                default: 3
+                description: |-
+                  Number of retries for a failed Jira request.
+                  0 uses the default of 3.
+                minimum: 0
+                type: integer
+              retryInterval:
+                default: 5s
+                description: Delay between retries.
+                maxLength: 32
+                type: string
+                x-kubernetes-validations:
+                - message: retryInterval must be greater than zero
+                  rule: duration(self) > duration('0s')
+              timeout:
+                default: 10s
+                description: HTTP client timeout.
+                maxLength: 32
+                type: string
+                x-kubernetes-validations:
+                - message: timeout must be greater than zero
+                  rule: duration(self) > duration('0s')
+              url:
+                description: Jira Cloud REST base URL, for example https://acme.atlassian.net/rest/api/3.
+                minLength: 1
+                type: string
+                x-kubernetes-validations:
+                - message: 'invalid jira url: only https URLs with a host are supported'
+                  rule: self.startsWith('https://') && isURL(self)
+            required:
+            - auth
+            - url
+            type: object
+          status:
+            description: status defines the observed state of ClusterJiraInstance
+            properties:
+              connected:
+                description: Whether the last heartbeat succeeded.
+                type: boolean
+              error:
+                description: Error from the last heartbeat. Empty when connected.
+                type: string
+              lastChecked:
+                description: Time of the last heartbeat.
+                format: date-time
+                type: string
+            type: object
+        required:
+        - spec
+        type: object
+    served: true
+    storage: true
+    subresources:
+      status: {}

@@ -3,7 +3,7 @@ apiVersion: apiextensions.k8s.io/v1
 kind: CustomResourceDefinition
 metadata:
   annotations:
-    controller-gen.kubebuilder.io/version: v0.21.0
+    controller-gen.kubebuilder.io/version: v0.23.0
   name: topologygroupings.topologies.eda.nokia.com
 spec:
   group: topologies.eda.nokia.com
@@ -48,10 +48,18 @@ spec:
                         The group to assign to nodes that match the selector.  Primarily this is used as a unique
                         key to identify which nodes share the same group key and should be put together.
                       type: string
+                    groupIcon:
+                      description: The icon of the group to show in the UI.
+                      type: string
                     groupUIName:
                       description: |-
                         The name of the group to show in the UI.  If not set, then the UI will display the group
                         string above.
+                      type: string
+                    nodeIcon:
+                      description: |-
+                        The icon to use for the nodes in this group.  This icon overrides the default icon for this
+                        tier or the topology itself.
                       type: string
                     nodeSelector:
                       description: Label selector to use to match nodes that should
@@ -68,6 +76,11 @@ spec:
                 description: The set of selectors for assigning nodes to tiers
                 items:
                   properties:
+                    nodeIcon:
+                      description: |-
+                        The icon to use for the nodes in this tier.  This icon overrides the default icon for the
+                        topology itself.
+                      type: string
                     nodeSelector:
                       description: Label selector to use to match nodes that should
                         be assigned to this tier.
@@ -143,10 +156,18 @@ spec:
                         The group to assign to nodes that match the selector.  Primarily this is used as a unique
                         key to identify which nodes share the same group key and should be put together.
                       type: string
+                    groupIcon:
+                      description: The icon of the group to show in the UI.
+                      type: string
                     groupUIName:
                       description: |-
                         The name of the group to show in the UI.  If not set, then the UI will display the group
                         string above.
+                      type: string
+                    nodeIcon:
+                      description: |-
+                        The icon to use for the nodes in this group.  This icon overrides the default icon for this
+                        tier or the topology itself.
                       type: string
                     nodeSelector:
                       description: Label selector to use to match nodes that should
@@ -163,6 +184,11 @@ spec:
                 description: The set of selectors for assigning nodes to tiers
                 items:
                   properties:
+                    nodeIcon:
+                      description: |-
+                        The icon to use for the nodes in this tier.  This icon overrides the default icon for the
+                        topology itself.
+                      type: string
                     nodeSelector:
                       description: Label selector to use to match nodes that should
                         be assigned to this tier.

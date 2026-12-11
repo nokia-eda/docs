@@ -3,7 +3,7 @@ apiVersion: apiextensions.k8s.io/v1
 kind: CustomResourceDefinition
 metadata:
   annotations:
-    controller-gen.kubebuilder.io/version: v0.21.0
+    controller-gen.kubebuilder.io/version: v0.23.0
   name: managementrouterstates.bootstrap.eda.nokia.com
 spec:
   group: bootstrap.eda.nokia.com
@@ -44,6 +44,34 @@ spec:
                 description: Reference to Nodes on which the ManagementRouter is deployed
                 items:
                   properties:
+                    managementInterface:
+                      description: |-
+                        Interface selected for this node by the ManagementRouter interface selector, if any.
+                        Multi-homed LAGs are ignored.
+                      properties:
+                        interfaceResourceName:
+                          description: Name of the Interface CR, for example "leaf-1-ethernet-1-1"
+                            or "lag-leaf1-e12-e13".
+                          type: string
+                        interfaces:
+                          description: |-
+                            Normalized member interface names on the node.
+                            A single interface has one entry; a LAG lists physical members only.
+                          items:
+                            type: string
+                          type: array
+                        vlanID:
+                          description: |-
+                            Optional VLAN ID (dot1q tag) copied from ManagementRouter.spec.interface.vlanID.
+                            Untagged if not specified.
+                          format: int32
+                          maximum: 4094
+                          minimum: 1
+                          type: integer
+                      required:
+                      - interfaceResourceName
+                      - interfaces
+                      type: object
                     networkInstanceName:
                       description: The name of the management network instance in
                         the Node OS format.  For example in SR Linux it would be 'mgmt'
@@ -57,6 +85,18 @@ spec:
                   required:
                   - networkInstanceName
                   - node
+                  type: object
+                type: array
+              staticRoutes:
+                description: Static routes copied from the ManagementRouter spec.
+                items:
+                  properties:
+                    nextHop:
+                      description: Static route next hop.
+                      type: string
+                    prefix:
+                      description: Static route prefix.
+                      type: string
                   type: object
                 type: array
             required:

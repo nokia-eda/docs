@@ -9,4 +9,4 @@ For more information, see the K8s Client Provider app documentation:
 * [Overview and supported versions](../../../../apps/k8sclientprovider.eda.nokia.com/index.md)
 * [Usage](../../../../apps/k8sclientprovider.eda.nokia.com/resources/k8sclientproviderinstance.md#usage)
 * [`K8sClientProviderInstance` reference](../../../../apps/k8sclientprovider.eda.nokia.com/resources/k8sclientproviderinstance.md)
-* [Client Table contract](../../../../apps/k8sclientprovider.eda.nokia.com/client-table.md)
+* [Client Table records](../../../../apps/k8sclientprovider.eda.nokia.com/resources/k8sclientproviderinstance.md#client-table-records)

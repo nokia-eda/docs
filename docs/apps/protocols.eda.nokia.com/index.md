@@ -25,23 +25,23 @@ The application provides the following components:
 <div markdown>
 -{{icons.default_routing()}}-
 
-* [Default BGP Groups](./resources/defaultbgpgroup.md)
-* [Default BGP Peers](./resources/defaultbgppeer.md)
-* [Default Static Routes](./resources/defaultstaticroute.md)
-* [Default Aggregate Routes](./resources/defaultaggregateroute.md)
-* [Default Route Reflectors](./resources/defaultroutereflector.md)
-* [Default Route Reflector Clients](./resources/defaultroutereflectorclient.md)
+* [Default BGP Groups](resources/defaultbgpgroup.md)
+* [Default BGP Peers](resources/defaultbgppeer.md)
+* [Default Static Routes](resources/defaultstaticroute.md)
+* [Default Aggregate Routes](resources/defaultaggregateroute.md)
+* [Default Route Reflectors](resources/defaultroutereflector.md)
+* [Default Route Reflector Clients](resources/defaultroutereflectorclient.md)
 
 </div>
 <div markdown>
 -{{icons.overlay_routing()}}-
 
-* [BGP Groups](./resources/bgpgroup.md)
-* [BGP Peers](./resources/bgppeer.md)
-* [Static Routes](./resources/staticroute.md)
-* [Aggregate Routes](./resources/aggregateroute.md)
-* [Route Reflectors](./resources/routereflector.md)
-* [Route Reflector Clients](./resources/routereflectorclient.md)
+* [BGP Groups](resources/bgpgroup.md)
+* [BGP Peers](resources/bgppeer.md)
+* [Static Routes](resources/staticroute.md)
+* [Aggregate Routes](resources/aggregateroute.md)
+* [Route Reflectors](resources/routereflector.md)
+* [Route Reflector Clients](resources/routereflectorclient.md)
 
 </div>
 </div>

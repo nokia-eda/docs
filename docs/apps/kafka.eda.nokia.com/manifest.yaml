@@ -1,0 +1,66 @@
+apiVersion: core.eda.nokia.com/v1
+kind: Manifest
+metadata:
+  name: kafkaexporter
+spec:
+  image: ghcr.io/nokia-eda/apps/kafka:v8.999.0
+  group: kafka.eda.nokia.com
+  version: v1
+  title: Kafka Exporter
+  description: This application publishes alarms and state information from the network to a kafka cluster.
+  author: Nokia
+  supportedCoreVersions:
+    - "v7.0"
+  appInfo:
+    readme: kafkaexporter/docs/README.md
+    documentation: kafkaexporter/docs
+    license: kafkaexporter/docs/LICENSE.md
+    screenshots:
+      - kafkaexporter/assets/screenshot1.png
+    categories:
+      - "integrations"
+    settings: kafkaexporter/settings/openapi/eda_oas_kafka.eda.nokia.com_appsettings.json
+  components:
+    - crd:
+        path: kafkaexporter/crds/kafka.eda.nokia.com_producers.yaml
+        schema: kafkaexporter/openapiv3/eda_oas_kafka.eda.nokia.com_producers.json
+        api:
+          expose: readWrite
+        ui:
+          category: Kafka
+          name: Producer
+        kubernetes:
+          exportPolicy: all
+          importPolicy: all
+        conversionScript: kafkaexporter/api/v1alpha1/pysrc/conversion_v1.py
+    - crd:
+        path: kafkaexporter/crds/kafka.eda.nokia.com_clusterproducers.yaml
+        schema: kafkaexporter/openapiv3/eda_oas_kafka.eda.nokia.com_clusterproducers.json
+        namespaced: false
+        api:
+          expose: readWrite
+        ui:
+          category: Kafka
+          name: Cluster producer
+        kubernetes:
+          exportPolicy: all
+          importPolicy: all
+        conversionScript: kafkaexporter/api/v1alpha1/pysrc/conversion_v1.py
+    - cr:
+        path: kafkaexporter/operators/controller/config/service.yaml
+    - cr:
+        path: kafkaexporter/manifests/webhooks.yaml
+    - cr:
+        path: kafkaexporter/operators/controller/config/deployment.yaml
+    - cr:
+        path: kafkaexporter/alarms/alarms.yaml
+    - i18n:
+        path: kafkaexporter/i18n/en_US.json
+  dependencies:
+    - container:
+        name: kafkaexporter-controller
+        image: registry.eda.dev/kafkaexporter/operators/controller:latest
+    - file:
+        path: kafkaexporter/api/v1alpha1/pysrc
+    - file:
+        path: kafkaexporter/api

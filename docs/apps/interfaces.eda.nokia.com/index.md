@@ -37,13 +37,13 @@ The Interfaces application models physical ports on equipment, and is therefore 
 </div>
 ///
 
-## [`Interface`](./resources/interface.md) types
+## [`Interface`](resources/interface.md) types
 
-The [`Interface`](./resources/interface.md) resource declaratively defines abstracted network interfaces for the range of supported network operating systems and supports three primary interface types:
+The [`Interface`](resources/interface.md) resource declaratively defines abstracted network interfaces for the range of supported network operating systems and supports three primary interface types:
 
-- [**Standard Interface:**](./resources/interface.md#interface) Individual physical interfaces
-- [**LAG (Link Aggregation Group):**](./resources/interface.md#lag) Bundled interfaces operating as a single logical link
-- [**Loopback:**](./resources/interface.md#loopback) Virtual interfaces for management and routing purposes
+- [**Standard Interface:**](resources/interface.md#interface) Individual physical interfaces
+- [**LAG (Link Aggregation Group):**](resources/interface.md#lag) Bundled interfaces operating as a single logical link
+- [**Loopback:**](resources/interface.md#loopback) Virtual interfaces for management and routing purposes
 
 ## Breakout ports
 

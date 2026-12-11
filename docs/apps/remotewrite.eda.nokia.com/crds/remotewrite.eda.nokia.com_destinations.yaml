@@ -3,7 +3,7 @@ apiVersion: apiextensions.k8s.io/v1
 kind: CustomResourceDefinition
 metadata:
   annotations:
-    controller-gen.kubebuilder.io/version: v0.21.0
+    controller-gen.kubebuilder.io/version: v0.23.0
   name: destinations.remotewrite.eda.nokia.com
 spec:
   group: remotewrite.eda.nokia.com
@@ -146,6 +146,13 @@ spec:
                           type: string
                       type: object
                     type: array
+                  maxBufferQueueSize:
+                    default: 10
+                    description: The maximum number of metrics buffers (each of size
+                      bufferSize) to be cached in the memory, after which the oldest
+                      buffer will be dropped.
+                    format: int64
+                    type: integer
                   maxRetries:
                     default: 3
                     description: The total number of times to retry sending a message

@@ -14,7 +14,7 @@ icon: auto-crd
 
 -{{ category(resource_name_plural) }}- → -{{ icons.circle(letter=resource_name_acronym, text=resource_name_plural_title) }}-
 
-The `Log` connects logging [`Source`](./source.md) and [`Destination`](./destination.md) resources. It specifies:
+The `Log` resource connects logging [`Source`](./source.md) and [`Destination`](./destination.md) resources. It specifies:
 
 - One or more [`Source`](./source.md) resources
 - One or more [`Destination`](./destination.md) resources
@@ -22,7 +22,7 @@ The `Log` connects logging [`Source`](./source.md) and [`Destination`](./destina
 
 Each resource can be selected individually or by label.
 
-Upon creation, the `Log` deploys the necessary configuration to all specified nodes. It sends **all** log messages captured by the selected [`Source`](./source.md) resources to **all** selected [`Destination`](./destination.md) resources.
+Upon creation, the `Log` resource deploys the necessary configuration to all specified nodes. It sends **all** log messages captured by the selected [`Source`](./source.md) resources to **all** selected [`Destination`](./destination.md) resources.
 
 ## Dependencies
 
@@ -36,11 +36,11 @@ A logging [`Destination`](./destination.md) processes the messages captured by t
 
 ### `TopoNode`
 
-Configuration to capture, store, or send log messages is deployed to the nodes selected by the `Log`.
+Configuration to capture, store, or send log messages is deployed to the nodes selected by the `Log` resource.
 
 ## Referenced resources
 
-The `Log` does not reference any other EDA resources.
+The `Log` resource does not reference any other EDA resources.
 
 ## Examples
 

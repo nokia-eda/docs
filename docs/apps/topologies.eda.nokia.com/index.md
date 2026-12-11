@@ -12,34 +12,22 @@
 [//]: # (Note: you should fill in the hyperlink to your published manifest in your public catalog)
 [manifest]: https://docs.eda.dev/
 
+This application provides physical topology support
+
 /// admonition | Documentation coming soon!
     type: info
 
 ///
-<!-- The application provides the following components:
+
+The application provides the following components:
 
 /// tab | Resources
 
 <div class="grid" markdown>
 <div markdown>
 
-* Resource 1
-
-</div>
-<div markdown>
-
-* Resource 2
+* [`NetworkTopology`](resources/networktopology.md)
 
 </div>
 </div>
 ///
-
-/// tab | Workflows
-<div class="grid" markdown>
-<div markdown>
-
-* Workflow 1
-
-</div>
-</div>
-/// -->

@@ -3,7 +3,7 @@ apiVersion: apiextensions.k8s.io/v1
 kind: CustomResourceDefinition
 metadata:
   annotations:
-    controller-gen.kubebuilder.io/version: v0.21.0
+    controller-gen.kubebuilder.io/version: v0.23.0
   name: dnsclients.siteinfo.eda.nokia.com
 spec:
   group: siteinfo.eda.nokia.com
@@ -67,8 +67,8 @@ spec:
                 type: array
                 x-kubernetes-list-type: set
               servers:
-                description: A list of DNS servers, each entry in the list can either
-                  be an IP address or an FQDN.
+                description: A list of DNS servers, each entry in the list must be
+                  an IP address.
                 items:
                   type: string
                 maxItems: 3

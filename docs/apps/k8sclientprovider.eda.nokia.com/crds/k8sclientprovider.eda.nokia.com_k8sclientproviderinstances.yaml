@@ -1,0 +1,121 @@
+---
+apiVersion: apiextensions.k8s.io/v1
+kind: CustomResourceDefinition
+metadata:
+  annotations:
+    controller-gen.kubebuilder.io/version: v0.23.0
+  name: k8sclientproviderinstances.k8sclientprovider.eda.nokia.com
+spec:
+  group: k8sclientprovider.eda.nokia.com
+  names:
+    kind: K8sClientProviderInstance
+    listKind: K8sClientProviderInstanceList
+    plural: k8sclientproviderinstances
+    shortNames:
+    - k8scp
+    singular: k8sclientproviderinstance
+  scope: Namespaced
+  versions:
+  - name: v1
+    schema:
+      openAPIV3Schema:
+        description: K8sClientProviderInstance is the Schema for the k8sclientproviderinstances
+          API
+        properties:
+          apiVersion:
+            description: |-
+              APIVersion defines the versioned schema of this representation of an object.
+              Servers should convert recognized schemas to the latest internal value, and
+              may reject unrecognized values.
+              More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources
+            type: string
+          kind:
+            description: |-
+              Kind is a string value representing the REST resource this object represents.
+              Servers may infer this from the endpoint the client submits requests to.
+              Cannot be updated.
+              In CamelCase.
+              More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
+            type: string
+          metadata:
+            type: object
+          spec:
+            description: K8sClientProviderInstanceSpec defines the desired state of
+              K8sClientProviderInstance
+            properties:
+              confidenceLevelOffset:
+                default: 0
+                description: |-
+                  ConfidenceLevelOffset adjusts confidence for borrowed networks-table keys.
+                  Base borrow confidence is 80; this offset is added and the result is clamped to [0, 100].
+                maximum: 80
+                minimum: -80
+                type: integer
+              logLevel:
+                default: info
+                description: LogLevel sets the log verbosity of this instance's provider
+                  pod. Changing it restarts the pod.
+                enum:
+                - error
+                - warn
+                - info
+                - debug
+                - trace
+                type: string
+              namespace:
+                description: The namespace this K8s Client Provider Instance operates
+                  on.
+                type: string
+              remoteConnectionDetails:
+                description: RemoteConnectionDetails holds how this instance authenticates
+                  to the remote Kubernetes cluster.
+                properties:
+                  authSecretRef:
+                    description: The name of the secret containing a 'usertoken' key
+                      to authenticate to the K8s cluster.
+                    type: string
+                  clusterURI:
+                    description: The URI of the Kubernetes cluster API, including
+                      http scheme and port.
+                    type: string
+                  tlsVerify:
+                    default: true
+                    description: When set to false, TLS certificate for the target
+                      K8S API will not be checked.
+                    type: boolean
+                required:
+                - authSecretRef
+                - clusterURI
+                type: object
+              resyncIntervalSeconds:
+                default: 30
+                description: |-
+                  Some changes are not reported by Kubernetes watches. ResyncIntervalSeconds indicates how often,
+                  in seconds, these resources are checked for changes. Changing it restarts the pod.
+                minimum: 1
+                type: integer
+            required:
+            - remoteConnectionDetails
+            type: object
+          status:
+            description: K8sClientProviderInstanceStatus defines the observed state
+              of K8sClientProviderInstance
+            properties:
+              errorMessage:
+                description: ErrorMessage is set when OperationalStatus is Error.
+                type: string
+              operationalStatus:
+                description: |-
+                  OperationalStatus reports whether the provider is connected to the workload cluster.
+                  Possible values: Pending, Operational, Error.
+                enum:
+                - Pending
+                - Operational
+                - Error
+                type: string
+            type: object
+        type: object
+    served: true
+    storage: true
+    subresources:
+      status: {}

@@ -3,7 +3,7 @@ apiVersion: apiextensions.k8s.io/v1
 kind: CustomResourceDefinition
 metadata:
   annotations:
-    controller-gen.kubebuilder.io/version: v0.21.0
+    controller-gen.kubebuilder.io/version: v0.23.0
   name: defaultrouters.routing.eda.nokia.com
 spec:
   group: routing.eda.nokia.com
@@ -249,6 +249,163 @@ spec:
                           are not imported to services).
                         type: boolean
                     type: object
+                  labeledUnicast:
+                    description: BGP labeled unicast configuration, including per-AFI
+                      settings and instance-wide options such as the label block.
+                    properties:
+                      ipv4:
+                        description: Parameters relating to the IPv4 labeled unicast
+                          AFI/SAFI.
+                        properties:
+                          advertiseIPv6NextHops:
+                            description: Enables advertisement of IPv4 labeled unicast
+                              routes with IPv6 next-hops to peers.
+                            type: boolean
+                          allowedTunnelTypes:
+                            description: Allowed tunnel types for resolving BGP labeled
+                              unicast next hops.
+                            items:
+                              enum:
+                              - LDP
+                              - RSVP
+                              - SR-ISIS
+                              - SR-OSPFv2
+                              - SR-OSPFv3
+                              type: string
+                            type: array
+                            x-kubernetes-list-type: set
+                          enabled:
+                            description: Enables the IPv4 labeled unicast AFI/SAFI.
+                            type: boolean
+                          exportPolicies:
+                            description: Reference to a Policy resource to use when
+                              evaluating route exports from the DefaultRouter for
+                              this address family.
+                            items:
+                              type: string
+                            maxItems: 5
+                            minItems: 1
+                            type: array
+                          importPolicies:
+                            description: Reference to a Policy resource to use when
+                              evaluating route imports into the DefaultRouter for
+                              this address family.
+                            items:
+                              type: string
+                            maxItems: 5
+                            minItems: 1
+                            type: array
+                          multipath:
+                            description: Enable multipath.
+                            properties:
+                              allowMultipleAS:
+                                default: true
+                                description: When set to true, BGP is allowed to build
+                                  a multipath set using BGP routes with different
+                                  neighbor AS (most recent AS in the AS_PATH), When
+                                  set to false, BGP is only allowed to use non-best
+                                  paths for ECMP if they meet the multipath criteria
+                                  and they have the same neighbor AS as the best path.
+                                type: boolean
+                              maxAllowedPaths:
+                                description: The maximum number of BGP ECMP next-hops
+                                  for BGP routes with an NLRI belonging to the address
+                                  family of this configuration context.
+                                format: int32
+                                maximum: 256
+                                minimum: 1
+                                type: integer
+                            required:
+                            - allowMultipleAS
+                            - maxAllowedPaths
+                            type: object
+                          rapidUpdate:
+                            description: Enables rapid update.
+                            type: boolean
+                          receiveIPv6NextHops:
+                            description: Enables the advertisement of the RFC 5549
+                              capability to receive IPv4 labeled unicast routes with
+                              IPv6 next-hops.
+                            type: boolean
+                        required:
+                        - enabled
+                        type: object
+                      ipv6:
+                        description: Parameters relating to the IPv6 labeled unicast
+                          AFI/SAFI.
+                        properties:
+                          allowedTunnelTypes:
+                            description: Allowed tunnel types for resolving BGP labeled
+                              unicast next hops.
+                            items:
+                              enum:
+                              - LDP
+                              - RSVP
+                              - SR-ISIS
+                              - SR-OSPFv2
+                              - SR-OSPFv3
+                              type: string
+                            type: array
+                            x-kubernetes-list-type: set
+                          enabled:
+                            description: Enables the IPv6 labeled unicast AFI/SAFI.
+                            type: boolean
+                          exportPolicies:
+                            description: Reference to a Policy resource to use when
+                              evaluating route exports from the DefaultRouter for
+                              this address family.
+                            items:
+                              type: string
+                            maxItems: 5
+                            minItems: 1
+                            type: array
+                          importPolicies:
+                            description: Reference to a Policy resource to use when
+                              evaluating route imports into the DefaultRouter for
+                              this address family.
+                            items:
+                              type: string
+                            maxItems: 5
+                            minItems: 1
+                            type: array
+                          multipath:
+                            description: Enable multipath.
+                            properties:
+                              allowMultipleAS:
+                                default: true
+                                description: When set to true, BGP is allowed to build
+                                  a multipath set using BGP routes with different
+                                  neighbor AS (most recent AS in the AS_PATH), When
+                                  set to false, BGP is only allowed to use non-best
+                                  paths for ECMP if they meet the multipath criteria
+                                  and they have the same neighbor AS as the best path.
+                                type: boolean
+                              maxAllowedPaths:
+                                description: The maximum number of BGP ECMP next-hops
+                                  for BGP routes with an NLRI belonging to the address
+                                  family of this configuration context.
+                                format: int32
+                                maximum: 256
+                                minimum: 1
+                                type: integer
+                            required:
+                            - allowMultipleAS
+                            - maxAllowedPaths
+                            type: object
+                          rapidUpdate:
+                            description: Enables rapid update.
+                            type: boolean
+                        required:
+                        - enabled
+                        type: object
+                      labelBlock:
+                        description: Reference to a LabelBlock resource used when
+                          allocating labels for BGP labeled unicast. Needed only when
+                          this instance originates or next-hop-self rewrites LU routes.
+                        maxLength: 255
+                        minLength: 1
+                        type: string
+                    type: object
                   minWaitToAdvertiseSeconds:
                     default: 0
                     description: Minimum wait time in seconds before advertising routes
@@ -379,6 +536,28 @@ spec:
                 items:
                   type: string
                 type: array
+              l3NeighborSync:
+                description: Enables EVPN ARP/ND synchronization on the default Router.
+                properties:
+                  enabled:
+                    default: true
+                    description: Enable EVPN ARP/ND synchronization on this Router.
+                    type: boolean
+                  retentionTimerSeconds:
+                    description: How long a synchronized ARP/ND entry is retained
+                      after its MAC/IP route is withdrawn. Omitted leaves the node
+                      default.
+                    format: int32
+                    type: integer
+                  routeTarget:
+                    description: EVI route target for ARP/ND MAC/IP routes, in 'evi-target:N:N'
+                      format. This is not a BGP-VPN route target. Set the same value
+                      on every DefaultRouter attached to the Ethernet Segment.
+                    pattern: ^evi-target:.*$
+                    type: string
+                required:
+                - routeTarget
+                type: object
               loadBalancing:
                 description: Load Balancing configuration.
                 properties:
@@ -423,6 +602,13 @@ spec:
             - node
             - routerID
             type: object
+            x-kubernetes-validations:
+            - message: l3NeighborSync requires BGP, an autonomous system, and the
+                L2VPN EVPN address family
+              rule: '!has(self.l3NeighborSync) || (has(self.bgp) && self.bgp.enabled
+                == true && has(self.bgp.autonomousSystem) && has(self.bgp.l2VPNEVPN)
+                && has(self.bgp.l2VPNEVPN.enabled) && self.bgp.l2VPNEVPN.enabled ==
+                true)'
           status:
             description: DefaultRouterStatus defines the observed state of DefaultRouter
             properties:

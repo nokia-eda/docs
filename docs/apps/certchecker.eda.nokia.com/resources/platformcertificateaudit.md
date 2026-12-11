@@ -1,47 +1,52 @@
 ---
-title: PlatformCertificateAudit
+resource_name: PlatformCertificateAudit
+resource_name_plural: platformcertificateaudits
+resource_name_plural_title: Platform Certificate Audits
+resource_name_acronym: PA
 crd_path: docs/apps/certchecker.eda.nokia.com/crds/certchecker.eda.nokia.com_platformcertificateaudits.yaml
+icon: auto-crd
 ---
 
-# PlatformCertificateAudit
+# Platform Certificate Audit
 
-A **PlatformCertificateAudit** resource triggers a TLS certificate audit against
-**EDA platform pods** in the EDA base namespace. The CR must be placed in the
-EDA base namespace (`eda-system`); CRs in other namespaces are permanently
-pending (the flow engine silently ignores them).
+-{{% import 'icons.html' as icons %}}-
 
-The workflow discovers pods labeled `eda.nokia.com/cert-check-port` and
-`eda.nokia.com/app` in the EDA base namespace, dials **cert-checker** for each
-distinct app label value, streams results into `status.targetResults`, and sets
-`status.rpcError` for infrastructure-level failures.
+-{{ category(resource_name_plural) }}- → -{{ icons.circle(letter=resource_name_acronym, text=resource_name_plural_title) }}-
 
-## Dependencies
+/// admonition | Documentation coming soon!
+    type: info
 
-- **cert-checker** must be reachable in-cluster.
-- The CR must be placed in the **EDA base namespace** (`eda-system`).
+///
+<!-- ## Dependencies
 
-## Spec
-
-The spec is intentionally empty (`spec: {}`). Target selection always audits all
-discoverable EDA apps in the EDA base namespace — one result per distinct
-`eda.nokia.com/app` label value (not per pod replica).
-
-## Status
-
-| Field | Description |
-|-------|-------------|
-| `targetResults` | One entry per audited EDA app. Each entry includes `podName` (`namespace/pod`). |
-| `rpcError` | Set when the workflow fails at the infrastructure level. |
-| `observedGeneration` | Spec generation last fully processed. |
+..
 
 ## Referenced resources
 
-None — pod discovery is performed directly in the EDA base namespace.
+..
 
-## Example
+## Examples
 
-{{ include_snippet("platformcertificateaudit") }}
+/// tab | YAML
 
-## CRD
+```yaml
+-{{ include_snippet(resource_name) }}-
+```
 
-{{ crd_viewer(app_group, "v1alpha1", "PlatformCertificateAudit") }}
+///
+
+/// tab | `kubectl`
+
+```bash
+cat << 'EOF' | kubectl apply -f -
+-{{ include_snippet(resource_name) }}-
+EOF
+```
+
+/// -->
+
+## Custom Resource Definition
+
+To browse the Custom Resource Definition go to [crd.eda.dev](https://crd.eda.dev/-{{ resource_name_plural }}-.-{{ app_group }}-/-{{ app_api_version }}-).
+
+-{{ crd_viewer(crd_path, collapsed=False) }}-

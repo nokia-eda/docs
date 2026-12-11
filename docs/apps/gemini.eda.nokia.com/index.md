@@ -12,34 +12,9 @@
 [//]: # (Note: you should fill in the hyperlink to your published manifest in your public catalog)
 [manifest]: https://docs.eda.dev/
 
+This application installs the Gemini Provider.
+
 /// admonition | Documentation coming soon!
     type: info
 
 ///
-<!-- The application provides the following components:
-
-/// tab | Resources
-
-<div class="grid" markdown>
-<div markdown>
-
-* Resource 1
-
-</div>
-<div markdown>
-
-* Resource 2
-
-</div>
-</div>
-///
-
-/// tab | Workflows
-<div class="grid" markdown>
-<div markdown>
-
-* Workflow 1
-
-</div>
-</div>
-/// -->

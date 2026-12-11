@@ -9,14 +9,14 @@ spec:
     documentation: certchecker/docs
   author: nokia
   description: |
-    CertChecker audits TLS certificates across EDA-managed nodes and EDA platform
+    Certificate checker audits TLS certificates across EDA-managed nodes and EDA platform
     components, surfacing expiry and configuration issues via NodeCertificateAudit
     and PlatformCertificateAudit workflow results.
   group: certchecker.eda.nokia.com
-  image: ghcr.io/nokia-eda/apps/certchecker:v7.0.0
+  image: ghcr.io/nokia-eda/apps/certchecker:v8.999.0
   supportedCoreVersions:
-    - "v6.0"
-  title: CertChecker
+    - "v7.0"
+  title: Certificate checker
   version: v1alpha1
   components:
     - crd:
@@ -26,7 +26,7 @@ spec:
         schema: certchecker/openapiv3/eda_oas_certchecker.eda.nokia.com_nodecertificateaudits.json
         workflow: true
         ui:
-          name: Audit Node Certificates
+          name: Audit node certificates
           category: Maintenance
     - cr:
         path: certchecker/workflows/nodecertificateaudit/core_v1_flowdefinition.yaml
@@ -38,10 +38,12 @@ spec:
         schema: certchecker/openapiv3/eda_oas_certchecker.eda.nokia.com_platformcertificateaudits.json
         workflow: true
         ui:
-          name: Audit Platform Certificates
+          name: Audit platform certificates
           category: Maintenance
     - cr:
         path: certchecker/workflows/platformcertificateaudit/core_v1_flowdefinition.yaml
+    - i18n:
+        path: certchecker/i18n/en_US.json
   dependencies:
     - file:
         path: certchecker/api

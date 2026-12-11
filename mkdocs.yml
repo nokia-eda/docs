@@ -128,68 +128,80 @@ nav:
       - Overview: apps/index.md
       - AAA:
           - apps/aaa.eda.nokia.com/index.md
-          - Accounting Policies: apps/aaa.eda.nokia.com/resources/accountingpolicy.md
-          - Authentication Policies: apps/aaa.eda.nokia.com/resources/authenticationpolicy.md
+          - Accounting policies: apps/aaa.eda.nokia.com/resources/accountingpolicy.md
+          - Authentication policies: apps/aaa.eda.nokia.com/resources/authenticationpolicy.md
           - Node Group Deployment: apps/aaa.eda.nokia.com/resources/nodegroupdeployment.md
-          - Node User Groups: apps/aaa.eda.nokia.com/resources/nodegroup.md
-          - Server Groups: apps/aaa.eda.nokia.com/resources/servergroup.md
+          - Node user groups: apps/aaa.eda.nokia.com/resources/nodegroup.md
+          - Server groups: apps/aaa.eda.nokia.com/resources/servergroup.md
       - AIFabrics:
           - apps/aifabrics.eda.nokia.com/index.md
-          - AI Backends: apps/aifabrics.eda.nokia.com/resources/backend.md
+          - AI backends: apps/aifabrics.eda.nokia.com/resources/backend.md
       - Bootstrap:
           - apps/bootstrap.eda.nokia.com/index.md
           - Resources:
               - Bootstrap: apps/bootstrap.eda.nokia.com/resources/init.md
-              - Management Routers: apps/bootstrap.eda.nokia.com/resources/managementrouter.md
+              - Management routers: apps/bootstrap.eda.nokia.com/resources/managementrouter.md
               - Satellites: apps/bootstrap.eda.nokia.com/resources/satellite.md
           - Workflows:
-              - Rotate Certificates: apps/bootstrap.eda.nokia.com/resources/rotatecertificate.md
-      - CertChecker:
+              - Rotate certificates: apps/bootstrap.eda.nokia.com/resources/rotatecertificate.md
+      - Certificate checker:
           - apps/certchecker.eda.nokia.com/index.md
-          - Audit Node Certificates: apps/certchecker.eda.nokia.com/resources/nodecertificateaudit.md
-          - Audit Platform Certificates: apps/certchecker.eda.nokia.com/resources/platformcertificateaudit.md
+          - Audit node certificates: apps/certchecker.eda.nokia.com/resources/nodecertificateaudit.md
+          - Audit platform certificates: apps/certchecker.eda.nokia.com/resources/platformcertificateaudit.md
+      - Cloud Connect:
+          - apps/connect.eda.nokia.com/index.md
+          - Connect Plugin Actionable: apps/connect.eda.nokia.com/resources/connectpluginactionable.md
+          - Connect Plugin Heartbeat: apps/connect.eda.nokia.com/resources/connectpluginheartbeat.md
+          - Connect audits: apps/connect.eda.nokia.com/resources/connectaudit.md
+          - Connect interfaces: apps/connect.eda.nokia.com/resources/connectinterface.md
+          - Connect plugins: apps/connect.eda.nokia.com/resources/connectplugin.md
       - Components:
           - apps/components.eda.nokia.com/index.md
           - Resources:
               - Chassis: apps/components.eda.nokia.com/resources/chassis.md
               - Components: apps/components.eda.nokia.com/resources/component.md
-              - Control Modules: apps/components.eda.nokia.com/resources/controlmodule.md
-              - Fabric Modules: apps/components.eda.nokia.com/resources/fabricmodule.md
+              - Control modules: apps/components.eda.nokia.com/resources/controlmodule.md
+              - Fabric modules: apps/components.eda.nokia.com/resources/fabricmodule.md
               - Fans: apps/components.eda.nokia.com/resources/fan.md
-              - Interface Modules: apps/components.eda.nokia.com/resources/interfacemodule.md
+              - Interface modules: apps/components.eda.nokia.com/resources/interfacemodule.md
               - Monitoring: apps/components.eda.nokia.com/resources/monitor.md
-              - Power Supplies: apps/components.eda.nokia.com/resources/powersupply.md
+              - Power supplies: apps/components.eda.nokia.com/resources/powersupply.md
           - Workflows:
-              - Reboot Node: apps/components.eda.nokia.com/resources/reboot.md
+              - Reboot node: apps/components.eda.nokia.com/resources/reboot.md
+              - Replace node: apps/components.eda.nokia.com/resources/replacenode.md
       - Configuration:
           - apps/config.eda.nokia.com/index.md
           - Configlets: apps/config.eda.nokia.com/resources/configlet.md
+      - Connect Nutanix Prism Operator:
+          - apps/nutanix.eda.nokia.com/index.md
+          - Nutanix EDA managed bridge domains: apps/nutanix.eda.nokia.com/resources/nutanixedamanagedbridgedomain.md
+          - Nutanix plugins: apps/nutanix.eda.nokia.com/resources/nutanixplugininstance.md
       - Core Extensions:
           - apps/coreext.eda.nokia.com/index.md
-          - Platform Backups: apps/coreext.eda.nokia.com/resources/platformbackup.md
+          - Platform backup: apps/coreext.eda.nokia.com/resources/platformbackup.md
       - Discord:
           - apps/discord.eda.nokia.com/index.md
           - Bots: apps/discord.eda.nokia.com/resources/bot.md
           - Notifications: apps/discord.eda.nokia.com/resources/notification.md
-          - Slash Commands: apps/discord.eda.nokia.com/resources/slashcommand.md
+          - Slash commands: apps/discord.eda.nokia.com/resources/slashcommand.md
       - Environment:
           - apps/environment.eda.nokia.com/index.md
-          - Push CLI Plugin: apps/environment.eda.nokia.com/resources/cliplugin.md
-          - Push Environment: apps/environment.eda.nokia.com/resources/setupenv.md
+          - Push CLI plugin: apps/environment.eda.nokia.com/resources/cliplugin.md
+          - Push environment: apps/environment.eda.nokia.com/resources/setupenv.md
       - Fabrics:
           - apps/fabrics.eda.nokia.com/index.md
           - Resources:
               - Fabrics: apps/fabrics.eda.nokia.com/resources/fabric.md
               - ISLs: apps/fabrics.eda.nokia.com/resources/isl.md
           - Workflows:
-              - Fabric Topology: apps/fabrics.eda.nokia.com/resources/fabrictopology.md
-              - ISL Ping: apps/fabrics.eda.nokia.com/resources/islping.md
+              - Fabric topology: apps/fabrics.eda.nokia.com/resources/fabrictopology.md
+              - ISL ping: apps/fabrics.eda.nokia.com/resources/islping.md
       - Filters:
           - apps/filters.eda.nokia.com/index.md
-          - Control Plane Filters: apps/filters.eda.nokia.com/resources/controlplanefilter.md
+          - Control plane filters: apps/filters.eda.nokia.com/resources/controlplanefilter.md
           - Filters: apps/filters.eda.nokia.com/resources/filter.md
           - Prefix Set Deployment: apps/filters.eda.nokia.com/resources/prefixsetdeployment.md
-          - Prefix Sets: apps/filters.eda.nokia.com/resources/prefixset.md
+          - Prefix sets: apps/filters.eda.nokia.com/resources/prefixset.md
       - Flow Sampling:
           - apps/flowsampling.eda.nokia.com/index.md
           - sFlow: apps/flowsampling.eda.nokia.com/resources/sflow.md
@@ -199,32 +211,32 @@ nav:
     #       - apps/github.eda.nokia.com/index.md
     #       - Resources:
     #           - Action: apps/github.eda.nokia.com/resources/githubaction.md
-    #           - Cluster Action: apps/github.eda.nokia.com/resources/clustergithubaction.md
-    #           - Cluster Instance: apps/github.eda.nokia.com/resources/clustergithubinstance.md
-    #           - Cluster Issue: apps/github.eda.nokia.com/resources/clustergithubissue.md
+    #           - Cluster action: apps/github.eda.nokia.com/resources/clustergithubaction.md
+    #           - Cluster instance: apps/github.eda.nokia.com/resources/clustergithubinstance.md
+    #           - Cluster issue: apps/github.eda.nokia.com/resources/clustergithubissue.md
     #           - Instance: apps/github.eda.nokia.com/resources/githubinstance.md
     #           - Issue: apps/github.eda.nokia.com/resources/githubissue.md
     #       - Workflows:
-    #           - Create Github Issue: apps/github.eda.nokia.com/resources/creategithubissue.md
-    #           - Run Github Workflow: apps/github.eda.nokia.com/resources/rungithubworkflow.md
+    #           - Create github issue: apps/github.eda.nokia.com/resources/creategithubissue.md
+    #           - Run github workflow: apps/github.eda.nokia.com/resources/rungithubworkflow.md
       - GitHub: apps/github.md
     #   - Gitlab:
     #       - apps/gitlab.eda.nokia.com/index.md
     #       - Resources:
-    #           - Cluster Instance: apps/gitlab.eda.nokia.com/resources/clustergitlabinstance.md
-    #           - Cluster Issue: apps/gitlab.eda.nokia.com/resources/clustergitlabissue.md
-    #           - Cluster Pipeline: apps/gitlab.eda.nokia.com/resources/clustergitlabpipeline.md
+    #           - Cluster instance: apps/gitlab.eda.nokia.com/resources/clustergitlabinstance.md
+    #           - Cluster issue: apps/gitlab.eda.nokia.com/resources/clustergitlabissue.md
+    #           - Cluster pipeline: apps/gitlab.eda.nokia.com/resources/clustergitlabpipeline.md
     #           - Instance: apps/gitlab.eda.nokia.com/resources/gitlabinstance.md
     #           - Issue: apps/gitlab.eda.nokia.com/resources/gitlabissue.md
     #           - Pipeline: apps/gitlab.eda.nokia.com/resources/gitlabpipeline.md
     #       - Workflows:
-    #           - Create Gitlab Issue: apps/gitlab.eda.nokia.com/resources/creategitlabissue.md
-    #           - Run Gitlab Pipeline: apps/gitlab.eda.nokia.com/resources/rungitlabpipeline.md
+    #           - Create gitlab issue: apps/gitlab.eda.nokia.com/resources/creategitlabissue.md
+    #           - Run gitlab pipeline: apps/gitlab.eda.nokia.com/resources/rungitlabpipeline.md
       - GitLab: apps/gitlab.md
     #   - InfluxDB Exporter:
     #       - apps/influxdb.eda.nokia.com/index.md
-    #       - Cluster Export: apps/influxdb.eda.nokia.com/resources/clusterexport.md
-    #       - Cluster Server: apps/influxdb.eda.nokia.com/resources/clusterserver.md
+    #       - Cluster export: apps/influxdb.eda.nokia.com/resources/clusterexport.md
+    #       - Cluster server: apps/influxdb.eda.nokia.com/resources/clusterserver.md
     #       - Export: apps/influxdb.eda.nokia.com/resources/export.md
     #       - Server: apps/influxdb.eda.nokia.com/resources/server.md
       - InfluxDB Exporter: apps/influxdb-exporter.md
@@ -235,11 +247,24 @@ nav:
               - Interfaces: apps/interfaces.eda.nokia.com/resources/interface.md
           - Workflows:
               - Analyze Alarm: apps/interfaces.eda.nokia.com/resources/analyzealarm.md
-              - Check Interfaces: apps/interfaces.eda.nokia.com/resources/checkinterfaces.md
+              - Check interfaces: apps/interfaces.eda.nokia.com/resources/checkinterfaces.md
+      - Jira:
+          - apps/jira.eda.nokia.com/index.md
+          - Cluster instance: apps/jira.eda.nokia.com/resources/clusterjirainstance.md
+          - Cluster issue: apps/jira.eda.nokia.com/resources/clusterjiraissue.md
+          - Instance: apps/jira.eda.nokia.com/resources/jirainstance.md
+          - Issue: apps/jira.eda.nokia.com/resources/jiraissue.md
+      - K8s Client Provider:
+          - apps/k8sclientprovider.eda.nokia.com/index.md
+          - K8s client providers: apps/k8sclientprovider.eda.nokia.com/resources/k8sclientproviderinstance.md
+    #   - Kafka Exporter:
+    #       - apps/kafka.eda.nokia.com/index.md
+    #       - Cluster producer: apps/kafka.eda.nokia.com/resources/clusterproducer.md
+    #       - Producer: apps/kafka.eda.nokia.com/resources/producer.md
       - Kafka Exporter: apps/kafka-exporter.md
     #   - Kafka Importer:
     #       - apps/kafkaimporter.eda.nokia.com/index.md
-    #       - Cluster Consumer: apps/kafkaimporter.eda.nokia.com/resources/clusterconsumer.md
+    #       - Cluster consumer: apps/kafkaimporter.eda.nokia.com/resources/clusterconsumer.md
     #       - Consumer: apps/kafkaimporter.eda.nokia.com/resources/consumer.md
       - Kafka Importer: apps/kafka-importer.md
       - Logging:
@@ -249,34 +274,34 @@ nav:
           - Sources: apps/logging.eda.nokia.com/resources/source.md
       - Management:
           - apps/management.eda.nokia.com/index.md
-          - FTP Servers: apps/management.eda.nokia.com/resources/ftpserver.md
-          - HTTP Servers: apps/management.eda.nokia.com/resources/httpserver.md
-          - SNMP Servers: apps/management.eda.nokia.com/resources/snmpserver.md
-          - SSH Servers: apps/management.eda.nokia.com/resources/sshserver.md
-          - gRPC Servers: apps/management.eda.nokia.com/resources/grpcserver.md
+          - FTP servers: apps/management.eda.nokia.com/resources/ftpserver.md
+          - HTTP servers: apps/management.eda.nokia.com/resources/httpserver.md
+          - SNMP servers: apps/management.eda.nokia.com/resources/snmpserver.md
+          - SSH servers: apps/management.eda.nokia.com/resources/sshserver.md
+          - gRPC servers: apps/management.eda.nokia.com/resources/grpcserver.md
       - Micro Segmentation:
           - apps/microsegmentation.eda.nokia.com/index.md
           - Resources:
-              - Group Tag Association Policies: apps/microsegmentation.eda.nokia.com/resources/associationpolicy.md
-              - Group Tags: apps/microsegmentation.eda.nokia.com/resources/grouptag.md
-              - Micro Segmentation Policies: apps/microsegmentation.eda.nokia.com/resources/microsegmentationpolicy.md
+              - Group tag association policies: apps/microsegmentation.eda.nokia.com/resources/associationpolicy.md
+              - Group tags: apps/microsegmentation.eda.nokia.com/resources/grouptag.md
+              - Micro segmentation policies: apps/microsegmentation.eda.nokia.com/resources/microsegmentationpolicy.md
           - Workflows:
-              - Group Tag Pool Setup: apps/microsegmentation.eda.nokia.com/resources/grouptagpoolsetup.md
+              - Group tag pool setup: apps/microsegmentation.eda.nokia.com/resources/grouptagpoolsetup.md
       - MPLS:
           - apps/mpls.eda.nokia.com/index.md
-          - Default LDP Interfaces: apps/mpls.eda.nokia.com/resources/defaultldpinterface.md
-          - Default LDP Routers: apps/mpls.eda.nokia.com/resources/defaultldprouter.md
-          - Label Blocks: apps/mpls.eda.nokia.com/resources/labelblock.md
+          - Default LDP interfaces: apps/mpls.eda.nokia.com/resources/defaultldpinterface.md
+          - Default LDP routers: apps/mpls.eda.nokia.com/resources/defaultldprouter.md
+          - Label blocks: apps/mpls.eda.nokia.com/resources/labelblock.md
     #   - NATS Exporter:
     #       - apps/nats.eda.nokia.com/index.md
-    #       - Cluster Export: apps/nats.eda.nokia.com/resources/clusterexport.md
-    #       - Cluster Publisher: apps/nats.eda.nokia.com/resources/clusterpublisher.md
+    #       - Cluster export: apps/nats.eda.nokia.com/resources/clusterexport.md
+    #       - Cluster publisher: apps/nats.eda.nokia.com/resources/clusterpublisher.md
     #       - Export: apps/nats.eda.nokia.com/resources/export.md
     #       - Publisher: apps/nats.eda.nokia.com/resources/publisher.md
       - NATS Exporter: apps/nats-exporter.md
     #   - NATS Importer:
     #       - apps/natsimporter.eda.nokia.com/index.md
-    #       - Cluster Subscriber: apps/natsimporter.eda.nokia.com/resources/clustersubscriber.md
+    #       - Cluster subscriber: apps/natsimporter.eda.nokia.com/resources/clustersubscriber.md
     #       - Subscriber: apps/natsimporter.eda.nokia.com/resources/subscriber.md
       - NATS Importer: apps/nats-importer.md
     #   - NetBox:
@@ -285,77 +310,103 @@ nav:
     #           - Allocation: apps/netbox.eda.nokia.com/resources/allocation.md
     #           - Instance: apps/netbox.eda.nokia.com/resources/instance.md
     #       - Workflows:
-    #           - Apply Allocation: apps/netbox.eda.nokia.com/resources/applyallocation.md
-    #           - Apply Topology: apps/netbox.eda.nokia.com/resources/applytopology.md
+    #           - Apply allocation: apps/netbox.eda.nokia.com/resources/applyallocation.md
+    #           - Apply topology: apps/netbox.eda.nokia.com/resources/applytopology.md
       - NetBox: apps/netbox.md
+      - Networks Client Provider:
+          - apps/networksclientprovider.eda.nokia.com/index.md
+          - Networks client providers: apps/networksclientprovider.eda.nokia.com/resources/networksclientproviderinstance.md
     #   - Notifier:
     #       - apps/notifiers.eda.nokia.com/index.md
-    #       - Cluster Notifier: apps/notifiers.eda.nokia.com/resources/clusternotifier.md
-    #       - Cluster Provider: apps/notifiers.eda.nokia.com/resources/clusterprovider.md
+    #       - Cluster notifier: apps/notifiers.eda.nokia.com/resources/clusternotifier.md
+    #       - Cluster provider: apps/notifiers.eda.nokia.com/resources/clusterprovider.md
     #       - Notifier: apps/notifiers.eda.nokia.com/resources/notifier.md
     #       - Provider: apps/notifiers.eda.nokia.com/resources/provider.md
       - Notifier: apps/notifier.md
+      - NSX Plugin Operator:
+          - apps/nsx.eda.nokia.com/index.md
+          - NSX EDA managed bridge domains: apps/nsx.eda.nokia.com/resources/nsxedamanagedbridgedomain.md
+          - NSX plugins: apps/nsx.eda.nokia.com/resources/nsxplugininstance.md
+      - Nutanix Client Provider:
+          - apps/nutanixclientprovider.eda.nokia.com/index.md
+          - Nutanix client providers: apps/nutanixclientprovider.eda.nokia.com/resources/nutanixclientproviderinstance.md
       - OAM:
           - apps/oam.eda.nokia.com/index.md
           - Resources:
               - Mirror: apps/oam.eda.nokia.com/resources/mirror.md
           - Workflows:
               - Ping: apps/oam.eda.nokia.com/resources/ping.md
-              - Tech Support: apps/oam.eda.nokia.com/resources/techsupport.md
-              - Trace Route: apps/oam.eda.nokia.com/resources/traceroute.md
+              - Tech support: apps/oam.eda.nokia.com/resources/techsupport.md
+              - Trace route: apps/oam.eda.nokia.com/resources/traceroute.md
       - OpenAI:
           - apps/openai.eda.nokia.com/index.md
+      - Openstack Client Provider:
+          - apps/openstackclientprovider.eda.nokia.com/index.md
+          - OpenStack client providers: apps/openstackclientprovider.eda.nokia.com/resources/openstackclientproviderinstance.md
       - Operating System:
           - apps/os.eda.nokia.com/index.md
-          - Deploy Image: apps/os.eda.nokia.com/resources/deployimage.md
-          - Deploy Image Pipelines: apps/os.eda.nokia.com/resources/deployimagepipeline.md
-          - Load Image: apps/os.eda.nokia.com/resources/loadimage.md
+          - Deploy image: apps/os.eda.nokia.com/resources/deployimage.md
+          - Deploy image pipeline: apps/os.eda.nokia.com/resources/deployimagepipeline.md
+          - Load image: apps/os.eda.nokia.com/resources/loadimage.md
           - ZTP: apps/os.eda.nokia.com/resources/ztp.md
+    #   - OTLP Exporter:
+    #       - apps/otlp.eda.nokia.com/index.md
+    #       - Cluster metric export: apps/otlp.eda.nokia.com/resources/clustermetricexport.md
+    #       - Cluster receiver: apps/otlp.eda.nokia.com/resources/clusterreceiver.md
+    #       - Metric export: apps/otlp.eda.nokia.com/resources/metricexport.md
+    #       - Receiver: apps/otlp.eda.nokia.com/resources/receiver.md
       - OTLP Exporter: apps/otlp-exporter.md
+    #   - Pager Duty:
+    #       - apps/pagers.eda.nokia.com/index.md
+    #       - Cluster pagers: apps/pagers.eda.nokia.com/resources/clusterpager.md
+    #       - Pagers: apps/pagers.eda.nokia.com/resources/pager.md
       - PagerDuty: apps/pager-duty.md
+    #   - Prometheus Exporter:
+    #       - apps/prom.eda.nokia.com/index.md
+    #       - Export: apps/prom.eda.nokia.com/resources/export.md
       - Prometheus Exporter: apps/prometheus-exporter.md
       - Protocols:
           - apps/protocols.eda.nokia.com/index.md
           - Resources:
-              - Underlay Routing:
-                  - Default Aggregate Routes: apps/protocols.eda.nokia.com/resources/defaultaggregateroute.md
-                  - Default BGP Groups: apps/protocols.eda.nokia.com/resources/defaultbgpgroup.md
-                  - Default BGP Peers: apps/protocols.eda.nokia.com/resources/defaultbgppeer.md
-                  - Default ISIS Instances: apps/protocols.eda.nokia.com/resources/defaultisisinstance.md
-                  - Default ISIS Interfaces: apps/protocols.eda.nokia.com/resources/defaultisisinterface.md
-                  - Default OSPF Areas: apps/protocols.eda.nokia.com/resources/defaultospfarea.md
-                  - Default OSPF Instances: apps/protocols.eda.nokia.com/resources/defaultospfinstance.md
-                  - Default OSPF Interfaces: apps/protocols.eda.nokia.com/resources/defaultospfinterface.md
-                  - Default Route Reflector Clients: apps/protocols.eda.nokia.com/resources/defaultroutereflectorclient.md
-                  - Default Route Reflectors: apps/protocols.eda.nokia.com/resources/defaultroutereflector.md
-                  - Default Static Routes: apps/protocols.eda.nokia.com/resources/defaultstaticroute.md
-              - Virtual Networks:
-                  - Aggregate Routes: apps/protocols.eda.nokia.com/resources/aggregateroute.md
-                  - BGP Groups: apps/protocols.eda.nokia.com/resources/bgpgroup.md
-                  - BGP Peers: apps/protocols.eda.nokia.com/resources/bgppeer.md
-                  - ISIS Instances: apps/protocols.eda.nokia.com/resources/isisinstance.md
-                  - ISIS Interfaces: apps/protocols.eda.nokia.com/resources/isisinterface.md
-                  - OSPF Areas: apps/protocols.eda.nokia.com/resources/ospfarea.md
-                  - OSPF Instances: apps/protocols.eda.nokia.com/resources/ospfinstance.md
-                  - OSPF Interfaces: apps/protocols.eda.nokia.com/resources/ospfinterface.md
-                  - Route Reflector Clients: apps/protocols.eda.nokia.com/resources/routereflectorclient.md
-                  - Route Reflectors: apps/protocols.eda.nokia.com/resources/routereflector.md
-                  - Static Routes: apps/protocols.eda.nokia.com/resources/staticroute.md
+              - Underlay routing:
+                  - Default aggregate routes: apps/protocols.eda.nokia.com/resources/defaultaggregateroute.md
+                  - Default BGP groups: apps/protocols.eda.nokia.com/resources/defaultbgpgroup.md
+                  - Default BGP peers: apps/protocols.eda.nokia.com/resources/defaultbgppeer.md
+                  - Default ISIS instances: apps/protocols.eda.nokia.com/resources/defaultisisinstance.md
+                  - Default ISIS interfaces: apps/protocols.eda.nokia.com/resources/defaultisisinterface.md
+                  - Default OSPF areas: apps/protocols.eda.nokia.com/resources/defaultospfarea.md
+                  - Default OSPF instances: apps/protocols.eda.nokia.com/resources/defaultospfinstance.md
+                  - Default OSPF interfaces: apps/protocols.eda.nokia.com/resources/defaultospfinterface.md
+                  - Default route reflector clients: apps/protocols.eda.nokia.com/resources/defaultroutereflectorclient.md
+                  - Default route reflectors: apps/protocols.eda.nokia.com/resources/defaultroutereflector.md
+                  - Default static routes: apps/protocols.eda.nokia.com/resources/defaultstaticroute.md
+              - Virtual networks:
+                  - Aggregate routes: apps/protocols.eda.nokia.com/resources/aggregateroute.md
+                  - BGP groups: apps/protocols.eda.nokia.com/resources/bgpgroup.md
+                  - BGP peers: apps/protocols.eda.nokia.com/resources/bgppeer.md
+                  - ISIS instances: apps/protocols.eda.nokia.com/resources/isisinstance.md
+                  - ISIS interfaces: apps/protocols.eda.nokia.com/resources/isisinterface.md
+                  - OSPF areas: apps/protocols.eda.nokia.com/resources/ospfarea.md
+                  - OSPF instances: apps/protocols.eda.nokia.com/resources/ospfinstance.md
+                  - OSPF interfaces: apps/protocols.eda.nokia.com/resources/ospfinterface.md
+                  - Route reflector clients: apps/protocols.eda.nokia.com/resources/routereflectorclient.md
+                  - Route reflectors: apps/protocols.eda.nokia.com/resources/routereflector.md
+                  - Static routes: apps/protocols.eda.nokia.com/resources/staticroute.md
           - Workflows:
               - Analyze Alarm: apps/protocols.eda.nokia.com/resources/analyzealarm.md
               - Check BGP: apps/protocols.eda.nokia.com/resources/checkdefaultbgppeers.md
       - QoS:
           - apps/qos.eda.nokia.com/index.md
-          - Egress Policies: apps/qos.eda.nokia.com/resources/egresspolicy.md
-          - Forwarding Class: apps/qos.eda.nokia.com/resources/forwardingclass.md
-          - Ingress Policies: apps/qos.eda.nokia.com/resources/ingresspolicy.md
-          - Policy Attachment: apps/qos.eda.nokia.com/resources/policyattachment.md
-          - Policy Deployment: apps/qos.eda.nokia.com/resources/policydeployment.md
+          - Egress policies: apps/qos.eda.nokia.com/resources/egresspolicy.md
+          - Forwarding class: apps/qos.eda.nokia.com/resources/forwardingclass.md
+          - Ingress policies: apps/qos.eda.nokia.com/resources/ingresspolicy.md
+          - Policy attachment: apps/qos.eda.nokia.com/resources/policyattachment.md
+          - Policy deployment: apps/qos.eda.nokia.com/resources/policydeployment.md
           - Queue: apps/qos.eda.nokia.com/resources/queue.md
     #   - Remote Write:
     #       - apps/remotewrite.eda.nokia.com/index.md
-    #       - Cluster Destinations: apps/remotewrite.eda.nokia.com/resources/clusterdestination.md
-    #       - Cluster Exporters: apps/remotewrite.eda.nokia.com/resources/clusterexport.md
+    #       - Cluster destinations: apps/remotewrite.eda.nokia.com/resources/clusterdestination.md
+    #       - Cluster exporters: apps/remotewrite.eda.nokia.com/resources/clusterexport.md
     #       - Destinations: apps/remotewrite.eda.nokia.com/resources/destination.md
     #       - Exporters: apps/remotewrite.eda.nokia.com/resources/export.md
       - Remote Write: apps/remote-write.md
@@ -364,74 +415,106 @@ nav:
           - Resources:
               - Maintenance:
                   - Drains: apps/routing.eda.nokia.com/resources/drain.md
-              - Underlay Routing:
-                  - Default Interfaces: apps/routing.eda.nokia.com/resources/defaultinterface.md
-                  - Default Routers: apps/routing.eda.nokia.com/resources/defaultrouter.md
-                  - Loopback Interfaces: apps/routing.eda.nokia.com/resources/defaultloopbackinterface.md
-                  - System Interfaces: apps/routing.eda.nokia.com/resources/systeminterface.md
+              - Underlay routing:
+                  - Default interfaces: apps/routing.eda.nokia.com/resources/defaultinterface.md
+                  - Default routers: apps/routing.eda.nokia.com/resources/defaultrouter.md
+                  - Loopback interfaces: apps/routing.eda.nokia.com/resources/defaultloopbackinterface.md
+                  - System interfaces: apps/routing.eda.nokia.com/resources/systeminterface.md
           - Workflows:
-              - Attachment Lookup: apps/routing.eda.nokia.com/resources/attachmentlookup.md
-              - Route Lookup: apps/routing.eda.nokia.com/resources/routelookup.md
-              - Route Trace: apps/routing.eda.nokia.com/resources/routetrace.md
-              - System Ping: apps/routing.eda.nokia.com/resources/systemping.md
+              - Attachment lookup: apps/routing.eda.nokia.com/resources/attachmentlookup.md
+              - Route lookup: apps/routing.eda.nokia.com/resources/routelookup.md
+              - Route trace: apps/routing.eda.nokia.com/resources/routetrace.md
+              - System ping: apps/routing.eda.nokia.com/resources/systemping.md
+      - Routing Common:
+          - apps/routingcommon.eda.nokia.com/index.md
+          - Prefix sets: apps/routingcommon.eda.nokia.com/resources/prefixset.md
       - Routing Policies:
           - apps/routingpolicies.eda.nokia.com/index.md
-          - AS Path Sets: apps/routingpolicies.eda.nokia.com/resources/aspathset.md
-          - Community Sets: apps/routingpolicies.eda.nokia.com/resources/communityset.md
+          - AS path sets: apps/routingpolicies.eda.nokia.com/resources/aspathset.md
+          - Community sets: apps/routingpolicies.eda.nokia.com/resources/communityset.md
           - Policies: apps/routingpolicies.eda.nokia.com/resources/policy.md
-          - Prefix Sets: apps/routingpolicies.eda.nokia.com/resources/prefixset.md
-          - Tag Sets: apps/routingpolicies.eda.nokia.com/resources/tagset.md
+          - Prefix sets: apps/routingpolicies.eda.nokia.com/resources/prefixset.md
+          - Tag sets: apps/routingpolicies.eda.nokia.com/resources/tagset.md
       - Security:
           - apps/security.eda.nokia.com/index.md
-          - Keychain Deployments: apps/security.eda.nokia.com/resources/keychaindeployment.md
+          - Keychain deployments: apps/security.eda.nokia.com/resources/keychaindeployment.md
           - Keychains: apps/security.eda.nokia.com/resources/keychain.md
+    #   - ServiceNow:
+    #       - apps/snow.eda.nokia.com/index.md
+    #       - Resources:
+    #           - Cluster incident: apps/snow.eda.nokia.com/resources/clusterincident.md
+    #           - Cluster instance: apps/snow.eda.nokia.com/resources/clusterinstance.md
+    #           - Incident: apps/snow.eda.nokia.com/resources/incident.md
+    #           - Instance: apps/snow.eda.nokia.com/resources/instance.md
+    #       - Workflows:
+    #           - Create ServiceNow incident: apps/snow.eda.nokia.com/resources/createincident.md
       - ServiceNow: apps/service-now.md
       - Services:
           - apps/services.eda.nokia.com/index.md
           - Resources:
-              - Client Providers:
-                  - Networks Client Providers: apps/services.eda.nokia.com/resources/networksclientproviderinstance.md
               - DHCP:
-                  - DHCP Relay: apps/services.eda.nokia.com/resources/dhcprelay.md
-              - Virtual Networks:
-                  - Bridge Domain Interconnect: apps/services.eda.nokia.com/resources/bridgedomaininterconnect.md
-                  - Bridge Domains: apps/services.eda.nokia.com/resources/bridgedomain.md
-                  - Bridge Interfaces: apps/services.eda.nokia.com/resources/bridgeinterface.md
-                  - IRB Interfaces: apps/services.eda.nokia.com/resources/irbinterface.md
-                  - Routed Interfaces: apps/services.eda.nokia.com/resources/routedinterface.md
-                  - Router Interconnect: apps/services.eda.nokia.com/resources/routerinterconnect.md
+                  - DHCP relay: apps/services.eda.nokia.com/resources/dhcprelay.md
+              - Virtual networks:
+                  - Bridge domain interconnect: apps/services.eda.nokia.com/resources/bridgedomaininterconnect.md
+                  - Bridge domains: apps/services.eda.nokia.com/resources/bridgedomain.md
+                  - Bridge interfaces: apps/services.eda.nokia.com/resources/bridgeinterface.md
+                  - IRB interfaces: apps/services.eda.nokia.com/resources/irbinterface.md
+                  - Routed interfaces: apps/services.eda.nokia.com/resources/routedinterface.md
+                  - Router interconnect: apps/services.eda.nokia.com/resources/routerinterconnect.md
                   - Routers: apps/services.eda.nokia.com/resources/router.md
                   - VLANs: apps/services.eda.nokia.com/resources/vlan.md
-                  - Virtual Networks: apps/services.eda.nokia.com/resources/virtualnetwork.md
+                  - Virtual networks: apps/services.eda.nokia.com/resources/virtualnetwork.md
           - Workflows:
-              - Edge Ping: apps/services.eda.nokia.com/resources/edgeping.md
+              - Edge ping: apps/services.eda.nokia.com/resources/edgeping.md
       - Site Information:
           - apps/siteinfo.eda.nokia.com/index.md
           - Banners: apps/siteinfo.eda.nokia.com/resources/banner.md
-          - DNS Clients: apps/siteinfo.eda.nokia.com/resources/dnsclient.md
+          - DNS clients: apps/siteinfo.eda.nokia.com/resources/dnsclient.md
           - Default MTU: apps/siteinfo.eda.nokia.com/resources/defaultmtu.md
-          - Load Balancing: apps/siteinfo.eda.nokia.com/resources/systemloadbalancer.md
+          - Load balancing: apps/siteinfo.eda.nokia.com/resources/systemloadbalancer.md
+      - Slack:
+          - apps/slack.eda.nokia.com/index.md
+          - Bots: apps/slack.eda.nokia.com/resources/bot.md
+          - Notifications: apps/slack.eda.nokia.com/resources/notification.md
+          - Slash commands: apps/slack.eda.nokia.com/resources/slashcommand.md
+      - SNMP Traps:
+          - apps/snmp.eda.nokia.com/index.md
+          - Cluster destination: apps/snmp.eda.nokia.com/resources/clusterdestination.md
+          - Cluster trap group: apps/snmp.eda.nokia.com/resources/clustertrapgroup.md
+          - Destination: apps/snmp.eda.nokia.com/resources/destination.md
+          - Trap group: apps/snmp.eda.nokia.com/resources/trapgroup.md
+      - Standard Out Exporter:
+          - apps/stdout.eda.nokia.com/index.md
+          - Cluster standard out: apps/stdout.eda.nokia.com/resources/clusterstandardout.md
+          - Standard out: apps/stdout.eda.nokia.com/resources/standardout.md
       - Support:
           - apps/support.eda.nokia.com/index.md
           - Locator: apps/support.eda.nokia.com/resources/locator.md
       - Timing:
           - apps/timing.eda.nokia.com/index.md
-          - NTP Clients: apps/timing.eda.nokia.com/resources/ntpclient.md
-          - Time Zones: apps/timing.eda.nokia.com/resources/timezone.md
+          - NTP clients: apps/timing.eda.nokia.com/resources/ntpclient.md
+          - Time zones: apps/timing.eda.nokia.com/resources/timezone.md
       - Topologies:
           - apps/topologies.eda.nokia.com/index.md
-          - Network Topology: apps/topologies.eda.nokia.com/resources/networktopology.md
+          - Network topology: apps/topologies.eda.nokia.com/resources/networktopology.md
       - TPI:
           - apps/tpi.eda.nokia.com/index.md
           - Resources:
               - TPI: apps/tpi.eda.nokia.com/resources/tpi.md
-              - TPI Filters: apps/tpi.eda.nokia.com/resources/tpifilter.md
-              - TPI Storage: apps/tpi.eda.nokia.com/resources/tpistorage.md
+              - TPI filter: apps/tpi.eda.nokia.com/resources/tpifilter.md
+              - TPI storage: apps/tpi.eda.nokia.com/resources/tpistorage.md
           - Workflows:
-              - TPI Export: apps/tpi.eda.nokia.com/resources/tpiexport.md
-              - TPI Import: apps/tpi.eda.nokia.com/resources/tpiimport.md
-              - TPI Import Dryrun: apps/tpi.eda.nokia.com/resources/tpiimportdryrun.md
+              - TPI export: apps/tpi.eda.nokia.com/resources/tpiexport.md
+              - TPI import: apps/tpi.eda.nokia.com/resources/tpiimport.md
+              - TPI import dry run: apps/tpi.eda.nokia.com/resources/tpiimportdryrun.md
       - Virtual Network: apps/virtualnetwork.md
+      - Vmware Client Provider:
+          - apps/vmwareclientprovider.eda.nokia.com/index.md
+          - Vmware client provider instances: apps/vmwareclientprovider.eda.nokia.com/resources/vmwareclientproviderinstance.md
+      - Vmware Plugin Operator:
+          - apps/vmware.eda.nokia.com/index.md
+          - VMware EDA managed bridge domains: apps/vmware.eda.nokia.com/resources/vmwareedamanagedbridgedomain.md
+          - VMware plugins: apps/vmware.eda.nokia.com/resources/vmwareplugininstance.md
       - xAI:
           - apps/xai.eda.nokia.com/index.md
   - Development:

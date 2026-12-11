@@ -14,7 +14,7 @@ icon: auto-crd
 
 -{{ category(resource_name_plural) }}- → -{{ icons.circle(letter=resource_name_acronym, text=resource_name_plural_title) }}-
 
-The `IRBInterface` is used to connect a [`BridgeDomain`](./bridgedomain.md) to a [`Router`](./router.md). This is required to allow hosts within a [`BridgeDomain`](./bridgedomain.md) to communicate with the outside world. 
+The `IRBInterface` is used to connect a [`BridgeDomain`](./bridgedomain.md) to a [`Router`](./router.md) or to one or more DefaultRouters selected through `defaultRouters` and `defaultRouterSelectors` (logical OR between the two selector methods). This is required to allow hosts within a [`BridgeDomain`](./bridgedomain.md) to communicate with the outside world.
 
 Example: if the host has IP address `192.168.100.123/24`, it may use a gateway to reach the internet: it is configured with a default static route, for example, to reach anything not in the `192.168.100.0/24` subnet. 
 

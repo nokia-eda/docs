@@ -3,7 +3,7 @@ apiVersion: apiextensions.k8s.io/v1
 kind: CustomResourceDefinition
 metadata:
   annotations:
-    controller-gen.kubebuilder.io/version: v0.21.0
+    controller-gen.kubebuilder.io/version: v0.23.0
   name: sflows.flowsampling.eda.nokia.com
 spec:
   group: flowsampling.eda.nokia.com
@@ -85,6 +85,11 @@ spec:
                 - port
                 - routerKind
                 x-kubernetes-list-type: map
+              countersPollIntervalSeconds:
+                format: int32
+                maximum: 300
+                minimum: 1
+                type: integer
               dscp:
                 description: DSCP value to use for sFlow packets. If not specified,
                   the system default DSCP value is used.
@@ -132,6 +137,34 @@ spec:
                 maximum: 512
                 minimum: 64
                 type: integer
+              samplingRates:
+                description: Per-interface-speed sampling rates. Supported by Cumulus.
+                properties:
+                  speed100G:
+                    description: Sampling rate for 100Gbps interfaces.
+                    format: int64
+                    maximum: 4294967295
+                    minimum: 1
+                    type: integer
+                  speed200G:
+                    description: Sampling rate for 200Gbps interfaces.
+                    format: int64
+                    maximum: 4294967295
+                    minimum: 1
+                    type: integer
+                  speed400G:
+                    description: Sampling rate for 400Gbps interfaces.
+                    format: int64
+                    maximum: 4294967295
+                    minimum: 1
+                    type: integer
+                  speed800G:
+                    description: Sampling rate for 800Gbps interfaces.
+                    format: int64
+                    maximum: 4294967295
+                    minimum: 1
+                    type: integer
+                type: object
             required:
             - collectors
             type: object

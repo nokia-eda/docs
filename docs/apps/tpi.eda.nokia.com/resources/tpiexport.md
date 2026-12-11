@@ -16,6 +16,12 @@ icon: auto-crd
 
 Exports EDA objects into a TPI workbook file. The generated file is always available as a workflow artifact. When `tpiStorage` is set and the referenced [`TPIStorage`](./tpistorage.md) CR exists in the workflow namespace, the file is also uploaded there and -- when the path can be sanitized into a valid Kubernetes DNS-1123 name -- a [`TPI`](./tpi.md) object is created in the workflow namespace, named `<storage-name>-<sanitized-path>` (path lowercased; any character outside `[a-z0-9.-]` replaced with `-`; leading and trailing `-` and `.` trimmed). If the [`TPIStorage`](./tpistorage.md) CR is missing, the workbook is still written to the workflow artifact, then the export **fails**, so the run is visibly unsuccessful; no upload occurs.
 
+## Overwrite policy
+
+When `tpiStorage` is set, `TPIExport` uploads the workbook with HTTP **PUT**. The workflow does **not** check whether a `.xlsx` already exists at the target path, and it does **not** implement overwrite protection.
+
+Whether an existing file is replaced is owned by the HTTP server that backs [`TPIStorage`](./tpistorage.md). Configure that server per your requirements if users must not overwrite existing workbooks. If the server accepts the PUT, the previous file is replaced. If the server rejects the request, the export fails; the generated workbook remains available as a workflow artifact.
+
 ## Filter refinement
 
 The typical export cycle is iterative: export, review, refine the filter, and re-export until the TPI content matches expectations.
@@ -66,6 +72,6 @@ EOF
 
 ## Custom Resource Definition
 
-To browse the Custom Resource Definition go to [crd.eda.dev](https://crd.eda.dev/-{{ resource_name_plural }}-.-{{ app_group }}-/-{{ app_api_version }}-).
+To browse the Custom Resource Definition, go to [crd.eda.dev](https://crd.eda.dev/-{{ resource_name_plural }}-.-{{ app_group }}-/-{{ app_api_version }}-).
 
 -{{ crd_viewer(crd_path, collapsed=False) }}-

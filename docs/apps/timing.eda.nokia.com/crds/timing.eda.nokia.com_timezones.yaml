@@ -3,7 +3,7 @@ apiVersion: apiextensions.k8s.io/v1
 kind: CustomResourceDefinition
 metadata:
   annotations:
-    controller-gen.kubebuilder.io/version: v0.21.0
+    controller-gen.kubebuilder.io/version: v0.23.0
   name: timezones.timing.eda.nokia.com
 spec:
   group: timing.eda.nokia.com
@@ -552,6 +552,20 @@ spec:
             type: object
           status:
             description: TimezoneStatus defines the observed state of TimeZone
+            properties:
+              nodes:
+                description: List of nodes this TimeZone has been deployed on.
+                items:
+                  type: string
+                type: array
+              place:
+                description: Normalized IANA place of the applied time zone. For example,
+                  Los_Angeles.
+                type: string
+              region:
+                description: Normalized geographical region of the applied time zone.
+                  For example, America.
+                type: string
             type: object
         type: object
     served: true

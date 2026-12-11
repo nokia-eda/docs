@@ -1,1 +1,13 @@
-# Add an example
+apiVersion: siteinfo.eda.nokia.com/v1
+kind: DNSClient
+metadata:
+  name: dns-client-demo
+  namespace: eda
+spec:
+  routerKind: ManagementRouter
+  routers:
+    - init-base-mgmt-router
+  searchList:
+    - acme.org
+  servers:
+    - 12.21.22.2
