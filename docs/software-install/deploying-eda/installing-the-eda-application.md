@@ -278,10 +278,28 @@ The IP address of the Assets VM for the air-gapped installation.
 
 //// html | tr
 ///// html | td
+`SHIPYARD_V1`
+/////
+///// html | td
+Set to `1` when the Assets VM was deployed with an `edaadm` release before v5.0.0, or was booted during a previous installation and not redeployed. The playground then looks up Git repositories under `/git/<git username>`. Leave unset for an Assets VM deployed with `edaadm` v5.0.0 or later. A software upgrade does not redeploy the Assets VM.
+/////
+////
+
+//// html | tr
+///// html | td
+`ASSET_HOST_GIT_ORG`
+/////
+///// html | td
+The Git path segment after `/git/`. Defaults to `eda`, the Forgejo organization (`FORGEJO_EDA_ORG_NAME`) of an Assets VM deployed with `edaadm` v5.0.0 or later. Set this when that organization was changed. Ignored when `SHIPYARD_V1` is set.
+/////
+////
+
+//// html | tr
+///// html | td
 `ASSET_HOST_GIT_USERNAME`
 /////
 ///// html | td
-The username for the git server running on the Asset VM. Needs to be set to `eda`, in the future this will be changeable.
+The username for the git server running on the Asset VM. Must match the Git server username of the [assets host services](../air-gapped/assets-vm.md#customizing-the-assets-host-services), which is `eda-admin` by default for an Assets VM deployed with `edaadm` v5.0.0 or later, and `eda` for an earlier `edaadm` release or an Assets VM that was booted during a previous installation.
 /////
 ////
 
@@ -290,7 +308,7 @@ The username for the git server running on the Asset VM. Needs to be set to `eda
 `ASSET_HOST_GIT_PASSWORD`
 /////
 ///// html | td
-The password for the git server running on the Asset VM. Needs to be set to `eda`, in the future this will be changeable.
+The password for the git server running on the Asset VM. Must match the Git server password of the [assets host services](../air-gapped/assets-vm.md#customizing-the-assets-host-services), which is `eda-admin` by default for an Assets VM deployed with `edaadm` v5.0.0 or later, and `eda` for an earlier `edaadm` release or an Assets VM that was booted during a previous installation.
 /////
 ////
 
@@ -299,7 +317,7 @@ The password for the git server running on the Asset VM. Needs to be set to `eda
 `ASSET_HOST_ARTIFACTS_USERNAME`
 /////
 ///// html | td
-The username for the artifact server running on the Asset VM. Needs to be set to `eda`, in the future this will be changeable.
+The username for the artifact server running on the Asset VM. Must match the artifacts username of the [assets host services](../air-gapped/assets-vm.md#customizing-the-assets-host-services), which is `eda` by default.
 /////
 ////
 
@@ -308,7 +326,7 @@ The username for the artifact server running on the Asset VM. Needs to be set to
 `ASSET_HOST_ARTIFACTS_PASSWORD`
 /////
 ///// html | td
-The password for the artifact server running on the Asset VM. Needs to be set to `eda`, in the future this will be changeable.
+The password for the artifact server running on the Asset VM. Must match the artifacts password of the [assets host services](../air-gapped/assets-vm.md#customizing-the-assets-host-services), which is `eda` by default.
 /////
 ////
 
@@ -455,11 +473,17 @@ This example uses a [single Assets Host](../air-gapped/uploading-assets.md#uploa
 --8<-- "docs/software-install/resources/prefs-example.mk"
 USE_ASSET_HOST=1
 ASSET_HOST=192.0.2.228
-B64_ASSET_HOST_GIT_USERNAME="ZWRh"
-B64_ASSET_HOST_GIT_PASSWORD="ZWRh"
+B64_ASSET_HOST_GIT_USERNAME="ZWRhLWFkbWlu"
+B64_ASSET_HOST_GIT_PASSWORD="ZWRhLWFkbWlu"
 B64_ASSET_HOST_ARTIFACTS_USERNAME="ZWRh"
 B64_ASSET_HOST_ARTIFACTS_PASSWORD="ZWRh"
 ```
+
+/// admonition | Git credentials
+    type: note
+
+The example shows the default Git credentials (`eda-admin`) of an Assets VM deployed with `edaadm` v5.0.0 or later. The repositories are in the Forgejo organization `eda`, so leave `SHIPYARD_V1` unset. For an earlier `edaadm` release, or an Assets VM that was booted during a previous installation and not redeployed, the Git credentials are `eda`/`eda` and the repositories are under `/git/<git username>`. Use `ZWRh` for both `B64_ASSET_HOST_GIT_USERNAME` and `B64_ASSET_HOST_GIT_PASSWORD`, and set `SHIPYARD_V1=1`. Upgrading EDA does not change an existing Assets VM.
+///
 
 ///
 
@@ -547,39 +571,40 @@ Nokia EDA platform uses a set of credentials to authenticate and authorize acces
 
 #### Git
 
-| Component | Default value | Kpt Setter | Notes
-|-----------|------------|------------| -- |
-| Internal Git server (Gogs) admin username  | `eda` | `GOGS_ADMIN_USER` | Sets the username for the internal Git server. Not applicable if an external Git server is used. <small>Base64 encoded</small> |
-| Internal Git server (Gogs) admin password  | `eda` | `GOGS_ADMIN_PASS` | Same note as for the admin username. <small>Base64 encoded</small> |
-| Config Engine Git username  | `eda` | `CE_GIT_USERNAME` | Should match the Git server admin username. <small>Base64 encoded</small> |
-| Config Engine Git password  | `eda` | `CE_GIT_PASSWORD` | Should match the Git server admin password. <small>Base64 encoded</small> |
+| Component | Default value | Kpt Setter {: .nowrap} | Notes
+| ----------- | ------------ | ------------ | -- |
+| Internal Git server (Gogs) admin username | `eda` | `GOGS_ADMIN_USER` | Sets the username for the internal Git server. Not applicable if an external Git server is used. <small>Base64 encoded</small> |
+| Internal Git server (Gogs) admin password | `eda` | `GOGS_ADMIN_PASS` | Same note as for the admin username. <small>Base64 encoded</small> |
+| Config Engine Git username | `eda` | `CE_GIT_USERNAME` | Should match the Git server admin username. <small>Base64 encoded</small> |
+| Config Engine Git password | `eda` | `CE_GIT_PASSWORD` | Should match the Git server admin password. <small>Base64 encoded</small> |
 
 In case the value of `GOGS_ADMIN_USER`/`CE_GIT_USERNAME` was changed, make sure to set the setters for the repository paths as per the table below. The path values are provided as raw text values.
 
 | Component | Default value | Kpt Setter | Notes
-|-----------|------------|------------| -- |
-| Custom resources repo  | `/eda/customresources.git` | `GIT_REPO_CHECKPOINT` |  |
-| Apps repo  | `/eda/apps.git` | `GIT_REPO_APPS` |  |
-| User settings repo  | `/eda/usersettings.git` | `GIT_REPO_USER_SETTINGS` |  |
-| Credentials repo  | `/eda/credentials.git` | `GIT_REPO_SECURITY` |  |
-| Identity repo  | `/eda/identity.git` | `GIT_REPO_IDENTITY` |  |
+| ----------- | ------------ | ------------ | -- |
+| Custom resources repo | `/eda/customresources.git` | `GIT_REPO_CHECKPOINT` | |
+| Apps repo | `/eda/apps.git` | `GIT_REPO_APPS` | |
+| User settings repo | `/eda/usersettings.git` | `GIT_REPO_USER_SETTINGS` | |
+| Credentials repo | `/eda/credentials.git` | `GIT_REPO_SECURITY` | |
+| Identity repo | `/eda/identity.git` | `GIT_REPO_IDENTITY` | |
 
 #### Nokia EDA user
 
-Nokia EDA users are managed by the Keycloak identity provider and by default an admin user is created during the installation process. Using the following setter it is possible to change the default admin user password[^1].
+Nokia EDA users are managed by the Keycloak identity provider. During installation, an admin user is created with a temporary default password. It is possible to change the default admin user password[^1] and disable the temporary flag[^2].
 
 | Component | Default value | Kpt Setter | Notes
-|-----------|------------|------------| -- |
-| Nokia EDA admin password  | `admin` | `SECRET_EDA_ADMIN_PASSWORD` | <small>Base64 encoded</small> |
+| ----------- | ------------ | ------------ | -- |
+| Nokia EDA admin password | `admin` | `SECRET_EDA_ADMIN_PASSWORD` | <small>Base64 encoded</small> |
+| Set password as temporary | `true` | `RESET_EDA_ADMIN_PASSWORD_ON_FIRST_LOGIN` | <small>Boolean</small> |
 
 #### Keycloak
 
 The Keycloak identity provider is managed by its own admin user and its credentials can be customized using the following setters:
 
 | Component | Default value | Kpt Setter | Notes
-|-----------|------------|------------| -- |
-| Keycloak admin username  | `admin` | `SECRET_KC_ADMIN_USERNAME` | <small>Base64 encoded</small> |
-| Keycloak admin password  | `admin` | `SECRET_KC_ADMIN_PASSWORD` | <small>Base64 encoded</small> |
+| ----------- | ------------ | ------------ | -- |
+| Keycloak admin username | `admin` | `SECRET_KC_ADMIN_USERNAME` | <small>Base64 encoded</small> |
+| Keycloak admin password | `admin` | `SECRET_KC_ADMIN_PASSWORD` | <small>Base64 encoded</small> |
 
 #### Postgres DB
 
@@ -708,3 +733,4 @@ You can now access the new Nokia EDA deployment using the following methods:
 Both examples assume that `EXT_HTTPS_PORT` was set to `443` in the preferences file.
 
 [^1]: Note, that it is not possible to change the default admin username.
+[^2]: API clients will receive an "Account is not fully set up” error if attempting to authenticate using a temporary password

@@ -16,11 +16,18 @@ If you already have a working Nokia EDA cluster, the upgrade procedure consists 
     type: info
 Whether your cluster is Internet-connected or air-gapped, the upgrade procedure is the same. For air-gapped installations, upload the target app bundles to the [Assets Host](../air-gapped/uploading-assets.md) before proceeding with an upgrade.
 
+An Assets VM deployed with `edaadm` **v5.0.0** or later uses different credentials for the Git Server. See [Uploading assets](../air-gapped/uploading-assets.md#uploading-assets-to-a-single-assets-host).
+
+Set the `B64_ASSET_HOST_GIT_USERNAME` and `B64_ASSET_HOST_GIT_PASSWORD` values in the playground `prefs.mk` file accordingly to match the deployed Assets Host. Upgrading EDA does not change the credentials of an existing Assets VM.
+
+An Assets VM that was not redeployed is still the older Git server. Its repositories are under `/git/<git username>` (the previous default user is `eda`). Set `SHIPYARD_V1 := 1` in `prefs.mk` so the playground keeps using that path. An Assets VM deployed with `edaadm` v5.0.0 or later stores the repositories in the Forgejo organization (default `eda`); leave `SHIPYARD_V1` unset. If you changed `FORGEJO_EDA_ORG_NAME`, set `ASSET_HOST_GIT_ORG` in `prefs.mk` to the same name.
+
 In geo-redundant clusters, cluster members cannot run different versions. Therefore, before the software upgrade, you must first break cluster redundancy and then restore redundancy after the upgrade. To break the redundancy, remove the `.spec.cluster.redundant` section from the `EngineConfig` resource as described later in this document.
 ///
 
 /// admonition | Version-specific upgrade considerations
     type: info
+<h4 id="version-25.4.1-and-below">Version 25.4.1 and below</h4>
 When upgrading from versions **older than 25.4.1**, ensure that the NodeGroup resources used by the nodes contain both gNOI and gNSI services.
 
 ```bash title="Example NodeGroup resource with gNOI and gNSI services"
@@ -46,6 +53,21 @@ spec:
   superuser: true
 ```
 </div>
+
+<h4 id="version-26.4.x-and-below">Version 26.4.x and below and Kubernetes version compatibility</h4>
+
+EDA releases **v26.4.x and below** can only be installed on Kubernetes clusters up to and including v1.35. See [Supported Kubernetes versions](../kubernetes-compatibility.md) for the Kubernetes versions supported by each EDA release and the corresponding `edaadm` versions.
+
+Upgrading EDA releases v26.4.x and below to a newer version of EDA while running on Kubernetes clusters up to and including v1.35 is supported and does not require any additional steps. Follow the existing in-place upgrade procedure.
+
+In case you are upgrading EDA releases v26.4.x and below to a newer version of EDA and the Kubernetes cluster version is newer than v1.35, the following steps are required:
+
+1. Perform in-place upgrade of the EDA core components as per the existing in-place upgrade procedure.
+2. Upgrade the Nokia EDA applications to the new version of EDA.
+3. Take the backup of the cluster.
+4. Deploy a new EDA cluster using the `edaadm` tool with the desired (or default) Kubernetes version that is newer than v1.35.
+5. Install the target EDA version and [restore the backup](#restoring-a-backup-in-a-new-cluster) collected in step 3.
+
 ///
 
 /// admonition | Nokia EDA upgrade procedure scope
@@ -59,7 +81,7 @@ When running Nokia EDA cluster on virtual machines it might be easier to perform
 1. Take a backup of your existing Nokia EDA cluster.
 2. Download an `edaadm` version that comes with the desired Talos and Kubernetes versions as per the [version matrix](../index.md#version-information).
 3. Install a new Nokia EDA cluster following the [installation procedure](../index.md).
-4. Restore your backup in the new cluster and upgrade your EDA applications if necessary.
+4. [Restore your backup](#restoring-a-backup-in-a-new-cluster) in the new cluster, then upgrade your EDA applications and re-apply the platform resources.
 ///
 
 /// tab | Upgrade in a running EDA cluster
@@ -389,6 +411,12 @@ When upgrading from versions older than 25.12.1, stop the fluentd daemonset:
 make uninstall-external-package-fluentd
 ```
 
+When upgrading from versions older than 26.8.1, reset the internal-ca certificates:
+
+```bash
+make eda-reset-internal-ca
+```
+
 ## Updating Nokia EDA kpt packages
 
 Set the desired Nokia EDA version in the `prefs.mk` file to match the target version you want to upgrade to. For example, to choose the -{{eda_version}}- version:
@@ -421,7 +449,7 @@ make eda-configure-core
 Install the new version of Nokia EDA core components by running:
 
 ```{.shell .no-select}
-make install-external-packages eda-install-core eda-is-core-ready
+make metallb install-external-packages eda-install-core eda-is-core-ready
 ```
 
 ## Upgrading your applications
@@ -429,7 +457,7 @@ make install-external-packages eda-install-core eda-is-core-ready
 After installing the new Nokia EDA core in the step above, you need to upgrade Nokia EDA applications as they are kept on their previous versions and may be incompatible with the new version of Nokia EDA core. Use the following command to install applications compatible with the new Nokia EDA core:
 
 ```{.shell .no-select}
-make eda-install-apps eda-install-proxies
+make eda-install-apps eda-upgrade-resources-after-restore
 ```
 
 ## Resuming NPP interactions
@@ -494,6 +522,12 @@ Restore your cluster to its previous state by running the following command:
 
 ```{.shell .no-select}
 edactl platform restore /tmp/eda-backup.tar.gz
+```
+
+The restore returns the cluster to the state captured in the backup, so it also removes platform resources that the backup does not contain, such as the HTTP proxy configuration and the external trust bundle. Once the restore completes, re-apply these resources and upgrade your applications to the versions compatible with the new Nokia EDA core, as described in [Upgrading your applications](#upgrading-your-applications):
+
+```{.shell .no-select}
+make eda-install-apps eda-upgrade-resources-after-restore
 ```
 
 [^1]: Replace with your base namespace if you modified it.
