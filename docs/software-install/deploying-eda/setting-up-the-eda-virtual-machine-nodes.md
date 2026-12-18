@@ -412,6 +412,7 @@ Required only for air-gapped environments. You can set the following settings:
     - ghcr.io
     - registry.k8s.io
     - quay.io
+    - factory.talos.dev
     ```
 
 ////////
@@ -487,6 +488,7 @@ The following examples show an EDAADM configuration file for a 6-node Kubernetes
       - ghcr.io
       - registry.k8s.io
       - quay.io
+      - factory.talos.dev
 ```
 
 ///
